@@ -474,8 +474,8 @@
     $('rbOvText').textContent = win ? 'أنقذت المملكة في المستوى ' + level + ' وبقيت لك ' + st.moves + ' حركات.' : 'اقتربت من الهدف. جرّب مرة أخرى بخطة مختلفة.';
     $('rbRetry').textContent = win ? 'المستوى التالي ←' : 'حاول مجدداً ↻';
     ov.hidden = false; pendingEnd = false;
-    if (win) { king('win', 0); sWin(); confetti(); level++; try { localStorage.setItem('rb_level', level); } catch (e) {} }
-    else { king('sad', 0); sLose(); }
+    if (win) { king('win', 0); sWin(); confetti(); level++; try { localStorage.setItem('rb_level', level); } catch (e) {} if (window.LevelBoard) LevelBoard.onWin(); }
+    else { king('sad', 0); sLose(); if (window.LevelBoard) LevelBoard.onLose(); }
   }
   function confetti() {
     var box = $('rbConfetti'), cols = ['#ff4d6d', '#ffd23a', '#4ade80', '#38bdf8', '#c084fc', '#fb923c'];

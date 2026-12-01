@@ -70,6 +70,44 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /waterBoard/{pid} {
+      allow read: if true;
+      allow create: if pid.matches('^[a-z0-9]{16,40}$')
+        && request.resource.data.keys().hasOnly(['name','level','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.level is int
+        && request.resource.data.level >= 1 && request.resource.data.level <= 5000
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.resource.data.keys().hasOnly(['name','level','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.level is int
+        && request.resource.data.level >= resource.data.level
+        && request.resource.data.level <= resource.data.level + 50
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /blastBoard/{pid} {
+      allow read: if true;
+      allow create: if pid.matches('^[a-z0-9]{16,40}$')
+        && request.resource.data.keys().hasOnly(['name','level','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.level is int
+        && request.resource.data.level >= 1 && request.resource.data.level <= 5000
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.resource.data.keys().hasOnly(['name','level','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.level is int
+        && request.resource.data.level >= resource.data.level
+        && request.resource.data.level <= resource.data.level + 50
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /config/{docId} {
       allow read: if true;
       allow write: if isAdmin();

@@ -309,6 +309,7 @@ function win(){
   busy = true; sndWin();
   if (window.gtag) gtag('event', 'water_level_win', { level: level, moves: moveCount });
   ls(KEY, String(level + 1));
+  if (window.LevelBoard) LevelBoard.onWin();
   var cf = el('wsConfetti'); cf.textContent = '';
   for (var i = 0; i < 46; i++){
     var p = document.createElement('i');
