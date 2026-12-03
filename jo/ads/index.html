@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <base href="https://adawati.space/">
 <script>(function(){var K='AIzaSyAO8ZKfiaKlqTIw8xUfEp5xHFy0ilBztKQ',R='https://firestore.googleapis.com/v1/projects/adawati-challenges/databases/(default)/documents';function dec(v){if(v==null)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('booleanValue'in v)return v.booleanValue;if('timestampValue'in v){var t=Date.parse(v.timestampValue);return{seconds:Math.floor(t/1000),toMillis:function(){return t;},toDate:function(){return new Date(t);}};}if('arrayValue'in v)return(v.arrayValue.values||[]).map(dec);if('mapValue'in v){var o={},f=v.mapValue.fields||{};for(var k in f)o[k]=dec(f[k]);return o;}return null;}function mk(d){var o={},f=d.fields||{};for(var k in f)o[k]=dec(f[k]);var id=d.name.split('/').pop();return{id:id,exists:true,data:function(){return o;}};}function post(body){return fetch(R+':runQuery?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(a){return{docs:a.filter(function(x){return x.document;}).map(function(x){return mk(x.document);})};});}window.__rest={list:function(){return post({structuredQuery:{from:[{collectionId:'ads'}],where:{fieldFilter:{field:{fieldPath:'status'},op:'EQUAL',value:{stringValue:'approved'}}},select:{fields:['title','category','city','description','likeCount','ratingCount','ratingSum','createdAt','expiresAt'].map(function(p){return{fieldPath:p};})}}});},doc:function(id){return fetch(R+'/ads/'+encodeURIComponent(id)+'?key='+K).then(function(r){if(!r.ok)throw 0;return r.json();}).then(mk);},reviews:function(id){return post({parent:R+'/ads/'+id,structuredQuery:{from:[{collectionId:'reviews'}],orderBy:[{field:{fieldPath:'updatedAt'},direction:'DESCENDING'}],limit:100}});}};window.__lp=window.__rest.list().catch(function(){return null;});var B='https://www.gstatic.com/firebasejs/10.13.2/firebase-';window.__fbp=Promise.all(['app','auth','firestore'].map(function(n){return new Promise(function(ok,no){var s=document.createElement('script');s.src=B+n+'-compat.js';s.async=false;s.onload=ok;s.onerror=no;document.head.appendChild(s);});})).then(function(){if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyAO8ZKfiaKlqTIw8xUfEp5xHFy0ilBztKQ",authDomain:"adawati-challenges.firebaseapp.com",projectId:"adawati-challenges",storageBucket:"adawati-challenges.firebasestorage.app",messagingSenderId:"360902823980",appId:"1:360902823980:web:bd85f87de77dcfc315c189"});return firebase.firestore();});window.__fbp.catch(function(){});})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
@@ -60,7 +60,7 @@
   </div>
 </footer>
 <script src="i18n-lang-ar.js?v=4" defer></script>
-<script src="i18n.js?v=79" defer></script>
+<script src="i18n.js?v=80" defer></script>
 <script src="jo/ads/ads.js?v=6" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

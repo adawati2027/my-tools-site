@@ -433,6 +433,7 @@ function setLang(lang) {
     el.style.display = lang === 'en' ? '' : 'none';
   });
   updateDarkBtn();
+  document.documentElement.classList.remove('i18n-wait');
   window.dispatchEvent(new CustomEvent('adawati-lang', { detail: lang }));
   _ddApply(lang);
 }
