@@ -212,8 +212,9 @@ function build(){
 function refresh(){
   var P = params(level);
   tubes.forEach(function(t, i){
-    var cap = capOf(tubes, i), full = t.length === cap && topRun(t) === cap;
-    if (full && !(G.big && i === tubes.length - 1)) segStyle(els[i].cap, t[0]);
+    var cap = capOf(tubes, i), isBigT = G.big && i === tubes.length - 1;
+    var full = t.length === cap && topRun(t) === cap && (isBigT || !(G.big && t[0] === G.tgt));
+    if (full && !isBigT) segStyle(els[i].cap, t[0]);
     els[i].w.classList.toggle('done', full);
     els[i].w.classList.toggle('sel', i === sel);
     var kids = els[i].liq.children, vis = t.length - topRun(t);
@@ -239,7 +240,9 @@ function start(L, same){
 
 function isCapped(i){
   var t = tubes[i], cap = capOf(tubes, i);
-  return (G.big && i === tubes.length - 1) || (t.length === cap && topRun(t) === cap);
+  if (G.big && i === tubes.length - 1) return true;
+  if (G.big && t[0] === G.tgt) return false;
+  return t.length === cap && topRun(t) === cap;
 }
 function onTube(i){
   if (busy) return;
