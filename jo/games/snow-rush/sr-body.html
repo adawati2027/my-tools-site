@@ -1,0 +1,85 @@
+<main><div class="tool-page sr-page">
+  <div class="page-header"><a href="jo/games/">← العودة للألعاب</a></div>
+  <h1 style="text-align:center;font-size:24px;margin:6px 0 10px;">🐧 لعبة انزلاق الثلج</h1>
+  <button class="sr-fsout" id="srFsOpen" type="button">⛶ ملء الشاشة</button>
+  <div id="srStage" data-ui="menu">
+    <canvas id="srCanvas" aria-label="لعبة انزلاق الثلج"></canvas>
+    <div id="srHud">
+      <div class="sr-top"><div class="sr-score" id="srScore">0</div><div class="sr-coinbox" id="srCoinBox"><i></i><span id="srCoinN">0</span></div></div>
+      <div id="srCombo"></div><div id="srPw"></div><div id="srTier"></div>
+      <button id="srPauseBtn" type="button" aria-label="إيقاف مؤقت">❚❚</button>
+    </div>
+    <div class="sr-ov on" id="srMenu">
+      <button class="sr-mute" type="button" aria-label="كتم الصوت"></button>
+      <button class="sr-gift" id="srGiftBtn" type="button" aria-label="المكافأة اليومية">🎁<i class="sr-dot"></i></button>
+      <h2 class="sr-ttl">انزلاق الثلج<small>انزل التلّ مع البطريق الصغير، تفادَ العقبات واجمع العملات</small></h2>
+      <div class="sr-stats"><div class="sr-stat"><b id="srBest">0</b><span>أفضل نتيجة</span></div><div class="sr-stat"><b id="srTotal">0</b><span><i class="sr-cd"></i>عملاتك</span></div></div>
+      <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
+      <div class="sr-bot">
+        <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
+        <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
+        <div class="sr-hint" id="srMenuHint"></div>
+      </div>
+    </div>
+    <div class="sr-ov" id="srPausePanel"><div class="sr-panel"><h2>متوقفة مؤقتاً</h2>
+      <button class="sr-btn go" id="srResume" type="button" style="font-size:22px;animation:none">استمر</button>
+      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn ghost" id="srRestart" type="button">↻ إعادة</button><button class="sr-btn ghost" id="srHome" type="button">القائمة</button><button class="sr-btn ghost sr-mute" type="button" style="position:static;width:auto;height:auto;border-radius:18px;font-size:20px;flex:0 0 auto;min-width:60px"></button></div>
+    </div></div>
+    <div class="sr-ov" id="srOver"><div class="sr-panel">
+      <h2>انتهت الرحلة!</h2>
+      <div class="sr-new" id="srOvBest" hidden>🏆 رقم قياسي جديد!</div>
+      <div class="sr-big" id="srOvScore">0</div>
+      <div class="sr-grid">
+        <div><b id="srOvDist">0</b><span>المسافة</span></div><div><b id="srOvCoins">0</b><span><i class="sr-cd"></i>العملات</span></div>
+        <div><b id="srOvNear">0</b><span>نجاة بالقوة</span></div><div><b id="srOvCombo">0</b><span>أطول كومبو</span></div>
+      </div>
+      <div class="sr-hint" style="margin-top:6px">أفضل نتيجة: <b id="srOvRecord">0</b></div>
+      <div class="sr-nm" id="srNameRow" hidden><div class="sr-nmt">🏆 اكتب اسمك لتدخل لوحة الشرف</div><div class="sr-nmf"><input id="srNameIn" maxlength="16" placeholder="اسمك" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srNameSave" type="button">حفظ</button></div></div>
+      <div class="sr-hint" id="srOvLb" hidden></div>
+      <button class="sr-btn go" id="srAgain" type="button" style="font-size:24px;padding:13px 20px">العب مرة أخرى</button>
+      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn gold" id="srShare" type="button">📤 شارك</button><button class="sr-btn ghost" id="srShopBtn2" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srHome2" type="button">القائمة</button></div>
+      <button class="sr-btn ghost" id="srBoardBtn2" type="button" style="font-size:17px;padding:10px">🏆 لوحة الشرف</button>
+    </div></div>
+    <div class="sr-ov" id="srShop"><div class="sr-panel">
+      <h2>المتجر</h2><div class="sr-shopcoins"><i class="sr-cd"></i><span id="srShopCoins">0</span></div>
+      <div class="sr-tabs" id="srTabs"><button class="sr-tab on" data-tab="sled" type="button">الزلاجات</button><button class="sr-tab" data-tab="hat" type="button">القبعات</button><button class="sr-tab" data-tab="out" type="button">الأزياء</button><button class="sr-tab" data-tab="pen" type="button">البطاريق</button><button class="sr-tab" data-tab="trl" type="button">الآثار</button><button class="sr-tab" data-tab="upg" type="button">الترقيات</button></div>
+      <div id="srShopGrid"></div>
+      <button class="sr-btn ghost" id="srShopClose" type="button">رجوع</button>
+    </div></div>
+    <div class="sr-ov" id="srDaily"><div class="sr-panel">
+      <h2>🎁 المكافأة اليومية</h2><p class="sr-dlead" id="srDLead"></p>
+      <div class="sr-days" id="srDays"></div>
+      <button class="sr-btn go" id="srClaim" type="button" style="font-size:26px;padding:13px 20px">استلم</button>
+      <button class="sr-btn ghost" id="srDailyClose" type="button" style="font-size:17px;padding:10px">رجوع</button>
+    </div></div>
+    <div class="sr-ov" id="srBoard"><div class="sr-panel">
+      <h2>🏆 لوحة الشرف</h2><div class="sr-hint">أفضل ٢٠ لاعباً</div>
+      <ol id="srLbList"></ol><div class="sr-lbme" id="srLbMe" hidden></div><div class="sr-hint" id="srLbMsg"></div>
+      <div class="sr-nmf"><input id="srLbName" maxlength="16" placeholder="اسمك في اللوحة" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srLbSave" type="button">حفظ</button></div>
+      <button class="sr-btn ghost" id="srBoardClose" type="button">رجوع</button>
+    </div></div>
+    <button id="srFs" type="button" aria-label="إغلاق ملء الشاشة">✕</button>
+    <div id="srToast" role="status"></div>
+  </div>
+
+<!--seo-about-->
+  <div class="card" style="margin-top:20px;">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎮 كيف تلعب</h2>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-right:18px;">
+      <li>تنزلق مع البطريق الصغير على تلّ ثلجي من ثلاثة مسارات، وتزداد سرعتك كلما قطعت مسافة أطول.</li>
+      <li>غيّر المسار بالسحب يميناً أو يساراً (أو بالأسهم)، واقفز بالسحب للأعلى أو بالضغط على الشاشة، وانزلق تحت الحواجز بالسحب للأسفل.</li>
+      <li>اجمع العملات لتشتري زلاجات وقبعات جديدة من المتجر.</li>
+      <li>التقط الكرات المضيئة: <b>الدرع</b> يحميك من اصطدام واحد، و<b>المغناطيس</b> يجذب العملات، و<b>العملات المضاعفة</b> تضاعف ما تجمعه، و<b>الصاروخ</b> يطيّر البطريق بسرعة كبيرة وهو محمي من كل شيء.</li>
+      <li>مرّ بالقرب من العقبات بدون أن تلمسها لتحصل على كومبو ونقاط إضافية.</li>
+    </ul>
+    <h3 style="font-size:15px;margin-top:12px;">💡 نصائح</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-right:18px;">
+      <li>اقفز فوق الصخور، وانزلق تحت الحواجز المنخفضة، وانتبه للدببة واليتي فهي تتحرك بين المسارات.</li>
+      <li>المنحدرات الصغيرة ترفعك في الهواء فتجمع العملات التي تحلّق فوقها.</li>
+      <li>يمكنك الضغط على القفز أو الانزلاق قبل لحظة من الحاجة إليه، فاللعبة تحفظ حركتك.</li>
+    </ul>
+    <h3 style="font-size:15px;margin-top:12px;">❓ أسئلة شائعة</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;"><b>هل اللعبة مجانية؟</b> نعم، مجانية بالكامل وتعمل في المتصفح بدون تحميل.<br><b>هل تُحفظ نتيجتي وعملاتي؟</b> نعم، تُحفظ على جهازك.<br><b>هل تعمل على الجوال؟</b> نعم، صُمّمت للجوال أولاً وتعمل أيضاً بلوحة المفاتيح على الحاسوب.</p>
+  </div>
+<!--/seo-about-->
+</div></main>

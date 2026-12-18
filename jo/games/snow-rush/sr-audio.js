@@ -1,6 +1,6 @@
 (function (SR) {
 'use strict';
-var AC = null, master, sfxG, musG, noiseBuf, muted = false, timer = null, nextT = 0, step = 0, intensity = 0, musicOn = false;
+var AC = null, zoneLp = null, echoWet = null, master, sfxG, musG, noiseBuf, muted = false, timer = null, nextT = 0, step = 0, intensity = 0, musicOn = false;
 try { muted = localStorage.getItem('sr_mute') === '1'; } catch (e) {}
 
 var STEP = 60 / 126 / 2;
@@ -14,7 +14,10 @@ function ensure() {
     var C = window.AudioContext || window.webkitAudioContext;
     if (!C) return false;
     AC = new C();
-    master = AC.createGain(); master.gain.value = muted ? 0 : 0.9; master.connect(AC.destination);
+    master = AC.createGain(); master.gain.value = muted ? 0 : 0.9;
+    zoneLp = AC.createBiquadFilter(); zoneLp.type = 'lowpass'; zoneLp.frequency.value = 22000; zoneLp.Q.value = 0.5; master.connect(zoneLp); zoneLp.connect(AC.destination);
+    var dl = AC.createDelay(0.6), fb = AC.createGain(), el = AC.createBiquadFilter(); dl.delayTime.value = 0.19; fb.gain.value = 0.42; el.type = 'lowpass'; el.frequency.value = 1900;
+    echoWet = AC.createGain(); echoWet.gain.value = 0; master.connect(dl); dl.connect(el); el.connect(fb); fb.connect(dl); el.connect(echoWet); echoWet.connect(AC.destination);
     sfxG = AC.createGain(); sfxG.gain.value = 0.9; sfxG.connect(master);
     musG = AC.createGain(); musG.gain.value = 0.3; musG.connect(master);
     var n = AC.sampleRate; noiseBuf = AC.createBuffer(1, n, AC.sampleRate);
@@ -75,6 +78,9 @@ SR.audio = {
   },
   stopMusic: function () { musicOn = false; if (timer) clearInterval(timer); timer = null; },
   setIntensity: function (v) { intensity = v; },
+  setZone: function (tun) { if (!AC || !zoneLp) return; var t = now(); zoneLp.frequency.setTargetAtTime(22000 - 19800 * tun, t, 0.15); echoWet.gain.setTargetAtTime(0.5 * tun, t, 0.2); },
+  plank: function () { if (!ok()) return; var t = now(); tone(t, 150, 0.07, 'triangle', 0.1, 95); noise(t, 0.05, 0.05, 900, 400, 'bandpass'); },
+  zoneIn: function (k) { if (!ok()) return; var t = now(); if (k === 'bridge') { tone(t, 120, 0.25, 'triangle', 0.2, 70); noise(t, 0.3, 0.1, 700, 250, 'lowpass'); } else if (k === 'lake') { tone(t, 1760, 0.5, 'sine', 0.08, 1320); tone(t + 0.12, 2349, 0.45, 'sine', 0.06, 1760); noise(t, 0.6, 0.06, 5000, 2000, 'highpass'); } else { noise(t, 0.6, 0.12, 400, 120, 'lowpass'); tone(t, 90, 0.5, 'sine', 0.18, 55); } },
   coin: function (chain) {
     if (!ok()) return; var t = now(), n = PENTA[Math.min(chain, 7)] + (chain > 7 ? 12 : 0);
     tone(t, semi(784, n), 0.16, 'sine', 0.22); tone(t, semi(1568, n), 0.1, 'triangle', 0.08);
@@ -96,6 +102,10 @@ SR.audio = {
   buy: function () { if (!ok()) return; var t = now(); tone(t, 784, 0.1, 'triangle', 0.2); tone(t + 0.08, 1175, 0.2, 'triangle', 0.2); },
   over: function () { if (!ok()) return; var t = now(); [392, 330, 262, 196].forEach(function (f, i) { tone(t + i * 0.16, f, 0.3, 'triangle', 0.18); }); },
   record: function () { if (!ok()) return; var t = now(); [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(t + i * 0.09, f, 0.25, 'triangle', 0.2); }); },
+  cheer: function () { if (!ok()) return; var t = now(); [880, 1175, 1480].forEach(function (f, i) { tone(t + i * 0.07, f, 0.14, 'triangle', 0.13, f * 1.12); }); tone(t + 0.24, 1760, 0.2, 'sine', 0.1); },
+  cub: function () { if (!ok()) return; var t = now(); tone(t, 700, 0.1, 'triangle', 0.1, 1000); tone(t + 0.11, 900, 0.12, 'triangle', 0.1, 1250); },
+  tier: function () { if (!ok()) return; var t = now(); [392, 523, 659, 784].forEach(function (f, i) { tone(t + i * 0.08, f, 0.22, 'sawtooth', 0.07, f); tone(t + i * 0.08, f * 2, 0.2, 'triangle', 0.1); }); },
+  gift: function () { if (!ok()) return; var t = now(); [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { tone(t + i * 0.07, f, 0.22, 'triangle', 0.17); }); },
   tick: function (hi) { if (!ok()) return; tone(now(), hi ? 880 : 520, 0.12, 'sine', 0.2); }
 };
 })(window.SR = window.SR || {});

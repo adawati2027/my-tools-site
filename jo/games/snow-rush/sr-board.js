@@ -72,6 +72,29 @@ function whenIdle(fn) {
   return new Promise(function (res) { var t = setInterval(function () { if (!busy()) { clearInterval(t); res(fn()); } }, 1500); });
 }
 
+var AGG = 'https://firestore.googleapis.com/v1/projects/adawati-challenges/databases/(default)/documents:runAggregationQuery?key=' + FB.apiKey;
+function agg(min) {
+  var q = { from: [{ collectionId: COL }] };
+  if (min != null) q.where = { fieldFilter: { field: { fieldPath: 'score' }, op: 'GREATER_THAN', value: { integerValue: String(Math.floor(min)) } } };
+  return timeout(fetch(AGG, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: q, aggregations: [{ alias: 'c', count: {} }] } }) }).then(function (r) {
+    if (!r.ok) throw new Error('http'); return r.json();
+  }).then(function (j) {
+    var v = j && j[0] && j[0].result && j[0].result.aggregateFields && j[0].result.aggregateFields.c;
+    var n = v && parseInt(v.integerValue, 10); if (!(n >= 0)) throw new Error('shape'); return n;
+  }), 9000);
+}
+function myScore() { var sent = parseInt(ls('sr_sent'), 10) || 0; return name() && sent > 0 ? Math.max(sent, best()) : 0; }
+function getRank() {
+  var sc = myScore(); if (sc < 1) return Promise.reject(new Error('none'));
+  return Promise.all([agg(sc), agg(null)]).then(function (a) { return { rank: a[0] + 1, total: Math.max(a[1], a[0] + 1), score: sc }; });
+}
+function rankText(r) { return 'ترتيبك: ' + fmt(r.rank) + ' من ' + fmt(r.total); }
+var meEl = $('srLbMe');
+function showMe(r) {
+  meEl.textContent = '';
+  if (!r) { meEl.hidden = true; return; }
+  meEl.appendChild(span('sr-lbr', '🎯')); meEl.appendChild(span('sr-lbn', rankText(r))); meEl.appendChild(span('sr-lbs', fmt(r.score))); meEl.hidden = false;
+}
 var listEl = $('srLbList'), msgEl = $('srLbMsg'), boardEl = $('srBoard');
 function setMsg(t) { msgEl.textContent = t || ''; }
 function row(cls, children) { var li = document.createElement('li'); if (cls) li.className = cls; children.forEach(function (c) { li.appendChild(c); }); return li; }
@@ -90,7 +113,8 @@ function fail() {
 }
 var loadSeq = 0;
 function load() {
-  var my = ++loadSeq;
+  var my = ++loadSeq; showMe(null);
+  getRank().then(function (r) { if (my === loadSeq) showMe(r); }, function () {});
   listEl.textContent = ''; var l = document.createElement('li'); l.className = 'msg'; l.textContent = 'جارٍ التحميل...'; listEl.appendChild(l);
   return getDb().then(function (db) {
     return timeout(db.collection(COL).orderBy('score', 'desc').limit(20).get(), 10000);
@@ -124,10 +148,13 @@ var rowEl = $('srNameRow'), lbEl = $('srOvLb');
 SR.board = {
   onOver: function (isBest) {
     rowEl.hidden = true; lbEl.hidden = true; lbEl.textContent = '';
-    if (!isBest || best() < 1) return;
+    if (!isBest || best() < 1) { if (name() && myScore() > 0) { lbEl.hidden = false; lbEl.textContent = ''; getRank().then(function (r) { lbEl.textContent = '🏆 ' + rankText(r); }, function () { lbEl.hidden = true; }); } return; }
     if (!name()) { $('srNameIn').value = ''; rowEl.hidden = false; return; }
     lbEl.hidden = false; lbEl.textContent = 'جارٍ تسجيل نتيجتك في لوحة الشرف...';
-    whenIdle(sync).then(function (ok) { lbEl.textContent = ok ? '🏆 سُجّلت نتيجتك في لوحة الشرف' : ''; lbEl.hidden = !ok; });
+    whenIdle(sync).then(function (ok) {
+      lbEl.textContent = ok ? '🏆 سُجّلت نتيجتك في لوحة الشرف' : ''; lbEl.hidden = !ok;
+      if (ok) getRank().then(function (r) { lbEl.textContent = '🏆 ' + rankText(r); }, function () {});
+    });
   },
   open: openBoard
 };
