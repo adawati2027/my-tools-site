@@ -1,0 +1,147 @@
+(function (SR) {
+'use strict';
+function $(id) { return document.getElementById(id); }
+var DEV = /[?&]dev=1/.test(location.search);
+var COL = 'snowrush_scores', MAXS = 500000;
+var SDK = [
+  ['https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js', 'sha384-+65NgAKqXr1Nb7sBmV6O09pL8ASqZsi29OE718meKinGAWaa70VE5V6LNjXVBjIA'],
+  ['https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js', 'sha384-YHSscHG455M7b+d6r5ibTMznxrZxV272bMjXT9ndTgmx05fLR7HsdmcVklhpBSyt']
+];
+var FB = { apiKey: 'AIzaSyAO8ZKfiaKlqTIw8xUfEp5xHFy0ilBztKQ', authDomain: 'adawati-challenges.firebaseapp.com', projectId: 'adawati-challenges', storageBucket: 'adawati-challenges.firebasestorage.app', messagingSenderId: '360902823980', appId: '1:360902823980:web:bd85f87de77dcfc315c189' };
+var stage = $('srStage');
+
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, String(v)); } catch (e) {} return null; }
+function pid() {
+  var p = ls('sr_pid');
+  if (!p || !/^[a-z0-9]{16,40}$/.test(p)) {
+    p = ''; var a = new Uint8Array(24);
+    try { (window.crypto || window.msCrypto).getRandomValues(a); } catch (e) { for (var j = 0; j < 24; j++) a[j] = Math.random() * 256; }
+    for (var i = 0; i < a.length; i++) p += (a[i] % 36).toString(36);
+    ls('sr_pid', p);
+  }
+  return p;
+}
+function cleanName(s) {
+  s = String(s || '');
+  try { s = s.replace(new RegExp('[^\\p{L}\\p{N} ._\\-]', 'gu'), ''); } catch (e) { s = s.replace(/[<>&"'`\\\/\u0000-\u001f]/g, ''); }
+  return s.replace(/\s+/g, ' ').trim().slice(0, 16);
+}
+function name() { return cleanName(ls('sr_name')); }
+function best() { return Math.min(MAXS, Math.max(0, parseInt(ls('sr_best'), 10) || 0)); }
+function busy() { var u = stage && stage.getAttribute('data-ui'); return u === 'run' || u === 'pause'; }
+function timeout(p, ms) {
+  return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); });
+}
+
+var dbP = null;
+function loadScript(src, integ) {
+  return new Promise(function (res, rej) {
+    var s = document.createElement('script'); s.src = src; s.integrity = integ; s.crossOrigin = 'anonymous'; s.async = false;
+    s.onload = res; s.onerror = function () { rej(new Error('load')); }; document.head.appendChild(s);
+  });
+}
+function getDb() {
+  if (DEV && window.__srFakeDb) return Promise.resolve(window.__srFakeDb);
+  if (dbP) return dbP;
+  dbP = timeout(loadScript(SDK[0][0], SDK[0][1]).then(function () { return loadScript(SDK[1][0], SDK[1][1]); }), 12000).then(function () {
+    if (!firebase.apps.length) firebase.initializeApp(FB);
+    return firebase.firestore();
+  }).catch(function (e) { dbP = null; throw e; });
+  return dbP;
+}
+function ts() { return window.firebase && firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : 0; }
+
+var syncing = false, again = false;
+function sync() {
+  var n = name(), b = best();
+  if (!n || b < 1) return Promise.resolve(false);
+  var sent = parseInt(ls('sr_sent'), 10) || 0;
+  if (b <= sent && ls('sr_sentname') === n) return Promise.resolve(true);
+  if (syncing) { again = true; return Promise.resolve(false); }
+  syncing = true;
+  return getDb().then(function (db) {
+    return timeout(db.collection(COL).doc(pid()).set({ name: n, score: Math.max(b, sent), t: ts() }), 10000);
+  }).then(function () {
+    ls('sr_sent', Math.max(b, sent)); ls('sr_sentname', n); return true;
+  }).catch(function () { return false; }).then(function (ok) {
+    syncing = false; if (again) { again = false; sync(); } return ok;
+  });
+}
+function whenIdle(fn) {
+  if (!busy()) return fn();
+  return new Promise(function (res) { var t = setInterval(function () { if (!busy()) { clearInterval(t); res(fn()); } }, 1500); });
+}
+
+var listEl = $('srLbList'), msgEl = $('srLbMsg'), boardEl = $('srBoard');
+function setMsg(t) { msgEl.textContent = t || ''; }
+function row(cls, children) { var li = document.createElement('li'); if (cls) li.className = cls; children.forEach(function (c) { li.appendChild(c); }); return li; }
+function span(cls, t) { var e = document.createElement('span'); e.className = cls; e.textContent = t; return e; }
+function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
+function render(arr) {
+  listEl.textContent = '';
+  if (!arr.length) { var e = document.createElement('li'); e.className = 'msg'; e.textContent = 'لا أحد بعد. كن الأول!'; listEl.appendChild(e); return; }
+  var me = pid();
+  arr.forEach(function (d, i) {
+    listEl.appendChild(row(d.id === me ? 'me' : '', [span('sr-lbr', i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1)), span('sr-lbn', d.name), span('sr-lbs', fmt(d.score))]));
+  });
+}
+function fail() {
+  listEl.textContent = ''; var e = document.createElement('li'); e.className = 'msg'; e.textContent = 'لوحة الشرف غير متاحة حالياً'; listEl.appendChild(e);
+}
+var loadSeq = 0;
+function load() {
+  var my = ++loadSeq;
+  listEl.textContent = ''; var l = document.createElement('li'); l.className = 'msg'; l.textContent = 'جارٍ التحميل...'; listEl.appendChild(l);
+  return getDb().then(function (db) {
+    return timeout(db.collection(COL).orderBy('score', 'desc').limit(20).get(), 10000);
+  }).then(function (snap) {
+    if (my !== loadSeq) return;
+    var arr = []; snap.forEach(function (doc) { var d = doc.data(); arr.push({ id: doc.id, name: String(d.name || '').slice(0, 16), score: +d.score || 0 }); });
+    render(arr);
+  }).catch(function () { if (my === loadSeq) fail(); });
+}
+var lastFocus = null;
+function openBoard() {
+  lastFocus = document.activeElement;
+  $('srLbName').value = name(); setMsg('');
+  boardEl.classList.add('on');
+  var p = name() && best() > (parseInt(ls('sr_sent'), 10) || 0) ? sync() : Promise.resolve();
+  load().then(function () { return p; }).then(function (ok) { if (ok) load(); });
+}
+function closeBoard() { boardEl.classList.remove('on'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+
+function saveName(raw, msgFn) {
+  var n = cleanName(raw);
+  if (n.length < 2) { msgFn('اكتب اسماً من حرفين على الأقل.'); return false; }
+  ls('sr_name', n);
+  if (best() < 1) { msgFn('تم حفظ اسمك. العب لتدخل اللوحة.'); return true; }
+  msgFn('جارٍ التسجيل...');
+  sync().then(function (ok) { msgFn(ok ? 'سُجّلت نتيجتك في لوحة الشرف.' : 'لوحة الشرف غير متاحة حالياً.'); if (ok && boardEl.classList.contains('on')) load(); });
+  return true;
+}
+
+var rowEl = $('srNameRow'), lbEl = $('srOvLb');
+SR.board = {
+  onOver: function (isBest) {
+    rowEl.hidden = true; lbEl.hidden = true; lbEl.textContent = '';
+    if (!isBest || best() < 1) return;
+    if (!name()) { $('srNameIn').value = ''; rowEl.hidden = false; return; }
+    lbEl.hidden = false; lbEl.textContent = 'جارٍ تسجيل نتيجتك في لوحة الشرف...';
+    whenIdle(sync).then(function (ok) { lbEl.textContent = ok ? '🏆 سُجّلت نتيجتك في لوحة الشرف' : ''; lbEl.hidden = !ok; });
+  },
+  open: openBoard
+};
+
+function bindBtn(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); fn(e); }); }
+bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard);
+bindBtn('srLbSave', function () { saveName($('srLbName').value, setMsg); });
+bindBtn('srNameSave', function () {
+  saveName($('srNameIn').value, function (t) { lbEl.hidden = !t; lbEl.textContent = t; });
+  if (name()) rowEl.hidden = true;
+});
+[['srLbName', 'srLbSave'], ['srNameIn', 'srNameSave']].forEach(function (p) {
+  var i = $(p[0]); if (i) i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(p[1]).click(); } });
+});
+boardEl.addEventListener('click', function (e) { if (e.target === boardEl) closeBoard(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && boardEl.classList.contains('on')) closeBoard(); });
+})(window.SR = window.SR || {});

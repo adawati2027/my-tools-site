@@ -259,6 +259,7 @@ function gameOver() {
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
+  if (SR.board) SR.board.onOver(nb);
   lastShare = score;
 }
 var lastShare = 0;
@@ -643,6 +644,7 @@ cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', f
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key, used = true;
+  if ((e.target && e.target.tagName === 'INPUT') || $('srBoard').classList.contains('on')) return;
   AU.ensure();
   if (curUI === 'shop') { if (k === 'Escape') closeShop(); return; }
   if (state === 'run' && !paused) {
