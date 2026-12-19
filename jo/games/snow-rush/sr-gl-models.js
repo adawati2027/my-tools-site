@@ -329,6 +329,7 @@ M.penguin = function (cfg) {
     par.wings = mesh(wb.build(), matV, false); par.wings.position.set(0, 0.55, -0.24); body.add(par.wings);
   }
   if (par.goggles) { var gb = new B(); gb.add(PRIM.cyl16, { c: '#222a44', p: [0, 0.14, 0.0], s: [0.225, 0.05, 0.205] }); gb.add(PRIM.cyl16, { c: '#6ad8ff', p: [-0.09, 0.14, 0.2], s: [0.07, 0.03, 0.06], r: [PI / 2, 0, 0], e: 0.8 }); gb.add(PRIM.cyl16, { c: '#6ad8ff', p: [0.09, 0.14, 0.2], s: [0.07, 0.03, 0.06], r: [PI / 2, 0, 0], e: 0.8 }); par.gogMesh = mesh(gb.build(), matV, false); head.add(par.gogMesh); }
+  if (cfg.trad && M.tradBuild) { var tdb = M.tradBuild(cfg.trad); if (tdb.body) { par.tradBody = mesh(tdb.body, matV, true); body.add(par.tradBody); } if (tdb.head) { par.tradHead = mesh(tdb.head, matV, true); head.add(par.tradHead); } }
   /* flame (rocket) */
   var fl = new B(); fl.add(PRIM.cone8, { c: '#ff9a2e', p: [0, 0, 0], s: [0.2, 0.9, 0.2], r: [-PI / 2, 0, 0], e: 1.6 }); fl.add(PRIM.cone8, { c: '#fff3a0', p: [0, 0, 0.05], s: [0.1, 0.5, 0.1], r: [-PI / 2, 0, 0], e: 2 });
   par.flame = new T3.Mesh(fl.build(), new T3.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, blending: T3.AdditiveBlending, depthWrite: false })); par.flame.position.set(0, 0.2, -0.95); par.flame.visible = false; root.add(par.flame);

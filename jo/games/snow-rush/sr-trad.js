@@ -1,0 +1,125 @@
+(function (SR) {
+'use strict';
+/* id, country, garment, robe, trim, head kind, head c1, head c2, extras ('name:color[,color]'), head variant */
+var R = [
+  ['jo', 'الأردن', 'ثوب وشماغ أردني', '#f7f4ee', '#3a3a3a', 'gh', '#ffffff', '#c8102e', ['cloak:#5b4631']],
+  ['om', 'عُمان', 'دشداشة ومصر وخنجر', '#fbfaf6', '#c8a24a', 'tb', '#8a1f3a', '#e8c15a', ['dagger:#c8a24a']],
+  ['sa', 'السعودية', 'ثوب وغترة وبشت', '#fbfbf8', '#bdbdbd', 'gh', '#ffffff', '#1a1a1a', ['cloak:#2b2218']],
+  ['ae', 'الإمارات', 'كندورة وغترة', '#fcfcfa', '#cfcfcf', 'gh', '#ffffff', '#1a1a1a', ['sash:#e8e0c8']],
+  ['kw', 'الكويت', 'دشداشة وغترة', '#f4efe4', '#1f5fa8', 'gh', '#ffffff', '#1a1a1a', ['cloak:#b89a6a']],
+  ['qa', 'قطر', 'ثوب وغترة وبشت', '#fbfaf6', '#8a1538', 'gh', '#ffffff', '#1a1a1a', ['cloak:#7a1f3a']],
+  ['bh', 'البحرين', 'ثوب وغترة حمراء', '#fbfaf6', '#c8102e', 'gh', '#ffffff', '#c8102e', ['cloak:#d8cdb4']],
+  ['eg', 'مصر', 'جلابية وطربوش', '#4a7ab0', '#ffffff', 'fz', '#b3141d', '#111111', ['sash:#e8e0c8']],
+  ['iq', 'العراق', 'دشداشة وجراوية', '#e8dfcb', '#8a6a3a', 'gh', '#f4f4f4', '#1a1a1a', ['cloak:#6b4a2b']],
+  ['sy', 'سوريا', 'قمباز وطربوش', '#e9dcc0', '#7a1f1f', 'fz', '#a31621', '#111111', ['vest:#2d2a5a', 'sash:#a31621']],
+  ['lb', 'لبنان', 'سروال وصدرية', '#f1e9d6', '#c8102e', 'cp', '#f4f4f4', '#c8102e', ['vest:#1f3a5a', 'sash:#c8102e']],
+  ['ps', 'فلسطين', 'ثوب مطرّز وحطّة', '#f6efe4', '#b3222e', 'gh', '#f6f6f6', '#111111', ['tatreez:#b3222e,#2f7a4a']],
+  ['ma', 'المغرب', 'جلّابة وطربوش', '#b86b3a', '#e8c15a', 'fz', '#b3141d', '#111111', []],
+  ['dz', 'الجزائر', 'برنوس وعمامة', '#f2efe6', '#1f7a4a', 'tb', '#ffffff', '#1f7a4a', ['cloak:#ffffff']],
+  ['tn', 'تونس', 'جبّة وشاشية', '#e9e1cf', '#c8102e', 'fz', '#a3182b', '#111111', ['vest:#2f5f8f']],
+  ['ly', 'ليبيا', 'جرد وبركان', '#d8c9a8', '#2a6a3a', 'cp', '#a31621', '#111111', ['cloak:#2a6a3a']],
+  ['sd', 'السودان', 'جلابية وعمامة', '#fbfaf5', '#2a7a4a', 'tb', '#ffffff', '#e8e8e0', ['diag:#2a7a4a']],
+  ['ye', 'اليمن', 'ثوب وجنبية وعمامة', '#d9ccae', '#3a2a1a', 'tb', '#8a2a2a', '#e8e0c8', ['vest:#3a2a1a', 'dagger:#c8a24a']],
+  ['tr', 'تركيا', 'قفطان عثماني وطربوش', '#7a1f3a', '#e8c15a', 'fz', '#c8102e', '#111111', ['vest:#e8c15a', 'sash:#c8102e']],
+  ['ir', 'إيران', 'قبا فارسي وقلنسوة', '#1f6f7a', '#e8c15a', 'cp', '#f5f1e6', '#c8a24a', ['sash:#e8c15a']],
+  ['pk', 'باكستان', 'شلوار قميص وقبعة سندية', '#2f7a54', '#e8e0c8', 'cp', '#a31621', '#e8c15a', ['vest:#1f1f1f']],
+  ['in', 'الهند', 'شيرواني وعمامة', '#f3e3c0', '#c8a24a', 'tb', '#e07a1a', '#c8102e', ['sash:#c8a24a']],
+  ['bd', 'بنغلاديش', 'بنجابي وطاقية', '#f2f2ea', '#006a4e', 'cp', '#ffffff', '#c8102e', ['vest:#006a4e']],
+  ['np', 'نيبال', 'داورا سوروال وقبعة داكا', '#f5f1e6', '#2a2a5a', 'cp', '#d6402a', '#2a6ab0', ['vest:#2a2a5a']],
+  ['lk', 'سريلانكا', 'سارونغ', '#2a4a8a', '#e8c15a', 'no', '#000000', '#000000', ['sash:#e8c15a']],
+  ['uz', 'أوزبكستان', 'شابان ودوبي', '#2a5aa8', '#e8c15a', 'cp', '#111111', '#ffffff', ['stripes:#e8c15a', 'sash:#c8102e']],
+  ['cn', 'الصين', 'بدلة تانغ', '#c8102e', '#e8c15a', 'cp', '#111111', '#c8102e', ['sash:#e8c15a']],
+  ['kr', 'كوريا الجنوبية', 'هانبوك وقبعة غات', '#e85a8a', '#2a5a9a', 'br', '#141414', '#141414', ['sash:#2a5a9a'], 'gat', 0.5],
+  ['jp', 'اليابان', 'كيمونو', '#2a3a8a', '#ffffff', 'no', '#000000', '#000000', ['obi:#f0c040']],
+  ['th', 'تايلاند', 'زيّ تايلندي وتاج ذهبي', '#7a2a8a', '#e8c15a', 'sp', '#e8c15a', '#c8102e', ['diag:#e8c15a']],
+  ['my', 'ماليزيا', 'بآجو ملايو وسونغكوك', '#d8a020', '#8a5a00', 'cp', '#141414', '#e8c15a', ['sash:#c8102e'], 'tall'],
+  ['id', 'إندونيسيا', 'باتيك وبلانغكون', '#7a4a2a', '#e8c15a', 'cp', '#6a3b20', '#e0b060', ['stripes:#a8743a']],
+  ['vn', 'فيتنام', 'آو داي وقبعة مخروطية', '#f2d24a', '#c8102e', 'ct', '#e8d9a0', '#c8102e', []],
+  ['sg', 'سنغافورة', 'كبايا بيرانكان', '#2a8a8a', '#e8c15a', 'no', '#000000', '#000000', ['bead:#e8c15a,#c8102e,#ffffff']],
+  ['it', 'إيطاليا', 'توجا رومانية وإكليل', '#f4f1ea', '#6a1f8a', 'lw', '#3f8a3a', '#2f7a30', ['diag:#6a1f8a']],
+  ['fr', 'فرنسا', 'قميص بحّار وبيريه', '#f4f4f4', '#1f2a5a', 'bt', '#1f2a5a', '#1f2a5a', ['stripes:#1f2a5a', 'neck:#c8102e']],
+  ['gb', 'بريطانيا', 'سترة حرس ملكي', '#c8102e', '#e8c15a', 'ba', '#141414', '#c8102e', ['sash:#f4f4f4']],
+  ['de', 'ألمانيا', 'زيّ بافاري وقبعة تيرول', '#f4efe0', '#8a5a2a', 'tg', '#4a5a3a', '#c8a24a', ['vest:#2f6a3a']],
+  ['ru', 'روسيا', 'قميص روسي وأوشانكا', '#c8102e', '#e8c15a', 'us', '#7a5a3a', '#f4f1e6', ['sash:#e8c15a']],
+  ['gr', 'اليونان', 'فستانيلا وقبعة تساروخي', '#f5f5f5', '#1f3a8a', 'fz', '#c8102e', '#111111', ['vest:#1f3a8a']],
+  ['us', 'أمريكا', 'زيّ رعاة البقر', '#2a4a8a', '#f4f4f4', 'br', '#c9a06a', '#6a3b20', ['neck:#c8102e'], 'cow'],
+  ['mx', 'المكسيك', 'زيّ التشارو وسومبريرو', '#1f3a2a', '#e8c15a', 'sb', '#e8d9a0', '#c8102e', ['bow:#c8102e']],
+  ['ar', 'الأرجنتين', 'بونتشو الغاوتشو', '#e8e0c8', '#f4f4f4', 'br', '#2a2a2a', '#2a2a2a', ['poncho:#a3342a', 'neck:#1f5fa8'], 'gau'],
+  ['br', 'البرازيل', 'زيّ الكرنفال وريش', '#f2d200', '#009c3b', 'ft', '#009c3b', '#1f5fa8', ['bead:#009c3b,#f2d200,#1f5fa8']],
+  ['ke', 'كينيا', 'شوكا الماساي', '#c8102e', '#1f2a5a', 'bd', '#c8102e', '#ffffff', ['stripes:#1f2a5a', 'bead:#ffffff,#1f5fa8,#f08a1a,#c8102e']]
+];
+var list = [{ id: 'none', name: 'بدون', sub: 'ارتدِ زيّك المعتاد', usd: 0 }];
+R.forEach(function (r) {
+  var ex = {}; r[8].forEach(function (e) { var p = e.split(':'); ex[p[0]] = p[1].split(','); });
+  list.push({ id: r[0], name: r[1], sub: r[2], usd: 2, robe: r[3], trim: r[4], hk: r[5], h1: r[6], h2: r[7], ex: ex, hv: r[9] || '', flare: r[10] || 0 });
+});
+
+function E(c, x, y, rx, ry, col, rot) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 6.2832); c.fill(); }
+function RR(c, x, y, w, h, r, col) { c.fillStyle = col; c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); c.fill(); }
+function P(c, pts, col) { c.fillStyle = col; c.beginPath(); c.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); }
+
+function body2d(c, T) {
+  var fl = (T.flare || 0) * 14, x = T.ex;
+  c.save(); c.beginPath(); c.moveTo(-17, -77); c.lineTo(17, -77); c.quadraticCurveTo(26 + fl, -52, 30 + fl, -29); c.lineTo(-30 - fl, -29); c.quadraticCurveTo(-26 - fl, -52, -17, -77); c.closePath(); c.clip();
+  c.fillStyle = T.robe; c.fillRect(-50, -80, 100, 60);
+  if (x.poncho) { c.fillStyle = x.poncho[0]; c.fillRect(-50, -80, 100, 38); RR(c, -30, -46, 60, 5, 1, T.trim); }
+  if (x.stripes) { c.fillStyle = x.stripes[0]; for (var s = -70; s < -32; s += 9) c.fillRect(-50, s, 100, 3.6); }
+  if (x.vest) { c.fillStyle = x.vest[0]; c.fillRect(-50, -80, 33 + fl * 0.3, 52); c.fillRect(17 - fl * 0.3, -80, 40, 52); }
+  if (x.cloak) { c.fillStyle = x.cloak[0]; c.fillRect(-50, -80, 22, 52); c.fillRect(28, -80, 22, 52); }
+  if (x.tatreez) { RR(c, -9, -70, 18, 24, 3, x.tatreez[0]); RR(c, -5, -66, 10, 16, 2, x.tatreez[1] || x.tatreez[0]); }
+  if (x.diag) { c.save(); c.rotate(0.9); c.fillStyle = x.diag[0]; c.fillRect(-60, -40, 120, 7); c.restore(); }
+  if (x.sash) { c.fillStyle = x.sash[0]; c.fillRect(-50, -52, 100, 7); }
+  if (x.obi) { c.fillStyle = x.obi[0]; c.fillRect(-50, -56, 100, 14); c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(-50, -49, 100, 2); }
+  if (x.dagger) { c.fillStyle = x.dagger[0]; c.fillRect(-50, -50, 100, 5); P(c, [-4, -50, 6, -50, 12, -34, 4, -33], '#d9d9d9'); }
+  c.fillStyle = T.trim; c.fillRect(-50, -37, 100, 8); c.fillRect(-1.2, -76, 2.4, 40);
+  c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(-50, -45, 100, 16);
+  c.restore();
+  RR(c, -17, -79, 34, 6, 3, T.trim);
+  if (x.neck) P(c, [-9, -74, 9, -74, 0, -58], x.neck[0]);
+  if (x.bow) { P(c, [0, -72, -11, -78, -11, -66], x.bow[0]); P(c, [0, -72, 11, -78, 11, -66], x.bow[0]); }
+  if (x.bead) { for (var i = 0; i < 11; i++) E(c, -16 + i * 3.2, -74 + Math.abs(i - 5) * -0.2 + 3 - (5 - Math.abs(i - 5)) * 0.4, 2.6, 2.6, x.bead[i % x.bead.length]); }
+}
+
+function head2d(c, T, hy, t) {
+  var k = T.hk, a = T.h1, b = T.h2, i;
+  if (k === 'gh') {
+    c.fillStyle = a; c.beginPath(); c.moveTo(-23, hy - 1); c.bezierCurveTo(-25, hy - 30, 25, hy - 30, 23, hy - 1); c.closePath(); c.fill();
+    RR(c, -27, hy - 7, 8, 26, 4, a); RR(c, 19, hy - 7, 8, 26, 4, a);
+    RR(c, -24, hy - 13, 48, 5, 2.5, b === '#c8102e' ? '#1a1a1a' : b);
+    if (b === '#c8102e') { c.fillStyle = b; for (i = -18; i < 20; i += 9) c.fillRect(i, hy - 25, 4, 10); c.fillRect(-26, hy + 4, 7, 3); c.fillRect(19, hy + 4, 7, 3); }
+  } else if (k === 'tb') {
+    E(c, 0, hy - 15, 25, 9, a); E(c, 0, hy - 23, 19, 8, b); E(c, 0, hy - 30, 12, 7, a); E(c, 0, hy - 17, 6, 3, '#ffd23f');
+  } else if (k === 'fz') {
+    P(c, [-13, hy - 12, 13, hy - 12, 17, hy - 36, -17, hy - 36], a); E(c, 0, hy - 36, 17, 3.2, 'rgba(0,0,0,.25)'); RR(c, 10, hy - 36, 2, 24, 1, b); E(c, 11, hy - 11, 3, 3, b);
+  } else if (k === 'cp') {
+    var th = T.hv === 'tall' ? 22 : 15; c.fillStyle = a; c.beginPath(); c.moveTo(-20, hy - 8); c.bezierCurveTo(-21, hy - 8 - th * 1.5, 21, hy - 8 - th * 1.5, 20, hy - 8); c.closePath(); c.fill(); RR(c, -21, hy - 12, 42, 6, 3, b);
+  } else if (k === 'ct') {
+    P(c, [-36, hy - 12, 36, hy - 12, 0, hy - 42], a); E(c, 0, hy - 12, 36, 4, a); c.strokeStyle = b; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-21, hy - 10); c.lineTo(-21, hy + 12); c.moveTo(21, hy - 10); c.lineTo(21, hy + 12); c.stroke();
+  } else if (k === 'bt') {
+    E(c, 3, hy - 17, 25, 8, a, -0.15); RR(c, 1, hy - 28, 4, 6, 2, a);
+  } else if (k === 'us') {
+    c.fillStyle = a; c.beginPath(); c.moveTo(-22, hy - 6); c.bezierCurveTo(-24, hy - 34, 24, hy - 34, 22, hy - 6); c.closePath(); c.fill();
+    RR(c, -27, hy - 8, 9, 24, 4, a); RR(c, 18, hy - 8, 9, 24, 4, a); RR(c, -22, hy - 14, 44, 7, 3, b);
+  } else if (k === 'sb') {
+    E(c, 0, hy - 15, 38, 6.5, a); P(c, [-14, hy - 17, 14, hy - 17, 9, hy - 38, -9, hy - 38], a); RR(c, -14, hy - 24, 28, 5, 2, b);
+  } else if (k === 'br') {
+    var gt = T.hv === 'gat';
+    E(c, 0, hy - 16, gt ? 27 : 30, 5.5, a); RR(c, gt ? -14 : -15, hy - (gt ? 48 : 36), gt ? 28 : 30, gt ? 33 : 21, 4, a);
+    if (!gt) { RR(c, -15, hy - 24, 30, 4, 1, b); }
+  } else if (k === 'lw' || k === 'bd') {
+    var cols = k === 'lw' ? ['#3f8a3a', '#2f7a30', '#6aa84a'] : ['#c8102e', '#ffffff', '#1f5fa8', '#f08a1a'];
+    for (i = 0; i < 13; i++) { var an = Math.PI * (1.08 + i * 0.07); E(c, Math.cos(an) * 21, hy - 3 + Math.sin(an) * 19, 3.4, 3.4, cols[i % cols.length]); }
+  } else if (k === 'ft') {
+    RR(c, -21, hy - 16, 42, 5, 2, '#e8c15a'); var fc = ['#009c3b', '#f2d200', '#1f5fa8', '#c8102e', '#ffffff'];
+    for (i = 0; i < 9; i++) { var an2 = -1.25 + i * 0.31; c.save(); c.translate(0, hy - 14); c.rotate(an2); E(c, 0, -22, 4.2, 15, fc[i % fc.length]); c.restore(); }
+  } else if (k === 'tg') {
+    P(c, [-16, hy - 13, 16, hy - 13, 12, hy - 36, -12, hy - 36], a); E(c, 0, hy - 13, 22, 4, a); RR(c, -16, hy - 20, 32, 4, 1, b); c.fillStyle = '#f4f4f4'; P(c, [12, hy - 22, 24, hy - 44, 15, hy - 20], '#f4f4f4');
+  } else if (k === 'ba') {
+    RR(c, -15, hy - 54, 30, 40, 9, a); RR(c, -3, hy - 61, 6, 12, 3, b); RR(c, -16, hy - 18, 32, 3, 1, '#e8c15a');
+  } else if (k === 'sp') {
+    P(c, [-14, hy - 11, 14, hy - 11, 0, hy - 56], a); RR(c, -16, hy - 15, 32, 5, 2, b); E(c, 0, hy - 56, 2.6, 2.6, '#fff6b0');
+  }
+}
+
+SR.trad = { list: list, price: 2, pay: { link: '' }, body2d: body2d, head2d: head2d };
+})(window.SR = window.SR || {});

@@ -196,6 +196,7 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 #srRaceList{list-style:none;margin:8px 0 4px;padding:0;text-align:right;}
 #srRaceList li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;font-weight:800;font-size:16px;background:rgba(10,24,70,.28);margin-bottom:4px;}
 #srRaceList li.me{outline:2px solid #ffd54a;background:rgba(255,213,74,.3);}
+.sr-item .sb{font-size:11px;opacity:.7;margin:-2px 0 6px;line-height:1.3;}
 </style>
 </head>
 <body class="sr-full">
@@ -254,7 +255,7 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
     <div class="sr-ov" id="srShop"><div class="sr-panel">
       <button class="sr-topback" id="srShopBack" type="button">رجوع ›</button>
       <h2>المتجر</h2><div class="sr-shopcoins"><i class="sr-cd"></i><span id="srShopCoins">0</span></div>
-      <div class="sr-tabs" id="srTabs"><button class="sr-tab on" data-tab="sled" type="button">الزلاجات</button><button class="sr-tab" data-tab="hat" type="button">القبعات</button><button class="sr-tab" data-tab="out" type="button">الأزياء</button><button class="sr-tab" data-tab="pen" type="button">البطاريق</button><button class="sr-tab" data-tab="trl" type="button">الآثار</button><button class="sr-tab" data-tab="upg" type="button">الترقيات</button></div>
+      <div class="sr-tabs" id="srTabs"><button class="sr-tab on" data-tab="sled" type="button">الزلاجات</button><button class="sr-tab" data-tab="hat" type="button">القبعات</button><button class="sr-tab" data-tab="out" type="button">الأزياء</button><button class="sr-tab" data-tab="trad" type="button">اللباس التراثي</button><button class="sr-tab" data-tab="pen" type="button">البطاريق</button><button class="sr-tab" data-tab="trl" type="button">الآثار</button><button class="sr-tab" data-tab="upg" type="button">الترقيات</button></div>
       <div id="srShopGrid"></div>
       <button class="sr-btn ghost" id="srShopClose" type="button">رجوع</button>
     </div></div>
@@ -311,11 +312,12 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 <script src="jo/games/snow-rush/sr-audio.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=7"></script>
+<script src="jo/games/snow-rush/sr-trad.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=14"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=6"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=15"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>

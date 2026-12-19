@@ -161,3 +161,4 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 #srRaceList{list-style:none;margin:8px 0 4px;padding:0;text-align:right;}
 #srRaceList li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;font-weight:800;font-size:16px;background:rgba(10,24,70,.28);margin-bottom:4px;}
 #srRaceList li.me{outline:2px solid #ffd54a;background:rgba(255,213,74,.3);}
+.sr-item .sb{font-size:11px;opacity:.7;margin:-2px 0 6px;line-height:1.3;}

@@ -25,9 +25,11 @@ var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled:
   shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
+save.trad = 0; save.tradOwn = {};
+try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && save.tradOwn[SR.trad.list[te].id]) save.trad = te; } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
@@ -658,7 +660,7 @@ function heroState() {
   var h = heroPos(), sl = P.slideT > 0;
   var sy = P.sqY * (sl ? 0.66 : 1), sw = (1 + (1 - P.sqY) * 0.7) * (sl ? 1.16 : 1);
   var ob = P.blink > 0 ? Math.max(0.1, Math.abs(P.blink / 0.07 - 1)) : 1;
-  return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, lq: SR.fx ? SR.fx.q : 2, crashed: false, back: heroTurn, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
+  return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false, back: heroTurn, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
 }
 var sceneX = { cam: cam, time: 0, night: 0, a: 1, wx: 0, z: 0 };
 var MARK = {}; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3;
@@ -933,7 +935,7 @@ var UPG = [{ id: 'm', ic: '🧲', nm: 'مغناطيس أقوى', unit: 'ث' }, {
 var UCOST = [500, 2000, 10000, 50000, 150000], LUX = 10000;
 function shopPreview(cvs, kind, idx, t) {
   var c = cvs.getContext('2d'), w = cvs.width, h = cvs.height; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
-  var k = w / 150, tt = t == null ? 0.4 : t, hs = { x: w / 2, y: h - 14, k: k * 0.96, tilt: 0, sw: 1, sh: 1, t: tt, blink: 1, flap: 0.1, grounded: false, speedN: 0.2, flame: 0.3, boost: 0, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, lq: SR.fx ? SR.fx.q : 2, crashed: false };
+  var k = w / 150, tt = t == null ? 0.4 : t, hs = { x: w / 2, y: h - 14, k: k * 0.96, tilt: 0, sw: 1, sh: 1, t: tt, blink: 1, flap: 0.1, grounded: false, speedN: 0.2, flame: 0.3, boost: 0, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false };
   if (kind !== 'trl') hs[kind] = idx; else hs.y = h * 0.62;
   if (kind === 'trl' && idx > 0) {
     var tr = A.TRAILS[idx], N = 22; if (tr.k === 1) c.globalCompositeOperation = 'lighter';
@@ -959,6 +961,7 @@ function renderShop() {
   var host = $('srShopGrid'); host.innerHTML = '';
   var onTab = document.querySelector('.sr-tab.on'); if (onTab && onTab.scrollIntoView) { try { onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   if (shopTab === 'upg') { renderUpg(host); return; }
+  if (shopTab === 'trad') { renderTrad(host); return; }
   var cat = SHOP[shopTab], list = cat.list;
   list.forEach(function (it, idx) {
     var key = cat.p + idx, owned = !!save.owned[key], eq = save[shopTab] === idx, poor = !owned && save.coins < it.cost, lux = it.cost >= LUX;
@@ -977,6 +980,28 @@ function renderShop() {
     if (lux && idx > 0) shopAnim.push({ cvs: cvs, kind: shopTab, idx: idx });
   });
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
+}
+function buyTrad(it) {
+  var P = SR.trad.pay;
+  if (P.link) { try { window.open(P.link + (P.link.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent('sr_' + it.id), '_blank', 'noopener'); } catch (e) {} return; }
+  toast('الشراء بالدولار غير مفعّل بعد — قريبًا'); AU.tick(false);
+}
+function renderTrad(host) {
+  SR.trad.list.forEach(function (it, idx) {
+    var owned = idx === 0 || !!save.tradOwn[it.id], eq = save.trad === idx;
+    var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (idx ? ' lux' : '');
+    var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
+    var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
+    var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : ' gold');
+    if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم'; else b.textContent = 'اشترِ بـ $' + SR.trad.price;
+    b.addEventListener('click', function () {
+      if (eq) return;
+      if (!owned) { buyTrad(it); return; }
+      AU.ui(); save.trad = idx; persist(); renderShop();
+    });
+    d.appendChild(b); host.appendChild(d); shopPreview(cvs, 'trad', idx);
+  });
 }
 function renderUpg(host) {
   UPG.forEach(function (u) {
