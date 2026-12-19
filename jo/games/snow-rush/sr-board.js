@@ -153,7 +153,7 @@ SR.board = {
 };
 
 function bindBtn(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); fn(e); }); }
-bindBtn('srSignIn', function () { SR.sync.signIn(); }); bindBtn('srSignIn2', function () { SR.sync.signIn(); }); bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard);
+bindBtn('srSignIn', function () { SR.sync.signIn(); }); bindBtn('srSignIn2', function () { SR.sync.signIn(); }); bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard); bindBtn('srBoardBack', closeBoard);
 bindBtn('srLbSave', function () { saveName($('srLbName').value, setMsg); });
 bindBtn('srNameSave', function () {
   saveName($('srNameIn').value, function (t) { lbEl.hidden = !t; lbEl.textContent = t; });

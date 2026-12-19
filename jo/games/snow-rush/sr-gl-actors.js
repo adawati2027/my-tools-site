@@ -38,7 +38,7 @@ function buildHero(save) {
   var root = M.penguin(cfg), par = root.userData; G.patchEm(par.matP); G.patchEm(par.matV);
   if (cfg.sled.fx === 'rainbow') { par.sled.material = par.matV.clone(); G.patchEm(par.sled.material); }
   H.cfg = cfg; H.par = par; H.inner = root; H.key = [save.sled, save.hat, save.out, save.pen].join();
-  if (!H.outer) { H.outer = new T3.Group(); G.scene.add(H.outer); }
+  if (!H.outer) H.outer = new T3.Group(); if (H.outer.parent !== G.scene) G.scene.add(H.outer);
   H.outer.clear(); H.outer.add(root); H.root = H.outer;
   H.glowC = [cfg.sled.g, cfg.hat.g, cfg.pen.g, cfg.out.g].filter(Boolean).map(function (s) { return s.split(',').map(function (v) { return +v / 255; }); });
   par.sled.castShadow = true;
