@@ -981,10 +981,24 @@ function renderShop() {
   });
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
-function buyTrad(it) {
+var TRAD_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function buyTrad() {
   var P = SR.trad.pay;
-  if (P.link) { try { window.open(P.link + (P.link.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent('sr_' + it.id), '_blank', 'noopener'); } catch (e) {} return; }
-  toast('الشراء بالدولار غير مفعّل بعد — قريبًا'); AU.tick(false);
+  if (!P.link) { toast('الشراء غير مفعّل بعد — قريبًا'); AU.tick(false); return; }
+  try { window.open(P.link, '_blank', 'noopener'); } catch (e) {}
+}
+function redeemTrad(it, idx, key, btn) {
+  if (!key) { toast('الصق المفتاح أولًا'); return; }
+  btn.disabled = true;
+  fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key }) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
+    .then(function (d) {
+      btn.disabled = false;
+      if (d && d.ok) { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.ui(); toast('تم فتح زي ' + it.name); renderShop(); return; }
+      var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
+      toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
+    })
+    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
 function renderTrad(host) {
   SR.trad.list.forEach(function (it, idx) {
@@ -994,13 +1008,26 @@ function renderTrad(host) {
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
     var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : ' gold');
-    if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم'; else b.textContent = 'اشترِ بـ $' + SR.trad.price;
+    if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
+    else if (TRAD_NATIVE) { b.textContent = 'في نسخة الموقع'; b.disabled = true; }
+    else b.textContent = 'اشترِ بـ $' + SR.trad.price;
     b.addEventListener('click', function () {
-      if (eq) return;
-      if (!owned) { buyTrad(it); return; }
+      if (eq || TRAD_NATIVE && !owned) return;
+      if (!owned) { buyTrad(); return; }
       AU.ui(); save.trad = idx; persist(); renderShop();
     });
-    d.appendChild(b); host.appendChild(d); shopPreview(cvs, 'trad', idx);
+    d.appendChild(b);
+    if (!owned && !TRAD_NATIVE) {
+      var row = document.createElement('div'); row.className = 'sr-key'; row.hidden = true;
+      var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'الصق المفتاح هنا'; inp.setAttribute('dir', 'ltr'); inp.autocomplete = 'off'; inp.maxLength = 64;
+      var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'sr-btn sm'; ok.textContent = 'تفعيل';
+      ok.addEventListener('click', function () { redeemTrad(it, idx, inp.value.trim(), ok); });
+      row.appendChild(inp); row.appendChild(ok);
+      var hk = document.createElement('button'); hk.type = 'button'; hk.className = 'sr-lnk'; hk.textContent = 'عندي مفتاح';
+      hk.addEventListener('click', function () { row.hidden = !row.hidden; if (!row.hidden) inp.focus(); });
+      d.appendChild(hk); d.appendChild(row);
+    }
+    host.appendChild(d); shopPreview(cvs, 'trad', idx);
   });
 }
 function renderUpg(host) {

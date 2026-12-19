@@ -121,5 +121,5 @@ function head2d(c, T, hy, t) {
   }
 }
 
-SR.trad = { list: list, price: 2, pay: { link: '' }, body2d: body2d, head2d: head2d };
+SR.trad = { list: list, price: 2, pay: { link: 'https://alamawi7.gumroad.com/l/snowrush-outfit' }, body2d: body2d, head2d: head2d };
 })(window.SR = window.SR || {});
