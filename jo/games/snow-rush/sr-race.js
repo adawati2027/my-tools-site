@@ -90,9 +90,17 @@ function results() {
   rs.forEach(function (x, i) {
     h += '<li class="' + (x.uid === me ? 'me' : '') + '"><span class="sr-lbr">' + (fin ? MED[i] : (x.a === 0 || x.gone ? '✓' : '⏳')) + '</span><span class="sr-lbn">' + esc(x.n) + '</span><span class="sr-lbs">' + x.s + '</span></li>';
   });
+  var wl = rs.filter(function (x) { return x.uid !== me && x.a === 1 && !x.gone; }), wv = '';
+  if (S.done && !fin && wl.length) {
+    if (!wl.some(function (x) { return x.uid === S.watch; })) S.watch = wl[0].uid;
+    var wx = wl.filter(function (x) { return x.uid === S.watch; })[0], wr = rs.indexOf(wx) + 1;
+    wv = '<div class="sr-watch"><div class="sr-nmt">👁 تشاهد الآن</div><b>' + esc(wx.n) + '</b><span class="sr-wsc">' + wx.s + '</span><div class="sr-hint">المركز ' + wr + ' · ما زال يلعب</div>';
+    if (wl.length > 1) { wv += '<div class="sr-wpick">'; wl.forEach(function (x) { wv += '<button type="button" data-a="watch" data-u="' + esc(x.uid) + '" class="' + (x.uid === S.watch ? 'on' : '') + '">' + esc(x.n) + '</button>'; }); wv += '</div>'; }
+    wv += '</div>';
+  }
   var win = fin && rs.length ? (rs[0].uid === me ? '🏆 فزت بالسباق!' : '🏆 الفائز: ' + esc(rs[0].n)) : 'بانتظار انتهاء بقية اللاعبين…';
   var isHost = S.data && S.data.host === me;
-  view('<h2>🏁 نتيجة السباق</h2><div class="sr-nmt">' + win + '</div><ol id="srRaceList">' + h + '</ol>' +
+  view('<h2>🏁 نتيجة السباق</h2>' + wv + '<div class="sr-nmt">' + win + '</div><ol id="srRaceList">' + h + '</ol>' +
     (fin ? (isHost ? '<button class="sr-btn go" data-a="again" type="button" style="font-size:22px;padding:13px;animation:none">سباق جديد</button>' : '<div class="sr-hint" style="margin:8px 0">بانتظار المضيف لسباق جديد…</div>') : '') +
     '<button class="sr-btn ghost" data-a="leave" type="button">خروج</button>');
 }
@@ -196,7 +204,7 @@ panel.addEventListener('click', function (e) {
   if (a === 'back') { S.mode = ''; show(false); }
   else if (a === 'sign') { if (SR.sync) SR.sync.signIn(); }
   else if (a === 'create') create(); else if (a === 'join') join();
-  else if (a === 'start') start(); else if (a === 'again') again(); else if (a === 'leave') leave();
+  else if (a === 'start') start(); else if (a === 'again') again(); else if (a === 'leave') leave(); else if (a === 'watch') { S.watch = b.getAttribute('data-u'); results(); }
 });
 var rb = $('srRaceBtn'); if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); if (!S.ref) entry(); else show(true); });
 if (SR.sync && SR.sync.onChange) SR.sync.onChange(function () { if (S.mode === 'entry') entry(); });

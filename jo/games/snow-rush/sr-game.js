@@ -22,14 +22,14 @@ function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 function ld(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
 function sv(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
 var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0,
-  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
+  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
 save.trad = 0; save.tradOwn = {};
 try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && save.tradOwn[SR.trad.list[te].id]) save.trad = te; } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
@@ -139,14 +139,14 @@ function cityBanner(ci) {
   var c = CD.list[ci]; if (!c) return;
   if (!bannerEl) {
     var st = $('srToast').parentNode; bannerEl = document.createElement('div'); bannerEl.id = 'srCity'; bannerEl.setAttribute('role', 'status');
-    bannerEl.style.cssText = 'position:absolute;left:50%;top:21%;transform:translate(-50%,-14px);max-width:88%;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:19;padding:10px 22px 12px;border-radius:18px;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.45);box-shadow:0 6px 22px rgba(0,0,0,.28);';
+    bannerEl.style.cssText = 'position:absolute;left:12px;top:21%;transform:translate(0,-14px);max-width:62%;text-align:left;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:19;padding:10px 22px 12px;border-radius:18px;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.45);box-shadow:0 6px 22px rgba(0,0,0,.28);';
     st.appendChild(bannerEl);
   }
   bannerEl.style.background = c.ac; bannerEl.style.border = '2px solid rgba(255,255,255,.85)';
   bannerEl.innerHTML = '<div style="font:700 13px/1.2 system-ui,sans-serif;opacity:.9;letter-spacing:.3px" dir="ltr">Welcome to</div><div style="font:800 26px/1.15 system-ui,sans-serif" dir="ltr"></div><div style="font:700 15px/1.4 system-ui,Tahoma,sans-serif;color:#ffe9a6;margin-top:2px" dir="rtl"></div>';
   bannerEl.children[1].textContent = c.en; bannerEl.children[2].textContent = 'مرحباً بكم في ' + c.ar;
-  bannerEl.style.opacity = '1'; bannerEl.style.transform = 'translate(-50%,0)'; clearTimeout(bannerT);
-  bannerT = setTimeout(function () { bannerEl.style.opacity = '0'; bannerEl.style.transform = 'translate(-50%,-14px)'; }, 3400);
+  bannerEl.style.opacity = '1'; bannerEl.style.transform = 'translate(0,0)'; clearTimeout(bannerT);
+  bannerT = setTimeout(function () { bannerEl.style.opacity = '0'; bannerEl.style.transform = 'translate(0,-14px)'; }, 3400);
 }
 function hideBanner() { clearTimeout(bannerT); if (bannerEl) { bannerEl.style.opacity = '0'; } }
 function cityTick(ds) {
@@ -424,7 +424,7 @@ function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd
 function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
   resetWorld(); resetPlayer(); seedScenery();
-  $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
+  $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   run.coins = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
   if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
@@ -432,7 +432,7 @@ function beginRun() {
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
-  cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); buzz([70,40,140]); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
+  crashSpeed = speed; reviveOffer = false; cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); buzz([70,40,140]); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
   var h = heroPos(); fall.x = h.x; fall.y = h.y; fall.gy = h.g; fall.vx = (rnd() < 0.5 ? -1 : 1) * (80 + rnd() * 140); fall.vy = -520; fall.rot = 0; fall.vr = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 4); fall.bounces = 0;
   var cols = ['#58b2ff', '#fff', '#ff9f1c', '#bfe9ff', A.SLEDS[save.sled].a];
   for (var i = 0; i < 40; i++) { var a = rnd() * TAU, v = 120 + rnd() * 460; emit(2, h.x, h.y - 40, Math.cos(a) * v, Math.sin(a) * v - 200, 0.8 + rnd() * 0.5, 4 + rnd() * 7, cols[(rnd() * cols.length) | 0], (rnd() - 0.5) * 14); }
@@ -451,7 +451,7 @@ function gameOver() {
   if (SR.board) SR.board.onOver(nb);
   lastShare = score;
 }
-var lastShare = 0;
+var lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
 function countUp(el, to, ms) { var t0 = performance.now(); (function f(now) { var k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
 function confettiBurst() { var cols = ['#ffd23f', '#ff5a8a', '#58b2ff', '#4ddc8c', '#fff']; for (var i = 0; i < 70; i++) emit(1, cam.W / 2, cam.H * 0.3, (rnd() - 0.5) * 700, -(100 + rnd() * 500), 1.3 + rnd(), 4 + rnd() * 5, cols[(rnd() * 5) | 0], 4); }
 function pause(on) {
@@ -646,7 +646,7 @@ function update(rdt) {
     fall.vy += 1700 * dt; fall.x += fall.vx * dt; fall.y += fall.vy * dt; fall.rot += fall.vr * dt;
     if (fall.y > fall.gy) { fall.y = fall.gy; if (fall.bounces < 3) { fall.vy = -Math.abs(fall.vy) * 0.42; fall.vx *= 0.65; fall.vr *= 0.6; fall.bounces++; if (fall.bounces < 3) { for (var i = 0; i < 10; i++) emit(0, fall.x, fall.gy, (rnd() - 0.5) * 300, -(40 + rnd() * 160), 0.6, 3 + rnd() * 3, '#fff'); } } else { fall.vy = 0; fall.vx *= 0.9; fall.vr *= 0.9; } }
     updateSpring(dt); P.sqY += (0.9 - P.sqY) * 0.1; updateCam(dt);
-    if (dieT > 1.15) gameOver();
+    if (dieT > 1.15) { if (reviveOffer) { reviveT -= rdt; var rs = Math.max(0, Math.ceil(reviveT)); if ($('srReviveT').textContent !== String(rs)) $('srReviveT').textContent = rs; if (reviveT <= 0) { reviveOffer = false; gameOver(); } } else if (!raceSeed && save.lives > 0) offerRevive(); else gameOver(); }
   } else if (state === 'over') {
     speed *= Math.exp(-dt * 3); updateCam(dt);
   }
@@ -865,16 +865,16 @@ function hudUpdate(dt) {
     elPw.innerHTML = h;
   }
 }
-var uiEls = { menu: $('srMenu'), pause: $('srPausePanel'), over: $('srOver'), shop: $('srShop') }, hudEl = $('srHud'), curUI = '';
+var uiEls = { menu: $('srMenu'), pause: $('srPausePanel'), over: $('srOver'), shop: $('srShop'), revive: $('srRevive') }, hudEl = $('srHud'), curUI = '';
 function setUI(name) {
   curUI = name;
-  uiEls.menu.classList.toggle('on', name === 'menu'); uiEls.pause.classList.toggle('on', name === 'pause'); uiEls.over.classList.toggle('on', name === 'over');
+  uiEls.menu.classList.toggle('on', name === 'menu'); uiEls.pause.classList.toggle('on', name === 'pause'); uiEls.over.classList.toggle('on', name === 'over'); uiEls.revive.classList.toggle('on', name === 'revive');
   if (name !== 'shop') uiEls.shop.classList.remove('on'); else uiEls.shop.classList.add('on');
   hudEl.classList.toggle('on', name === 'run' || name === 'pause');
   stage.setAttribute('data-ui', name);
   if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
 }
-function updateMenuStats() { $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateGift(); }
+function updateMenuStats() { $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 2000, SHIELD_MAX = 5;
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
@@ -886,6 +886,43 @@ function updateShieldRow() {
 function buyShield() {
   if (state !== 'menu' || save.shields >= SHIELD_MAX || save.coins < SHIELD_COST) { AU.tick(false); return; }
   save.coins -= SHIELD_COST; save.shields++; persist(); if (SR.sync) SR.sync.shield(SHIELD_COST); AU.buy(); updateMenuStats(); toast('تم شراء درع احتياطي 🛡️');
+}
+
+/* ---------- extra lives (paid) ---------- */
+var LIVES_LINK = 'https://alamawi7.gumroad.com/l/snowrush-lives', LIVES_PACK = 10, LIVES_MAX = 99, LIVES_ON = false;
+function updateLivesRow() {
+  var r = $('srLivesRow'); if (!r) return;
+  r.hidden = !LIVES_ON || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if ($('srLivesOpen2')) $('srLivesOpen2').hidden = r.hidden;
+  $('srLivesCount').textContent = 'لديك ' + fmt(save.lives) + ' · كمّل من مكان السقوط';
+  if ($('srLivesN')) $('srLivesN').textContent = fmt(save.lives);
+}
+function openLives() { AU.ui(); updateLivesRow(); $('srLivesKey').hidden = true; $('srLives').classList.add('on'); }
+function closeLives() { AU.ui(); $('srLives').classList.remove('on'); }
+function buyLives() { try { window.open(LIVES_LINK, '_blank', 'noopener'); } catch (e) {} $('srLivesKey').hidden = false; }
+function redeemLives() {
+  var inp = $('srLivesIn'), btn = $('srLivesRedeem'), key = inp.value.trim();
+  if (!key) { toast('الصق المفتاح أولًا'); return; }
+  btn.disabled = true;
+  fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: 'lives' }) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
+    .then(function (d) {
+      btn.disabled = false;
+      if (d && d.ok) { var n = Math.max(1, Math.min(50, +d.lives || LIVES_PACK)); save.lives = Math.min(LIVES_MAX, save.lives + n); persist(); inp.value = ''; AU.buy(); updateLivesRow(); toast('تمت إضافة ' + n + ' فرص ♥'); return; }
+      var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
+      toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
+    })
+    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
+}
+function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
+function declineRevive() { if (!reviveOffer) return; reviveOffer = false; gameOver(); }
+function doRevive() {
+  if (!reviveOffer || save.lives < 1) return;
+  reviveOffer = false; save.lives--; persist();
+  resetPlayer(); P.invuln = 2.6; state = 'run'; dieT = 0; timeScale = 1; tsHold = -1; speed = Math.max(9, Math.min(26, crashSpeed * 0.8)); flash = 0.35; shake = 0;
+  th.forEach(function (e) { if (e.on && e.z < 36) e.on = false; });
+  setUI('run'); AU.ui(); AU.startMusic(); AU.setIntensity(0.5); hud.dirty = true; last = performance.now();
+  var h = heroPos(); popup('فرصة ثانية! ♥', h.x, h.y - 130, '#ff7a9c', 32);
 }
 
 /* ---------- daily reward ---------- */
@@ -1102,7 +1139,7 @@ var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', startRun); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield);
+bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', doRevive); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', startRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);

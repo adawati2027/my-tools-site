@@ -15,6 +15,7 @@
       <h2 class="sr-ttl">انزلاق الثلج<small>انزل التلّ مع البطريق الصغير، تفادَ العقبات واجمع العملات</small></h2>
       <div class="sr-stats"><div class="sr-stat"><b id="srBest">0</b><span>أفضل نتيجة</span></div><div class="sr-stat"><b id="srTotal">0</b><span><i class="sr-cd"></i>عملاتك</span></div></div>
       <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
+      <div class="sr-shieldrow" id="srLivesRow"><div class="sr-shl"><span class="ic">♥</span><div><b>فرص ثانية</b><small id="srLivesCount"></small></div></div><button class="sr-btn gold" id="srLivesOpen" type="button">اشترِ</button></div>
       <div class="sr-bot">
         <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
         <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
@@ -40,8 +41,24 @@
       <div class="sr-nm" id="srSignRow" hidden><div class="sr-nmt">🔐 سجّل الدخول لحفظ تقدّمك ونتيجتك ودخول لوحة الشرف</div><button class="sr-btn gold" id="srSignIn" type="button">تسجيل الدخول</button></div>
       <div class="sr-hint" id="srOvLb" hidden></div>
       <button class="sr-btn go" id="srAgain" type="button" style="font-size:24px;padding:13px 20px">العب مرة أخرى</button>
-      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn gold" id="srShare" type="button">📤 شارك</button><button class="sr-btn ghost" id="srShopBtn2" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srHome2" type="button">القائمة</button></div>
+      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn gold" id="srShare" type="button">📤 شارك</button><button class="sr-btn ghost" id="srShopBtn2" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srLivesOpen2" type="button">♥ فرص</button><button class="sr-btn ghost" id="srHome2" type="button">القائمة</button></div>
       <button class="sr-btn ghost" id="srBoardBtn2" type="button" style="font-size:17px;padding:10px">🏆 لوحة الشرف</button>
+    </div></div>
+    <div class="sr-ov" id="srRevive"><div class="sr-panel">
+      <h2>سقطت! 💔</h2>
+      <div class="sr-hint">تكمل من نفس المكان؟</div>
+      <div class="sr-big" id="srReviveT">6</div>
+      <button class="sr-btn go" id="srReviveGo" type="button" style="font-size:22px;animation:none">♥ كمّل <small>(لديك <span id="srReviveN">0</span>)</small></button>
+      <button class="sr-btn ghost" id="srReviveNo" type="button" style="font-size:16px;padding:10px">لا، أنهِ الرحلة</button>
+    </div></div>
+    <div class="sr-ov" id="srLives"><div class="sr-panel">
+      <h2>♥ فرص ثانية</h2>
+      <div class="sr-hint">إذا سقطت، كمّل من نفس المكان بدل أن تبدأ من جديد.</div>
+      <div class="sr-big" id="srLivesN">0</div>
+      <button class="sr-btn gold" id="srLivesBuy" type="button">اشترِ 10 فرص — $3</button>
+      <button class="sr-btn ghost sm" id="srLivesKeyT" type="button">عندي مفتاح</button>
+      <div class="sr-key" id="srLivesKey" hidden><div class="sr-hint">بعد الشراء يصلك مفتاح بالبريد. الصقه هنا.</div><input id="srLivesIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="sr-btn gold sm" id="srLivesRedeem" type="button">تفعيل</button></div>
+      <button class="sr-btn ghost" id="srLivesClose" type="button">رجوع</button>
     </div></div>
     <div class="sr-ov" id="srShop"><div class="sr-panel">
       <button class="sr-topback" id="srShopBack" type="button">رجوع ›</button>

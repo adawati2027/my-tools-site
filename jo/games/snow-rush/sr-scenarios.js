@@ -29,6 +29,22 @@ module.exports = async function (sc, h) {
     await ev("document.getElementById('srPlay').click()"); await sleep(2500); await shot('tr_run');
     console.log('err', await ev('window.__errs||null'), 'state', await ev('__sr.state'));
   }
+  if (sc === 'lives') {
+    await open(390, 844, true);
+    await ev("localStorage.setItem('sr_lives','3');var d=new Date(),p=n=>('0'+n).slice(-2),t=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());localStorage.setItem('sr_daily',JSON.stringify({last:t,max:t,streak:1}))");
+    await ev('location.reload()'); await sleep(4000); await shot('lv_menu');
+    await ev("document.getElementById('srLivesOpen').click()"); await sleep(400); await shot('lv_panel');
+    await ev("document.getElementById('srLivesClose').click()"); await sleep(200);
+    await ev("document.getElementById('srPlay').click()");
+    let got = false;
+    for (let i = 0; i < 60 && !got; i++) { await sleep(500); got = await ev("document.getElementById('srRevive').classList.contains('on')"); }
+    console.log('revive shown', got); await shot('lv_revive');
+    if (got) {
+      await ev("document.getElementById('srReviveGo').click()"); await sleep(600); await shot('lv_after');
+      console.log('state', await ev('__sr.state'), 'lives', await ev("localStorage.getItem('sr_lives')"));
+    }
+    console.log('err', await ev('window.__errs||null'));
+  }
   if (sc === 'prev') {
     await open(1200, 760, false, 'http://127.0.0.1:8765/jo/games/snow-rush/_prev.html'); await sleep(2500); console.log('done', await ev('window.__done')); await shot('prev', 85);
   }
