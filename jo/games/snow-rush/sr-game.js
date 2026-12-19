@@ -9,6 +9,7 @@ var ctx = cv.getContext('2d', { alpha: GLON });
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var CALM = true; try { CALM = localStorage.getItem('sr_calm') !== '0'; } catch (e) {}
 function SK(v) { return v * (CALM ? 1 : 2.2); }
+function buzz(p) { try { if (!RM && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 var DEV = /[?&]dev=1/.test(location.search);
 var COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
 var PI = Math.PI, TAU = PI * 2, rnd = Math.random;
@@ -358,7 +359,7 @@ function startRun() {
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
-  cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
+  cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); buzz([70,40,140]); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
   var h = heroPos(); fall.x = h.x; fall.y = h.y; fall.gy = h.g; fall.vx = (rnd() < 0.5 ? -1 : 1) * (80 + rnd() * 140); fall.vy = -520; fall.rot = 0; fall.vr = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 4); fall.bounces = 0;
   var cols = ['#58b2ff', '#fff', '#ff9f1c', '#bfe9ff', A.SLEDS[save.sled].a];
   for (var i = 0; i < 40; i++) { var a = rnd() * TAU, v = 120 + rnd() * 460; emit(2, h.x, h.y - 40, Math.cos(a) * v, Math.sin(a) * v - 200, 0.8 + rnd() * 0.5, 4 + rnd() * 7, cols[(rnd() * cols.length) | 0], (rnd() - 0.5) * 14); }
@@ -418,15 +419,15 @@ function hitThing(e, kind) {
     if (P.rocket > 0) { smash(e); }
     return;
   }
-  if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
+  if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
   if (save.shields > 0) {
-    save.shields--; sv('sr_shields', save.shields); P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5;
+    save.shields--; sv('sr_shields', save.shields); P.invuln = 1.1; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5;
     var h2 = heroPos(); popup(save.shields > 0 ? 'درع احتياطي! بقي ' + save.shields : 'آخر درع احتياطي!', h2.x, h2.y - 120, '#7fd6ff', 24); hud.dirty = true; return;
   }
   crash();
 }
 function smash(e, soft) {
-  e.hit = true; e.on = false; if (!soft) { AU.smash(); run.bonus += 20; if (!RM) shake = Math.max(shake, SK(3)); }
+  e.hit = true; e.on = false; if (!soft) { AU.smash(); buzz(18); run.bonus += 20; if (!RM) shake = Math.max(shake, SK(3)); }
   var s = scl(e.z), x = sxAt(e.x, e.z), y = syAt(e.z) - e.y * s, cols = e.t === TY.ICE ? ['#bff0ff', '#7fd9ff', '#fff'] : e.t === TY.TREE ? ['#2f9162', '#1d6a4c', '#fff'] : e.t === TY.BAR ? ['#e8362f', '#fff', '#a56a35'] : ['#93a5c6', '#6f7fa0', '#fff'];
   for (var i = 0; i < 22; i++) { var a = rnd() * TAU, v = 100 + rnd() * 380; emit(2, x, y - s * 0.6, Math.cos(a) * v, Math.sin(a) * v - 180, 0.7 + rnd() * 0.4, 4 + rnd() * 6, cols[(rnd() * cols.length) | 0], (rnd() - 0.5) * 12); }
 }

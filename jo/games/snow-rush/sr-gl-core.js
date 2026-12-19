@@ -122,7 +122,7 @@ function buildMountains() {
 var shk = { t: 9, amp: 0, prev: 0, ph: 0 };
 function updateShake(S, dt) {
   var s = S.shake || 0;
-  if (!S.RM && s >= 5 && shk.prev < 5) { shk.t = 0; shk.amp = Math.min(4, 0.2 * s); shk.ph = Math.random() * 6; }
+  if (!S.RM && s >= 2.5 && shk.prev < 2.5) { shk.t = 0; shk.amp = Math.min(4, Math.max(1.1, 0.2 * s)); shk.ph = Math.random() * 6; }
   shk.prev = s; shk.t += dt;
   if (shk.t < 0.6) { var e = shk.amp * Math.exp(-shk.t * 9); G.dx = e * Math.sin(shk.t * 38 + shk.ph); G.dy = e * 0.7 * Math.sin(shk.t * 31 + 1 + shk.ph); } else { G.dx = 0; G.dy = 0; }
 }
