@@ -2,7 +2,10 @@
 'use strict';
 var A = SR.art, AU = SR.audio, T = A.T;
 function $(id) { return document.getElementById(id); }
-var stage = $('srStage'), cv = $('srCanvas'), ctx = cv.getContext('2d', { alpha: false });
+var stage = $('srStage'), cv = $('srCanvas');
+var GLQ = /[?&]gl=force/.test(location.search), GLON = false, glReady = false;
+try { GLON = !!(SR.glWant && SR.gl && SR.glm && window.THREE && SR.gl.probe()); } catch (e) { GLON = false; }
+var ctx = cv.getContext('2d', { alpha: GLON });
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var CALM = true; try { CALM = localStorage.getItem('sr_calm') !== '0'; } catch (e) {}
 function SK(v) { return v * (CALM ? 1 : 2.2); }
@@ -37,6 +40,23 @@ var cam = {
   curveW: function (z) { var d = (z - ZP) / 30; return cam.curve * d * d; }
 };
 var dpr = 1, vigCv = null;
+function glFail(why) {
+  if (!GLON) return; GLON = false;
+  try { if (SR.gl.canvas) SR.gl.canvas.style.display = 'none'; SR.gl.dispose(); } catch (e) {}
+  if (why === 'slow') { try { localStorage.setItem('sr_gl', '0'); } catch (e) {} }
+  if (DEV) console.warn('GL fallback: ' + why);
+}
+function glSetup(W, H) {
+  var gd = Math.min(dpr, 2);
+  if (!glReady) {
+    glReady = true;
+    try {
+      SR.gl.q = SR.fx ? SR.fx.q : 2; SR.gl.onFail = glFail; SR.gl.init(stage, cv, gd);
+      if (SR.fx) { var oc = SR.fx.onChange; SR.fx.onChange = function (q) { SR.gl.setQuality(q); if (oc) oc(q); }; }
+    } catch (e) { if (DEV) console.warn(e); glFail('init'); return; }
+  }
+  SR.gl.resize(W, H, gd);
+}
 function resize() {
   var r = stage.getBoundingClientRect(), W = Math.max(240, r.width | 0), H = Math.max(320, r.height | 0);
   dpr = Math.min(window.devicePixelRatio || 1, SR.fx ? SR.fx.dprCap : 2.5);
@@ -44,6 +64,7 @@ function resize() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cam.W = W; cam.H = H; cam.hor = H * 0.36; cam.unit = Math.min(W, H * 0.7); cam.baseF = cam.unit * 1.12; cam.f = cam.baseF;
+  if (GLON) glSetup(W, H);
   vigCv = document.createElement('canvas'); vigCv.width = 128; vigCv.height = 128;
   var vc = vigCv.getContext('2d'), g = vc.createRadialGradient(64, 64, 34, 64, 64, 92);
   g.addColorStop(0, 'rgba(10,20,60,0)'); g.addColorStop(1, 'rgba(10,20,60,.34)'); vc.fillStyle = g; vc.fillRect(0, 0, 128, 128);
@@ -473,7 +494,7 @@ function updateCub(dt) {
   if (P.x > 0.5) cub.side = -1; else if (P.x < -0.5) cub.side = 1;
   var tx = leaving ? (cub.side > 0 ? cam.W + 110 : -110) : clamp(h.x + cub.side * cam.W * 0.27, cam.W * 0.1, cam.W * 0.9), ty = Math.min(cam.H - 70, h.g + cam.H * 0.1);
   cub.x += (tx - cub.x) * Math.min(1, dt * (leaving ? 3.2 : 2.3)); cub.y += (ty - cub.y) * Math.min(1, dt * 4);
-  cub.puff -= dt; if (cub.puff <= 0 && (!SR.fx || SR.fx.q >= 1)) { cub.puff = 0.3; var ck = h.s * 0.0092; emit(0, cub.x + cub.side * -10 * ck, cub.y - 46 * ck, cub.side * -22, -26, 0.55, 2.6 + rnd() * 1.4, '#fff'); }
+  cub.puff -= dt; if (cub.puff <= 0 && !GLON && (!SR.fx || SR.fx.q >= 1)) { cub.puff = 0.3; var ck = h.s * 0.0092; emit(0, cub.x + cub.side * -10 * ck, cub.y - 46 * ck, cub.side * -22, -26, 0.55, 2.6 + rnd() * 1.4, '#fff'); }
   if (cub.t >= CUB_LIFE) {
     cub.on = false; run.coins += 5; hud.dirty = true; hud.coinBump = 1; AU.cheer(); popup('الدبّ يودّعك! +5', cam.W / 2, cam.H * 0.32, '#ffe066', 26);
     for (var i = 0; i < 12; i++) emit(3, cam.W / 2 + (rnd() - 0.5) * 120, cam.H * 0.34, (rnd() - 0.5) * 180, -(60 + rnd() * 120), 1 + rnd() * 0.6, 7 + rnd() * 5, '#ff7aa5', 0);
@@ -511,7 +532,7 @@ function updateScene(dt, ds) {
 }
 function updateCam(dt) {
   cam.camX += (P.x * 0.55 - cam.camX) * Math.min(1, dt * 6);
-  var th2 = 2.4 + clamp(P.y, 0, 3) * 0.2 - boostAmt * 0.12; cam.camH += (th2 - cam.camH) * Math.min(1, dt * 7);
+  var th2 = 2.4 + clamp(P.y, 0, 6) * 0.2 - boostAmt * 0.12; cam.camH += (th2 - cam.camH) * Math.min(1, dt * 7);
   kick = Math.max(0, kick - dt * 3.2); boostAmt += ((P.rocket > 0 ? 1 : 0) - boostAmt) * Math.min(1, dt * 4);
   var fv = 1 + SK(0.12) * boostAmt + SK(0.03) * kick + SK(0.025) * Math.min(1, speed / 34); cam.f = cam.baseF * (RM ? 1 + 0.06 * boostAmt : fv);
   shake = Math.max(0, shake - dt * 44); flash = Math.max(0, flash - dt * 2.2);
@@ -563,7 +584,7 @@ function heroState() {
   var h = heroPos(), sl = P.slideT > 0;
   var sy = P.sqY * (sl ? 0.66 : 1), sw = (1 + (1 - P.sqY) * 0.7) * (sl ? 1.16 : 1);
   var ob = P.blink > 0 ? Math.max(0.1, Math.abs(P.blink / 0.07 - 1)) : 1;
-  return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, lq: SR.fx ? SR.fx.q : 2, crashed: false, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
+  return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, lq: SR.fx ? SR.fx.q : 2, crashed: false, back: heroTurn, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
 }
 var sceneX = { cam: cam, time: 0, night: 0, a: 1, wx: 0, z: 0 };
 var MARK = {}; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3;
@@ -648,6 +669,40 @@ function softShadow(x, y, rx, ry, a) {
   var g = ctx.createRadialGradient(x, y, 0, x, y, rx);
   g.addColorStop(0, 'rgba(24,44,110,' + a + ')'); g.addColorStop(0.55, 'rgba(24,44,110,' + a * 0.55 + ')'); g.addColorStop(1, 'rgba(24,44,110,0)');
   ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); ctx.translate(-x, -y); ctx.fillStyle = g; ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2); ctx.restore();
+}
+var heroTurn = 0;
+var S3 = { cam: cam, T: T, segs: null, th: th, sc: sc, P: P, fall: fall, cub: cub, save: save, RM: RM };
+function renderGL() {
+  var W = cam.W, H = cam.H, G3 = SR.gl, i, e;
+  A.theme(phase);
+  S3.time = time; S3.trav = trav; S3.tun = tun; S3.shake = shake; S3.segs = segs; S3.state = state; S3.speed = speed; S3.boostAmt = boostAmt; S3.kick = kick;
+  var ok = false; try { ok = G3.render(S3); } catch (er) { if (DEV) console.error(er); glFail('err'); return; }
+  if (!ok) { glFail('lost'); return; }
+  ctx.save(); ctx.clearRect(0, 0, W, H); ctx.translate(G3.dx, G3.dy);
+  for (i = 0; i < NTH; i++) {
+    e = th[i]; if (!e.on || !MARK[e.t]) continue; var z = e.z; if (z < 6 || z > 58) continue;
+    var s = cam.f / z, x = W / 2 + (e.x - cam.camX + cam.curveW(z)) * s, y = cam.hor + cam.camH * s; if (x < -s * 3 || x > W + s * 3) continue; telegraph(e, x, y, s, z);
+  }
+  var hs = heroState(); if (state === 'dying' || state === 'over') { hs.x = fall.x; hs.y = fall.y; }
+  var blinkInv = P.invuln > 0 && !P.shield && P.rocket <= 0 && state === 'run' && ((time * 14) | 0) % 2 === 0;
+  if (P.shield && state === 'run') A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.8 + Math.sin(time * 6) * 0.15, time);
+  else if (save.shields > 0 && state === 'run' && !blinkInv) A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.38 + Math.sin(time * 5) * 0.08, time);
+  if (state === 'dying' || state === 'over') { for (i = 0; i < 3; i++) { var aa = time * 5 + i * TAU / 3; ctx.fillStyle = '#ffe066'; ctx.beginPath(); drawStarShape(fall.x + Math.cos(aa) * 36 * hs.k * 1.2, fall.y - 108 * hs.k + Math.sin(aa) * 8, 7 * hs.k * 1.1, aa); ctx.fill(); } }
+  drawParticlesPass(false); drawParticlesPass(true);
+  if (boostAmt > 0.05 && !RM) {
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.5 * boostAmt) + ')'; ctx.lineWidth = 2; ctx.beginPath();
+    for (i = 0; i < 16; i++) { var ang = (i / 16) * TAU + time * 0.3, r0 = Math.min(W, H) * (0.4 + ((i * 37) % 10) / 40 + ((time * 2 + i * 0.37) % 1) * 0.1), r1 = r0 + 70 + boostAmt * 80; ctx.moveTo(W / 2 + Math.cos(ang) * r0, H * 0.5 + Math.sin(ang) * r0 * 1.3); ctx.lineTo(W / 2 + Math.cos(ang) * r1, H * 0.5 + Math.sin(ang) * r1 * 1.3); }
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.drawImage(vigCv, 0, 0, W, H);
+  if (flash > 0.01 && !RM) { var fg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.75); fg.addColorStop(0, 'rgba(255,255,255,0)'); fg.addColorStop(1, 'rgba(255,240,180,' + clamp(flash, 0, 0.7) + ')'); ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (i = 0; i < NPOP; i++) {
+    var q = pop[i]; if (!q.on) continue; var sc2 = 1 + Math.max(0, q.l - 0.85) * 3; ctx.globalAlpha = clamp(q.l * 2.5, 0, 1);
+    ctx.font = '800 ' + Math.round(q.s * sc2 * (W < 420 ? 1 : 1.2)) + 'px Cairo,Tahoma,Arial,sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(20,40,100,.75)'; ctx.strokeText(q.txt, q.x, q.y); ctx.fillStyle = q.c; ctx.fillText(q.txt, q.x, q.y);
+  }
+  ctx.globalAlpha = 1;
 }
 function render() {
   var W = cam.W, H = cam.H, sx = 0, sy = 0;
@@ -981,14 +1036,16 @@ function simRun(secs, god) {
 function frameSink() { if (state === 'run') { P.coyote = Math.max(P.coyote, 0); } }
 
 /* ---------- loop ---------- */
-var last = performance.now(), fpsN = 0, fpsT = 0, fps = 60;
+var slowT = 0, last = performance.now(), fpsN = 0, fpsT = 0, fps = 60;
 function frame(now) {
   requestAnimationFrame(frame);
   var rdt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now; fpsN++; fpsT += rdt; if (fpsT > 1) { fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
   if (!paused && !(DEV && window.__freeze)) { update(rdt); if (state === 'run' && SR.fx) SR.fx.tick(rdt); }
-  render();
+  heroTurn = state === 'run' ? Math.min(1, heroTurn + rdt / 0.4) : 0;
+  if (GLON && state === 'run' && SR.fx && SR.fx.q === 0 && !GLQ) { if (rdt > 0.026) slowT += rdt; else slowT = Math.max(0, slowT - rdt * 2); if (slowT > 6) glFail('slow'); }
+  if (GLON) renderGL(); else render();
 }
-if (SR.real) SR.real.start(); if (SR.fx) { SR.fx.init(); SR.fx.onChange = function () { resize(); }; }
+if (SR.real) SR.real.start(); if (SR.fx) { var qm = /[?&]q=([012])/.exec(location.search); SR.fx.init(); if (qm) { SR.fx.q = SR.fx.max = +qm[1]; } if (GLQ) SR.fx.tick = function () {}; SR.fx.onChange = function () { resize(); }; }
 function applyServer(s) {
   var d = s.dailyDay ? new Date(s.dailyDay * 864e5).toISOString().slice(0, 10) : '', ok = Object.keys(s.owned), same = save.coins === s.coins && save.best === s.best && save.shields === s.shields && daily.last === d && daily.streak === s.dailyStreak && Object.keys(save.owned).length === ok.length && ok.every(function (k) { return save.owned[k]; });
   ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { if (save[k] !== s[k]) same = false; }); ['m', 'd', 'r'].forEach(function (k) { if (save.upg[k] !== s.upg[k]) same = false; });
@@ -1002,5 +1059,5 @@ if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
-window.__sr = DEV ? { get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
+window.__sr = DEV ? { get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});

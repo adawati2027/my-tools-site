@@ -454,7 +454,8 @@ function hero(c, S) {
   // runners
   c.fillStyle = '#34415b'; rr(c, -42, -7, 11, 8, 4); c.fill(); rr(c, 31, -7, 11, 8, 4); c.fill();
   c.fillStyle = '#9fb0cf'; rr(c, -41, -7, 9, 3, 2); c.fill(); rr(c, 32, -7, 9, 3, 2); c.fill();
-  var flap = S.flap;
+  var flap = S.flap, tb = S.back ? ss(S.back) : 0, bkv = tb > 0.5, tsx = Math.max(0.12, Math.abs(Math.cos(tb * PI)));
+  c.save(); c.scale(tsx, 1);
   // body
   var gb = c.createRadialGradient(-11, -66, 3, -4, -54, 40); gb.addColorStop(0, pc[0]); gb.addColorStop(0.45, pc[1]); gb.addColorStop(1, pc[2]);
   ell(c, 0, -52, 25, 30, gb); c.strokeStyle = 'rgba(190,220,255,.35)'; c.lineWidth = 1.2; c.stroke();
@@ -468,6 +469,7 @@ function hero(c, S) {
   [-1, 1].forEach(function (sd) {
     c.save(); c.translate(sd * 25, -56); c.rotate(sd * (0.45 + flap * 0.75)); ell(c, sd * 2, 10, 6.5, 18, pn.id === 'classic' ? '#1a2138' : pc[2]); ell(c, sd * 2.5, 6, 2.6, 9, 'rgba(255,255,255,.1)'); c.restore();
   });
+  c.restore();
   // plate
   var gp = c.createLinearGradient(0, -32, 0, -3); gp.addColorStop(0, sl.a); gp.addColorStop(1, sl.b);
   c.beginPath(); c.moveTo(-35, -32); c.lineTo(35, -32); c.quadraticCurveTo(47, -32, 45, -19); c.lineTo(43, -7); c.quadraticCurveTo(42, -3, 37, -3); c.lineTo(-37, -3); c.quadraticCurveTo(-42, -3, -43, -7); c.lineTo(-45, -19); c.quadraticCurveTo(-47, -32, -35, -32); c.closePath();
@@ -495,11 +497,13 @@ function hero(c, S) {
     c.globalCompositeOperation = 'source-over';
   }
   // head
+  c.save(); c.scale(tsx, 1);
   var hy = -88 + (S.headDip || 0);
   var gh = c.createRadialGradient(-8, hy - 9, 2, 0, hy, 26); gh.addColorStop(0, pc[0]); gh.addColorStop(0.5, pc[1]); gh.addColorStop(1, pc[2]);
   ell(c, 0, hy, 22, 21.5, gh); c.strokeStyle = 'rgba(255,236,196,.55)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, hy, 21.3, 20.8, 0, PI * 0.7, PI * 1.12); c.stroke();
   c.strokeStyle = 'rgba(140,190,255,.35)'; c.lineWidth = 1.8; c.beginPath(); c.ellipse(0, hy, 21.3, 20.8, 0, -PI * 0.25, PI * 0.12); c.stroke();
   ell(c, -8, hy - 8, 8, 5, 'rgba(255,255,255,.1)', -0.5);
+  if (bkv) { ell(c, 0, hy + 3, 15, 13, 'rgba(10,16,40,.16)'); ell(c, -6, hy - 6, 6, 3.4, 'rgba(255,255,255,.12)', -0.4); } else {
   ell(c, -8.2, hy + 4, 11, 11.5, '#f7fbff'); ell(c, 8.2, hy + 4, 11, 11.5, '#f7fbff'); ell(c, 0, hy + 9, 13, 9, '#f7fbff');
   ell(c, -15.5, hy + 8, 4.2, 3, 'rgba(255,130,160,.5)'); ell(c, 15.5, hy + 8, 4.2, 3, 'rgba(255,130,160,.5)');
   if (S.crashed) {
@@ -516,6 +520,7 @@ function hero(c, S) {
   c.fillStyle = '#ff9f1c'; c.beginPath(); c.moveTo(-5.5, hy + 8); c.quadraticCurveTo(0, hy + 6, 5.5, hy + 8); c.quadraticCurveTo(3, hy + 15, 0, hy + 16); c.quadraticCurveTo(-3, hy + 15, -5.5, hy + 8); c.fill();
   c.fillStyle = 'rgba(255,255,255,.4)'; ell(c, -1.5, hy + 8.8, 2, 1, 'rgba(255,255,255,.4)');
   if (S.mouth) { ell(c, 0, hy + 12, 3, 3.4, '#8a1d1d'); }
+  }
   // scarf
   var amp = 5 + (S.speedN || 0) * 9 + fb * 8;
   var sca = ou.sc ? ou.sc[0] : '#ef4444', scb = ou.sc ? ou.sc[1] : '#fff';
@@ -523,7 +528,7 @@ function hero(c, S) {
   c.fillStyle = sca; rr(c, -23, -77, 46, 11, 5.5); c.fill();
   c.fillStyle = scb; [-14, -2, 10].forEach(function (sx2) { c.beginPath(); c.moveTo(sx2, -77); c.lineTo(sx2 + 5, -77); c.lineTo(sx2 + 3, -66); c.lineTo(sx2 - 2, -66); c.closePath(); c.fill(); });
   c.fillStyle = 'rgba(255,255,255,.25)'; rr(c, -21, -76, 42, 3, 1.5); c.fill();
-  if (ou.id === 'goggles') {
+  if (ou.id === 'goggles' && !bkv) {
     c.strokeStyle = '#1c2540'; c.lineWidth = 4.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(-22, hy + 1); c.lineTo(22, hy + 1); c.stroke();
     [-9, 9].forEach(function (ex) { ell(c, ex, hy + 2, 9.6, 8.4, '#1c2540'); var gl = c.createLinearGradient(ex - 8, hy - 6, ex + 8, hy + 10); gl.addColorStop(0, '#9fe8ff'); gl.addColorStop(0.55, '#3aa0e0'); gl.addColorStop(1, '#ff9f5a'); ell(c, ex, hy + 2, 7.6, 6.6, gl); ell(c, ex - 2.6, hy - 0.6, 2.6, 1.6, 'rgba(255,255,255,.75)', -0.5); });
   }
@@ -570,6 +575,7 @@ function hero(c, S) {
     ell(c, 0, hy - 22, 4, 4, '#ff3d6a'); ell(c, -10, hy - 20, 2.6, 2.6, '#4db8ff'); ell(c, 10, hy - 20, 2.6, 2.6, '#4ddc8c'); ell(c, -5, hy - 44, 2, 2, '#fff'); ell(c, 5, hy - 44, 2, 2, '#fff');
     if (lq > 0) { glowSprite(c, '255,220,110', 0, hy - 30, 40, 0.4 + 0.1 * Math.sin(t * 5)); c.fillStyle = 'rgba(255,255,255,' + (0.5 + 0.5 * Math.sin(t * 7)) + ')'; var sx0 = -14 + ((t * 20) % 28); c.fillRect(sx0, hy - 36, 2, 10); }
   }
+  c.restore();
   c.restore();
 }
 function bubble(c, x, y, k, a, t) {

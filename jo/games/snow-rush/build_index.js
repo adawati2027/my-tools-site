@@ -31,10 +31,12 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-audio.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=2"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=6"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-board.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-sync.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=8"></script>
+<script src="jo/games/snow-rush/sr-board.js?v=3"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
 </body>
