@@ -223,9 +223,9 @@ function ell(cx, cy, cz, rx, ry, rz, hex, em, rot) {
 function mergeP(list) { var g = T3.mergeGeometries(list, false); list.forEach(function (x) { x.dispose(); }); return g; }
 M.penguin = function (cfg) {
   var root = new T3.Group(), S = cfg.sled, pc = cfg.pen.c || ['#ffa8d0', '#d85fa0', '#7d2455'], par = {};
-  var matV = new T3.MeshLambertMaterial({ vertexColors: true });
+  var matV = new T3.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.06 });
   var FT = SR.gltex && SR.gltex.feather ? SR.gltex.feather() : null;
-  var matP = new T3.MeshLambertMaterial(FT ? { vertexColors: true, map: FT.map, bumpMap: FT.bump, bumpScale: 0.2 } : { vertexColors: true }); par.matP = matP; par.matV = matV;
+  var matP = new T3.MeshStandardMaterial(FT ? { vertexColors: true, map: FT.map, bumpMap: FT.bump, bumpScale: 0.35, roughness: 0.36, metalness: 0.0 } : { vertexColors: true, roughness: 0.4 }); par.matP = matP; par.matV = matV;
   var cB = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.32), cD = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.82), cW = new T3.Color('#fbfdff').lerp(new T3.Color(pc[0]), 0.14),
     cY = new T3.Color('#f6b53c').lerp(new T3.Color(pc[0]), cfg.pen.id === 'classic' ? 0.04 : 0.45);
   /* sled */
@@ -236,6 +236,9 @@ M.penguin = function (cfg) {
   [-0.24, 0.24].forEach(function (x) { sb.add(PRIM.box, { c: '#d9e3f2', p: [x, 0.06, 0.02], s: [0.05, 0.05, 1.3] }); sb.add(PRIM.box, { c: '#d9e3f2', p: [x, 0.11, 0.62], s: [0.05, 0.14, 0.12], r: [-0.6, 0, 0] }); sb.add(PRIM.box, { c: S.b, p: [x, 0.11, 0.3], s: [0.04, 0.1, 0.04] }); sb.add(PRIM.box, { c: S.b, p: [x, 0.11, -0.3], s: [0.04, 0.1, 0.04] }); });
   sb.add(PRIM.box, { c: S.a, p: [0, 0.27, 0.6], s: [0.62, 0.14, 0.12], r: [0.3, 0, 0] });
   sb.add(PRIM.box, { c: '#f4f6ff', p: [0, 0.255, 0.1], s: [0.14, 0.012, 0.9] });
+  sb.add(PRIM.sph, { c: '#eef1fb', p: [0, 0.27, -0.14], s: [0.27, 0.06, 0.38] });
+  sb.add(PRIM.cyl8, { c: '#aeb9cc', p: [0, 0.17, 0.7], r: [0, 0, PI / 2], s: [0.035, 0.6, 0.035] });
+  [-0.24, 0.24].forEach(function (x) { sb.add(PRIM.sph, { c: '#c4cddd', p: [x, 0.15, 0.73], s: [0.05, 0.05, 0.05] }); sb.add(PRIM.box, { c: '#d9b97a', p: [x * 0.85, 0.25, 0.4], s: [0.018, 0.018, 0.55], r: [0.12, 0, 0] }); sb.add(PRIM.cyl8, { c: '#8f9bb0', p: [x, 0.04, -0.2], r: [PI / 2, 0, 0], s: [0.022, 1.2, 0.022] }); });
   par.sled = mesh(sb.build(), matV, true); root.add(par.sled);
   /* body */
   var body = new T3.Group(); body.position.y = 0.25; root.add(body); par.body = body;

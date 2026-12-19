@@ -30,11 +30,11 @@ const scripts = `
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="jo/games/snow-rush/sr-audio.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
-<script src="jo/games/snow-rush/sr-fx.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-fx.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-art.js?v=7"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=3"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-game.js?v=13"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=1"></script>

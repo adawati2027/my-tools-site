@@ -12,7 +12,7 @@ var ZW = [
 var VS_FN = [
 'float dune(vec2 p){return sin(p.x*0.35+sin(p.y*0.07)*2.0)*0.55+sin(p.y*0.11+p.x*0.23+1.7)*0.45+sin(p.x*0.9+p.y*0.37)*0.12+sin(p.y*0.53-p.x*0.61)*0.08;}',
 'float terrH(float x,float wz,float gz){vec3 zw=zoneW(gz);float d=abs(x)-(RWc+BKc);float dn=max(d,0.);',
-' float amp=smoothstep(0.,5.,dn)*0.55+smoothstep(6.,45.,dn)*2.4;amp*=(1.-zw.y*.93)*(1.-zw.x*.9)*(1.-zw.z*.8);',
+' float amp=smoothstep(0.,5.,dn)*0.8+smoothstep(6.,45.,dn)*3.0;amp*=(1.-zw.y*.93)*(1.-zw.x*.9)*(1.-zw.z*.8);',
 ' float h=dune(vec2(x,wz))*amp;h+=0.09*exp(-pow((dn-0.55)/0.45,2.))*smoothstep(0.,0.15,d)*(1.-zw.x)*(1.-zw.y);h+=0.15*exp(-pow((d-0.25)/0.22,2.))*smoothstep(-0.08,0.12,d)*(1.-zw.x)*(1.-zw.y);',
 ' h+=zw.x*(-(1.1*smoothstep(0.,0.35,d)+4.6*smoothstep(0.35,2.8,d))+5.7*smoothstep(11.,17.,dn))+zw.z*(2.2*smoothstep(2.15,2.7,abs(x))+2.6*smoothstep(2.7,9.,abs(x)));return h;}'
 ].join('\n');
@@ -33,7 +33,7 @@ function zoneW(gz) {
 }
 G.terrH = function (x, wz, gz) {
   var zw = zoneW(gz), d = Math.abs(x) - (RW + 0.42), dn = Math.max(d, 0);
-  var amp = ss(0, 5, dn) * 0.55 + ss(6, 45, dn) * 2.4; amp *= (1 - zw[1] * 0.93) * (1 - zw[0] * 0.9) * (1 - zw[2] * 0.8);
+  var amp = ss(0, 5, dn) * 0.8 + ss(6, 45, dn) * 3.0; amp *= (1 - zw[1] * 0.93) * (1 - zw[0] * 0.9) * (1 - zw[2] * 0.8);
   var h = dune(x, wz) * amp; h += 0.09 * Math.exp(-Math.pow((dn - 0.55) / 0.45, 2)) * ss(0, 0.15, d) * (1 - zw[0]) * (1 - zw[1]); h += 0.15 * Math.exp(-Math.pow((d - 0.25) / 0.22, 2)) * ss(-0.08, 0.12, d) * (1 - zw[0]) * (1 - zw[1]);
   h += zw[0] * (-(1.1 * ss(0, 0.35, d) + 4.6 * ss(0.35, 2.8, d)) + 5.7 * ss(11, 17, dn)); h += zw[2] * (2.2 * ss(2.15, 2.7, Math.abs(x)) + 2.6 * ss(2.7, 9, Math.abs(x))); return h;
 };
@@ -71,7 +71,7 @@ function buildTerrain() {
         'float rw=.55+.45*vn(vec2(xc*3.1,wz*.09));float rut=exp(-pow((abs(dx)-.2)/.09,2.))*rw*rm*rdm;rut*=.65+.35*vn(vec2(wz*.7,xc));',
         'float ipn=vn(pq*vec2(.9,.45)+7.)*.65+vn(pq*vec2(2.7,1.3)+2.)*.35;float ip=smoothstep(.6,.72,ipn)*rm*rdm*(1.-zw.y);gIp=ip;gRd=rdm*rm;',
         'road=mix(road,road*vec3(.6,.66,.77),rut*.95);road=mix(road,vec3(.58,.79,.94),ip*.65);',
-        'vec2 gp=pq*vec2(26.,19.);vec2 gc=floor(gp);vec2 gj=vec2(h21(gc+3.),h21(gc+7.))-.5;float gdot=smoothstep(.26,.1,length(fract(gp)-.5-gj*.45))*step(.74,h21(gc))*(.35+.65*vn(pq*vec2(.8,.5)))*gf*rm;road=mix(road,vec3(.42,.40,.41),gdot*.5);',
+        'vec2 gp=pq*vec2(26.,19.);vec2 gc=floor(gp);vec2 gj=vec2(h21(gc+3.),h21(gc+7.))-.5;float gdot=smoothstep(.26,.1,length(fract(gp)-.5-gj*.45))*step(.74,h21(gc))*(.35+.65*vn(pq*vec2(.8,.5)))*gf*rm;road=mix(road,vec3(.5,.49,.5),gdot*.28);',
         'float slush=smoothstep(RWc-.45,RWc-.02,ax)*(.45+.55*vn(pq*vec2(2.2,.8)));road=mix(road,vec3(.60,.58,.58),slush*.42*rm);',
         'float sand=smoothstep(.7,.82,vn(pq*vec2(.5,.22)+11.))*rm*rdm;road=mix(road,vec3(.66,.60,.52),sand*.35);',
         'vec3 bank=mix(uBank,vec3(.29,.18,.09),zw.x);bank=mix(bank,vec3(.44,.71,.87),zw.y*.5);bank*=.88+.16*vn(pq*vec2(7.,5.));bank=mix(bank,bank*vec3(.78,.8,.87),(1.-smoothstep(RWc,RWc+.22,ax))*.75);',
@@ -84,8 +84,8 @@ function buildTerrain() {
         'float outer=(1.-rd)*(1.-bk)*zw.x;float wall=outer*(1.-smoothstep(.35,.85,ny));vec3 rock=mix(vec3(.30,.34,.46),vec3(.44,.48,.62),big);c=mix(c,rock,wall);',
         'float deep=outer*smoothstep(-2.6,-5.3,vH);vec3 water=vec3(.12,.34,.58)*(.85+.3*vn(vec2(vP.x*1.5,wz*.7+uTime*.8)));c=mix(c,c*.72,outer*smoothstep(-.4,-4.,vH));c=mix(c,water,deep);',
         'diffuseColor.rgb=pow(max(c,0.),vec3(2.2));}'].join('\n'))
-      .replace('#include <normal_fragment_maps>', '{vec2 q=vec2(vP.x,vP.z);float e=.05;float n0=rutH(q);float nx=rutH(q+vec2(e,0.))-n0;float nz=rutH(q+vec2(0.,e))-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.03*fd);}')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*(.4*zw2.y+gRd*.1+gIp*.4);}');
+      .replace('#include <normal_fragment_maps>', '{vec2 q=vec2(vP.x,vP.z);float e=.05;float n0=rutH(q);float nx=rutH(q+vec2(e,0.))-n0;float nz=rutH(q+vec2(0.,e))-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.03*fd);float fm=1.-smoothstep(3.,16.,vP.y);normal=normalize(normal+vec3(vn(q*58.)-.5,0.,vn(q*58.+9.)-.5)*.11*fm*(1.-gIp*.8));}')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*(.4*zw2.y+gRd*.1+gIp*.4);vec3 Lw=normalize(directionalLights[0].direction);vec3 Rf=reflect(-normalize(vViewPosition),normal);float sq=pow(max(dot(Rf,Lw),0.),28.);float sp2=pow(max(dot(Rf,Lw),0.),160.);float gl=gIp*.9+zw2.y*.8+gRd*.06;float st=.6+.4*vn(vec2(vP.x*3.,vP.z*.35));totalEmissiveRadiance+=directionalLights[0].color*(sq*.16+sp2*.9)*gl*st*(1.-uNight*.5);}');
   };
   m.customProgramCacheKey = function () { return 'terrain'; };
   var mesh = terr.mesh = new T3.Mesh(g, m); mesh.frustumCulled = false; mesh.receiveShadow = true; G.scene.add(mesh);
@@ -112,8 +112,8 @@ function updateTrail(S) {
     for (i = h.length - 2; i >= 0 && cnt < N; i -= 2, cnt++) {
       var back = S.trav - h[i], z = ZP - back, x = h[i + 1], al = 1;
       if (x !== x || z < 1.4 || !vis) { al = 0; x = lastX; } else lastX = x;
-      var fade = al * clamp(1 - back / 11, 0, 1) * clamp((z - 1.4) / 1.2, 0, 1), cx = x + s * 0.17 + cam.curveW(Math.max(z, 1.4)), y = G.terrH(cx - cam.curveW(Math.max(z, 1.4)), 0, 0) * 0 + 0.014;
-      var o = ((s < 0 ? 0 : N) + cnt) * 4, wv = [-0.085, -0.03, 0.03, 0.085], cr = [[1, 1, 1, 0.34 * fade], [0.2, 0.3, 0.55, a0 * fade * 1.2], [0.2, 0.3, 0.55, a0 * fade * 1.2], [1, 1, 1, 0.34 * fade]];
+      var fade = al * clamp(1 - back / 12, 0, 1) * clamp((z - 1.4) / 3, 0, 1), cx = x + s * 0.17 + cam.curveW(Math.max(z, 1.4)), y = G.terrH(cx - cam.curveW(Math.max(z, 1.4)), 0, 0) * 0 + 0.014;
+      var o = ((s < 0 ? 0 : N) + cnt) * 4, wv = [-0.125, -0.04, 0.04, 0.125], cr = [[1, 1, 1, 0.55 * fade], [0.14, 0.26, 0.5, a0 * fade * 1.9], [0.14, 0.26, 0.5, a0 * fade * 1.9], [1, 1, 1, 0.55 * fade]];
       for (var j = 0; j < 4; j++) { var p = (o + j) * 3, c = (o + j) * 4; P[p] = cx + wv[j]; P[p + 1] = y; P[p + 2] = -Math.max(z, 1.4); Cc[c] = cr[j][0]; Cc[c + 1] = cr[j][1]; Cc[c + 2] = cr[j][2]; Cc[c + 3] = cr[j][3]; }
     }
     for (; cnt < N; cnt++) { var o2 = ((s < 0 ? 0 : N) + cnt) * 4; for (var j2 = 0; j2 < 4; j2++) { var pp = (o2 + j2) * 3, cc = (o2 + j2) * 4; P[pp] = P[pp - (cnt > 0 ? 12 : 0)] || 0; P[pp + 1] = 0.014; P[pp + 2] = P[pp + 2 - (cnt > 0 ? 12 : 0)] || -1.4; Cc[cc + 3] = 0; } }

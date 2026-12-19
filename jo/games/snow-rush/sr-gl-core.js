@@ -5,7 +5,7 @@ var T3 = window.THREE; if (!T3) return;
 var ZP = 3.8, ZFAR = 76, RW = 1.62, LW = 1.05, PI = Math.PI;
 var G = SR.gl = { mods: [], q: 2, W: 0, H: 0, dpr: 1, baseDpr: 1, dx: 0, dy: 0, on: false, lost: false, T3: T3, C: { ZP: ZP, ZFAR: ZFAR, RW: RW, LW: LW }, S: null, onFail: null };
 var U = G.uni = { uTime: { value: 0 }, uTrav: { value: 0 }, uCurve: { value: 0 }, uEmK: { value: 1 }, uTun: { value: 0 }, uNight: { value: 0 } };
-var renderer, scene, camera, sun, fill, hemi, skyMesh, skyU, mtn = [], sunDir = new T3.Vector3(), tmpC = new T3.Color();
+var renderer, scene, camera, sun, fill, hemi, skyMesh, skyU, mtn = [], sunDir = new T3.Vector3(), tmpV = new T3.Vector3(), tmpC = new T3.Color();
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function mix(a, b, t) { return a + (b - a) * t; }
 G.clamp = clamp; G.mix = mix;
@@ -20,6 +20,16 @@ G.patchEm = function (m) {
     sh.fragmentShader = 'varying float vEm;uniform float uEmK;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb * vEm * uEmK;');
   };
   m.customProgramCacheKey = function () { return 'em'; };
+  return m;
+};
+G.rimC = { value: new T3.Color() };
+G.patchRim = function (m, k) {
+  m.onBeforeCompile = function (sh) {
+    sh.uniforms.uEmK = U.uEmK; sh.uniforms.uRimC = G.rimC; sh.uniforms.uRimK = { value: k };
+    sh.vertexShader = 'attribute float aEm;varying float vEm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEm = aEm;');
+    sh.fragmentShader = 'varying float vEm;uniform float uEmK,uRimK;uniform vec3 uRimC;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb * vEm * uEmK + uRimC * uRimK * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.6);');
+  };
+  m.customProgramCacheKey = function () { return 'emrim' + k; };
   return m;
 };
 G.lambert = function (o) { var m = new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})); return G.patchEm(m); };
@@ -42,7 +52,7 @@ G.init = function (stage, before, dpr) {
   cvs.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none';
   stage.insertBefore(cvs, before || stage.firstChild); G.canvas = cvs;
   renderer = G.renderer = new T3.WebGLRenderer({ canvas: cvs, antialias: dpr < 1.6, alpha: false, stencil: false, powerPreference: 'high-performance' });
-  renderer.outputColorSpace = T3.SRGBColorSpace; renderer.toneMapping = T3.NoToneMapping;
+  renderer.outputColorSpace = T3.SRGBColorSpace; renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
   cvs.addEventListener('webglcontextlost', function (e) { e.preventDefault(); G.lost = true; if (G.onFail) G.onFail('lost'); }, false);
   scene = G.scene = new T3.Scene(); scene.fog = new T3.FogExp2(0xcdeaff, 0.016);
@@ -53,7 +63,7 @@ G.init = function (stage, before, dpr) {
   scene.add(sun); scene.add(sun.target);
   fill = G.fill = new T3.DirectionalLight(0xffffff, 1); fill.position.set(0.3, 0.45, 1); scene.add(fill); scene.add(fill.target);
   hemi = G.hemi = new T3.HemisphereLight(0xbfe0ff, 0xdbe8ff, 1.5); scene.add(hemi);
-  buildSky(); buildMountains();
+  buildSky(); buildMountains(); buildOverlay();
   G.baseDpr = dpr || 1; renderer.setPixelRatio(G.baseDpr);
   G.mods.forEach(function (m) { if (m.init) m.init(G); });
   G.on = true; G.setQuality(G.q);
@@ -104,9 +114,28 @@ function buildSky() {
   skyMesh = new T3.Mesh(new T3.PlaneGeometry(2, 2), m); skyMesh.frustumCulled = false; skyMesh.renderOrder = -10; scene.add(skyMesh); G.skyU = skyU;
 }
 
+/* ---------- screen overlay: vignette, horizon haze, sun shafts, grain ---------- */
+var OV_FS = [
+'varying vec2 vUv;uniform vec2 uRes,uSunP;uniform float uHor,uTime,uVig,uShaft,uHaze,uGrain,uUnit;uniform vec3 uFog,uSun,uVigC;',
+'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+'void main(){vec2 p=vec2(vUv.x*uRes.x,(1.-vUv.y)*uRes.y);vec2 q=(vUv-.5)*vec2(uRes.x/uRes.y,1.);',
+' float vg=smoothstep(.28,.98,length(q*vec2(.82,1.)));float a=vg*uVig;vec3 rgb=uVigC*a;',
+' float hy=(p.y-uHor)/uUnit;float hz=exp(-hy*hy*70.)*uHaze;rgb+=uFog*hz;a+=hz*(1.-a);',
+' if(uShaft>.001){vec2 d=p-uSunP;float r=length(d)/uUnit;float an=atan(d.y,d.x);float ray=.5+.5*sin(an*7.+sin(an*3.+uTime*.1)*1.5);ray=ray*ray*(.7+.3*sin(an*13.-uTime*.05));',
+'  float fall=exp(-r*1.25)*smoothstep(0.,.18,r);rgb+=uSun*ray*fall*uShaft*.2;rgb+=uSun*exp(-r*r*2.4)*uShaft*.16;}',
+' float g=(h21(p+fract(uTime)*91.)-.5)*uGrain;rgb+=g*.5*(1.-a);',
+' gl_FragColor=vec4(rgb,a);}'].join('\n');
+var ovU, ovMesh;
+function buildOverlay() {
+  ovU = { uRes: { value: new T3.Vector2(1, 1) }, uSunP: { value: new T3.Vector2() }, uHor: { value: 100 }, uTime: { value: 0 }, uVig: { value: 0.32 }, uShaft: { value: 0 }, uHaze: { value: 0 }, uGrain: { value: 0.03 }, uUnit: { value: 400 },
+    uFog: { value: new T3.Vector3() }, uSun: { value: new T3.Vector3() }, uVigC: { value: new T3.Vector3(0.04, 0.07, 0.16) } };
+  var m = new T3.ShaderMaterial({ vertexShader: SKY_VS.replace('0.99999', '0.0'), fragmentShader: OV_FS, uniforms: ovU, transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, fog: false });
+  ovMesh = new T3.Mesh(new T3.PlaneGeometry(2, 2), m); ovMesh.frustumCulled = false; ovMesh.renderOrder = 100; scene.add(ovMesh); G.ovU = ovU;
+}
+
 /* ---------- mountains ---------- */
-var MT_FS = 'uniform vec3 uRock,uCap,uFog,uTint;uniform float uHaze,uTun,uNight;varying vec3 vC;\nvoid main(){vec3 c=mix(uRock,uCap,vC.y);c*=mix(.62,1.12,vC.x);float hz=clamp(.30+.6*(1.-vC.z)+uHaze,0.,1.);c=mix(c,uFog,hz);c*=mix(vec3(1.),uTint,.55);c*=1.-uTun*.85;c=pow(max(c,0.),vec3(2.2));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}';
-var MT_VS = 'varying vec3 vC;void main(){vC=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+var MT_FS = 'uniform vec3 uRock,uCap,uFog,uTint;uniform float uHaze,uTun,uNight;varying vec3 vC;varying vec3 vP;\nvoid main(){float g1=sin(vP.x*1.15+sin(vP.y*.37+vP.x*.05)*1.8);float g2=sin(vP.x*3.1+vP.y*.9);float gl=g1*.6+g2*.4;float cp=smoothstep(.3,.7,vC.y+gl*.13);vec3 c=mix(uRock,uCap,cp);float rk=1.-cp;c*=mix(.62,1.12,vC.x);c*=1.+rk*gl*.16;c*=1.-rk*.09*smoothstep(.55,.8,sin(vP.y*.8+g1*.6));c=mix(c,c*vec3(.86,.93,1.08),rk*.5);float hz=clamp(.30+.6*(1.-vC.z)+uHaze,0.,1.);c=mix(c,uFog,hz);c*=mix(vec3(1.),uTint,.55);c*=1.-uTun*.85;c=pow(max(c,0.),vec3(2.2));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}';
+var MT_VS = 'varying vec3 vC;varying vec3 vP;void main(){vC=color;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 function buildMountains() {
   var defs = [{ z: -150, seed: 11, n: 16, spread: 215, hMin: 46, hMax: 74, rMin: 22, rMax: 40, L: 440, par: 0.18, haze: 0.18, key: 'mF', x: 'far' }, { z: -105, seed: 29, n: 14, spread: 150, hMin: 20, hMax: 33, rMin: 14, rMax: 26, L: 304, par: 0.42, haze: 0.0, key: 'mN', x: 'near' }];
   defs.forEach(function (d) {
@@ -144,11 +173,11 @@ G.render = function (S) {
   var ey = clamp(0.5 + T.sunY * 1.2, 0.5, 0.86); sunDir.set(-0.62, ey, -0.18).normalize();
   var cx = Math.round(cam.camX * 2) / 2;
   sun.target.position.set(cx, 0, -13); sun.position.set(cx + sunDir.x * 70, sunDir.y * 70, -13 + sunDir.z * 70); sun.target.updateMatrixWorld();
-  G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); sun.color.copy(c1); sun.intensity = mix(2.1, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);
+  G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); c1.multiply(tmpC.setRGB(1, 0.93 - 0.05 * night, 0.8 - 0.06 * night)); sun.color.copy(c1); sun.intensity = mix(2.3, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);
   fill.position.set(cx + 5, 7, 15); fill.target.position.set(cx, 0, -10); fill.target.updateMatrixWorld();
   c1.lerp(tmpC.setRGB(1, 1, 1), 0.45); fill.color.copy(c1); fill.intensity = mix(0.8, 0.42, night) * tk;
   G.col(T.skyB_v, hemi.color); hemi.color.lerp(tmpC.setRGB(1, 1, 1), 0.42); G.col(T.gA_v, hemi.groundColor); hemi.groundColor.multiplyScalar(0.8); G.col(T.tint_v, c2); hemi.color.multiply(tmpC.copy(c2).lerp(tmpC.setRGB(1, 1, 1), 0.6));
-  hemi.intensity = mix(1.2, 0.9, night) * tk;
+  hemi.color.multiply(tmpC.setRGB(0.8, 0.92, 1.12)); hemi.groundColor.multiply(tmpC.setRGB(0.86, 0.94, 1.1)); hemi.intensity = mix(1.1, 0.9, night) * tk; G.rimC.value.copy(hemi.color).multiplyScalar(0.55 * tk);
   /* sky */
   var sU = skyU; sU.uHor.value = cam.hor; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
@@ -160,6 +189,10 @@ G.render = function (S) {
     var dist = -d.z, off = -(cam.scroll * d.par) * dist / cam.baseF; off = (((off + d.L / 2) % d.L) + d.L) % d.L - d.L / 2;
     mt.meshes[0].position.set(cam.camX + off, -0.2, d.z); mt.meshes[1].position.set(cam.camX + (off > 0 ? off - d.L : off + d.L), -0.2, d.z);
   }
+  var oq = G.q, shA = oq >= 2 ? T.sunA * (1 - night) * (1 - tun) * clamp(T.sunY * 2.2 + 0.25, 0, 1) : 0;
+  ovMesh.visible = oq >= 1; ovU.uRes.value.set(W, H); ovU.uHor.value = cam.hor; ovU.uUnit.value = cam.unit; ovU.uTime.value = nowT; ovU.uSunP.value.copy(sU.uSunP.value);
+  ovU.uShaft.value = shA * 0.5; ovU.uHaze.value = (0.2 + 0.1 * night) * (1 - tun); ovU.uVig.value = 0.3 + 0.2 * tun + 0.1 * night; ovU.uGrain.value = oq >= 2 ? 0.028 : 0.012;
+  G.v3(T.fog_v, ovU.uFog.value); G.v3(T.sun_v, ovU.uSun.value); ovU.uSun.value.lerp(tmpV.set(1, 0.9, 0.7), 0.5);
   for (var k = 0; k < G.mods.length; k++) { var m = G.mods[k]; if (m.frame) m.frame(S, G, dt); }
   renderer.render(scene, camera);
   return true;

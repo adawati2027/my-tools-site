@@ -35,8 +35,8 @@ function makeBlob() {
 function buildHero(save) {
   if (H.root) { G.scene.remove(H.root); H.root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }
   var cfg = { sled: A.SLEDS[save.sled] || A.SLEDS[0], pen: A.PENS[save.pen || 0] || A.PENS[0], hat: A.HATS[save.hat || 0] || A.HATS[0], out: A.OUTS[save.out || 0] || A.OUTS[0] };
-  var root = M.penguin(cfg), par = root.userData; G.patchEm(par.matP); G.patchEm(par.matV);
-  if (cfg.sled.fx === 'rainbow') { par.sled.material = par.matV.clone(); G.patchEm(par.sled.material); }
+  var root = M.penguin(cfg), par = root.userData; G.patchRim(par.matP, 0.5); G.patchRim(par.matV, 0.22);
+  if (cfg.sled.fx === 'rainbow') { par.sled.material = par.matV.clone(); G.patchRim(par.sled.material, 0.22); }
   H.cfg = cfg; H.par = par; H.inner = root; H.key = [save.sled, save.hat, save.out, save.pen].join();
   if (!H.outer) H.outer = new T3.Group(); if (H.outer.parent !== G.scene) G.scene.add(H.outer);
   H.outer.clear(); H.outer.add(root); H.root = H.outer;
@@ -62,7 +62,11 @@ function frameHero(S, g, dt) {
   par.fl.rotation.z = -(0.25 + flap * 0.85); par.fr.rotation.z = 0.25 + flap * 0.85;
   par.head.rotation.x += ((sl ? 0.4 : 0) - par.head.rotation.x) * Math.min(1, dt * 14); par.body.rotation.x += ((sl ? 0.28 : air ? -0.08 : 0) - par.body.rotation.x) * Math.min(1, dt * 12);
   par.body.position.y = 0.25 + (P.grounded && st === 'run' ? Math.sin(t * 22) * 0.012 * spN : 0);
-  if (par.flame) { var fl = st === 'run' && P.rocket > 0; par.flame.visible = fl; if (fl) { var fk = 0.85 + 0.25 * Math.sin(t * 40) + 0.1 * Math.sin(t * 23); par.flame.scale.set(1, 1, fk * 1.2); } }
+  var hvx = (wx - (H.px == null ? wx : H.px)) / Math.max(dt, 0.001); H.px = wx; H.vx = (H.vx || 0) + (clamp(hvx, -14, 14) - (H.vx || 0)) * Math.min(1, dt * 9);
+  H.hz = (H.hz || 0) + (clamp(-H.vx * 0.028, -0.3, 0.3) - (H.hz || 0)) * Math.min(1, dt * 7); H.bz = (H.bz || 0) + (clamp(-H.vx * 0.016, -0.18, 0.18) - (H.bz || 0)) * Math.min(1, dt * 5);
+  if (run) { par.head.rotation.z = H.hz + Math.sin(t * 17) * 0.012 * spN; par.head.rotation.y = -H.hz * 0.5; par.body.rotation.z = H.bz; par.fl.rotation.z += Math.sin(t * 21) * 0.05 * spN - H.vx * 0.01; par.fr.rotation.z += Math.sin(t * 21 + 1.6) * 0.05 * spN - H.vx * 0.01; }
+  else { par.head.rotation.z = 0; par.head.rotation.y = 0; par.body.rotation.z = 0; }
+  if (par.flame) { var fl =st === 'run' && P.rocket > 0; par.flame.visible = fl; if (fl) { var fk = 0.85 + 0.25 * Math.sin(t * 40) + 0.1 * Math.sin(t * 23); par.flame.scale.set(1, 1, fk * 1.2); } }
   if (par.wings) { var wf = Math.sin(t * 9) * 0.08 + (air ? 0.25 : 0); par.wings.rotation.z = wf * 0; par.wings.scale.set(1 + wf, 1 + wf * 0.5, 1); }
   if (par.cape && par.capeGeo) {
     var pa = par.capeGeo.attributes.position, b = par.capeBase, i, n = pa.count, fx = spN * 0.55 + (air ? 0.2 : 0);
