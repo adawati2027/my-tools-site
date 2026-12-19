@@ -5,6 +5,7 @@ var G = SR.gl; if (!G) return; var T3 = G.T3, M = SR.glm, clamp = G.clamp, C = G
 var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9 };
 var ORBC = { magnet: [255, 90, 90], rocket: [255, 154, 46], dbl: [255, 210, 63], shield: [77, 184, 255] };
 var WHITE = new T3.Color(1, 1, 1), mat, matGlass, pools = {}, orbCol = {}, tc = new T3.Color();
+var CD = SR.cityData, TW = M && M.town, XM = null, CP = {}, SGN = null, warmQ = [], PI = Math.PI;
 
 function Pool(name, geo, m, cap, cast) {
   var im = new T3.InstancedMesh(geo, m, cap); im.instanceMatrix.setUsage(T3.DynamicDrawUsage); im.frustumCulled = false; im.castShadow = !!cast; im.receiveShadow = true; im.count = 0;
@@ -40,36 +41,87 @@ function hash(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - 
 function build() {
   mat = G.lambert({}); var matDS = G.lambert({ side: T3.DoubleSide }); matGlass = G.lambert({ transparent: true, opacity: 0.5, depthWrite: false });
   var P = function (n, g, cap, cast, m) { return new Pool(n, g, m || mat, cap, cast); };
-  P('pine', M.pine(), 120, 1); P('rock0', M.rock(1), 40, 1); P('rock1', M.rock(2), 40, 1); P('snowman', M.snowman(), 16, 1); P('mound', M.mound(), 40, 0);
+  P('rock0', M.rock(1), 40, 1); P('rock1', M.rock(2), 40, 1); P('snowman', M.snowman(), 16, 1); P('mound', M.mound(), 40, 0);
   var X = SR.gltex, DS = T3.DoubleSide, tm = function (t) { return G.lambert({ map: t.map, bumpMap: t.bump, bumpScale: t.bs, side: DS }); };
   X.init(Math.min(4, G.renderer.capabilities.getMaxAnisotropy()));
-  var roofM = tm(X.shingle()), miscM = tm(X.grain());
+  var roofM = tm(X.shingle()), miscM = tm(X.grain()), tmc = {}, folM = tm(X.foliage());
+  var TC = { sp0: 44, sp1: 44, sp2: 36, bare0: 24, bare1: 24, palm: 24 }; for (var tk in TC) P('t_' + tk, M.tree(tk), TC[tk], 1, folM);
+  XM = { X: X, miscM: miscM, roofM: roofM, tmc: tmc, tm: tm };
   for (var k = 0; k < 5; k++) { P('house' + k, M.house(k), 14, 1, [tm(X[M.houseDes[k].tex]()), roofM, miscM]); CHIM[k] = M.houseInfo(k).chim; }
   buildSmoke();
   P('fence', M.fence(), 64, 0); P('lamp', M.lamp(), 24, 1); P('sign', M.sign(), 16, 0); P('railpost', M.railpost(), 64, 0);
   for (k = 0; k < 4; k++) P('rib' + k, M.tunnelRib(k >> 1, k & 1), 36, 0, matDS);
   P('shell0', M.tunnelShell(false), 36, 0, matDS); P('shell1', M.tunnelShell(true), 36, 0, matDS);
   for (k = 0; k < 3; k++) { P('portal' + k, M.portal(k), 6, 1, matDS); P('cliff' + k, M.cliff(3 + k), 24, 1); }
-  P('tTree', M.pine(), 40, 1); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1);
+  P('tTree', M.tree('sp1'), 40, 1, folM); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1);
   P('coin', M.coin(), 128, 0); P('orb', M.orb(), 8, 0, matGlass).useColor(); P('orbCore', M.orbCore(), 8, 0).useColor();
   for (var n in ORBC) orbCol[n] = G.col(ORBC[n], new T3.Color());
 }
 
+function tmat(n) { return XM.tmc[n] || (XM.tmc[n] = XM.tm(XM.X[n]())); }
+function cityPool(key, v) {
+  var id = 'ch:' + key + ':' + v; if (pools[id]) return pools[id];
+  var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 26, 0); p.st = st; return p;
+}
+function lmPool(id) {
+  var nm = 'lm:' + id; if (pools[nm]) return pools[nm];
+  var lm = TW.landmark(id); if (!lm) return null;
+  var p = new Pool(nm, lm.geo, [tmat('plaster'), XM.roofM, XM.miscM], 4, 0); p.lm = lm; return p;
+}
+function signTex(c) {
+  var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; var g = cv.getContext('2d'), W = 1024, H = 512;
+  function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  g.fillStyle = '#f7f9fc'; rr(0, 0, W, H, 46); g.fill(); g.fillStyle = c.ac; rr(18, 18, W - 36, H - 36, 34); g.fill();
+  var gr = g.createLinearGradient(0, 18, 0, H - 18); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = gr; rr(18, 18, W - 36, H - 36, 34); g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 4;
+  g.font = '600 66px "Segoe UI",Arial,sans-serif'; g.fillText('Welcome to', W / 2, 105);
+  var fs = 150; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(c.en).width > W - 120 && fs > 50) { fs -= 6; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
+  g.fillText(c.en, W / 2, 238);
+  g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(W / 2 - 230, 318, 460, 4);
+  g.direction = 'rtl'; g.fillStyle = '#ffe9a6'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 6;
+  var at = 'مرحباً بكم في ' + c.ar; fs = 92; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(at).width > W - 110 && fs > 40) { fs -= 4; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
+  g.fillText(at, W / 2, 408);
+  var t = new T3.CanvasTexture(cv); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function signPool(ci) {
+  var id = 'sg:' + ci; if (pools[id]) return pools[id];
+  if (!SGN) {
+    var b = new M.HB(7), wood = '#5a4636', i; for (i = -1; i <= 1; i += 2) { b.box(2, i * 1.55, 0.85, -0.02, 0.16, 1.7, 0.16, wood, 0, 0.5); b.box(2, i * 1.55, 1.74, -0.02, 0.24, 0.06, 0.24, '#e8f0f8', 0, 0.5); }
+    b.box(2, 0, 2.45, -0.07, 4.16, 2.16, 0.1, '#f2f6fa', 0, 0.5); b.lump(0, 3.56, -0.04, 1.8, 0.08, 0.1);
+    SGN = { post: new Pool('sgPost', b.build(), [tmat('plaster'), XM.roofM, XM.miscM], 4, 0), plane: new T3.PlaneGeometry(4.0, 2.0) };
+  }
+  var c = CD.list[ci], m = new T3.MeshBasicMaterial({ map: signTex(c), side: T3.DoubleSide, transparent: false }), p = new Pool(id, SGN.plane, m, 3, 0); p.m.position.y = 2.45 * 1.35; return p;
+}
+function warm(S) {
+  if (!CD || !TW || !TW.style) return;
+  if (!warmQ.length && S.warmKey !== S.city + ':' + S.cityNext) { S.warmKey = S.city + ':' + S.cityNext; [S.city, S.cityNext].forEach(function (ci) { var c = CD.list[ci]; if (!c) return; warmQ.push(function () { cityPool(c.hs, 0); }, function () { cityPool(c.hs, 1); }, function () { signPool(ci); }); c.lm.forEach(function (id) { warmQ.push(function () { lmPool(id); }); }); }); }
+  if (warmQ.length) warmQ.shift()();
+}
+var TMIX = { pine: [0.38, 0.76, 1, 1.01, 1.02], mix: [0.2, 0.4, 0.55, 0.8, 1], bare: [0.1, 0.2, 0.3, 0.65, 1], palm: [0.1, 0.2, 0.4, 0.45, 0.5] };
+var TKIND = ['t_sp0', 't_sp1', 't_sp2', 't_bare0', 't_bare1', 't_palm'];
+function treeKind(S, e) {
+  var c = S.cityGeo && CD && CD.list[e.c], tb = TMIX[c ? c.tr : 'pine'] || TMIX.pine, u = hash(e.a * 7.3 + 2), i;
+  if (!c && u > 0.9) return 't_bare0';
+  for (i = 0; i < 5; i++) if (u < tb[i]) return TKIND[i];
+  return 't_palm';
+}
 function hgt(x, z, trav) { return G.terrH(x, z + trav, z); }
 
 function scen(S, cam, trav, time) {
   var sc = S.sc, i, e, z, a, x, y, h, k, v, cw;
   for (i = 0; i < sc.length; i++) {
-    e = sc[i]; if (!e.on) continue; z = e.z; if (z < 2.3 || z > ZFAR) continue;
-    a = z > ZFAR - 12 ? clamp((ZFAR - z) / 12, 0.02, 1) : z < 3.3 ? clamp(z - 2.3, 0.02, 1) : 1;
+    e = sc[i]; if (!e.on) continue; z = e.z; if (z > ZFAR) continue; var big = e.t === 13 || e.t === 14; if (z < (big ? 2.3 - e.w : 2.3)) continue;
+    a = z > ZFAR - 12 ? clamp((ZFAR - z) / 12, 0.02, 1) : big ? 1 : z < 3.3 ? clamp(z - 2.3, 0.02, 1) : 1;
     cw = cam.curveW(z); x = e.x + cw; h = hgt(e.x, z, trav); k = e.k | 0; v = hash(e.a * 3.1 + 1);
     switch (e.t) {
-      case 0: pools.pine.push(x, h - 0.04, -z, 0.8 * (0.9 + v * 0.25), 0.8 * (0.9 + v * 0.3) * a, 0.8 * (0.9 + v * 0.25), v * 6.28); break;
-      case 1: pools.pine.push(x, h - 0.04, -z, 1.1 * (0.92 + v * 0.2), 1.1 * (0.95 + v * 0.2) * a, 1.1 * (0.92 + v * 0.2), v * 6.28); break;
+      case 0: pools[treeKind(S, e)].push(x, h - 0.04, -z, 0.8 * (0.9 + v * 0.25), 0.8 * (0.9 + v * 0.3) * a, 0.8 * (0.9 + v * 0.25), v * 6.28); break;
+      case 1: pools[treeKind(S, e)].push(x, h - 0.04, -z, 1.1 * (0.92 + v * 0.2), 1.1 * (0.95 + v * 0.2) * a, 1.1 * (0.92 + v * 0.2), v * 6.28); break;
       case 2: pools[(e.a | 0) & 1 ? 'rock1' : 'rock0'].push(x, h - 0.08, -z, 0.8 + v * 0.35, (0.7 + v * 0.3) * a, 0.8 + v * 0.3, v * 6.28); break;
       case 3: pools.snowman.push(x, h - 0.04, -z, 1, a, 1, e.x < 0 ? 0.35 : -0.35); break;
       case 4: pools.mound.push(x, h - 0.05, -z, 0.85 + v * 0.2, 0.35 * a, 0.6, 0); break;
-      case 5: k = clamp(k, 0, 4); var hy = h - (k === 4 ? 0.04 : 0.15), yw = e.x < 0 ? 0.6 : -0.6; pools['house' + k].push(x, hy, -z, 1, a, 1, yw); if (G.q >= 1 && z < 58) smoke(CHIM[k], x, hy, -z, a, yw, e.a, time); break;
+      case 5:
+        if (S.cityGeo && e.c != null && k !== 4) { var cc = CD.list[e.c], cp = cityPool(cc.hs, k & 1), hy2 = h - 0.2, yw2 = e.x < 0 ? PI / 2 - CD.TILT_H : -PI / 2 + CD.TILT_H; if (G.q < 1 && z > 34) break; cp.push(x, hy2, -z, 1, a, 1, yw2); if (G.q >= 1 && z < 40 && cp.st.chim) smoke(cp.st.chim, x, hy2, -z, a, yw2, e.a, time); break; }
+        k = clamp(k, 0, 4); var hy = h - (k === 4 ? 0.04 : 0.15), yw = e.x < 0 ? 0.6 : -0.6; pools['house' + k].push(x, hy, -z, 1, a, 1, yw); if (G.q >= 1 && z < 58) smoke(CHIM[k], x, hy, -z, a, yw, e.a, time); break;
       case 6: pools.fence.push(x, h, -z, 1, a, 1, 0); break;
       case 7: pools.lamp.push(x, h, -z, 1, a, 1, 0); if (z < 50 && (S.T.night > 0.2 || S.tun > 0.3)) G.glow(x, h + 2.45, -z, 1.1, 1, 0.9, 0.55, 0.55 * a); break;
       case 8: pools.sign.push(x, h, -z, 1, a, 1, e.x < 0 ? 0.25 : -0.25); break;
@@ -77,6 +129,8 @@ function scen(S, cam, trav, time) {
       case 10: pools['portal' + clamp(k, 0, 2)].push(x, 0, -z, 1, a, 1, 0); break;
       case 11: pools['cliff' + clamp(k, 0, 2)].push(x, h - 0.2, -z, 1.15, 1.3 * a, 1.5, e.x < 0 ? 3.14 : 0); break;
       case 12: pools.railpost.push(x, h, -z, 1, a, 1, 0); break;
+      case 13: if (!S.cityGeo) break; var sp = signPool(k), swy = e.x < 0 ? PI / 2 - 0.35 : -PI / 2 + 0.35; sp.push(x, h - 0.05, -z, 1.35, a * 1.35, 1.35, swy); SGN.post.push(x, h - 0.05, -z, 1.35, a * 1.35, 1.35, swy); break;
+      case 14: if (!S.cityGeo) break; var lp = lmPool(CD.list[e.c].lm[k]); if (lp) lp.push(x, h - 0.12, -z, 1, a, 1, e.x < 0 ? PI / 2 - CD.TILT_L : -PI / 2 + CD.TILT_L); break;
     }
   }
 }
@@ -109,7 +163,7 @@ G.reg({
   init: build,
   frame: function (S, g) {
     var cam = S.cam, trav = S.trav;
-    SM.n = 0; scen(S, cam, trav, S.time); things(S, cam, trav, S.time);
+    SM.n = 0; if (S.cityGeo) warm(S); scen(S, cam, trav, S.time); things(S, cam, trav, S.time);
     SM.u.uF.value = cam.f; SM.u.uPx.value = g.renderer.getPixelRatio(); SM.g.setDrawRange(0, SM.n); SM.g.attributes.position.needsUpdate = true; SM.g.attributes.aA.needsUpdate = true; SM.g.attributes.aSz.needsUpdate = true;
     for (var n in pools) pools[n].flush();
   }

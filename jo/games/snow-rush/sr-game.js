@@ -82,10 +82,10 @@ var P = {
   jumpBuf: 0, slideBuf: 0, coyote: 0, fast: false, shield: false, magnet: 0, rocket: 0, dbl: 0, invuln: 0, combo: 0, comboT: 0, chain: 0, chainT: 0,
   lastFrom: 0, lastChange: -9, hw: 0.3, landCd: 0
 };
-var th = [], NTH = 150, sc = [], NSC = 220, pa = [], NPA = 420, pop = [], NPOP = 10, flk = [], NFLK = 80;
+var th = [], NTH = 150, sc = [], NSC = 320, pa = [], NPA = 420, pop = [], NPOP = 10, flk = [], NFLK = 80;
 (function () {
   for (var i = 0; i < NTH; i++) th.push({ on: false, t: 0, x: 0, z: 0, pz: 0, y: 0, len: 1, hw: 0.4, lane: 0, a: 0, dir: 1, age: 0, passed: false, hit: false, kind: '' });
-  for (i = 0; i < NSC; i++) sc.push({ on: false, t: 0, x: 0, z: 0, a: 0, k: 0 });
+  for (i = 0; i < NSC; i++) sc.push({ on: false, t: 0, x: 0, z: 0, a: 0, k: 0, c: 0, w: 0, sh: 0 });
   for (i = 0; i < NPA; i++) pa.push({ on: false, k: 0, x: 0, y: 0, vx: 0, vy: 0, l: 0, ml: 1, s: 1, c: '#fff', r: 0, vr: 0 });
   for (i = 0; i < NPOP; i++) pop.push({ on: false, x: 0, y: 0, l: 0, txt: '', c: '#fff', s: 20 });
   for (i = 0; i < NFLK; i++) flk.push({ x: rnd(), y: rnd(), z: 0.6 + rnd() * 2.2, p: rnd() * 6 });
@@ -106,7 +106,54 @@ function addThing(type, x, z, y) {
   }
   return null;
 }
-function addScen(type, x, z, k) { for (var i = 0; i < NSC; i++) if (!sc[i].on) { var e = sc[i]; e.on = true; e.t = type; e.x = x; e.z = z; e.a = rnd() * 6; e.k = k || 0; return e; } return null; }
+function addScen(type, x, z, k) { for (var i = 0; i < NSC; i++) if (!sc[i].on) { var e = sc[i]; e.on = true; e.t = type; e.x = x; e.z = z; e.a = rnd() * 6; e.k = k || 0; e.c = cityIdx; e.w = 0; e.sh = 0; return e; } return null; }
+var CD = SR.cityData, TW = SR.glm && SR.glm.town, cityStart = 0, cityIdx = 0, lmCd = 200, lmI = 0, lmSide = 1, signSide = 1, bannerEl = null, bannerT = 0;
+if (CD) { var cdv = CD.devIdx(); cityStart = cdv >= 0 ? cdv : CD.startIdx(); cityIdx = cityStart; }
+function cityGeo() { return !!(GLON && CD && TW && TW.style && TW.landmark); }
+function cityAt(t) { return (cityStart + Math.floor(t / CD.SEC)) % CD.list.length; }
+function blocked(side, z, half) {
+  for (var i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && (e.t === 13 || e.t === 14) && (e.x < 0 ? -1 : 1) === side && Math.abs(e.z - z) < e.w + half) return true; }
+  return false;
+}
+function clearZone(side, z, half, depth) {
+  for (var i = 0; i < NSC; i++) { var e = sc[i]; if (!e.on || e.t === 13 || e.t === 14 || e.t > 7 || (e.x < 0 ? -1 : 1) !== side) continue; if (Math.abs(e.z - z) < half + (e.t === 5 ? 3 : 1) && Math.abs(e.x) < RW + depth) e.on = false; }
+}
+function spawnLandmark(z0) {
+  var c = CD.list[cityIdx], id = c.lm[lmI % c.lm.length], lm = TW.landmark(id); if (!lm) return false;
+  var side = lmSide, half = lm.w * Math.cos(CD.TILT_L) + lm.d * Math.sin(CD.TILT_L), z = z0 + half;
+  if (z0 > ZFAR) { var sg = segAt(z, 6); if (sg && sg.kind !== 'village') return false; }
+  var e = addScen(14, side * (RW + 0.9 + lm.d * Math.cos(CD.TILT_L) + lm.w * Math.sin(CD.TILT_L)), z, lmI % c.lm.length); if (!e) return false;
+  e.w = half; lmI++; lmSide = -side; clearZone(side, z, half + 1.5, RW + 0.9 + lm.d * 2 + 3); return true;
+}
+function spawnSign(ci, z, shown) {
+  var side = signSide; signSide = -signSide; lmSide = -side;
+  var e = addScen(13, side * (RW + CD.EDGE + 2.9), z, ci); if (!e) return; e.c = ci; e.w = 4; e.sh = shown ? 1 : 0; clearZone(side, z, 5, 9);
+  lmCd = Math.min(lmCd, 24); lmI = 0;
+  if (shown) cityBanner(ci);
+}
+function cityBanner(ci) {
+  var c = CD.list[ci]; if (!c) return;
+  if (!bannerEl) {
+    var st = $('srToast').parentNode; bannerEl = document.createElement('div'); bannerEl.id = 'srCity'; bannerEl.setAttribute('role', 'status');
+    bannerEl.style.cssText = 'position:absolute;left:50%;top:21%;transform:translate(-50%,-14px);max-width:88%;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:19;padding:10px 22px 12px;border-radius:18px;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.45);box-shadow:0 6px 22px rgba(0,0,0,.28);';
+    st.appendChild(bannerEl);
+  }
+  bannerEl.style.background = c.ac; bannerEl.style.border = '2px solid rgba(255,255,255,.85)';
+  bannerEl.innerHTML = '<div style="font:700 13px/1.2 system-ui,sans-serif;opacity:.9;letter-spacing:.3px" dir="ltr">Welcome to</div><div style="font:800 26px/1.15 system-ui,sans-serif" dir="ltr"></div><div style="font:700 15px/1.4 system-ui,Tahoma,sans-serif;color:#ffe9a6;margin-top:2px" dir="rtl"></div>';
+  bannerEl.children[1].textContent = c.en; bannerEl.children[2].textContent = 'مرحباً بكم في ' + c.ar;
+  bannerEl.style.opacity = '1'; bannerEl.style.transform = 'translate(-50%,0)'; clearTimeout(bannerT);
+  bannerT = setTimeout(function () { bannerEl.style.opacity = '0'; bannerEl.style.transform = 'translate(-50%,-14px)'; }, 3400);
+}
+function hideBanner() { clearTimeout(bannerT); if (bannerEl) { bannerEl.style.opacity = '0'; } }
+function cityTick(ds) {
+  if (!CD) return;
+  if (state === 'run') {
+    var ci = cityAt(runT);
+    if (ci !== cityIdx) { cityIdx = ci; if (cityGeo()) spawnSign(ci, ZFAR + 4, false); else cityBanner(ci); }
+    for (var i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && e.t === 13 && !e.sh && e.z < 20) { e.sh = 1; cityBanner(e.c); } }
+  }
+  if (cityGeo() && state !== 'menu') { lmCd -= ds; if (lmCd <= 0) lmCd = spawnLandmark(ZFAR + 2) ? 170 + rnd() * 90 : 12; }
+}
 function emit(k, x, y, vx, vy, l, s, c, vr) {
   for (var i = 0; i < NPA; i++) { var p = pa[i]; if (!p.on) { p.on = true; p.k = k; p.x = x; p.y = y; p.vx = vx; p.vy = vy; p.l = p.ml = l; p.s = s; p.c = c; p.r = rnd() * 6; p.vr = vr || 0; return; } }
 }
@@ -230,20 +277,36 @@ var SEGDEF = {
 var SEGKEYS = Object.keys(SEGDEF);
 function segAt(z, pad) { for (var i = 0; i < segs.length; i++) if (z >= segs[i].a - pad && z <= segs[i].b + pad) return segs[i]; return null; }
 function zoneAtZ(z) { for (var i = 0; i < segs.length; i++) if (z >= segs[i].a && z <= segs[i].b) return segs[i].g; return 0; }
-function newSeg(force) {
-  var tot = 0, i, k, pick = force;
-  for (i = 0; i < SEGKEYS.length; i++) if (SEGKEYS[i] !== lastSeg) tot += SEGDEF[SEGKEYS[i]].w;
+function newSeg(force, aAt) {
+  var tot = 0, i, k, pick = force, vw = cityGeo() ? 16 : SEGDEF.village.w;
+  for (i = 0; i < SEGKEYS.length; i++) if (SEGKEYS[i] !== lastSeg) tot += SEGKEYS[i] === 'village' ? vw : SEGDEF[SEGKEYS[i]].w;
   var r = rnd() * tot;
-  if (!pick) for (i = 0; i < SEGKEYS.length; i++) { k = SEGKEYS[i]; if (k === lastSeg) continue; r -= SEGDEF[k].w; if (r <= 0) { pick = k; break; } }
+  if (!pick) for (i = 0; i < SEGKEYS.length; i++) { k = SEGKEYS[i]; if (k === lastSeg) continue; r -= k === 'village' ? vw : SEGDEF[k].w; if (r <= 0) { pick = k; break; } }
   pick = pick || 'village'; lastSeg = pick;
-  var d = SEGDEF[pick], a = ZFAR + 22;
+  var d = SEGDEF[pick], a = aAt != null ? aAt : ZFAR + 22, cg = cityGeo();
   for (i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && e.t < 5 && e.z > a - 24) e.on = false; }
   segs.push({ kind: pick, g: d.g, a: a, b: a + d.L, L: d.L, n: 0, i: 0 });
-  addScen(8, (rnd() < 0.5 ? -1 : 1) * (RW + 0.55), a - 12, pick === 'village' ? 1 : 0);
-  segCd = d.L + 130 + rnd() * 120;
+  if (!(cg && pick === 'village')) addScen(8, (rnd() < 0.5 ? -1 : 1) * (RW + 0.55), a - 12, pick === 'village' ? 1 : 0);
+  segCd = cg ? d.L + 15 + rnd() * 50 : d.L + 130 + rnd() * 120;
+}
+function emitRow(sg) {
+  var c = CD.list[cityIdx], si, s, z, st, hw, fd, half, x, e, v;
+  sg.i++; if (!sg.cz) sg.cz = [0, 0];
+  for (si = 0; si < 2; si++) {
+    s = si ? 1 : -1; z = sg.a + sg.cz[si]; if (z > ZFAR + 3 || sg.cz[si] > sg.L) continue;
+    v = (rnd() * 2) | 0; st = TW.style(c.hs, v); hw = st.hw; fd = st.fd; half = hw * Math.cos(CD.TILT_H) + fd * Math.sin(CD.TILT_H);
+    if (blocked(s, z + half, half)) { sg.cz[si] += 1.5; continue; }
+    x = s * (RW + CD.EDGE + fd * Math.cos(CD.TILT_H) + hw * Math.sin(CD.TILT_H));
+    e = addScen(5, x, z + half, v);
+    if (e && rnd() < 0.42) addScen(7, s * (RW + 0.3), z + half * 2 + 0.2);
+    if (rnd() < 0.18) addScen(rnd() < 0.5 ? 0 : 1, s * (RW + 0.55 + fd * 2 + 1.2 + rnd() * 3), z + half + (rnd() - 0.5) * 3);
+    sg.cz[si] += 2 * half + 0.22 + rnd() * 0.5;
+  }
+  sg.n = Math.min(sg.cz[0], sg.cz[1]); if (sg.n > sg.L) sg.n = 1e9;
 }
 function emitSeg(sg) {
   var z = sg.a + sg.n, i = sg.i++, side = i % 2 ? 1 : -1, kd = sg.kind;
+  if (kd === 'village' && cityGeo()) { sg.i--; emitRow(sg); return; }
   if (kd === 'village') {
     sg.n += 3;
     var hs = i % 2 === 0 ? ((i >> 1) % 2 ? 1 : -1) : 0;
@@ -292,8 +355,8 @@ function spawnScenery(ds) {
     scenCd += 2.6 + rnd() * 3; scenSide = -scenSide;
     if (segAt(ZFAR + 6, 4)) continue;
     var r = rnd(), ty = r < 0.5 ? 0 : r < 0.72 ? 1 : r < 0.84 ? 2 : r < 0.92 ? 3 : 4, sd = rnd() < 0.8 ? scenSide : -scenSide;
-    addScen(ty, sd * (RW + 0.9 + rnd() * 5.5), ZFAR + 4 + rnd() * 3);
-    if (rnd() < 0.3) addScen(0, sd * (RW + 1.6 + rnd() * 7), ZFAR + 6 + rnd() * 4);
+    if (!blocked(sd, ZFAR + 5, 6)) addScen(ty, sd * (RW + 0.9 + rnd() * 5.5), ZFAR + 4 + rnd() * 3);
+    if (rnd() < 0.3 && !blocked(sd, ZFAR + 7, 6)) addScen(0, sd * (RW + 1.6 + rnd() * 7), ZFAR + 6 + rnd() * 4);
   }
 }
 
@@ -339,7 +402,7 @@ function mult() { return 1 + Math.min(4, Math.floor(P.combo / 3)); }
 /* ---------- run control ---------- */
 function resetWorld() {
   if (SR.fx) SR.fx.trailReset();
-  segs.length = 0; segCd = 110; lastSeg = ''; tun = 0; tunSent = 0; zoneNow = ''; if (AU.setZone) AU.setZone(0);
+  segs.length = 0; segCd = 110; lastSeg = ''; cityIdx = cityStart; lmCd = 200; lmI = 0; lmSide = 1; signSide = 1; hideBanner(); tun = 0; tunSent = 0; zoneNow = ''; if (AU.setZone) AU.setZone(0);
   th.forEach(function (e) { e.on = false; }); sc.forEach(function (e) { e.on = false; }); pa.forEach(function (e) { e.on = false; }); pop.forEach(function (e) { e.on = false; });
 }
 function seedScenery() { for (var z = 6; z < ZFAR; z += 3 + rnd() * 3) { var sd = rnd() < 0.5 ? -1 : 1, r = rnd(); addScen(r < 0.55 ? 0 : r < 0.8 ? 1 : r < 0.9 ? 2 : 3, sd * (RW + 0.9 + rnd() * 6), z); } }
@@ -357,6 +420,8 @@ function startRun() {
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   run.coins = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
+  if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
+  else if (CD) cityBanner(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
@@ -525,8 +590,8 @@ function updateParticles(dt) {
   for (i = 0; i < NFLK; i++) { var f = flk[i]; f.y += dt * (0.09 + 0.05 * f.z) * spd; f.x += Math.sin(time * 0.8 + f.p) * dt * 0.02 - dt * 0.004 * cam.curve; if (f.y > 1.02) { f.y = -0.02; f.x = rnd(); } if (f.x < -0.02) f.x = 1.02; else if (f.x > 1.02) f.x = -0.02; }
 }
 function updateScene(dt, ds) {
-  updateSegs(dt, ds);
-  for (var i = 0; i < NSC; i++) { var e = sc[i]; if (!e.on) continue; e.z -= ds; if (e.z < -4) e.on = false; }
+  updateSegs(dt, ds); cityTick(ds);
+  for (var i = 0; i < NSC; i++) { var e = sc[i]; if (!e.on) continue; e.z -= ds; if (e.z < -4 - e.w) e.on = false; }
   spawnScenery(ds);
   curveTimer -= dt; if (curveTimer <= 0) { curveTimer = 3.5 + rnd() * 4.5; var amp = 0.3 + 0.9 * Math.min(1, trav / 900); curveT = rnd() < 0.3 ? 0 : (rnd() * 2 - 1) * amp; }
   cam.curve += (curveT - cam.curve) * Math.min(1, dt * 0.7); cam.scroll += cam.curve * dt * 180 + 4 * dt;
@@ -677,7 +742,7 @@ var S3 = { cam: cam, T: T, segs: null, th: th, sc: sc, P: P, fall: fall, cub: cu
 function renderGL() {
   var W = cam.W, H = cam.H, G3 = SR.gl, i, e;
   A.theme(phase);
-  S3.time = time; S3.trav = trav; S3.tun = tun; S3.shake = shake; S3.segs = segs; S3.state = state; S3.speed = speed; S3.boostAmt = boostAmt; S3.kick = kick;
+  S3.cityGeo = cityGeo(); S3.city = cityIdx; S3.cityNext = CD ? (cityIdx + 1) % CD.list.length : 0; S3.time = time; S3.trav = trav; S3.tun = tun; S3.shake = shake; S3.segs = segs; S3.state = state; S3.speed = speed; S3.boostAmt = boostAmt; S3.kick = kick;
   var ok = false; try { ok = G3.render(S3); } catch (er) { if (DEV) console.error(er); glFail('err'); return; }
   if (!ok) { glFail('lost'); return; }
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.translate(G3.dx, G3.dy);
@@ -1061,5 +1126,5 @@ if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
-window.__sr = DEV ? { get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
+window.__sr = DEV ? { get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});

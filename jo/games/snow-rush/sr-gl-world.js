@@ -13,12 +13,14 @@ var VS_FN = [
 'float dune(vec2 p){return sin(p.x*0.35+sin(p.y*0.07)*2.0)*0.55+sin(p.y*0.11+p.x*0.23+1.7)*0.45+sin(p.x*0.9+p.y*0.37)*0.12+sin(p.y*0.53-p.x*0.61)*0.08;}',
 'float terrH(float x,float wz,float gz){vec3 zw=zoneW(gz);float d=abs(x)-(RWc+BKc);float dn=max(d,0.);',
 ' float amp=smoothstep(0.,5.,dn)*0.55+smoothstep(6.,45.,dn)*2.4;amp*=(1.-zw.y*.93)*(1.-zw.x*.9)*(1.-zw.z*.8);',
-' float h=dune(vec2(x,wz))*amp;h+=0.09*exp(-pow((dn-0.55)/0.45,2.))*smoothstep(0.,0.15,d)*(1.-zw.x)*(1.-zw.y);',
+' float h=dune(vec2(x,wz))*amp;h+=0.09*exp(-pow((dn-0.55)/0.45,2.))*smoothstep(0.,0.15,d)*(1.-zw.x)*(1.-zw.y);h+=0.15*exp(-pow((d-0.25)/0.22,2.))*smoothstep(-0.08,0.12,d)*(1.-zw.x)*(1.-zw.y);',
 ' h+=zw.x*(-(1.1*smoothstep(0.,0.35,d)+4.6*smoothstep(0.35,2.8,d))+5.7*smoothstep(11.,17.,dn))+zw.z*(2.2*smoothstep(2.15,2.7,abs(x))+2.6*smoothstep(2.7,9.,abs(x)));return h;}'
 ].join('\n');
 var FS_FN = [
+'float gIp=0.,gRd=0.;',
 'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
-'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}'
+'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}',
+'float rutH(vec2 p){float rd=1.-smoothstep(RWc-.03,RWc+.03,abs(p.x));float xc=floor(p.x/LWc+.5)*LWc;float dx=p.x-xc;float rw=.55+.45*vn(vec2(xc*3.1,p.y*.09));return -exp(-pow((abs(dx)-.2)/.075,2.))*rw*1.2*rd+vn(p*vec2(9.,7.))*.35+vn(p*3.3)*.6;}'
 ].join('\n');
 
 function dune(x, y) { return Math.sin(x * 0.35 + Math.sin(y * 0.07) * 2) * 0.55 + Math.sin(y * 0.11 + x * 0.23 + 1.7) * 0.45 + Math.sin(x * 0.9 + y * 0.37) * 0.12 + Math.sin(y * 0.53 - x * 0.61) * 0.08; }
@@ -32,7 +34,7 @@ function zoneW(gz) {
 G.terrH = function (x, wz, gz) {
   var zw = zoneW(gz), d = Math.abs(x) - (RW + 0.42), dn = Math.max(d, 0);
   var amp = ss(0, 5, dn) * 0.55 + ss(6, 45, dn) * 2.4; amp *= (1 - zw[1] * 0.93) * (1 - zw[0] * 0.9) * (1 - zw[2] * 0.8);
-  var h = dune(x, wz) * amp; h += 0.09 * Math.exp(-Math.pow((dn - 0.55) / 0.45, 2)) * ss(0, 0.15, d) * (1 - zw[0]) * (1 - zw[1]);
+  var h = dune(x, wz) * amp; h += 0.09 * Math.exp(-Math.pow((dn - 0.55) / 0.45, 2)) * ss(0, 0.15, d) * (1 - zw[0]) * (1 - zw[1]); h += 0.15 * Math.exp(-Math.pow((d - 0.25) / 0.22, 2)) * ss(-0.08, 0.12, d) * (1 - zw[0]) * (1 - zw[1]);
   h += zw[0] * (-(1.1 * ss(0, 0.35, d) + 4.6 * ss(0.35, 2.8, d)) + 5.7 * ss(11, 17, dn)); h += zw[2] * (2.2 * ss(2.15, 2.7, Math.abs(x)) + 2.6 * ss(2.7, 9, Math.abs(x))); return h;
 };
 
@@ -50,32 +52,40 @@ function buildTerrain() {
   var idx = new (nv > 65000 ? Uint32Array : Uint16Array)(NR * (nc - 1) * 6), q = 0;
   for (r = 0; r < NR; r++) for (c = 0; c < nc - 1; c++) { var a = r * nc + c, b = a + 1, d = a + nc, e = d + 1; idx[q++] = a; idx[q++] = b; idx[q++] = d; idx[q++] = b; idx[q++] = e; idx[q++] = d; }
   var g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(pos, 3)); g.setIndex(new T3.BufferAttribute(idx, 1));
-  var u = terr.u = { uOff: { value: 0 }, uSeg: { value: segV }, uGA: { value: new T3.Vector3() }, uGB: { value: new T3.Vector3() }, uRA: { value: new T3.Vector3() }, uRB: { value: new T3.Vector3() }, uBank: { value: new T3.Vector3() }, uEdge: { value: new T3.Vector3() }, uSkyC: { value: new T3.Color() } };
+  var u = terr.u = { uOff: { value: 0 }, uSeg: { value: segV }, uGA: { value: new T3.Vector3() }, uGB: { value: new T3.Vector3() }, uRA: { value: new T3.Vector3() }, uRB: { value: new T3.Vector3() }, uBank: { value: new T3.Vector3() }, uEdge: { value: new T3.Vector3() }, uSkyC: { value: new T3.Color() }, uCurb: { value: new T3.Vector3(0.8, 0.2, 0.2) }, uCurbA: { value: 0 } };
   var m = new T3.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = function (sh) {
-    for (var n in u) sh.uniforms[n] = u[n]; sh.uniforms.uTrav = U.uTrav; sh.uniforms.uCurve = U.uCurve; sh.uniforms.uTime = U.uTime; sh.uniforms.uNight = U.uNight;
+    for (var n in u) sh.uniforms[n] = u[n]; sh.uniforms.uTrav = U.uTrav; sh.uniforms.uCurve = U.uCurve; sh.uniforms.uTime = U.uTime; sh.uniforms.uNight = U.uNight; sh.uniforms.uCurb = u.uCurb; sh.uniforms.uCurbA = u.uCurbA;
     sh.vertexShader = 'uniform float uOff,uTrav,uCurve;varying vec3 vP;varying float vH;\n' + ZW + '\n' + VS_FN + '\n' + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'float gz=-position.z-uOff;float wz=gz+uTrav;float x0=position.x;float hh=terrH(x0,wz,gz);float ex=0.22,ez=0.3;' +
         'float hx=terrH(x0+ex,wz,gz)-terrH(x0-ex,wz,gz);float hz=terrH(x0,wz+ez,gz+ez)-terrH(x0,wz-ez,gz-ez);vec3 objectNormal=normalize(vec3(-hx/(2.*ex),1.,hz/(2.*ez)));\n#ifdef USE_TANGENT\nvec3 objectTangent=vec3(tangent.xyz);\n#endif')
       .replace('#include <begin_vertex>', 'vec3 transformed=vec3(x0+uCurve*pow((gz-3.8)/30.,2.),hh,-gz);vP=vec3(x0,gz,wz);vH=hh;');
-    sh.fragmentShader = 'uniform float uTime,uNight;uniform vec3 uGA,uGB,uRA,uRB,uBank,uEdge,uSkyC;varying vec3 vP;varying float vH;\n' + ZW + '\n' + FS_FN + '\n' + sh.fragmentShader
+    sh.fragmentShader = 'uniform float uTime,uNight;uniform vec3 uGA,uGB,uRA,uRB,uBank,uEdge,uSkyC,uCurb;uniform float uCurbA;varying vec3 vP;varying float vH;\n' + ZW + '\n' + FS_FN + '\n' + sh.fragmentShader
       .replace('#include <color_fragment>', [
         '{float ax=abs(vP.x),gz=vP.y,wz=vP.z;vec3 zw=zoneW(gz);float band=mod(floor(wz/3.4),2.);float bnd=band*.5*(1.-smoothstep(14.,44.,gz));vec2 pq=vec2(vP.x,wz);',
         'float big=vn(pq*0.11)*.6+vn(pq*0.31)*.4;float ny=normalize(vNormal).y;',
         'vec3 sn=mix(uGA,uGB,clamp(band*.35+big*.8,0.,1.));vec3 ice=mix(vec3(.79,.94,1.),vec3(.71,.89,.98),clamp(band*.5+big*.4,0.,1.));vec3 ground=mix(sn,ice,zw.y);',
         'vec3 road=mix(mix(uRA,uRB,bnd),mix(vec3(.94,.98,1.),vec3(.85,.95,1.),bnd),zw.y);road*=.975+.04*vn(pq*4.);',
         'vec3 deck=mix(vec3(.77,.56,.35),vec3(.69,.48,.27),band);float pl=fract(wz/.45);float gap=smoothstep(0.,.07,pl)*smoothstep(1.,.93,pl);deck*=.5+.5*gap;deck*=.9+.2*vn(vec2(vP.x*9.,wz*1.6));road=mix(road,deck,zw.x);',
-        'vec3 bank=mix(uBank,vec3(.29,.18,.09),zw.x);bank=mix(bank,vec3(.44,.71,.87),zw.y*.5);',
+        'float rm=1.-zw.x;float gf=1.-smoothstep(12.,38.,gz);float xc=floor(vP.x/LWc+.5)*LWc;float dx=vP.x-xc;float rdm=1.-smoothstep(RWc-.03,RWc+.03,ax);',
+        'float rw=.55+.45*vn(vec2(xc*3.1,wz*.09));float rut=exp(-pow((abs(dx)-.2)/.09,2.))*rw*rm*rdm;rut*=.65+.35*vn(vec2(wz*.7,xc));',
+        'float ipn=vn(pq*vec2(.9,.45)+7.)*.65+vn(pq*vec2(2.7,1.3)+2.)*.35;float ip=smoothstep(.6,.72,ipn)*rm*rdm*(1.-zw.y);gIp=ip;gRd=rdm*rm;',
+        'road=mix(road,road*vec3(.6,.66,.77),rut*.95);road=mix(road,vec3(.58,.79,.94),ip*.65);',
+        'vec2 gp=pq*vec2(26.,19.);vec2 gc=floor(gp);vec2 gj=vec2(h21(gc+3.),h21(gc+7.))-.5;float gdot=smoothstep(.26,.1,length(fract(gp)-.5-gj*.45))*step(.74,h21(gc))*(.35+.65*vn(pq*vec2(.8,.5)))*gf*rm;road=mix(road,vec3(.42,.40,.41),gdot*.5);',
+        'float slush=smoothstep(RWc-.45,RWc-.02,ax)*(.45+.55*vn(pq*vec2(2.2,.8)));road=mix(road,vec3(.60,.58,.58),slush*.42*rm);',
+        'float sand=smoothstep(.7,.82,vn(pq*vec2(.5,.22)+11.))*rm*rdm;road=mix(road,vec3(.66,.60,.52),sand*.35);',
+        'vec3 bank=mix(uBank,vec3(.29,.18,.09),zw.x);bank=mix(bank,vec3(.44,.71,.87),zw.y*.5);bank*=.88+.16*vn(pq*vec2(7.,5.));bank=mix(bank,bank*vec3(.78,.8,.87),(1.-smoothstep(RWc,RWc+.22,ax))*.75);',
         'float rd=1.-smoothstep(RWc-.025,RWc+.025,ax);float bk=1.-smoothstep(RWc+BKc-.03,RWc+BKc+.03,ax);',
         'vec3 c=mix(ground,bank,bk);c=mix(c,road,rd);',
+        'float cs=step(.5,fract(wz/2.4));vec3 curbC=mix(vec3(.6,.61,.65),uCurb,cs*uCurbA);float cv=(1.-smoothstep(RWc+.07,RWc+.17,ax))*step(RWc-.005,ax)*smoothstep(.4,.55,vn(pq*vec2(3.,5.)))*(1.-zw.x)*(1.-zw.y);c=mix(c,curbC*(.88+.14*vn(pq*9.)),cv*.9);',
         'float el=(1.-smoothstep(.02,.048,abs(ax-RWc)))*(1.-zw.x);c=mix(c,uEdge,.5*el);',
-        'float ds=(1.-smoothstep(.026,.05,abs(ax-LWc*.5)))*band*rd*(1.-zw.x);c=mix(c,uEdge,.38*ds);',
+        'float ds=(1.-smoothstep(.026,.05,abs(ax-LWc*.5)))*band*rd*(1.-zw.x);ds*=.5+.5*smoothstep(.3,.6,vn(pq*vec2(5.,2.)+3.));c=mix(c,uEdge,.38*ds);',
         'float gx=min(min(abs(vP.x+LWc),abs(vP.x)),abs(vP.x-LWc));float gv=1.-smoothstep(0.,.04,abs(gx-.2));c*=1.-.07*gv*rd*(1.-zw.x);',
         'float outer=(1.-rd)*(1.-bk)*zw.x;float wall=outer*(1.-smoothstep(.35,.85,ny));vec3 rock=mix(vec3(.30,.34,.46),vec3(.44,.48,.62),big);c=mix(c,rock,wall);',
         'float deep=outer*smoothstep(-2.6,-5.3,vH);vec3 water=vec3(.12,.34,.58)*(.85+.3*vn(vec2(vP.x*1.5,wz*.7+uTime*.8)));c=mix(c,c*.72,outer*smoothstep(-.4,-4.,vH));c=mix(c,water,deep);',
         'diffuseColor.rgb=pow(max(c,0.),vec3(2.2));}'].join('\n'))
-      .replace('#include <normal_fragment_maps>', '{vec2 q=vec2(vP.x,vP.z);float e=.12;float n0=vn(q*3.3);float nx=vn((q+vec2(e,0.))*3.3)-n0;float nz=vn((q+vec2(0.,e))*3.3)-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.045*fd);}')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*.4*zw2.y;}');
+      .replace('#include <normal_fragment_maps>', '{vec2 q=vec2(vP.x,vP.z);float e=.05;float n0=rutH(q);float nx=rutH(q+vec2(e,0.))-n0;float nz=rutH(q+vec2(0.,e))-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.03*fd);}')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*(.4*zw2.y+gRd*.1+gIp*.4);}');
   };
   m.customProgramCacheKey = function () { return 'terrain'; };
   var mesh = terr.mesh = new T3.Mesh(g, m); mesh.frustumCulled = false; mesh.receiveShadow = true; G.scene.add(mesh);
@@ -138,7 +148,7 @@ G.reg({
     for (i = 0; i < 3; i++) segV[i].set(0, 0, 0, 0);
     for (i = 0; i < S.segs.length && n < 3; i++) { var sg = S.segs[i]; if ((sg.g >= 1 && sg.g <= 3) && sg.b > -4 && sg.a < 180) segV[n++].set(sg.a, sg.b, sg.g, 0); }
     u.uOff.value = ((S.trav % 1) + 1) % 1;
-    g.v3(T.gA_v, u.uGA.value); g.v3(T.gB_v, u.uGB.value); g.v3(T.rA_v, u.uRA.value); g.v3(T.rB_v, u.uRB.value); g.v3(T.bank_v, u.uBank.value); g.v3(T.night > 0.4 ? [150, 185, 255] : [55, 105, 185], u.uEdge.value); g.col(T.skyB_v, u.uSkyC.value);
+    g.v3(T.gA_v, u.uGA.value); g.v3(T.gB_v, u.uGB.value); g.v3(T.rA_v, u.uRA.value); g.v3(T.rB_v, u.uRB.value); g.v3(T.bank_v, u.uBank.value); g.v3(T.night > 0.4 ? [150, 185, 255] : [55, 105, 185], u.uEdge.value); g.col(T.skyB_v, u.uSkyC.value); var cc = SR.cityData && SR.cityData.list[S.city]; if (cc) { var hx = parseInt(cc.ac.slice(1), 16); u.uCurb.value.set((hx >> 16) / 255, ((hx >> 8) & 255) / 255, (hx & 255) / 255); u.uCurbA.value = 0.85; }
     ['uGA', 'uGB', 'uRA', 'uRB', 'uBank'].forEach(function (k) { var v = u[k].value, l = v.x * 0.3 + v.y * 0.59 + v.z * 0.11; v.x += (l - v.x) * 0.22; v.y += (l - v.y) * 0.22; v.z += (l - v.z) * 0.22; });
     updateTrail(S);
     var su = sn.u; su.uCamX.value = S.cam.camX; su.uPx.value = S.cam.f * g.renderer.getPixelRatio(); su.uCol.value.setRGB(1, 1, 1); if (T.night > 0.5) su.uCol.value.setRGB(0.82, 0.88, 1);
