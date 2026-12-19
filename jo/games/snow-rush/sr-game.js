@@ -13,6 +13,8 @@ function buzz(p) { try { if (!RM && navigator.vibrate) navigator.vibrate(p); } c
 var DEV = /[?&]dev=1/.test(location.search);
 var COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
 var PI = Math.PI, TAU = PI * 2, rnd = Math.random;
+var grnd = rnd, raceSeed = 0, raceChunk = 0;
+function mkRnd(a) { a = a >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 
@@ -222,7 +224,7 @@ var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
 function pickKind() {
   var cand = [];
   KINDS.forEach(function (k) { if (!(k === 'shield' && P.shield) && !(k === 'magnet' && P.magnet > 3) && !(k === 'dbl' && P.dbl > 3) && !(k === 'rocket' && P.rocket > 0)) cand.push(k); if (k === 'shield' || k === 'magnet') cand.push(k); });
-  return cand[(rnd() * cand.length) | 0] || 'shield';
+  return cand[(grnd() * cand.length) | 0] || 'shield';
 }
 function placeRow(cells, z) {
   for (var i = 0; i < 3; i++) {
@@ -237,10 +239,11 @@ function placeRow(cells, z) {
   }
 }
 function spawnChunk() {
+  if (raceSeed) grnd = mkRnd(raceSeed + 7919 * (raceChunk++));
   var rows, d = D(), pw = trav >= nextPower && genMode === 'full';
   if (pw) {
-    var ln = ['*..', '.*.', '..*'][(rnd() * 3) | 0];
-    rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + rnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX));
+    var ln = ['*..', '.*.', '..*'][(grnd() * 3) | 0];
+    rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX));
   } else {
     var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
@@ -248,10 +251,10 @@ function spawnChunk() {
       if ((genMode === 'coins' || calm) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
       cand.push(i); tot += tw(tp, rush);
     }
-    var r = rnd() * tot, pick = cand[0];
+    var r = grnd() * tot, pick = cand[0];
     for (i = 0; i < cand.length; i++) { r -= tw(TPL[cand[i]], rush); if (r <= 0) { pick = cand[i]; break; } }
     lastTpl = pick; rows = TPL[pick][2].slice();
-    if (rnd() < 0.5) rows = rows.map(function (s) { var p = s.split(':'); return p[0].split('').reverse().join('') + (p[1] ? ':' + p[1] : ''); });
+    if (grnd() < 0.5) rows = rows.map(function (s) { var p = s.split(':'); return p[0].split('').reverse().join('') + (p[1] ? ':' + p[1] : ''); });
   }
   var needAir = false;
   for (var j = 0; j < rows.length; j++) {
@@ -411,10 +414,12 @@ function resetPlayer() {
   P.shield = false; P.ramp = false; P.magnet = P.rocket = P.dbl = P.invuln = 0; P.combo = P.chain = 0; P.comboT = P.chainT = 0; P.lastChange = -9; P.prevX = 0;
 }
 function toMenu() {
-  cub.on = false; runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
+  raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
 }
-function startRun() {
+function startRun() { raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); beginRun(); }
+function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd(raceSeed); beginRun(); }
+function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
   resetWorld(); resetPlayer(); seedScenery();
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
@@ -432,10 +437,12 @@ function crash() {
   for (i = 0; i < 30; i++) emit(0, h.x, h.g, (rnd() - 0.5) * 520, -(80 + rnd() * 300), 0.7 + rnd() * 0.5, 3 + rnd() * 4, '#fff');
   score = Math.floor(run.dist + run.bonus + run.coins * 10); lastScore = score;
   window.__lastCrash = { score: score };
+  if (raceSeed && SR.race) SR.race.finish(score);
 }
 function gameOver() {
   state = 'over'; var nb = score > save.best; if (nb) save.best = score; save.coins += run.coins; persist();
   if (SR.sync) SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields });
+  if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
@@ -915,7 +922,7 @@ function claimClick() {
   AU.gift(); renderDaily(true); updateMenuStats();
   if (!RM) { var pn = $('srDaily').firstChild; for (var n = 0; n < 24; n++) { var c = document.createElement('i'); c.className = 'sr-bc sr-cd'; var a = rnd() * TAU, v = 90 + rnd() * 150; c.style.setProperty('--dx', Math.cos(a) * v + 'px'); c.style.setProperty('--dy', (Math.sin(a) * v - 40) + 'px'); c.style.animationDelay = (rnd() * 0.15) + 's'; pn.appendChild(c); setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(c), 1500); } }
 }
-function autoDaily() { if (dailyAuto || state !== 'menu' || curUI !== 'menu' || $('srBoard').classList.contains('on')) return; var i = dailyInfo(); if (i.claimed) return; dailyAuto = true; openDaily(); }
+function autoDaily() { if (dailyAuto || state !== 'menu' || curUI !== 'menu' || $('srBoard').classList.contains('on') || $('srRace').classList.contains('on')) return; var i = dailyInfo(); if (i.claimed) return; dailyAuto = true; openDaily(); }
 var toastT = 0;
 function toast(msg) { var t = $('srToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 1800); }
 
@@ -1022,7 +1029,7 @@ cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', f
 cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key, used = true;
-  if ((e.target && e.target.tagName === 'INPUT') || $('srBoard').classList.contains('on')) return;
+  if ((e.target && e.target.tagName === 'INPUT') || $('srBoard').classList.contains('on') || $('srRace').classList.contains('on')) return;
   AU.ensure();
   if ($('srDaily').classList.contains('on')) { if (k === 'Escape') closeDaily(); else if (k === 'Enter' && !dailyInfo().claimed) claimClick(); return; }
   if (curUI === 'shop') { if (k === 'Escape') closeShop(); return; }
@@ -1126,5 +1133,6 @@ if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
+SR.game = { startRace: startRace, toMenu: function () { AU.ensure(); toMenu(); }, score: function () { return Math.floor(run.dist + run.bonus + run.coins * 10); }, running: function () { return state === 'run'; }, isRace: function () { return !!raceSeed; } };
 window.__sr = DEV ? { get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});

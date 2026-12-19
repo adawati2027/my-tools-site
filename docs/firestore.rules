@@ -108,6 +108,168 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+
+    match /snowrush_scores/{pid} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == pid
+        && request.resource.data.keys().hasOnly(['name','score','t'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 16
+        && request.resource.data.score is int
+        && request.resource.data.score >= 1 && request.resource.data.score <= 500000
+        && request.resource.data.t == request.time
+        && getAfter(/databases/$(database)/documents/snowrush_users/$(pid)).data.best >= request.resource.data.score;
+      allow update: if request.auth != null && request.auth.uid == pid
+        && request.resource.data.keys().hasOnly(['name','score','t'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 16
+        && request.resource.data.score is int
+        && request.resource.data.score >= resource.data.score
+        && request.resource.data.score <= 500000
+        && request.resource.data.t == request.time
+        && getAfter(/databases/$(database)/documents/snowrush_users/$(pid)).data.best >= request.resource.data.score;
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == pid);
+    }
+
+    match /snowrush_rooms/{code} {
+      function pOk(e) {
+        return e.keys().hasOnly(['n','s','a','r'])
+          && e.n is string && e.n.size() >= 1 && e.n.size() <= 16
+          && e.s is int && e.s >= 0 && e.s <= 500000
+          && e.a is int && e.a >= 0 && e.a <= 1
+          && e.r is int && e.r >= 0 && e.r <= 1000;
+      }
+      function mineOk(d, o) {
+        return d.p.diff(o.p).affectedKeys().hasOnly([request.auth.uid])
+          && d.p.size() <= 4
+          && (!(request.auth.uid in d.p) || pOk(d.p[request.auth.uid]));
+      }
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null
+        && code.matches('[0-9]{4}')
+        && request.resource.data.keys().hasOnly(['host','seed','state','round','t','p'])
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.seed is int && request.resource.data.seed >= 1 && request.resource.data.seed <= 2147483647
+        && request.resource.data.state == 'lobby'
+        && request.resource.data.round == 0
+        && request.resource.data.t == request.time
+        && request.resource.data.p.keys().hasOnly([request.auth.uid])
+        && pOk(request.resource.data.p[request.auth.uid]);
+      allow update: if request.auth != null
+        && request.resource.data.host == resource.data.host
+        && mineOk(request.resource.data, resource.data)
+        && (
+          (request.auth.uid == resource.data.host
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','seed','round','t','p'])
+            && request.resource.data.state in ['lobby','run']
+            && request.resource.data.round is int
+            && request.resource.data.round >= resource.data.round && request.resource.data.round <= resource.data.round + 1
+            && request.resource.data.seed is int && request.resource.data.seed >= 1 && request.resource.data.seed <= 2147483647
+            && (request.resource.data.t == resource.data.t || request.resource.data.t == request.time))
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p'])
+            && (resource.data.state == 'lobby' || request.auth.uid in resource.data.p))
+        );
+      allow delete: if request.auth != null && resource.data.host == request.auth.uid;
+    }
+
+    match /snowrush_users/{uid} {
+      function sKeys() {
+        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt'];
+      }
+      function price() {
+        return {'s1': 150, 's2': 250, 's3': 600, 's4': 500, 's5': 500, 's6': 2000, 's7': 2000, 's8': 10000, 's9': 10000, 's10': 50000, 's11': 150000, 's12': 400000, 's13': 1000000, 'h1': 120, 'h2': 200, 'h3': 500, 'h4': 500, 'h5': 2000, 'h6': 10000, 'h7': 50000, 'h8': 150000, 'h9': 400000, 'h10': 1000000, 'p1': 500, 'p2': 2000, 'p3': 10000, 'p4': 50000, 'p5': 150000, 'p6': 400000, 'p7': 1000000, 'o1': 500, 'o2': 2000, 'o3': 10000, 'o4': 50000, 'o5': 150000, 'o6': 400000, 'o7': 1000000, 't1': 500, 't2': 2000, 't3': 10000, 't4': 50000, 't5': 150000, 't6': 400000, 't7': 1000000};
+      }
+      function cheap() {
+        return ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h3','h4','h5','h6','o0','o1','o2','o3','p0','p1','p2','p3','t0','t1','t2','t3'];
+      }
+      function eqOk(d) {
+        return d.sled is int && d.hat is int && d.out is int && d.pen is int && d.trl is int
+          && ('s' + string(d.sled)) in d.owned && ('h' + string(d.hat)) in d.owned
+          && ('o' + string(d.out)) in d.owned && ('p' + string(d.pen)) in d.owned
+          && ('t' + string(d.trl)) in d.owned;
+      }
+      function upgOk(d, lo, hi) {
+        return d.upg.keys().hasOnly(['m','d','r']) && d.upg.keys().hasAll(['m','d','r'])
+          && d.upg['m'] is int && d.upg['m'] >= lo && d.upg['m'] <= hi
+          && d.upg['d'] is int && d.upg['d'] >= lo && d.upg['d'] <= hi
+          && d.upg['r'] is int && d.upg['r'] >= lo && d.upg['r'] <= hi;
+      }
+      function validNew(d) {
+        return d.coins is int && d.coins >= 0 && d.coins <= 30000
+          && d.best is int && d.best >= 0 && d.best <= 30000
+          && d.shields is int && d.shields >= 0 && d.shields <= 5
+          && d.owned is map && d.owned.keys().hasAll(['s0','h0','o0','p0','t0'])
+          && d.owned.keys().hasOnly(cheap()) && d.owned.values().hasOnly([1])
+          && eqOk(d) && d.upg is map && upgOk(d, 0, 3)
+          && d.dailyDay == 0 && d.dailyStreak == 0 && d.lastBuy == ''
+          && d.runAt == request.time && d.updatedAt == request.time;
+      }
+      function secs(o) {
+        let s = (request.time.toMillis() - o.runAt.toMillis()) / 1000;
+        return s > 600 ? 600 : s;
+      }
+      function runEnd(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','best','shields','runAt','updatedAt'])
+          && d.runAt == request.time
+          && d.coins is int && d.best is int && d.shields is int
+          && d.coins >= o.coins && d.best >= o.best && d.best <= 500000
+          && d.shields >= 0 && d.shields <= o.shields
+          && request.time.toMillis() - o.runAt.toMillis() >= 5000
+          && d.coins - o.coins <= 100 + 40 * secs(o)
+          && d.best - o.best <= 2000 + 1000 * secs(o);
+      }
+      function buyItem(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','owned','sled','hat','out','pen','trl','lastBuy','updatedAt'])
+          && d.lastBuy is string && d.lastBuy in price() && !(d.lastBuy in o.owned)
+          && d.owned.diff(o.owned).affectedKeys().hasOnly([d.lastBuy])
+          && d.owned.diff(o.owned).addedKeys().size() == 1
+          && d.owned[d.lastBuy] == 1
+          && d.coins is int && d.coins == o.coins - price()[d.lastBuy];
+      }
+      function equipOnly(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['sled','hat','out','pen','trl','updatedAt']);
+      }
+      function buyShield(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','shields','updatedAt'])
+          && d.shields is int && d.shields == o.shields + 1 && d.shields <= 5
+          && d.coins is int && d.coins == o.coins - 2000;
+      }
+      function upgradeOne(o, d, k) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','upg','updatedAt'])
+          && d.upg.diff(o.upg).affectedKeys().hasOnly([k])
+          && d.upg[k] is int && d.upg[k] == o.upg[k] + 1 && d.upg[k] <= 5
+          && d.coins is int && d.coins == o.coins - [500,2000,10000,50000,150000][o.upg[k]];
+      }
+      function claimGift(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','dailyDay','dailyStreak','updatedAt'])
+          && d.dailyDay is int && d.dailyDay == math.floor(request.time.toMillis() / 86400000)
+          && d.dailyDay > o.dailyDay
+          && d.dailyStreak is int
+          && d.dailyStreak == (o.dailyDay == d.dailyDay - 1 ? o.dailyStreak % 7 + 1 : 1)
+          && d.coins is int && d.coins == o.coins + [100,200,300,300,300,400,500][d.dailyStreak - 1];
+      }
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(sKeys())
+        && request.resource.data.keys().hasAll(sKeys())
+        && validNew(request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(sKeys())
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.coins is int && request.resource.data.coins >= 0
+        && eqOk(request.resource.data)
+        && (runEnd(resource.data, request.resource.data)
+          || buyItem(resource.data, request.resource.data)
+          || equipOnly(resource.data, request.resource.data)
+          || buyShield(resource.data, request.resource.data)
+          || upgradeOne(resource.data, request.resource.data, 'm')
+          || upgradeOne(resource.data, request.resource.data, 'd')
+          || upgradeOne(resource.data, request.resource.data, 'r')
+          || claimGift(resource.data, request.resource.data));
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+    }
+
     match /config/{docId} {
       allow read: if true;
       allow write: if isAdmin();
