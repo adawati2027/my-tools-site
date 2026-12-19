@@ -6,7 +6,7 @@ var TY = { YETI: 6, BEAR: 7 };
 
 /* ---------- glow points (additive) ---------- */
 var GL = { max: 420, n: 0, pos: null, col: null, siz: null, pts: null, u: null };
-var GL_VS = 'attribute vec4 aC;attribute float aS;uniform float uF,uPx;varying vec4 vC;void main(){vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float z=max(-mv.z,.6);gl_PointSize=clamp(aS*uF*uPx/z,2.,150.);vC=aC;}';
+var GL_VS = G.RISE_FN + 'attribute vec4 aC;attribute float aS;uniform float uF,uPx;varying vec4 vC;void main(){vec4 mv=viewMatrix*vec4(position,1.);mv.xy+=riseF(-mv.z);gl_Position=projectionMatrix*mv;float z=max(-mv.z,.6);gl_PointSize=clamp(aS*uF*uPx/z,2.,150.);vC=aC;}';
 var GL_FS = 'varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(clamp(1.-d,0.,1.),2.2)*vC.a;if(a<.004)discard;gl_FragColor=vec4(pow(vC.rgb,vec3(2.2)),a);\n#include <colorspace_fragment>\n}';
 G.glow = function (x, y, z, s, r, g, b, a) {
   var n = GL.n; if (n >= GL.max) return; var p = n * 3, c = n * 4; GL.pos[p] = x; GL.pos[p + 1] = y; GL.pos[p + 2] = z;
@@ -17,7 +17,7 @@ function buildGlow() {
   var g = new T3.BufferGeometry(), pa = new T3.BufferAttribute(GL.pos, 3), ca = new T3.BufferAttribute(GL.col, 4), sa = new T3.BufferAttribute(GL.siz, 1);
   pa.setUsage(T3.DynamicDrawUsage); ca.setUsage(T3.DynamicDrawUsage); sa.setUsage(T3.DynamicDrawUsage);
   g.setAttribute('position', pa); g.setAttribute('aC', ca); g.setAttribute('aS', sa);
-  GL.u = { uF: { value: 400 }, uPx: { value: 1 } };
+  GL.u = { uF: { value: 400 }, uPx: { value: 1 }, uTrav: G.uni.uTrav };
   var m = new T3.ShaderMaterial({ vertexShader: GL_VS, fragmentShader: GL_FS, uniforms: GL.u, transparent: true, depthWrite: false, blending: T3.AdditiveBlending, fog: false });
   GL.pts = new T3.Points(g, m); GL.pts.frustumCulled = false; GL.pts.renderOrder = 4; G.scene.add(GL.pts);
 }
@@ -43,7 +43,7 @@ function buildHero(save) {
   H.glowC = [cfg.sled.g, cfg.hat.g, cfg.pen.g, cfg.out.g].filter(Boolean).map(function (s) { return s.split(',').map(function (v) { return +v / 255; }); });
   par.sled.castShadow = true;
 }
-var hsl = new T3.Color();
+var hsl = new T3.Color(), HS = G.HS = 0.58;
 function frameHero(S, g, dt) {
   var sv = S.save, key = [sv.sled, sv.hat, sv.out, sv.pen].join(); if (key !== H.key || !H.par) buildHero(sv);
   var P = S.P, cam = S.cam, st = S.state, W = cam.W, Hh = cam.H, f = cam.f, s = f / ZP, gy = cam.hor + cam.camH * s, wx, wy, tilt, sw, sh;
@@ -54,7 +54,7 @@ function frameHero(S, g, dt) {
   var target = run ? PI : 0; H.yaw += (target - H.yaw) * (1 - Math.exp(-dt * 10)); if (Math.abs(target - H.yaw) < 0.002) H.yaw = target;
   var steer = run && st === 'run' ? clamp(-P.tilt * 0.5, -0.4, 0.4) : 0;
   H.inner.rotation.y = H.yaw + steer;
-  var o = H.outer; o.position.set(wx, wy, -ZP); o.rotation.set(0, 0, -tilt); var k = 0.9; o.scale.set(k * sw, k * sh, k * sw);
+  var o = H.outer; o.position.set(wx, wy, -ZP); o.rotation.set(0, 0, -tilt); var k = 0.9 * HS; o.scale.set(k * sw, k * sh, k * sw);
   var blink = P.invuln > 0 && !P.shield && P.rocket <= 0 && st === 'run' && ((t * 14) | 0) % 2 === 0; o.visible = !blink;
   /* pose */
   var sl = st === 'run' && P.slideT > 0, air = st === 'run' && !(P.grounded && P.rocket <= 0), spN = clamp(S.speed / 34, 0, 1);
@@ -77,11 +77,11 @@ function frameHero(S, g, dt) {
   if (cfg.sled.fx === 'rainbow') { hsl.setHSL((t * 0.2) % 1, 0.9, 0.62); par.sled.material.color.copy(hsl).multiplyScalar(1.4); }
   /* blob shadow */
   if (!H.blob) H.blob = makeBlob(); var sk = clamp(1 - Math.max(0, wy) * 0.16, 0.35, 1);
-  H.blob.visible = !blink && st !== 'over'; H.blob.position.set(wx + 0.1, 0.025, -ZP); H.blob.scale.set(1.5 * sk, 1, 1.9 * sk); H.blob.material.opacity = 0.55 * sk;
+  H.blob.visible = !blink && st !== 'over'; H.blob.position.set(wx + 0.1, 0.025, -ZP); H.blob.scale.set(1.5 * sk * HS, 1, 1.9 * sk * HS); H.blob.material.opacity = 0.55 * sk;
   /* aura glow */
   var gc = H.glowC, ga = (gc.length ? 0.22 + 0.06 * Math.sin(t * 5) : 0) + 0.0;
-  if (gc.length && !blink) for (i = 0; i < gc.length; i++) G.glow(wx, wy + 0.6, -ZP + 0.3, 3.2, gc[i][0], gc[i][1], gc[i][2], ga * (g.q >= 1 ? 1 : 0.6));
-  if (st === 'run' && !blink) G.glow(wx, wy + 0.65, -ZP + 0.4, 2.6, 1, 1, 1, 0.06 + S.T.night * 0.12 + S.tun * 0.1);
+  if (gc.length && !blink) for (i = 0; i < gc.length; i++) G.glow(wx, wy + 0.6 * HS, -ZP + 0.3, 3.2 * HS, gc[i][0], gc[i][1], gc[i][2], ga * (g.q >= 1 ? 1 : 0.6));
+  if (st === 'run' && !blink) G.glow(wx, wy + 0.65 * HS, -ZP + 0.4, 2.6 * HS, 1, 1, 1, 0.06 + S.T.night * 0.12 + S.tun * 0.1);
 }
 
 /* ---------- cub ---------- */
@@ -109,7 +109,7 @@ function frameCub(S, g, dt) {
   if (CB.root) CB.root.visible = on;
   if (M.skyU) g.col(S.T.skyB_v, M.skyU.value);
   if (on) {
-    var f = cam.f, z = clamp(cam.camH * f / Math.max(8, cub.y - cam.hor), 2.2, ZP), wx = cam.camX + (cub.x - cam.W / 2) * z / f;
+    var f = cam.f, z = clamp(G.camHG * f / Math.max(8, cub.y - G.horG), 2.2, ZP), wx = cam.camX + (cub.x - cam.W / 2) * z / f;
     var vx = (wx - CB.x) / Math.max(dt, 0.001); CB.vx = (CB.vx || 0) + (vx - (CB.vx || 0)) * Math.min(1, dt * 8); CB.x = wx;
     var tt = S.time * (7 + S.speed / 5), R = CB.root; R.position.set(wx, 0, -z);
     R.rotation.y = -clamp(CB.vx * 0.12, -0.55, 0.55); R.scale.setScalar(1);
@@ -126,7 +126,7 @@ function frameCub(S, g, dt) {
   }
   pu.pts.visible = alive; pu.pts.geometry.attributes.position.needsUpdate = true; pu.pts.geometry.attributes.aA.needsUpdate = true; pu.pts.geometry.attributes.aSz.needsUpdate = true;
   pu.u.uF.value = cam.f; pu.u.uPx.value = g.renderer.getPixelRatio();
-  if (on && g.q >= 1) G.glow(CB.x, 0.4, -clamp(cam.camH * cam.f / Math.max(8, cub.y - cam.hor), 2.2, ZP), 1.6, 1, 1, 1, 0.05);
+  if (on && g.q >= 1) G.glow(CB.x, 0.4, -clamp(G.camHG * cam.f / Math.max(8, cub.y - G.horG), 2.2, ZP), 1.6, 1, 1, 1, 0.05);
 }
 
 /* ---------- beasts ---------- */

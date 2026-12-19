@@ -4,6 +4,14 @@ var T3 = window.THREE; if (!T3) return;
 var M = SR.glm = {}, PI = Math.PI;
 var tmpM = new T3.Matrix4(), tmpV = new T3.Vector3(), tmpQ = new T3.Quaternion(), tmpE = new T3.Euler(), tmpS = new T3.Vector3(), tmpC = new T3.Color();
 
+function rp(m) {
+  var ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh) { if (ob) ob(sh); var G = SR.gl; sh.uniforms.uTrav = G.uni.uTrav; sh.vertexShader = G.RISE_FN + '\n' + sh.vertexShader.replace('#include <project_vertex>', G.RISE_PV); };
+  m.customProgramCacheKey = function () { return (ck ? ck.call(m) : '') + 'R'; };
+  return m;
+}
+M.rp = rp;
+
 var PRIM = {
   box: new T3.BoxGeometry(1, 1, 1), cone4: new T3.ConeGeometry(1, 1, 4, 1), cone6: new T3.ConeGeometry(1, 1, 6, 1), cone8: new T3.ConeGeometry(1, 1, 8, 1),
   cyl6: new T3.CylinderGeometry(1, 1, 1, 6, 1), cyl8: new T3.CylinderGeometry(1, 1, 1, 8, 1), cyl16: new T3.CylinderGeometry(1, 1, 1, 16, 1),
@@ -199,7 +207,7 @@ M.mountains = function (seed, n, spread, hMin, hMax, rMin, rMax) {
 };
 
 /* ---------- penguin hero ---------- */
-function mat(c, o) { var m = new T3.MeshLambertMaterial(Object.assign({ color: c }, o || {})); return m; }
+function mat(c, o) { var m = new T3.MeshLambertMaterial(Object.assign({ color: c }, o || {})); return rp(m); }
 function mesh(g, m, cast) { var o = new T3.Mesh(g, m); o.castShadow = !!cast; return o; }
 function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 function weld(g) {
@@ -225,8 +233,8 @@ M.penguin = function (cfg) {
   var root = new T3.Group(), S = cfg.sled, pc = cfg.pen.c || ['#ffa8d0', '#d85fa0', '#7d2455'], par = {};
   var matV = new T3.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.06 });
   var FT = SR.gltex && SR.gltex.feather ? SR.gltex.feather() : null;
-  var matP = new T3.MeshStandardMaterial(FT ? { vertexColors: true, map: FT.map, bumpMap: FT.bump, bumpScale: 0.35, roughness: 0.36, metalness: 0.0 } : { vertexColors: true, roughness: 0.4 }); par.matP = matP; par.matV = matV;
-  var cB = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.32), cD = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.82), cW = new T3.Color('#fbfdff').lerp(new T3.Color(pc[0]), 0.14),
+  var matP = new T3.MeshStandardMaterial(FT ? { vertexColors: true, map: FT.map, bumpMap: FT.bump, bumpScale: 1.1, roughness: 0.94, metalness: 0.0 } : { vertexColors: true, roughness: 0.92 }); par.matP = matP; par.matV = matV;
+  var cB = new T3.Color(pc[0]).lerp(new T3.Color('#aab8e0'), 0.22), cD = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.55), cW = new T3.Color('#fbfdff').lerp(new T3.Color(pc[0]), 0.14),
     cY = new T3.Color('#f6b53c').lerp(new T3.Color(pc[0]), cfg.pen.id === 'classic' ? 0.04 : 0.45);
   /* sled */
   var sb = new B();
@@ -244,10 +252,10 @@ M.penguin = function (cfg) {
   var body = new T3.Group(); body.position.y = 0.25; root.add(body); par.body = body;
   var tmpc = new T3.Color();
   var torso = sgeo(36, 28, function (x, y, z, o) {
-    var w = 1 + 0.2 * -y, zf = z > 0 ? 1 + 0.12 * smooth(0.2, 1, -y) : 1;
-    o[0] = x * 0.28 * w; o[1] = 0.38 + y * 0.4; o[2] = -0.02 + z * 0.235 * w * zf;
+    var w = 1 + 0.26 * -y - 0.12 * smooth(0.5, 1, y), zf = z > 0 ? 1 + 0.16 * smooth(0.1, 1, -y) : 1;
+    o[0] = x * 0.31 * w; o[1] = 0.38 + y * 0.4; o[2] = -0.02 + z * 0.255 * w * zf;
   }, function (x, y, z, c, h) {
-    c.copy(cB).lerp(cW, smooth(-0.12, 0.42, z)).lerp(cY, 0.92 * smooth(0.28, 0.78, y) * smooth(0.08, 0.5, z)).lerp(cD, 0.6 * smooth(0.86, 1, y)).multiplyScalar(1.1 * (0.95 + 0.1 * h));
+    var wr = z + 0.95 * Math.abs(x) * smooth(0.55, -0.7, y) - 0.12; c.copy(cB).lerp(cD, 0.45 * smooth(0.1, 1, y) * smooth(0.3, -0.3, z)).lerp(cW, smooth(-0.1, 0.4, wr)).lerp(cY, 0.92 * smooth(0.28, 0.78, y) * smooth(0.08, 0.5, z)).lerp(cD, 0.5 * smooth(0.86, 1, y)).multiplyScalar(1.15 * (0.9 + 0.2 * h));
   }, [6, 5]);
   var tail = sgeo(10, 8, function (x, y, z, o) { o[0] = x * 0.075; o[1] = 0.1 + y * 0.022 + (z < 0 ? -0.05 * -z : 0); o[2] = -0.3 + z * 0.14; }, function (x, y, z, c) { c.copy(cD); }, [1, 1]);
   par.torso = mesh(mergeP([torso, tail]), matP, true); body.add(par.torso);
@@ -258,7 +266,7 @@ M.penguin = function (cfg) {
   }
   par.feet = mesh(mergeP(feet), matV, true); body.add(par.feet);
   /* head */
-  var head = new T3.Group(); head.position.set(0, 0.8, 0.02); body.add(head); par.head = head;
+  var head = new T3.Group(); head.position.set(0, 0.76, 0.02); head.scale.setScalar(0.86); body.add(head); par.head = head;
   var hg = sgeo(32, 22, function (x, y, z, o) {
     var k = z > 0 ? 1 - 0.22 * smooth(0.25, 1, z) : 1;
     o[0] = x * 0.205 * k; o[1] = 0.1 + y * (y > 0 ? 0.196 : 0.2); o[2] = z * (z > 0 ? 0.218 : 0.2);
@@ -281,13 +289,13 @@ M.penguin = function (cfg) {
   function flipper(sg) {
     return sgeo(14, 12, function (x, y, z, o) {
       var t = (1 - y) / 2, sw = Math.sin(Math.PI * Math.min(1, t * 1.15));
-      o[0] = sg * (-0.03 + 0.05 * sw) + x * 0.03 * (1 - 0.45 * t); o[1] = -t * 0.46; o[2] = z * 0.1 * (0.6 + 0.4 * sw) * (1 - 0.3 * t);
+      o[0] = sg * (-0.03 + 0.07 * sw) + x * 0.045 * (1 - 0.4 * t); o[1] = -t * 0.5; o[2] = z * 0.12 * (0.6 + 0.4 * sw) * (1 - 0.3 * t);
     }, function (x, y, z, c, h) {
       var t = (1 - y) / 2; c.copy(cB).lerp(cD, 0.5).lerp(cW, 0.9 * smooth(0.2, 0.9, -sg * x) * smooth(0.1, 0.45, t)).multiplyScalar(1.1 * (0.95 + 0.1 * h));
     }, [2, 2.2]);
   }
   par.fl = mesh(flipper(-1), matP, true); par.fr = mesh(flipper(1), matP, true);
-  par.fl.position.set(-0.3, 0.62, 0); par.fr.position.set(0.3, 0.62, 0); body.add(par.fl); body.add(par.fr);
+  par.fl.position.set(-0.33, 0.62, 0); par.fr.position.set(0.33, 0.62, 0); body.add(par.fl); body.add(par.fr);
   /* hat */
   var ht = cfg.hat, hbd = new B(), hid = ht.id;
   if (hid === 'beanie') { hbd.add(PRIM.sph, { c: '#e63b3b', p: [0, 0.14, -0.01], s: [0.235, 0.17, 0.215] }); hbd.add(PRIM.cyl16, { c: '#fbfdff', p: [0, 0.06, 0], s: [0.235, 0.05, 0.215] }); hbd.add(PRIM.sph, { c: '#ffffff', p: [0, 0.31, 0], s: [0.06, 0.06, 0.06] }); }
@@ -339,7 +347,7 @@ function furMat(shell, tipCol, rootCol) {
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float rim = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)),0.0,1.0), 2.4); totalEmissiveRadiance += uSky * rim * 0.55;');
   };
   m.customProgramCacheKey = function () { return 'fur'; };
-  return m;
+  return rp(m);
 }
 M.cub = function () {
   var root = new T3.Group(), par = {}, tip = new T3.Color('#fffdf5'), rootC = new T3.Color('#cfc6b0'), mats = [], i;
@@ -352,15 +360,15 @@ M.cub = function () {
   var head = new T3.Group(); head.position.set(0, 0.42, -0.4); root.add(head); par.head = head;
   var sk = fur(ell(0.135, 0.12, 0.13), true); head.add(sk);
   var mz = fur(ell(0.07, 0.06, 0.1), false); mz.position.set(0, -0.025, -0.14); head.add(mz);
-  var nose = new T3.Mesh(ell(0.026, 0.022, 0.022), new T3.MeshLambertMaterial({ color: 0x14171f })); nose.position.set(0, -0.005, -0.235); head.add(nose);
-  [-1, 1].forEach(function (s) { var ear = fur(ell(0.045, 0.045, 0.03), false); ear.position.set(s * 0.1, 0.1, 0.02); head.add(ear); var eye = new T3.Mesh(ell(0.016, 0.016, 0.012), new T3.MeshLambertMaterial({ color: 0x0c0f18 })); eye.position.set(s * 0.058, 0.03, -0.115); head.add(eye); });
+  var nose = new T3.Mesh(ell(0.026, 0.022, 0.022), rp(new T3.MeshLambertMaterial({ color: 0x14171f }))); nose.position.set(0, -0.005, -0.235); head.add(nose);
+  [-1, 1].forEach(function (s) { var ear = fur(ell(0.045, 0.045, 0.03), false); ear.position.set(s * 0.1, 0.1, 0.02); head.add(ear); var eye = new T3.Mesh(ell(0.016, 0.016, 0.012), rp(new T3.MeshLambertMaterial({ color: 0x0c0f18 }))); eye.position.set(s * 0.058, 0.03, -0.115); head.add(eye); });
   var tail = fur(ell(0.045, 0.04, 0.045), false); tail.position.set(0, 0.42, 0.36); root.add(tail);
   par.legs = [];
   [[-0.11, -0.2, 0], [0.11, -0.2, 1], [-0.12, 0.2, 1], [0.12, 0.2, 0]].forEach(function (q, idx) {
     var leg = new T3.Group(); leg.position.set(q[0], 0.26, q[1]); root.add(leg);
     var up = fur(ell(0.07, 0.15, 0.075), true); up.position.y = -0.1; leg.add(up);
     var paw = fur(ell(0.075, 0.045, 0.09), false); paw.position.set(0, -0.23, -0.015); leg.add(paw);
-    var pad = new T3.Mesh(ell(0.05, 0.012, 0.06), new T3.MeshLambertMaterial({ color: 0x3a2e30 })); pad.position.set(0, -0.268, -0.02); leg.add(pad);
+    var pad = new T3.Mesh(ell(0.05, 0.012, 0.06), rp(new T3.MeshLambertMaterial({ color: 0x3a2e30 }))); pad.position.set(0, -0.268, -0.02); leg.add(pad);
     par.legs.push({ g: leg, ph: q[2] });
   });
   root.userData = par; root.scale.setScalar(1.05); return root;
@@ -369,7 +377,7 @@ M.cub = function () {
 /* ---------- beasts ---------- */
 M.beast = function (kind) {
   var yeti = kind === 'yeti', root = new T3.Group(), par = {};
-  var fur = yeti ? '#dff0ff' : '#7a5236', fur2 = yeti ? '#a9cdf0' : '#573a26', mt = new T3.MeshLambertMaterial({ vertexColors: true, flatShading: !yeti });
+  var fur = yeti ? '#dff0ff' : '#7a5236', fur2 = yeti ? '#a9cdf0' : '#573a26', mt = rp(new T3.MeshLambertMaterial({ vertexColors: true, flatShading: !yeti }));
   var b = new B();
   b.add(PRIM.sph, { c: fur, p: [0, 0.95, 0], s: [0.5, 0.62, 0.42], shade: 0.3 }).add(PRIM.sph, { c: fur2, p: [0, 0.68, 0.05], s: [0.46, 0.4, 0.4] });
   b.add(PRIM.sph, { c: fur, p: [0, 1.62, 0.04], s: [0.32, 0.3, 0.3] });

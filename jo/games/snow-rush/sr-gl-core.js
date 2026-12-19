@@ -13,6 +13,22 @@ G.col = function (arr, tgt) { return (tgt || new T3.Color()).setRGB(arr[0] / 255
 G.v3 = function (arr, tgt) { return (tgt || new T3.Vector3()).set(arr[0] / 255, arr[1] / 255, arr[2] / 255); };
 G.reg = function (m) { G.mods.push(m); };
 
+var RISE_FN = 'uniform float uTrav;vec2 riseF(float d){float w=d+uTrav;float r=smoothstep(8.,46.,d);return r*vec2(3.6*(sin(w*.043+.8)*.7+sin(w*.097)*.3),1.9*(sin(w*.083)*.6+sin(w*.19+1.7)*.4));}';
+var RISE_PV = '#include <project_vertex>\n{vec2 rz_=riseF(-mvPosition.z);mvPosition.xy+=rz_;gl_Position=projectionMatrix*mvPosition;}';
+G.RISE_FN = RISE_FN; G.RISE_PV = RISE_PV;
+G.KCAM = 1.28;
+G.rise = function (d, trav, out) {
+  var w = d + trav, r = Math.min(1, Math.max(0, (d - 8) / 38)); r = r * r * (3 - 2 * r); out = out || [0, 0];
+  out[0] = r * 3.6 * (Math.sin(w * 0.043 + 0.8) * 0.7 + Math.sin(w * 0.097) * 0.3); out[1] = r * 1.9 * (Math.sin(w * 0.083) * 0.6 + Math.sin(w * 0.19 + 1.7) * 0.4); return out;
+};
+var PJ = [0, 0], PO = [0, 0];
+G.proj = function (cam, wx, wy, z, trav) { var s = cam.f / z; G.rise(z, trav, PO); PJ[0] = cam.W / 2 + (wx - cam.camX + PO[0]) * s; PJ[1] = G.horG + (G.camHG - wy - PO[1]) * s; return PJ; };
+G.patchRise = function (m) {
+  var ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh) { if (ob) ob(sh); sh.uniforms.uTrav = U.uTrav; sh.vertexShader = RISE_FN + '\n' + sh.vertexShader.replace('#include <project_vertex>', RISE_PV); };
+  m.customProgramCacheKey = function () { return (ck ? ck.call(m) : '') + 'R'; };
+  return m;
+};
 G.patchEm = function (m) {
   m.onBeforeCompile = function (sh) {
     sh.uniforms.uEmK = U.uEmK;
@@ -32,7 +48,7 @@ G.patchRim = function (m, k) {
   m.customProgramCacheKey = function () { return 'emrim' + k; };
   return m;
 };
-G.lambert = function (o) { var m = new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})); return G.patchEm(m); };
+G.lambert = function (o) { var m = new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})); return G.patchRise(G.patchEm(m)); };
 
 G.probe = function () {
   var force = /[?&]gl=force/.test(location.search);
@@ -162,8 +178,9 @@ G.render = function (S) {
   var cam = S.cam, T = S.T, W = cam.W, H = cam.H, f = cam.f, tun = S.tun, night = T.night, nowT = S.time, dt = Math.min(0.1, Math.max(0.001, nowT - lastT)); if (nowT < lastT) dt = 0.016; lastT = nowT;
   G.S = S; updateShake(S, dt);
   var dx = G.dx, dy = G.dy, near = 0.5, far = 280;
-  camera.position.set(cam.camX, cam.camH, 0); camera.updateMatrixWorld(true);
-  camera.projectionMatrix.makePerspective(near * (-W / 2 - dx) / f, near * (W / 2 - dx) / f, near * (cam.hor + dy) / f, near * (cam.hor + dy - H) / f, near, far);
+  var KC = G.KCAM, horG = cam.hor - (KC - 1) * cam.camH * f / ZP; G.horG = horG; G.camHG = cam.camH * KC;
+  camera.position.set(cam.camX, cam.camH * KC, 0); camera.updateMatrixWorld(true);
+  camera.projectionMatrix.makePerspective(near * (-W / 2 - dx) / f, near * (W / 2 - dx) / f, near * (horG + dy) / f, near * (horG + dy - H) / f, near, far);
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   U.uTime.value = nowT; U.uTrav.value = S.trav; U.uCurve.value = cam.curve; U.uTun.value = tun; U.uNight.value = night; U.uEmK.value = 0.85 + night * 0.9;
   var fogC = scene.fog.color; G.col(T.fog_v, fogC); fogC.multiplyScalar(1 - 0.82 * tun);
@@ -179,9 +196,9 @@ G.render = function (S) {
   G.col(T.skyB_v, hemi.color); hemi.color.lerp(tmpC.setRGB(1, 1, 1), 0.42); G.col(T.gA_v, hemi.groundColor); hemi.groundColor.multiplyScalar(0.8); G.col(T.tint_v, c2); hemi.color.multiply(tmpC.copy(c2).lerp(tmpC.setRGB(1, 1, 1), 0.6));
   hemi.color.multiply(tmpC.setRGB(0.8, 0.92, 1.12)); hemi.groundColor.multiply(tmpC.setRGB(0.86, 0.94, 1.1)); hemi.intensity = mix(1.1, 0.9, night) * tk; G.rimC.value.copy(hemi.color).multiplyScalar(0.55 * tk);
   /* sky */
-  var sU = skyU; sU.uHor.value = cam.hor; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
+  var sU = skyU; sU.uHor.value = horG; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
-  var shx = dx, shy = dy; sU.uSunP.value.set(W * 0.3 + shx, cam.hor - cam.hor * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, cam.hor * 0.3 + shy);
+  var shx = dx, shy = dy; sU.uSunP.value.set(W * 0.3 + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
   sU.uRes.value.set(W, H);
   /* mountains */
   for (var i = 0; i < mtn.length; i++) {
@@ -190,7 +207,7 @@ G.render = function (S) {
     mt.meshes[0].position.set(cam.camX + off, -0.2, d.z); mt.meshes[1].position.set(cam.camX + (off > 0 ? off - d.L : off + d.L), -0.2, d.z);
   }
   var oq = G.q, shA = oq >= 2 ? T.sunA * (1 - night) * (1 - tun) * clamp(T.sunY * 2.2 + 0.25, 0, 1) : 0;
-  ovMesh.visible = oq >= 1; ovU.uRes.value.set(W, H); ovU.uHor.value = cam.hor; ovU.uUnit.value = cam.unit; ovU.uTime.value = nowT; ovU.uSunP.value.copy(sU.uSunP.value);
+  ovMesh.visible = oq >= 1; ovU.uRes.value.set(W, H); ovU.uHor.value = horG; ovU.uUnit.value = cam.unit; ovU.uTime.value = nowT; ovU.uSunP.value.copy(sU.uSunP.value);
   ovU.uShaft.value = shA * 0.5; ovU.uHaze.value = (0.2 + 0.1 * night) * (1 - tun); ovU.uVig.value = 0.3 + 0.2 * tun + 0.1 * night; ovU.uGrain.value = oq >= 2 ? 0.028 : 0.012;
   G.v3(T.fog_v, ovU.uFog.value); G.v3(T.sun_v, ovU.uSun.value); ovU.uSun.value.lerp(tmpV.set(1, 0.9, 0.7), 0.5);
   for (var k = 0; k < G.mods.length; k++) { var m = G.mods[k]; if (m.frame) m.frame(S, G, dt); }

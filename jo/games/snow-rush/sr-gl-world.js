@@ -14,7 +14,7 @@ var VS_FN = [
 'float terrH(float x,float wz,float gz){vec3 zw=zoneW(gz);float d=abs(x)-(RWc+BKc);float dn=max(d,0.);',
 ' float amp=smoothstep(0.,5.,dn)*0.8+smoothstep(6.,45.,dn)*3.0;amp*=(1.-zw.y*.93)*(1.-zw.x*.9)*(1.-zw.z*.8);',
 ' float h=dune(vec2(x,wz))*amp;h+=0.09*exp(-pow((dn-0.55)/0.45,2.))*smoothstep(0.,0.15,d)*(1.-zw.x)*(1.-zw.y);h+=0.15*exp(-pow((d-0.25)/0.22,2.))*smoothstep(-0.08,0.12,d)*(1.-zw.x)*(1.-zw.y);',
-' h+=zw.x*(-(1.1*smoothstep(0.,0.35,d)+4.6*smoothstep(0.35,2.8,d))+5.7*smoothstep(11.,17.,dn))+zw.z*(2.2*smoothstep(2.15,2.7,abs(x))+2.6*smoothstep(2.7,9.,abs(x)));return h;}'
+' h+=zw.x*(-(1.1*smoothstep(0.,0.35,d)+4.6*smoothstep(0.35,2.8,d))+5.7*smoothstep(11.,17.,dn))+zw.z*(2.2*smoothstep(2.15,2.7,abs(x))+2.6*smoothstep(2.7,9.,abs(x)));h+=smoothstep(3.5,10.,dn)*1.7*(1.-zw.x)*(1.-zw.y)*(1.-zw.z);return h;}'
 ].join('\n');
 var FS_FN = [
 'float gIp=0.,gRd=0.;',
@@ -35,7 +35,7 @@ G.terrH = function (x, wz, gz) {
   var zw = zoneW(gz), d = Math.abs(x) - (RW + 0.42), dn = Math.max(d, 0);
   var amp = ss(0, 5, dn) * 0.8 + ss(6, 45, dn) * 3.0; amp *= (1 - zw[1] * 0.93) * (1 - zw[0] * 0.9) * (1 - zw[2] * 0.8);
   var h = dune(x, wz) * amp; h += 0.09 * Math.exp(-Math.pow((dn - 0.55) / 0.45, 2)) * ss(0, 0.15, d) * (1 - zw[0]) * (1 - zw[1]); h += 0.15 * Math.exp(-Math.pow((d - 0.25) / 0.22, 2)) * ss(-0.08, 0.12, d) * (1 - zw[0]) * (1 - zw[1]);
-  h += zw[0] * (-(1.1 * ss(0, 0.35, d) + 4.6 * ss(0.35, 2.8, d)) + 5.7 * ss(11, 17, dn)); h += zw[2] * (2.2 * ss(2.15, 2.7, Math.abs(x)) + 2.6 * ss(2.7, 9, Math.abs(x))); return h;
+  h += zw[0] * (-(1.1 * ss(0, 0.35, d) + 4.6 * ss(0.35, 2.8, d)) + 5.7 * ss(11, 17, dn)); h += zw[2] * (2.2 * ss(2.15, 2.7, Math.abs(x)) + 2.6 * ss(2.7, 9, Math.abs(x))); h += ss(3.5, 10, dn) * 1.7 * (1 - zw[0]) * (1 - zw[1]) * (1 - zw[2]); return h;
 };
 
 /* ---------- terrain ---------- */
@@ -56,11 +56,12 @@ function buildTerrain() {
   var m = new T3.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = function (sh) {
     for (var n in u) sh.uniforms[n] = u[n]; sh.uniforms.uTrav = U.uTrav; sh.uniforms.uCurve = U.uCurve; sh.uniforms.uTime = U.uTime; sh.uniforms.uNight = U.uNight; sh.uniforms.uCurb = u.uCurb; sh.uniforms.uCurbA = u.uCurbA;
-    sh.vertexShader = 'uniform float uOff,uTrav,uCurve;varying vec3 vP;varying float vH;\n' + ZW + '\n' + VS_FN + '\n' + sh.vertexShader
+    sh.vertexShader = 'uniform float uOff,uTrav,uCurve;varying vec3 vP;varying float vH;varying float vRs;' + G.RISE_FN.replace('uniform float uTrav;', '') + '\n' + ZW + '\n' + VS_FN + '\n' + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'float gz=-position.z-uOff;float wz=gz+uTrav;float x0=position.x;float hh=terrH(x0,wz,gz);float ex=0.22,ez=0.3;' +
         'float hx=terrH(x0+ex,wz,gz)-terrH(x0-ex,wz,gz);float hz=terrH(x0,wz+ez,gz+ez)-terrH(x0,wz-ez,gz-ez);vec3 objectNormal=normalize(vec3(-hx/(2.*ex),1.,hz/(2.*ez)));\n#ifdef USE_TANGENT\nvec3 objectTangent=vec3(tangent.xyz);\n#endif')
-      .replace('#include <begin_vertex>', 'vec3 transformed=vec3(x0+uCurve*pow((gz-3.8)/30.,2.),hh,-gz);vP=vec3(x0,gz,wz);vH=hh;');
-    sh.fragmentShader = 'uniform float uTime,uNight;uniform vec3 uGA,uGB,uRA,uRB,uBank,uEdge,uSkyC,uCurb;uniform float uCurbA;varying vec3 vP;varying float vH;\n' + ZW + '\n' + FS_FN + '\n' + sh.fragmentShader
+      .replace('#include <begin_vertex>', 'vec3 transformed=vec3(x0+uCurve*pow((gz-3.8)/30.,2.),hh,-gz);vP=vec3(x0,gz,wz);vH=hh;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n{float dz_=-mvPosition.z;vec2 rz_=riseF(dz_);mvPosition.xy+=rz_;gl_Position=projectionMatrix*mvPosition;vRs=riseF(dz_+.5).y-riseF(dz_-.5).y;}');
+    sh.fragmentShader = 'uniform float uTime,uNight;uniform vec3 uGA,uGB,uRA,uRB,uBank,uEdge,uSkyC,uCurb;uniform float uCurbA;varying vec3 vP;varying float vH;varying float vRs;\n' + ZW + '\n' + FS_FN + '\n' + sh.fragmentShader
       .replace('#include <color_fragment>', [
         '{float ax=abs(vP.x),gz=vP.y,wz=vP.z;vec3 zw=zoneW(gz);float band=mod(floor(wz/3.4),2.);float bnd=band*.5*(1.-smoothstep(14.,44.,gz));vec2 pq=vec2(vP.x,wz);',
         'float big=vn(pq*0.11)*.6+vn(pq*0.31)*.4;float ny=normalize(vNormal).y;',
@@ -84,8 +85,8 @@ function buildTerrain() {
         'float outer=(1.-rd)*(1.-bk)*zw.x;float wall=outer*(1.-smoothstep(.35,.85,ny));vec3 rock=mix(vec3(.30,.34,.46),vec3(.44,.48,.62),big);c=mix(c,rock,wall);',
         'float deep=outer*smoothstep(-2.6,-5.3,vH);vec3 water=vec3(.12,.34,.58)*(.85+.3*vn(vec2(vP.x*1.5,wz*.7+uTime*.8)));c=mix(c,c*.72,outer*smoothstep(-.4,-4.,vH));c=mix(c,water,deep);',
         'diffuseColor.rgb=pow(max(c,0.),vec3(2.2));}'].join('\n'))
-      .replace('#include <normal_fragment_maps>', '{vec2 q=vec2(vP.x,vP.z);float e=.05;float n0=rutH(q);float nx=rutH(q+vec2(e,0.))-n0;float nz=rutH(q+vec2(0.,e))-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.03*fd);float fm=1.-smoothstep(3.,16.,vP.y);normal=normalize(normal+vec3(vn(q*58.)-.5,0.,vn(q*58.+9.)-.5)*.11*fm*(1.-gIp*.8));}')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*(.4*zw2.y+gRd*.1+gIp*.4);vec3 Lw=normalize(directionalLights[0].direction);vec3 Rf=reflect(-normalize(vViewPosition),normal);float sq=pow(max(dot(Rf,Lw),0.),28.);float sp2=pow(max(dot(Rf,Lw),0.),160.);float gl=gIp*.9+zw2.y*.8+gRd*.06;float st=.6+.4*vn(vec2(vP.x*3.,vP.z*.35));totalEmissiveRadiance+=directionalLights[0].color*(sq*.16+sp2*.9)*gl*st*(1.-uNight*.5);}');
+      .replace('#include <normal_fragment_maps>', 'normal=normalize(normal+vec3(0.,0.,vRs*2.6));{vec2 q=vec2(vP.x,vP.z);float e=.05;float n0=rutH(q);float nx=rutH(q+vec2(e,0.))-n0;float nz=rutH(q+vec2(0.,e))-n0;float fd=1.-smoothstep(10.,48.,vP.y);normal=normalize(normal+vec3(-nx,0.,nz)/e*.03*fd);float fm=1.-smoothstep(3.,16.,vP.y);normal=normalize(normal+vec3(vn(q*58.)-.5,0.,vn(q*58.+9.)-.5)*.11*fm*(1.-gIp*.8));}')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 zw2=zoneW(vP.y);vec2 cell=floor(vec2(vP.x,vP.z)*34.);float r=h21(cell);float tw=pow(max(0.,sin(uTime*2.5+r*60.)),8.);float sp=step(.986,r)*tw*smoothstep(4.,12.,vP.y)*(1.-smoothstep(8.,34.,vP.y))*(1.-zw2.x)*(1.-zw2.z*.8);totalEmissiveRadiance+=vec3(1.,.97,.9)*sp*1.3*(1.-uNight*.4);float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);totalEmissiveRadiance+=uSkyC*fr*(.4*zw2.y+gRd*.1+gIp*.4);vec3 Lw=normalize(directionalLights[0].direction);vec3 Rf=reflect(-normalize(vViewPosition),normal);float sq=pow(max(dot(Rf,Lw),0.),28.);float sp2=pow(max(dot(Rf,Lw),0.),160.);float gl=gIp*.9+zw2.y*.8+gRd*.06;float st=.6+.4*vn(vec2(vP.x*3.,vP.z*.35));totalEmissiveRadiance+=directionalLights[0].color*(sq*.16+sp2*.9)*gl*st*(1.-uNight*.5);float nl=dot(normal,Lw);float shd=(1.-smoothstep(.05,.55,nl))*(1.-zw2.x)*(1.-zw2.y);totalEmissiveRadiance+=vec3(.05,.15,.36)*shd*(.45+.55*smoothstep(0.,6.,vP.y))*(1.-uNight*.6)*.9;vec2 gc2=floor(vec2(vP.x,vP.z)*62.);float r2=h21(gc2+5.3);float tw2=pow(max(0.,sin(uTime*3.+r2*80.)),12.);float g2=step(.975,r2)*tw2*smoothstep(.34,.08,length(fract(vec2(vP.x,vP.z)*62.)-.5))*smoothstep(7.,16.,vP.y)*(1.-smoothstep(34.,64.,vP.y))*(1.-zw2.x)*(1.-uNight*.5);totalEmissiveRadiance+=vec3(1.,.98,.92)*g2*1.9;}');
   };
   m.customProgramCacheKey = function () { return 'terrain'; };
   var mesh = terr.mesh = new T3.Mesh(g, m); mesh.frustumCulled = false; mesh.receiveShadow = true; G.scene.add(mesh);
@@ -99,7 +100,7 @@ function buildTrail() {
   for (s = 0; s < 2; s++) for (i = 0; i < N - 1; i++) for (j = 0; j < 3; j++) { var a = (s * N + i) * 4 + j, b = a + 4; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   var g = new T3.BufferGeometry(); var pa = new T3.BufferAttribute(tr.pos, 3); pa.setUsage(T3.DynamicDrawUsage); var ca = new T3.BufferAttribute(tr.col, 4); ca.setUsage(T3.DynamicDrawUsage);
   g.setAttribute('position', pa); g.setAttribute('color', ca); g.setIndex(idx);
-  var m = new T3.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  var m = G.patchRise(new T3.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   tr.mesh = new T3.Mesh(g, m); tr.mesh.frustumCulled = false; tr.mesh.renderOrder = 1; G.scene.add(tr.mesh);
 }
 G.trailPush = function (trav, x, on) { if (trav - tr.last < 0.2) return; tr.last = trav; tr.h.push(trav, on ? x : NaN); if (tr.h.length > 120) tr.h.splice(0, 2); };
@@ -112,8 +113,8 @@ function updateTrail(S) {
     for (i = h.length - 2; i >= 0 && cnt < N; i -= 2, cnt++) {
       var back = S.trav - h[i], z = ZP - back, x = h[i + 1], al = 1;
       if (x !== x || z < 1.4 || !vis) { al = 0; x = lastX; } else lastX = x;
-      var fade = al * clamp(1 - back / 12, 0, 1) * clamp((z - 1.4) / 3, 0, 1), cx = x + s * 0.17 + cam.curveW(Math.max(z, 1.4)), y = G.terrH(cx - cam.curveW(Math.max(z, 1.4)), 0, 0) * 0 + 0.014;
-      var o = ((s < 0 ? 0 : N) + cnt) * 4, wv = [-0.125, -0.04, 0.04, 0.125], cr = [[1, 1, 1, 0.55 * fade], [0.14, 0.26, 0.5, a0 * fade * 1.9], [0.14, 0.26, 0.5, a0 * fade * 1.9], [1, 1, 1, 0.55 * fade]];
+      var fade = al * clamp(1 - back / 12, 0, 1) * clamp((z - 1.4) / 3, 0, 1), cx = x + s * 0.1 + cam.curveW(Math.max(z, 1.4)), y = G.terrH(cx - cam.curveW(Math.max(z, 1.4)), 0, 0) * 0 + 0.014;
+      var o = ((s < 0 ? 0 : N) + cnt) * 4, wv = [-0.085, -0.03, 0.03, 0.085], cr = [[1, 1, 1, 0.55 * fade], [0.14, 0.26, 0.5, a0 * fade * 1.9], [0.14, 0.26, 0.5, a0 * fade * 1.9], [1, 1, 1, 0.55 * fade]];
       for (var j = 0; j < 4; j++) { var p = (o + j) * 3, c = (o + j) * 4; P[p] = cx + wv[j]; P[p + 1] = y; P[p + 2] = -Math.max(z, 1.4); Cc[c] = cr[j][0]; Cc[c + 1] = cr[j][1]; Cc[c + 2] = cr[j][2]; Cc[c + 3] = cr[j][3]; }
     }
     for (; cnt < N; cnt++) { var o2 = ((s < 0 ? 0 : N) + cnt) * 4; for (var j2 = 0; j2 < 4; j2++) { var pp = (o2 + j2) * 3, cc = (o2 + j2) * 4; P[pp] = P[pp - (cnt > 0 ? 12 : 0)] || 0; P[pp + 1] = 0.014; P[pp + 2] = P[pp + 2 - (cnt > 0 ? 12 : 0)] || -1.4; Cc[cc + 3] = 0; } }
@@ -123,11 +124,21 @@ function updateTrail(S) {
 
 /* ---------- GPU snowfall ---------- */
 var sn = { pts: null, u: null, max: 800 };
-var SN_VS = 'attribute vec4 aSeed;uniform float uTime,uTrav,uCamX,uPx,uCurve;uniform vec3 uCol;varying float vA;\n' +
+var SN_VS = G.RISE_FN + 'attribute vec4 aSeed;uniform float uTime,uCamX,uPx,uCurve;uniform vec3 uCol;varying float vA;\n' +
   'void main(){float L=64.;float gz=mod(aSeed.z*L-uTrav*1.0,L)+0.8;float wob=sin(uTime*.7+aSeed.w*30.)*.5+sin(uTime*1.3+aSeed.x*20.)*.25;vec3 p;p.x=uCamX+(aSeed.x-.5)*(6.+gz*1.25)+wob+uCurve*pow((gz-3.8)/30.,2.);' +
-  'p.y=mod(aSeed.y*9.-uTime*(.9+aSeed.w*1.1),9.)-.4;p.z=-gz;vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float sz=(.028+aSeed.w*.03)*uPx/max(-mv.z,.5);gl_PointSize=clamp(sz,1.,9.);' +
+  'p.y=mod(aSeed.y*9.-uTime*(.9+aSeed.w*1.1),9.)-.4;p.z=-gz;vec4 mv=viewMatrix*vec4(p,1.);mv.xy+=riseF(-mv.z);gl_Position=projectionMatrix*mv;float sz=(.028+aSeed.w*.03)*uPx/max(-mv.z,.5);gl_PointSize=clamp(sz,1.,9.);' +
   'vA=smoothstep(L,L*.55,gz)*smoothstep(.8,3.,gz)*(.55+.45*aSeed.w);}';
 var SN_FS = 'uniform vec3 uCol;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.15,d)*vA;if(a<.01)discard;gl_FragColor=vec4(uCol,a);\n#include <colorspace_fragment>\n}';
+var SP_VS = ZW + '\n' + VS_FN + '\n' + G.RISE_FN + 'attribute vec4 aSeed;uniform float uTime,uCamX,uPx,uCurve;varying float vA;' + '\n' +
+  'void main(){float L=70.;float gz=mod(aSeed.z*L-uTrav,L)+2.;float xl=(aSeed.x-.5)*2.*(15.+gz*.35)+mod(uTime*(2.2+aSeed.y*3.)+aSeed.x*40.,18.)-9.;float cs=uCurve*pow((gz-3.8)/30.,2.);float hh=terrH(xl,gz+uTrav,gz);vec3 p=vec3(uCamX*.0+xl+cs,hh+.08+aSeed.y*aSeed.y*.9+.12*sin(uTime*2.+aSeed.w*50.),-gz);vec4 mv=viewMatrix*vec4(p,1.);mv.xy+=riseF(-mv.z);gl_Position=projectionMatrix*mv;gl_PointSize=clamp((.05+aSeed.w*.07)*uPx/max(-mv.z,.5),1.,14.);vA=.5*smoothstep(L,L*.5,gz)*smoothstep(1.5,5.,gz)*(.5+.5*aSeed.w);}';
+var wsp = { pts: null };
+function buildSpray() {
+  var n = 300, seed = new Float32Array(n * 4), i; for (i = 0; i < seed.length; i++) seed[i] = Math.random();
+  var g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aSeed', new T3.BufferAttribute(seed, 4));
+  var u = { uTime: U.uTime, uTrav: U.uTrav, uCurve: U.uCurve, uCamX: sn.u.uCamX, uPx: sn.u.uPx, uCol: sn.u.uCol, uSeg: terr.u.uSeg };
+  wsp.pts = new T3.Points(g, new T3.ShaderMaterial({ vertexShader: SP_VS, fragmentShader: SN_FS, uniforms: u, transparent: true, depthWrite: false, fog: false })); wsp.pts.frustumCulled = false; wsp.pts.renderOrder = 3; G.scene.add(wsp.pts);
+}
+function sprayCount(q) { return q >= 2 ? 300 : q === 1 ? 130 : 0; }
 function buildSnow() {
   var n = sn.max, seed = new Float32Array(n * 4), i; for (i = 0; i < seed.length; i++) seed[i] = Math.random();
   var g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aSeed', new T3.BufferAttribute(seed, 4));
@@ -139,10 +150,10 @@ function snowCount(q) { return q >= 2 ? 750 : q === 1 ? 360 : 0; }
 
 G.reg({
   init: function () {
-    buildTerrain(); buildTrail(); buildSnow();
+    buildTerrain(); buildTrail(); buildSnow(); buildSpray();
     var fx = SR.fx; if (fx) { var op = fx.trailPush, or = fx.trailReset; fx.trailPush = function (t, x, on) { G.trailPush(t, x, on); return op.apply(fx, arguments); }; fx.trailReset = function () { G.trailReset(); return or.apply(fx, arguments); }; }
   },
-  quality: function (q) { var c = snowCount(q); if (sn.pts) { sn.pts.geometry.setDrawRange(0, c); sn.pts.visible = c > 0; } },
+  quality: function (q) { var c = snowCount(q); if (sn.pts) { sn.pts.geometry.setDrawRange(0, c); sn.pts.visible = c > 0; } if (wsp.pts) { var c2 = sprayCount(q); wsp.pts.geometry.setDrawRange(0, c2); wsp.pts.visible = c2 > 0; } },
   frame: function (S, g) {
     var T = S.T, u = terr.u, i, n = 0;
     for (i = 0; i < 3; i++) segV[i].set(0, 0, 0, 0);
@@ -152,7 +163,7 @@ G.reg({
     ['uGA', 'uGB', 'uRA', 'uRB', 'uBank'].forEach(function (k) { var v = u[k].value, l = v.x * 0.3 + v.y * 0.59 + v.z * 0.11; v.x += (l - v.x) * 0.22; v.y += (l - v.y) * 0.22; v.z += (l - v.z) * 0.22; });
     updateTrail(S);
     var su = sn.u; su.uCamX.value = S.cam.camX; su.uPx.value = S.cam.f * g.renderer.getPixelRatio(); su.uCol.value.setRGB(1, 1, 1); if (T.night > 0.5) su.uCol.value.setRGB(0.82, 0.88, 1);
-    sn.pts.visible = snowCount(g.q) > 0 && S.tun < 0.5;
+    sn.pts.visible = snowCount(g.q) > 0 && S.tun < 0.5; wsp.pts.visible = sprayCount(g.q) > 0 && S.tun < 0.5;
   }
 });
 })(window.SR = window.SR || {});

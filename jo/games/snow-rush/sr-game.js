@@ -755,7 +755,7 @@ function renderGL() {
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.translate(G3.dx, G3.dy);
   for (i = 0; i < NTH; i++) {
     e = th[i]; if (!e.on || !MARK[e.t]) continue; var z = e.z; if (z < 6 || z > 58) continue;
-    var s = cam.f / z, x = W / 2 + (e.x - cam.camX + cam.curveW(z)) * s, y = cam.hor + cam.camH * s; if (x < -s * 3 || x > W + s * 3) continue; telegraph(e, x, y, s, z);
+    var s = cam.f / z, pj = G3.proj(cam, e.x + cam.curveW(z), 0, z, trav), x = pj[0], y = pj[1]; if (x < -s * 3 || x > W + s * 3) continue; telegraph(e, x, y, s, z);
   }
   var hs = heroState(); if (state === 'dying' || state === 'over') { hs.x = fall.x; hs.y = fall.y; }
   var blinkInv = P.invuln > 0 && !P.shield && P.rocket <= 0 && state === 'run' && ((time * 14) | 0) % 2 === 0;
@@ -804,7 +804,7 @@ function render() {
   ctx.globalCompositeOperation = 'lighter';
   for (i = 0; i < k; i++) {
     e = dl[i]; if (e._s || (e.t !== TY.COIN && e.t !== TY.ORB) || e.z < 1) continue;
-    var s = cam.f / e.z, x = cam.W / 2 + (e.x - cam.camX + cam.curveW(e.z)) * s, y = cam.hor + cam.camH * s - e.y * s, al = e.z > ZFAR - 16 ? clamp((ZFAR - e.z) / 16, 0, 1) : 1;
+    var s = cam.f / e.z, pj = G3.proj(cam, e.x + cam.curveW(e.z), e.y, e.z, trav), x = pj[0], y = pj[1], al = e.z > ZFAR - 16 ? clamp((ZFAR - e.z) / 16, 0, 1) : 1;
     ctx.globalAlpha = al * (T.night > 0.3 ? 0.9 : 0.5); A.drawHalo(ctx, e.t === TY.COIN ? 'gold' : 'blue', x, y, s * (e.t === TY.COIN ? 0.62 : 1.0), 1);
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

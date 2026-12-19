@@ -5,7 +5,7 @@ var CITY_SECONDS = 60;
 var D = SR.cityData = { SEC: CITY_SECONDS, EDGE: 0.55, TILT_H: 0.3, TILT_L: 0.22 };
 /* landmark metrics: d = half depth (toward/away from the road), w = half width (along the road) — world units */
 D.LM = {
-  romanTheatre: { d: 5, w: 7 }, hercules: { d: 3, w: 4.5 }, qaboos: { d: 7, w: 8 }, kingdom: { d: 2.5, w: 3.5 }, zayed: { d: 8, w: 10 }, burj: { d: 2.5, w: 2.5 },
+  romanTheatre: { d: 5, w: 7 }, petra: { d: 4, w: 7 }, jerash: { d: 2.5, w: 9 }, hercules: { d: 3, w: 4.5 }, qaboos: { d: 7, w: 8 }, kingdom: { d: 2.5, w: 3.5 }, zayed: { d: 8, w: 10 }, burj: { d: 2.5, w: 2.5 },
   kuwait: { d: 2.2, w: 3 }, aspire: { d: 2.2, w: 2.2 }, bwtc: { d: 2.5, w: 6 }, pyramids: { d: 7, w: 9 }, shaheed: { d: 5, w: 5 }, umayyad: { d: 8, w: 9 },
   alamin: { d: 6, w: 6 }, domerock: { d: 5, w: 5 }, hassan: { d: 3, w: 3 }, maqam: { d: 3.5, w: 3.5 }, babbahr: { d: 1.5, w: 4 }, marcus: { d: 2.5, w: 3.5 },
   palace: { d: 5, w: 8 }, babyemen: { d: 1.5, w: 5 }, anitkabir: { d: 6, w: 9 }, azadi: { d: 3.5, w: 5 }, faisal: { d: 7, w: 8 }, indiagate: { d: 2.5, w: 4 },
@@ -14,9 +14,24 @@ D.LM = {
   colosseum: { d: 6, w: 7 }, eiffel: { d: 4, w: 4 }, bigben: { d: 1.8, w: 1.8 }, brandenburg: { d: 2, w: 6 }, stbasil: { d: 4, w: 4 }, parthenon: { d: 4, w: 7 },
   washmon: { d: 1.8, w: 1.8 }, angel: { d: 2, w: 2 }, obelisco: { d: 1.8, w: 1.8 }, brasilia: { d: 4.5, w: 4.5 }, kicc: { d: 3, w: 3 }
 };
+D.LMN = {
+  romanTheatre: ['Roman Theatre', 'المدرج الروماني'], petra: ['Petra – The Treasury', 'البتراء – الخزنة'], jerash: ['Jerash – Hadrian’s Arch', 'جرش – قوس هادريان'], hercules: ['Temple of Hercules', 'معبد هرقل'],
+  qaboos: ['Sultan Qaboos Grand Mosque', 'جامع السلطان قابوس الأكبر'], kingdom: ['Kingdom Centre', 'برج المملكة'], zayed: ['Sheikh Zayed Grand Mosque', 'جامع الشيخ زايد الكبير'], burj: ['Burj Khalifa', 'برج خليفة'],
+  kuwait: ['Kuwait Towers', 'أبراج الكويت'], aspire: ['Aspire Tower', 'برج أسباير'], bwtc: ['Bahrain World Trade Center', 'مركز البحرين التجاري العالمي'], pyramids: ['Pyramids of Giza', 'أهرامات الجيزة'],
+  shaheed: ['Al-Shaheed Monument', 'نصب الشهيد'], umayyad: ['Umayyad Mosque', 'الجامع الأموي'], alamin: ['Mohammad Al-Amin Mosque', 'مسجد محمد الأمين'], domerock: ['Dome of the Rock', 'قبة الصخرة'],
+  hassan: ['Hassan Tower', 'صومعة حسان'], maqam: ['Maqam Echahid', 'مقام الشهيد'], babbahr: ['Bab el Bhar', 'باب البحر'], marcus: ['Arch of Marcus Aurelius', 'قوس ماركوس أوريليوس'],
+  palace: ['Presidential Palace', 'القصر الجمهوري'], babyemen: ['Bab al-Yaman', 'باب اليمن'], anitkabir: ['Anıtkabir', 'أنيتكابير'], azadi: ['Azadi Tower', 'برج آزادي'],
+  faisal: ['Faisal Mosque', 'مسجد فيصل'], indiagate: ['India Gate', 'بوابة الهند'], ahsan: ['Ahsan Manzil', 'قصر أحسن منزل'], boudha: ['Boudhanath Stupa', 'ستوبا بوداناث'],
+  lotus: ['Lotus Tower', 'برج اللوتس'], tvtower: ['Tashkent TV Tower', 'برج طشقند التلفزيوني'], templeheaven: ['Temple of Heaven', 'معبد السماء'], nseoul: ['N Seoul Tower', 'برج إن سيول'],
+  tokyotower: ['Tokyo Tower', 'برج طوكيو'], watarun: ['Wat Arun', 'وات أرون'], petronas: ['Petronas Towers', 'برجا بتروناس'], monas: ['National Monument (Monas)', 'النصب الوطني (موناس)'],
+  onepillar: ['One Pillar Pagoda', 'باغودا العمود الواحد'], mbs: ['Marina Bay Sands', 'مارينا باي ساندز'], colosseum: ['Colosseum', 'الكولوسيوم'], eiffel: ['Eiffel Tower', 'برج إيفل'],
+  bigben: ['Big Ben', 'بيغ بن'], brandenburg: ['Brandenburg Gate', 'بوابة براندنبورغ'], stbasil: ['St Basil’s Cathedral', 'كاتدرائية القديس باسيل'], parthenon: ['Parthenon', 'البارثينون'],
+  washmon: ['Washington Monument', 'نصب واشنطن'], angel: ['Angel of Independence', 'نصب الاستقلال'], obelisco: ['Obelisco', 'المسلة'], brasilia: ['Brasília Cathedral', 'كاتدرائية برازيليا'],
+  kicc: ['Kenyatta Conference Centre', 'مركز كينياتا للمؤتمرات']
+};
 /* k key, en, ar, cc (ISO code of the country this is the capital of), hs house style, lm landmarks, tr trees (pine|mix|bare|palm), ac sign accent colour */
 var L = [
-  ['amman', 'Amman', 'عمّان', 'JO', 'limestone', ['romanTheatre', 'hercules'], 'mix', '#2d7a55'],
+  ['amman', 'Amman', 'عمّان', 'JO', 'limestone', ['romanTheatre', 'petra', 'jerash', 'hercules'], 'mix', '#2d7a55'],
   ['muscat', 'Muscat', 'مسقط', 'OM', 'omani', ['qaboos'], 'palm', '#b3262e'],
   ['riyadh', 'Riyadh', 'الرياض', 'SA', 'najdi', ['kingdom'], 'palm', '#1f7a4a'],
   ['abudhabi', 'Abu Dhabi', 'أبوظبي', 'AE', 'glass', ['zayed'], 'palm', '#1f6f8b'],

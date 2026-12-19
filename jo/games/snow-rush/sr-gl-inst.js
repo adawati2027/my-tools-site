@@ -22,13 +22,13 @@ Pool.prototype.push = function (x, y, z, sx, sy, sz, yaw, c) {
 Pool.prototype.flush = function () { this.m.visible = this.n > 0; this.m.count = this.n; this.m.instanceMatrix.needsUpdate = true; if (this.col) this.col.needsUpdate = true; this.n = 0; };
 
 var CHIM = [], SM = { max: 64, n: 0, pos: null, a: null, s: null, pts: null, u: null };
-var SM_VS = 'attribute float aA;attribute float aSz;uniform float uF,uPx;varying float vA;void main(){vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(aSz*uF*uPx/max(-mv.z,.6),1.,90.);vA=aA;}';
+var SM_VS = G.RISE_FN + 'attribute float aA;attribute float aSz;uniform float uF,uPx;varying float vA;void main(){vec4 mv=viewMatrix*vec4(position,1.);mv.xy+=riseF(-mv.z);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(aSz*uF*uPx/max(-mv.z,.6),1.,90.);vA=aA;}';
 var SM_FS = 'varying float vA;uniform vec3 uCol;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.1,d)*vA;if(a<.005)discard;gl_FragColor=vec4(uCol,a);\n#include <colorspace_fragment>\n}';
 function buildSmoke() {
   var n = SM.max; SM.pos = new Float32Array(n * 3); SM.a = new Float32Array(n); SM.s = new Float32Array(n);
   var g = new T3.BufferGeometry(), pa = new T3.BufferAttribute(SM.pos, 3), aa = new T3.BufferAttribute(SM.a, 1), sa = new T3.BufferAttribute(SM.s, 1); pa.setUsage(T3.DynamicDrawUsage); aa.setUsage(T3.DynamicDrawUsage); sa.setUsage(T3.DynamicDrawUsage);
   g.setAttribute('position', pa); g.setAttribute('aA', aa); g.setAttribute('aSz', sa); g.setDrawRange(0, 0);
-  SM.u = { uF: { value: 400 }, uPx: { value: 1 }, uCol: { value: new T3.Color(0.86, 0.89, 0.94) } };
+  SM.u = { uF: { value: 400 }, uPx: { value: 1 }, uTrav: G.uni.uTrav, uCol: { value: new T3.Color(0.86, 0.89, 0.94) } };
   SM.pts = new T3.Points(g, new T3.ShaderMaterial({ vertexShader: SM_VS, fragmentShader: SM_FS, uniforms: SM.u, transparent: true, depthWrite: false, fog: false })); SM.pts.frustumCulled = false; SM.pts.renderOrder = 5; G.scene.add(SM.pts); SM.g = g;
 }
 function smoke(ch, x, y, z, a, yw, seed, time) {
@@ -45,14 +45,14 @@ function build() {
   var X = SR.gltex, DS = T3.DoubleSide, tm = function (t) { return G.lambert({ map: t.map, bumpMap: t.bump, bumpScale: t.bs, side: DS }); };
   X.init(Math.min(4, G.renderer.capabilities.getMaxAnisotropy()));
   var roofM = tm(X.shingle()), miscM = tm(X.grain()), tmc = {}, folM = tm(X.foliage());
-  var TC = { sp0: 44, sp1: 44, sp2: 36, bare0: 24, bare1: 24, palm: 24 }; for (var tk in TC) P('t_' + tk, M.tree(tk), TC[tk], 1, folM);
+  var TC = { sp0: 170, sp1: 170, sp2: 150, bare0: 80, bare1: 80, palm: 90 }; for (var tk in TC) P('t_' + tk, M.tree(tk), TC[tk], 1, folM);
   XM = { X: X, miscM: miscM, roofM: roofM, tmc: tmc, tm: tm };
-  for (var k = 0; k < 5; k++) { P('house' + k, M.house(k), 14, 1, [tm(X[M.houseDes[k].tex]()), roofM, miscM]); CHIM[k] = M.houseInfo(k).chim; }
+  for (var k = 0; k < 5; k++) { P('house' + k, M.house(k), 40, 1, [tm(X[M.houseDes[k].tex]()), roofM, miscM]); CHIM[k] = M.houseInfo(k).chim; }
   buildSmoke();
-  P('fence', M.fence(), 64, 0); P('lamp', M.lamp(), 24, 1); P('sign', M.sign(), 16, 0); P('railpost', M.railpost(), 64, 0);
+  P('fence', M.fence(), 64, 0); P('lamp', M.lamp(), 24, 1); P('sign', M.sign(), 16, 0); P('railpost', M.railpost(), 90, 0);
   for (k = 0; k < 4; k++) P('rib' + k, M.tunnelRib(k >> 1, k & 1), 36, 0, matDS);
   P('shell0', M.tunnelShell(false), 36, 0, matDS); P('shell1', M.tunnelShell(true), 36, 0, matDS);
-  for (k = 0; k < 3; k++) { P('portal' + k, M.portal(k), 6, 1, matDS); P('cliff' + k, M.cliff(3 + k), 24, 1); }
+  for (k = 0; k < 3; k++) { P('portal' + k, M.portal(k), 6, 1, matDS); P('cliff' + k, M.cliff(3 + k), 70, 1); }
   P('tTree', M.tree('sp1'), 40, 1, folM); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1);
   P('coin', M.coin(), 128, 0); P('orb', M.orb(), 8, 0, matGlass).useColor(); P('orbCore', M.orbCore(), 8, 0).useColor();
   for (var n in ORBC) orbCol[n] = G.col(ORBC[n], new T3.Color());
@@ -61,12 +61,27 @@ function build() {
 function tmat(n) { return XM.tmc[n] || (XM.tmc[n] = XM.tm(XM.X[n]())); }
 function cityPool(key, v) {
   var id = 'ch:' + key + ':' + v; if (pools[id]) return pools[id];
-  var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 26, 0); p.st = st; return p;
+  var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 64, 0); p.st = st; return p;
 }
 function lmPool(id) {
   var nm = 'lm:' + id; if (pools[nm]) return pools[nm];
   var lm = TW.landmark(id); if (!lm) return null;
   var p = new Pool(nm, lm.geo, [tmat('plaster'), XM.roofM, XM.miscM], 4, 0); p.lm = lm; return p;
+}
+function lmSignTex(n) {
+  var cv = document.createElement('canvas'); cv.width = 768; cv.height = 192; var g = cv.getContext('2d'), W = 768, H = 192;
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#23303d'; g.fillRect(8, 8, W - 16, H - 16);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  var fs = 64; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(n[0]).width > W - 60 && fs > 28) { fs -= 3; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
+  g.fillText(n[0], W / 2, 62);
+  g.direction = 'rtl'; g.fillStyle = '#ffe9a6'; fs = 58; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(n[1]).width > W - 60 && fs > 26) { fs -= 3; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
+  g.fillText(n[1], W / 2, 135);
+  var t = new T3.CanvasTexture(cv); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function lmSignPool(id, lm) {
+  var nm = 'ls:' + id; if (pools[nm]) return pools[nm]; var n = CD.LMN && CD.LMN[id]; if (!n) return null;
+  var geo = new T3.PlaneGeometry(3.4, 0.85); geo.rotateX(-0.12); geo.translate(0, 0.78, lm.d + 0.25);
+  return new Pool(nm, geo, G.patchRise(new T3.MeshBasicMaterial({ map: lmSignTex(n), side: T3.DoubleSide })), 4, 0);
 }
 function signTex(c) {
   var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; var g = cv.getContext('2d'), W = 1024, H = 512;
@@ -90,11 +105,11 @@ function signPool(ci) {
     b.box(2, 0, 2.45, -0.07, 4.16, 2.16, 0.1, '#f2f6fa', 0, 0.5); b.lump(0, 3.56, -0.04, 1.8, 0.08, 0.1);
     SGN = { post: new Pool('sgPost', b.build(), [tmat('plaster'), XM.roofM, XM.miscM], 4, 0), plane: new T3.PlaneGeometry(4.0, 2.0) };
   }
-  var c = CD.list[ci], m = new T3.MeshBasicMaterial({ map: signTex(c), side: T3.DoubleSide, transparent: false }), p = new Pool(id, SGN.plane, m, 3, 0); p.m.position.y = 2.45 * 1.35; return p;
+  var c = CD.list[ci], m = G.patchRise(new T3.MeshBasicMaterial({ map: signTex(c), side: T3.DoubleSide, transparent: false })), p = new Pool(id, SGN.plane, m, 3, 0); p.m.position.y = 2.45 * 1.35; return p;
 }
 function warm(S) {
   if (!CD || !TW || !TW.style) return;
-  if (!warmQ.length && S.warmKey !== S.city + ':' + S.cityNext) { S.warmKey = S.city + ':' + S.cityNext; [S.city, S.cityNext].forEach(function (ci) { var c = CD.list[ci]; if (!c) return; warmQ.push(function () { cityPool(c.hs, 0); }, function () { cityPool(c.hs, 1); }, function () { signPool(ci); }); c.lm.forEach(function (id) { warmQ.push(function () { lmPool(id); }); }); }); }
+  if (!warmQ.length && S.warmKey !== S.city + ':' + S.cityNext) { S.warmKey = S.city + ':' + S.cityNext; [S.city, S.cityNext].forEach(function (ci) { var c = CD.list[ci]; if (!c) return; warmQ.push(function () { cityPool(c.hs, 0); }, function () { cityPool(c.hs, 1); }, function () { signPool(ci); }); c.lm.forEach(function (id) { warmQ.push(function () { var p = lmPool(id); if (p) lmSignPool(id, p.lm); }); }); }); }
   if (warmQ.length) warmQ.shift()();
 }
 var TMIX = { pine: [0.38, 0.76, 1, 1.01, 1.02], mix: [0.2, 0.4, 0.55, 0.8, 1], bare: [0.1, 0.2, 0.3, 0.65, 1], palm: [0.1, 0.2, 0.4, 0.45, 0.5] };
@@ -130,11 +145,56 @@ function scen(S, cam, trav, time) {
       case 11: pools['cliff' + clamp(k, 0, 2)].push(x, h - 0.2, -z, 1.15, 1.3 * a, 1.5, e.x < 0 ? 3.14 : 0); break;
       case 12: pools.railpost.push(x, h, -z, 1, a, 1, 0); break;
       case 13: if (!S.cityGeo) break; var sp = signPool(k), swy = e.x < 0 ? PI / 2 - 0.35 : -PI / 2 + 0.35; sp.push(x, h - 0.05, -z, 1.35, a * 1.35, 1.35, swy); SGN.post.push(x, h - 0.05, -z, 1.35, a * 1.35, 1.35, swy); break;
-      case 14: if (!S.cityGeo) break; var lp = lmPool(CD.list[e.c].lm[k]); if (lp) lp.push(x, h - 0.12, -z, 1, a, 1, e.x < 0 ? PI / 2 - CD.TILT_L : -PI / 2 + CD.TILT_L); break;
+      case 14: if (!S.cityGeo) break; var lid = CD.list[e.c].lm[k], lp = lmPool(lid), lyw = e.x < 0 ? PI / 2 - CD.TILT_L : -PI / 2 + CD.TILT_L; if (lp) { lp.push(x, h - 0.12, -z, 1, a, 1, lyw); var ls = lmSignPool(lid, lp.lm); if (ls) ls.push(x, h - 0.12, -z, 1, a, 1, lyw); } break;
     }
   }
 }
 
+function zoneBad(S, z) { var sg = S.segs, i; for (i = 0; i < sg.length; i++) if (sg[i].g >= 1 && z >= sg[i].a - 6 && z <= sg[i].b + 6) return true; return false; }
+function env(S, cam, trav) {
+  if (S.tun > 0.02) return; var q = G.q, city = S.cityGeo && CD && CD.list[S.city], j, j0, j1, z, w, a, h, x, s, v, n, k, cw, zm = q >= 2 ? ZFAR : q === 1 ? 62 : 46, DS = q >= 2 ? 2.3 : q === 1 ? 3.4 : 5.5, fk = { a: 0, c: S.city };
+  j0 = Math.ceil((trav + 3) / DS); j1 = Math.floor((trav + zm) / DS);
+  for (j = j0; j <= j1; j++) {
+    w = j * DS; z = w - trav; if (zoneBad(S, z)) continue; a = z > ZFAR - 12 ? clamp((ZFAR - z) / 12, 0.02, 1) : 1; cw = cam.curveW(z);
+    for (s = -1; s <= 1; s += 2) {
+      v = hash(j * 1.7 + s * 9.1); n = q >= 2 ? 3 : q === 1 ? 2 : 1;
+      for (k = 0; k < n; k++) {
+        var u = hash(j * 3.3 + s * 5.7 + k * 17.9), u2 = hash(j * 7.9 + k * 2.3 + s), ex = s * ((city ? RW + 12 : RW + 9.5) + u * 30), sy = 1.6 + u2 * 1.9;
+        h = hgt(ex, z + (u - 0.5) * DS, trav); fk.a = j * 5 + k * 3 + s; pools[treeKind(S, fk)].push(ex + cw, h - 0.06, -z - (u2 - 0.5) * DS, sy * 0.78, sy * a, sy * 0.78, u * 6.28);
+      }
+      if (!city && (j & 1) === (s > 0 ? 0 : 1) && q >= 1) { ex = s * (RW + 15 + v * 9); h = hgt(ex, z, trav); pools['cliff' + ((v * 3) | 0)].push(ex + cw, h - 0.3, -z, 2.1 + v * 1.4, (2 + hash(j + 4) * 2.2) * a, 2.4 + v, s < 0 ? 3.14 : 0); }
+      if (!city && (j % 3) === 0 && q >= 1) { ex = s * (RW + 3.2 + v * 2.2); h = hgt(ex, z, trav); pools.railpost.push(ex + cw, h, -z, 1, a, 1, 0); }
+      if (!city && (j % 5) === (s > 0 ? 1 : 3)) { ex = s * (RW + 4 + v * 3); h = hgt(ex, z, trav); fk.a = j * 11 + s; pools[treeKind(S, fk)].push(ex + cw, h - 0.06, -z, 1.15, 1.35 * a, 1.15, v * 6.28); }
+    }
+  }
+  if (!city) return;
+  if (!TWR) buildTowers(); var row, jj, TH = 1;
+  for (row = 0; row < (q >= 1 ? 2 : 1); row++) {
+    var D2 = row ? 7.2 : 6.4, j2a = Math.ceil((trav + 4) / D2), j2b = Math.floor((trav + (row ? zm : Math.min(zm, 62))) / D2);
+    for (jj = j2a; jj <= j2b; jj++) {
+      z = jj * D2 - trav; if (zoneBad(S, z)) continue; a = z > ZFAR - 14 ? clamp((ZFAR - z) / 14, 0.02, 1) : 1; cw = cam.curveW(z);
+      for (s = -1; s <= 1; s += 2) {
+        v = hash(jj * 2.9 + s * 4.1 + row * 31); var u3 = hash(jj * 5.3 + s * 1.9 + row * 7), sw = 0.85 + u3 * 0.35;
+        ex = s * (RW + CD.EDGE + (row ? 15.5 : 8) + v * 2.2 + sw * 2.6); h = hgt(ex, z, trav);
+        TWR.push(ex + cw, h - 0.3, -z, sw, (row ? 1.15 : 0.8) * (0.8 + v * 1.1) * a, sw, 0, TCOL[(v * 7.99) | 0]);
+      }
+    }
+  }
+}
+var TWR = null, TCOL = null;
+function buildTowers() {
+  var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; var g = cv.getContext('2d'), i;
+  g.fillStyle = '#d9d2c4'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#f4f8fc'; g.fillRect(0, 0, 64, 7);
+  g.fillStyle = '#c4bcad'; g.fillRect(0, 7, 64, 3);
+  for (i = 0; i < 2; i++) { var wx = 9 + i * 29; g.fillStyle = '#e9e3d6'; g.fillRect(wx - 2, 17, 24, 30); g.fillStyle = i ? '#ffd88a' : '#26324f'; g.fillRect(wx, 19, 20, 26); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(wx, 19, 20, 5); g.fillStyle = '#dfe9f3'; g.fillRect(wx - 3, 46, 26, 4); }
+  var t = new T3.CanvasTexture(cv); t.colorSpace = T3.SRGBColorSpace; t.wrapS = t.wrapT = 1000; t.anisotropy = 4;
+  var W = 5.2, H = 16, ng = new T3.BoxGeometry(W, H, W), uv = ng.attributes.uv, pos = ng.attributes.position, nrm = ng.attributes.normal, k;
+  for (k = 0; k < uv.count; k++) { if (Math.abs(nrm.getY(k)) > 0.5) uv.setXY(k, 0.5, 0.97); else uv.setXY(k, uv.getX(k) * 2.5, uv.getY(k) * 8); }
+  ng.translate(0, H / 2, 0);
+  var ca = new Float32Array(uv.count * 3).fill(1); ng.setAttribute('color', new T3.BufferAttribute(ca, 3));
+  TWR = new Pool('twr', ng, G.lambert({ map: t }), 120, 0).useColor();
+  TCOL = ['#ffffff', '#f2e3d0', '#dfe6f2', '#e8d8d4', '#d6dce6', '#f0eadc', '#cfd8d0', '#ebe0e8'].map(function (c) { return new T3.Color(c); });
+}
 function things(S, cam, trav, time) {
   var th = S.th, i, e, z, a, x, y, cw, q = G.q;
   for (i = 0; i < th.length; i++) {
@@ -163,7 +223,7 @@ G.reg({
   init: build,
   frame: function (S, g) {
     var cam = S.cam, trav = S.trav;
-    SM.n = 0; if (S.cityGeo) warm(S); scen(S, cam, trav, S.time); things(S, cam, trav, S.time);
+    SM.n = 0; if (S.cityGeo) warm(S); scen(S, cam, trav, S.time); env(S, cam, trav); things(S, cam, trav, S.time);
     SM.u.uF.value = cam.f; SM.u.uPx.value = g.renderer.getPixelRatio(); SM.g.setDrawRange(0, SM.n); SM.g.attributes.position.needsUpdate = true; SM.g.attributes.aA.needsUpdate = true; SM.g.attributes.aSz.needsUpdate = true;
     for (var n in pools) pools[n].flush();
   }
