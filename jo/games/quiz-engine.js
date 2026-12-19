@@ -143,7 +143,7 @@ function qt(key) { return QT[quizLang][key]; }
 function qGetHomeHref() {
   try {
     var country = sessionStorage.getItem('adawati_country');
-    var countryHubMap = { OM: 'om/', SA: 'sa/', JO: 'jo/', AE: 'ae/', US: 'us/', GB: 'uk/' };
+    var countryHubMap = { OM: 'om/', SA: 'sa/', JO: 'jo/', AE: 'ae/', US: 'us/', GB: 'uk/', EG: 'eg/', IN: 'in/', PK: 'pk/', BD: 'bd/', PH: 'ph/' };
     if (country && countryHubMap[country]) return countryHubMap[country];
   } catch (e) {}
   return 'index.html';

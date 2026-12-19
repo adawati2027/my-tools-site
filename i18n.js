@@ -2590,7 +2590,7 @@ async function initCountryDetect() {
   // this only runs inside the Capacitor WebView (window.Capacitor is injected
   // by the native shell, undefined in a normal browser).
   if (window.Capacitor && code) {
-    var _appHubMap = {OM:'om/', SA:'sa/', JO:'jo/', AE:'ae/', US:'us/', GB:'uk/'};
+    var _appHubMap = {OM:'om/', SA:'sa/', JO:'jo/', AE:'ae/', US:'us/', GB:'uk/', EG:'eg/', IN:'in/', PK:'pk/', BD:'bd/', PH:'ph/'};
     if (_appHubMap[code]) {
       var _base = location.pathname.includes('/my-tools-site') ? '/my-tools-site' : '';
       location.replace(_base + '/' + _appHubMap[code]);
@@ -2611,7 +2611,7 @@ function getHomeHref() {
   var base = location.pathname.includes('/my-tools-site') ? '/my-tools-site' : '';
   try {
     var country = sessionStorage.getItem('adawati_country');
-    var countryHubMap = {OM:'om/', SA:'sa/', JO:'jo/', AE:'ae/', US:'us/', GB:'uk/'};
+    var countryHubMap = {OM:'om/', SA:'sa/', JO:'jo/', AE:'ae/', US:'us/', GB:'uk/', EG:'eg/', IN:'in/', PK:'pk/', BD:'bd/', PH:'ph/'};
     var pathHub = {om:'om/', sa:'sa/', jo:'jo/', ae:'ae/', us:'us/', uk:'uk/'};
     var seg = location.pathname.replace(base, '').split('/').filter(Boolean)[0];
     if (seg && pathHub[seg]) return base + '/' + pathHub[seg];
