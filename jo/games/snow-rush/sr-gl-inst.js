@@ -18,15 +18,34 @@ Pool.prototype.push = function (x, y, z, sx, sy, sz, yaw, c) {
   if (c && this.col) { var q = this.col.array, p = this.n * 3; q[p] = c.r; q[p + 1] = c.g; q[p + 2] = c.b; }
   this.n++;
 };
-Pool.prototype.flush = function () { this.m.count = this.n; this.m.instanceMatrix.needsUpdate = true; if (this.col) this.col.needsUpdate = true; this.n = 0; };
+Pool.prototype.flush = function () { this.m.visible = this.n > 0; this.m.count = this.n; this.m.instanceMatrix.needsUpdate = true; if (this.col) this.col.needsUpdate = true; this.n = 0; };
 
+var CHIM = [], SM = { max: 64, n: 0, pos: null, a: null, s: null, pts: null, u: null };
+var SM_VS = 'attribute float aA;attribute float aSz;uniform float uF,uPx;varying float vA;void main(){vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(aSz*uF*uPx/max(-mv.z,.6),1.,90.);vA=aA;}';
+var SM_FS = 'varying float vA;uniform vec3 uCol;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.1,d)*vA;if(a<.005)discard;gl_FragColor=vec4(uCol,a);\n#include <colorspace_fragment>\n}';
+function buildSmoke() {
+  var n = SM.max; SM.pos = new Float32Array(n * 3); SM.a = new Float32Array(n); SM.s = new Float32Array(n);
+  var g = new T3.BufferGeometry(), pa = new T3.BufferAttribute(SM.pos, 3), aa = new T3.BufferAttribute(SM.a, 1), sa = new T3.BufferAttribute(SM.s, 1); pa.setUsage(T3.DynamicDrawUsage); aa.setUsage(T3.DynamicDrawUsage); sa.setUsage(T3.DynamicDrawUsage);
+  g.setAttribute('position', pa); g.setAttribute('aA', aa); g.setAttribute('aSz', sa); g.setDrawRange(0, 0);
+  SM.u = { uF: { value: 400 }, uPx: { value: 1 }, uCol: { value: new T3.Color(0.86, 0.89, 0.94) } };
+  SM.pts = new T3.Points(g, new T3.ShaderMaterial({ vertexShader: SM_VS, fragmentShader: SM_FS, uniforms: SM.u, transparent: true, depthWrite: false, fog: false })); SM.pts.frustumCulled = false; SM.pts.renderOrder = 5; G.scene.add(SM.pts); SM.g = g;
+}
+function smoke(ch, x, y, z, a, yw, seed, time) {
+  if (!ch || SM.n + 4 > SM.max) return; var cs = Math.cos(yw), sn = Math.sin(yw), bx = x + cs * ch[0] + sn * ch[2], bz = z - sn * ch[0] + cs * ch[2], by = y + ch[1] * a;
+  for (var i = 0; i < 4; i++) { var ph = (time * 0.3 + i * 0.25 + hash(seed)) % 1, p = SM.n * 3; SM.pos[p] = bx + ph * 0.9 + Math.sin(ph * 5 + i + seed) * 0.12; SM.pos[p + 1] = by + ph * 1.7; SM.pos[p + 2] = bz + Math.cos(ph * 4 + i) * 0.08;
+    SM.a[SM.n] = Math.sin(Math.min(1, ph * 1.15) * 3.1416) * 0.5 * a; SM.s[SM.n] = 0.16 + ph * 0.46; SM.n++; }
+}
 function hash(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
 
 function build() {
   mat = G.lambert({}); var matDS = G.lambert({ side: T3.DoubleSide }); matGlass = G.lambert({ transparent: true, opacity: 0.5, depthWrite: false });
   var P = function (n, g, cap, cast, m) { return new Pool(n, g, m || mat, cap, cast); };
   P('pine', M.pine(), 120, 1); P('rock0', M.rock(1), 40, 1); P('rock1', M.rock(2), 40, 1); P('snowman', M.snowman(), 16, 1); P('mound', M.mound(), 40, 0);
-  for (var k = 0; k < 5; k++) P('house' + k, M.house(k), 14, 1);
+  var X = SR.gltex, DS = T3.DoubleSide, tm = function (t) { return G.lambert({ map: t.map, bumpMap: t.bump, bumpScale: t.bs, side: DS }); };
+  X.init(Math.min(4, G.renderer.capabilities.getMaxAnisotropy()));
+  var roofM = tm(X.shingle()), miscM = tm(X.grain());
+  for (var k = 0; k < 5; k++) { P('house' + k, M.house(k), 14, 1, [tm(X[M.houseDes[k].tex]()), roofM, miscM]); CHIM[k] = M.houseInfo(k).chim; }
+  buildSmoke();
   P('fence', M.fence(), 64, 0); P('lamp', M.lamp(), 24, 1); P('sign', M.sign(), 16, 0); P('railpost', M.railpost(), 64, 0);
   for (k = 0; k < 4; k++) P('rib' + k, M.tunnelRib(k >> 1, k & 1), 36, 0, matDS);
   P('shell0', M.tunnelShell(false), 36, 0, matDS); P('shell1', M.tunnelShell(true), 36, 0, matDS);
@@ -50,7 +69,7 @@ function scen(S, cam, trav, time) {
       case 2: pools[(e.a | 0) & 1 ? 'rock1' : 'rock0'].push(x, h - 0.08, -z, 0.8 + v * 0.35, (0.7 + v * 0.3) * a, 0.8 + v * 0.3, v * 6.28); break;
       case 3: pools.snowman.push(x, h - 0.04, -z, 1, a, 1, e.x < 0 ? 0.35 : -0.35); break;
       case 4: pools.mound.push(x, h - 0.05, -z, 0.85 + v * 0.2, 0.35 * a, 0.6, 0); break;
-      case 5: pools['house' + clamp(k, 0, 4)].push(x, h - (k === 4 ? 0.02 : 0.15), -z, 1, a, 1, e.x < 0 ? 0.9 : -0.9); break;
+      case 5: k = clamp(k, 0, 4); var hy = h - (k === 4 ? 0.04 : 0.15), yw = e.x < 0 ? 0.6 : -0.6; pools['house' + k].push(x, hy, -z, 1, a, 1, yw); if (G.q >= 1 && z < 58) smoke(CHIM[k], x, hy, -z, a, yw, e.a, time); break;
       case 6: pools.fence.push(x, h, -z, 1, a, 1, 0); break;
       case 7: pools.lamp.push(x, h, -z, 1, a, 1, 0); if (z < 50 && (S.T.night > 0.2 || S.tun > 0.3)) G.glow(x, h + 2.45, -z, 1.1, 1, 0.9, 0.55, 0.55 * a); break;
       case 8: pools.sign.push(x, h, -z, 1, a, 1, e.x < 0 ? 0.25 : -0.25); break;
@@ -90,7 +109,8 @@ G.reg({
   init: build,
   frame: function (S, g) {
     var cam = S.cam, trav = S.trav;
-    scen(S, cam, trav, S.time); things(S, cam, trav, S.time);
+    SM.n = 0; scen(S, cam, trav, S.time); things(S, cam, trav, S.time);
+    SM.u.uF.value = cam.f; SM.u.uPx.value = g.renderer.getPixelRatio(); SM.g.setDrawRange(0, SM.n); SM.g.attributes.position.needsUpdate = true; SM.g.attributes.aA.needsUpdate = true; SM.g.attributes.aSz.needsUpdate = true;
     for (var n in pools) pools[n].flush();
   }
 });

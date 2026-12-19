@@ -246,9 +246,10 @@ function emitSeg(sg) {
   var z = sg.a + sg.n, i = sg.i++, side = i % 2 ? 1 : -1, kd = sg.kind;
   if (kd === 'village') {
     sg.n += 3;
-    addScen(6, -(RW + 1.05), z); addScen(6, RW + 1.05, z);
+    var hs = i % 2 === 0 ? ((i >> 1) % 2 ? 1 : -1) : 0;
+    if (hs !== -1) addScen(6, -(RW + 1.05), z); if (hs !== 1) addScen(6, RW + 1.05, z);
     if (i % 4 === 1) addScen(7, side * (RW + 0.45), z);
-    if (i % 2 === 0) addScen(5, ((i >> 1) % 2 ? 1 : -1) * (RW + 3.2 + rnd() * 0.8), z + 1, (rnd() * 4) | 0);
+    if (hs) addScen(5, hs * (RW + 2.8 + rnd() * 0.4), z + 1, (rnd() * 4) | 0);
     if (rnd() < 0.5) addScen(rnd() < 0.5 ? 0 : 1, (rnd() < 0.5 ? -1 : 1) * (RW + 6.5 + rnd() * 3), z + rnd() * 2);
     if (rnd() < 0.12) addScen(3, side * (RW + 2.0), z + 1);
   } else if (kd === 'tunnel' || kd === 'cave') {
@@ -262,7 +263,7 @@ function emitSeg(sg) {
     addScen(12, -(RW + 0.18), z); addScen(12, RW + 0.18, z); sg.n += 2.4;
   } else if (kd === 'lake') {
     sg.n += 6;
-    if (i % 3 === 1) addScen(5, side * (RW + 4.2 + rnd() * 3), z, 4);
+    if (i % 3 === 1) addScen(5, side * (RW + 3.4 + rnd() * 1.4), z, 4);
     else if (rnd() < 0.5) addScen(4, side * (RW + 2 + rnd() * 5), z);
     if (rnd() < 0.3) addScen(3, -side * (RW + 3 + rnd() * 3), z + 1);
   } else {

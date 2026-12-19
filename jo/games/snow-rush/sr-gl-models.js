@@ -201,11 +201,33 @@ M.mountains = function (seed, n, spread, hMin, hMax, rMin, rMax) {
 /* ---------- penguin hero ---------- */
 function mat(c, o) { var m = new T3.MeshLambertMaterial(Object.assign({ color: c }, o || {})); return m; }
 function mesh(g, m, cast) { var o = new T3.Mesh(g, m); o.castShadow = !!cast; return o; }
-function vc(b) { return new T3.MeshLambertMaterial({ vertexColors: true }); }
+function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function weld(g) {
+  var p = g.attributes.position, n = g.attributes.normal, m = {}, i, k, l, a, x, y, z;
+  for (i = 0; i < p.count; i++) { k = Math.round(p.getX(i) * 2000) + ',' + Math.round(p.getY(i) * 2000) + ',' + Math.round(p.getZ(i) * 2000); (m[k] = m[k] || []).push(i); }
+  for (k in m) { l = m[k]; x = y = z = 0; for (a = 0; a < l.length; a++) { x += n.getX(l[a]); y += n.getY(l[a]); z += n.getZ(l[a]); } var d = Math.hypot(x, y, z) || 1; for (a = 0; a < l.length; a++) n.setXYZ(l[a], x / d, y / d, z / d); }
+}
+function sgeo(ws, hs, fn, cf, uvs) {
+  var g = new T3.SphereGeometry(1, ws, hs), p = g.attributes.position, u = g.attributes.uv, n = p.count, ca = new Float32Array(n * 3), o = [0, 0, 0], c = new T3.Color(), i, x, y, z;
+  for (i = 0; i < n; i++) {
+    x = p.getX(i); y = p.getY(i); z = p.getZ(i); fn(x, y, z, o); cf(x, y, z, c, hash(x * 37.1 + y * 91.7 + z * 53.3)); p.setXYZ(i, o[0], o[1], o[2]);
+    ca[i * 3] = c.r; ca[i * 3 + 1] = c.g; ca[i * 3 + 2] = c.b; if (uvs) u.setXY(i, u.getX(i) * uvs[0], u.getY(i) * uvs[1]);
+  }
+  g.computeVertexNormals(); weld(g); g.setAttribute('color', new T3.BufferAttribute(ca, 3)); g.setAttribute('aEm', new T3.BufferAttribute(new Float32Array(n), 1)); return g;
+}
+function ell(cx, cy, cz, rx, ry, rz, hex, em, rot) {
+  var col = new T3.Color(hex), g = sgeo(12, 8, function (x, y, z, o) { o[0] = cx + x * rx; o[1] = cy + y * ry; o[2] = cz + z * rz; }, function (x, y, z, c) { c.copy(col); });
+  if (em) { var e = g.attributes.aEm; for (var i = 0; i < e.count; i++) e.setX(i, em); }
+  return g;
+}
+function mergeP(list) { var g = T3.mergeGeometries(list, false); list.forEach(function (x) { x.dispose(); }); return g; }
 M.penguin = function (cfg) {
   var root = new T3.Group(), S = cfg.sled, pc = cfg.pen.c || ['#ffa8d0', '#d85fa0', '#7d2455'], par = {};
   var matV = new T3.MeshLambertMaterial({ vertexColors: true });
-  var matP = new T3.MeshLambertMaterial({ vertexColors: true }); par.matP = matP; par.matV = matV;
+  var FT = SR.gltex && SR.gltex.feather ? SR.gltex.feather() : null;
+  var matP = new T3.MeshLambertMaterial(FT ? { vertexColors: true, map: FT.map, bumpMap: FT.bump, bumpScale: 0.2 } : { vertexColors: true }); par.matP = matP; par.matV = matV;
+  var cB = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.32), cD = new T3.Color(pc[1]).lerp(new T3.Color(pc[2]), 0.82), cW = new T3.Color('#fbfdff').lerp(new T3.Color(pc[0]), 0.14),
+    cY = new T3.Color('#f6b53c').lerp(new T3.Color(pc[0]), cfg.pen.id === 'classic' ? 0.04 : 0.45);
   /* sled */
   var sb = new B();
   sb.add(PRIM.box, { c: S.a, p: [0, 0.2, 0], s: [0.62, 0.1, 1.15], shade: 0.2 });
@@ -217,24 +239,51 @@ M.penguin = function (cfg) {
   par.sled = mesh(sb.build(), matV, true); root.add(par.sled);
   /* body */
   var body = new T3.Group(); body.position.y = 0.25; root.add(body); par.body = body;
-  var bb = new B();
-  bb.add(PRIM.sph, { c: pc[0], p: [0, 0.38, -0.02], s: [0.29, 0.4, 0.25] });
-  bb.add(PRIM.sph, { c: pc[1] === pc[0] ? '#ffffff' : '#fbfdff', p: [0, 0.34, 0.1], s: [0.22, 0.33, 0.17] });
-  bb.add(PRIM.cone4, { c: pc[1], p: [0, 0.07, -0.29], s: [0.1, 0.2, 0.05], r: [-PI / 2 - 0.2, PI / 4, 0] });
-  bb.add(PRIM.sph, { c: '#ff9a2e', p: [-0.14, 0.03, 0.22], s: [0.1, 0.035, 0.15] }).add(PRIM.sph, { c: '#ff9a2e', p: [0.14, 0.03, 0.22], s: [0.1, 0.035, 0.15] });
-  par.torso = mesh(bb.build(), matP, true); body.add(par.torso);
+  var tmpc = new T3.Color();
+  var torso = sgeo(36, 28, function (x, y, z, o) {
+    var w = 1 + 0.2 * -y, zf = z > 0 ? 1 + 0.12 * smooth(0.2, 1, -y) : 1;
+    o[0] = x * 0.28 * w; o[1] = 0.38 + y * 0.4; o[2] = -0.02 + z * 0.235 * w * zf;
+  }, function (x, y, z, c, h) {
+    c.copy(cB).lerp(cW, smooth(-0.12, 0.42, z)).lerp(cY, 0.92 * smooth(0.28, 0.78, y) * smooth(0.08, 0.5, z)).lerp(cD, 0.6 * smooth(0.86, 1, y)).multiplyScalar(1.1 * (0.95 + 0.1 * h));
+  }, [6, 5]);
+  var tail = sgeo(10, 8, function (x, y, z, o) { o[0] = x * 0.075; o[1] = 0.1 + y * 0.022 + (z < 0 ? -0.05 * -z : 0); o[2] = -0.3 + z * 0.14; }, function (x, y, z, c) { c.copy(cD); }, [1, 1]);
+  par.torso = mesh(mergeP([torso, tail]), matP, true); body.add(par.torso);
+  var feet = [], fs;
+  for (fs = -1; fs <= 1; fs += 2) {
+    feet.push(sgeo(12, 8, function (x, y, z, o) { o[0] = fs * 0.125 + x * 0.075 * (z > 0 ? 1 - 0.3 * z : 1); o[1] = 0.03 + y * 0.022; o[2] = 0.2 + z * 0.13; }, function (x, y, z, c, h) { c.set('#f08a2e').multiplyScalar(0.9 + 0.2 * h); }));
+    [-1, 0, 1].forEach(function (tn) { feet.push(ell(fs * 0.125 + tn * 0.04, 0.03, 0.325, 0.018, 0.016, 0.03, '#e8802a')); });
+  }
+  par.feet = mesh(mergeP(feet), matV, true); body.add(par.feet);
   /* head */
   var head = new T3.Group(); head.position.set(0, 0.8, 0.02); body.add(head); par.head = head;
-  var hb = new B();
-  hb.add(PRIM.sph, { c: pc[0], p: [0, 0.1, 0], s: [0.22, 0.2, 0.2] });
-  hb.add(PRIM.sph, { c: '#fbfdff', p: [0, 0.06, 0.1], s: [0.17, 0.14, 0.1] });
-  hb.add(PRIM.cone6, { c: '#ff9a2e', p: [0, 0.07, 0.25], s: [0.065, 0.16, 0.05], r: [PI / 2, 0, 0] });
-  hb.add(PRIM.sphL, { c: '#ffffff', p: [-0.085, 0.14, 0.17], s: [0.05, 0.055, 0.03] }).add(PRIM.sphL, { c: '#ffffff', p: [0.085, 0.14, 0.17], s: [0.05, 0.055, 0.03] });
-  hb.add(PRIM.sphL, { c: '#111522', p: [-0.085, 0.14, 0.195], s: [0.028, 0.034, 0.02] }).add(PRIM.sphL, { c: '#111522', p: [0.085, 0.14, 0.195], s: [0.028, 0.034, 0.02] });
-  par.headMesh = mesh(hb.build(), matP, true); head.add(par.headMesh);
+  var hg = sgeo(32, 22, function (x, y, z, o) {
+    var k = z > 0 ? 1 - 0.22 * smooth(0.25, 1, z) : 1;
+    o[0] = x * 0.205 * k; o[1] = 0.1 + y * (y > 0 ? 0.196 : 0.2); o[2] = z * (z > 0 ? 0.218 : 0.2);
+  }, function (x, y, z, c, h) {
+    var ear = smooth(0.5, 0.82, Math.abs(x)) * smooth(-0.6, -0.3, y) * (1 - smooth(0.1, 0.4, y)) * (1 - smooth(0.15, 0.6, z)) * smooth(-0.4, 0.0, z);
+    c.copy(cD).lerp(cY, 0.95 * ear).lerp(cB, 0.35 * smooth(0.1, 0.9, y)).lerp(cW, 0.12 * smooth(0.2, 0.9, z) * smooth(0.1, -0.5, y)).multiplyScalar(1.1 * (0.95 + 0.1 * h));
+  }, [6, 4]);
+  par.headMesh = mesh(hg, matP, true); head.add(par.headMesh);
+  var beak = sgeo(14, 10, function (x, y, z, o) {
+    var t = (z + 1) / 2, s = Math.sqrt(Math.max(1e-4, 1 - z * z)), r = 0.052 * (1 - 0.7 * t) * Math.sqrt(1 - Math.pow(t, 5));
+    o[0] = x / s * r; o[1] = 0.075 + y / s * r * 0.78 - 0.08 * t * t; o[2] = 0.15 + t * 0.2;
+  }, function (x, y, z, c, h) {
+    var t = (z + 1) / 2; c.set('#2a262e'); if (y < -0.05 && t > 0.12) c.lerp(tmpc.set('#ff8a3a'), 0.95 * smooth(-0.05, -0.5, y));
+  });
+  var fa = [beak, ell(-0.1, 0.135, 0.158, 0.032, 0.032, 0.02, '#8a8490'), ell(0.1, 0.135, 0.158, 0.032, 0.032, 0.02, '#8a8490'),
+    ell(-0.1, 0.135, 0.168, 0.022, 0.024, 0.016, '#07080c'), ell(0.1, 0.135, 0.168, 0.022, 0.024, 0.016, '#07080c'),
+    ell(-0.093, 0.146, 0.183, 0.007, 0.007, 0.005, '#ffffff', 0.6), ell(0.107, 0.146, 0.183, 0.007, 0.007, 0.005, '#ffffff', 0.6)];
+  par.face = mesh(mergeP(fa), matV, true); head.add(par.face);
   /* flippers */
-  var fb = new B(); fb.add(PRIM.sph, { c: pc[1], p: [0, -0.2, 0], s: [0.065, 0.25, 0.13] });
-  par.fl = mesh(fb.build(), matP, true); par.fr = mesh(fb.build(), matP, true);
+  function flipper(sg) {
+    return sgeo(14, 12, function (x, y, z, o) {
+      var t = (1 - y) / 2, sw = Math.sin(Math.PI * Math.min(1, t * 1.15));
+      o[0] = sg * (-0.03 + 0.05 * sw) + x * 0.03 * (1 - 0.45 * t); o[1] = -t * 0.46; o[2] = z * 0.1 * (0.6 + 0.4 * sw) * (1 - 0.3 * t);
+    }, function (x, y, z, c, h) {
+      var t = (1 - y) / 2; c.copy(cB).lerp(cD, 0.5).lerp(cW, 0.9 * smooth(0.2, 0.9, -sg * x) * smooth(0.1, 0.45, t)).multiplyScalar(1.1 * (0.95 + 0.1 * h));
+    }, [2, 2.2]);
+  }
+  par.fl = mesh(flipper(-1), matP, true); par.fr = mesh(flipper(1), matP, true);
   par.fl.position.set(-0.3, 0.62, 0); par.fr.position.set(0.3, 0.62, 0); body.add(par.fl); body.add(par.fr);
   /* hat */
   var ht = cfg.hat, hbd = new B(), hid = ht.id;
