@@ -48,17 +48,24 @@ var R = [
   ['br', 'البرازيل', 'زيّ الكرنفال وريش', '#f2d200', '#009c3b', 'ft', '#009c3b', '#1f5fa8', ['bead:#009c3b,#f2d200,#1f5fa8']],
   ['ke', 'كينيا', 'شوكا الماساي', '#c8102e', '#1f2a5a', 'bd', '#c8102e', '#ffffff', ['stripes:#1f2a5a', 'bead:#ffffff,#1f5fa8,#f08a1a,#c8102e']]
 ];
+var GOLD = '#f2c94c', ROYAL_USD = 5;
 var list = [{ id: 'none', name: 'بدون', sub: 'ارتدِ زيّك المعتاد', usd: 0 }];
 R.forEach(function (r) {
   var ex = {}; r[8].forEach(function (e) { var p = e.split(':'); ex[p[0]] = p[1].split(','); });
   list.push({ id: r[0], name: r[1], sub: r[2], usd: 2, robe: r[3], trim: r[4], hk: r[5], h1: r[6], h2: r[7], ex: ex, hv: r[9] || '', flare: r[10] || 0 });
 });
 
+function capeOf(robe) { var n = parseInt(robe.slice(1), 16), r = n >> 16, g = (n >> 8) & 255; return r > g + 60 ? '#14306a' : '#6a1030'; }
+R.forEach(function (r) {
+  var ex = {}; r[8].forEach(function (e) { var p = e.split(':'); ex[p[0]] = p[1].split(','); });
+  list.push({ id: r[0] + '+', name: r[1] + ' الملكي', sub: 'طقم ملكي مطرّز بالذهب والجواهر', usd: ROYAL_USD, royal: 1, cape: capeOf(r[3]), robe: r[3], trim: GOLD, hk: r[5], h1: r[6], h2: r[5] === 'gh' || r[5] === 'no' ? r[7] : GOLD, ex: ex, hv: r[9] || '', flare: r[10] || 0 });
+});
+
 function E(c, x, y, rx, ry, col, rot) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 6.2832); c.fill(); }
 function RR(c, x, y, w, h, r, col) { c.fillStyle = col; c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); c.fill(); }
 function P(c, pts, col) { c.fillStyle = col; c.beginPath(); c.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); }
 
-function body2d(c, T) {
+function body2dBase(c, T) {
   var fl = (T.flare || 0) * 14, x = T.ex;
   c.save(); c.beginPath(); c.moveTo(-17, -77); c.lineTo(17, -77); c.quadraticCurveTo(26 + fl, -52, 30 + fl, -29); c.lineTo(-30 - fl, -29); c.quadraticCurveTo(-26 - fl, -52, -17, -77); c.closePath(); c.clip();
   c.fillStyle = T.robe; c.fillRect(-50, -80, 100, 60);
@@ -80,7 +87,7 @@ function body2d(c, T) {
   if (x.bead) { for (var i = 0; i < 11; i++) E(c, -16 + i * 3.2, -74 + Math.abs(i - 5) * -0.2 + 3 - (5 - Math.abs(i - 5)) * 0.4, 2.6, 2.6, x.bead[i % x.bead.length]); }
 }
 
-function head2d(c, T, hy, t) {
+function head2dBase(c, T, hy, t) {
   var k = T.hk, a = T.h1, b = T.h2, i;
   if (k === 'gh') {
     c.fillStyle = a; c.beginPath(); c.moveTo(-23, hy - 1); c.bezierCurveTo(-25, hy - 30, 25, hy - 30, 23, hy - 1); c.closePath(); c.fill();
@@ -121,5 +128,37 @@ function head2d(c, T, hy, t) {
   }
 }
 
-SR.trad = { list: list, price: 2, pay: { link: 'https://alamawi7.gumroad.com/l/snowrush-outfit' }, body2d: body2d, head2d: head2d };
+function body2d(c, T) {
+  body2dBase(c, T);
+  if (!T.royal) return;
+  var i;
+  c.save(); c.beginPath(); c.moveTo(-17, -77); c.lineTo(17, -77); c.quadraticCurveTo(26 + (T.flare || 0) * 14, -52, 30 + (T.flare || 0) * 14, -29); c.lineTo(-30 - (T.flare || 0) * 14, -29); c.quadraticCurveTo(-26 - (T.flare || 0) * 14, -52, -17, -77); c.closePath(); c.clip();
+  RR(c, -3.5, -77, 7, 46, 2, GOLD); RR(c, -1.5, -77, 3, 46, 1, '#fff2b0');
+  for (i = -34; i <= 34; i += 7) { P(c, [i, -33, i + 3, -30.5, i, -28, i - 3, -30.5], '#fff2b0'); }
+  c.fillStyle = 'rgba(120,70,0,.35)'; c.fillRect(-50, -29.5, 100, 1.4);
+  for (i = 0; i < 4; i++) E(c, 0, -69 + i * 9, 1.8, 1.8, i % 2 ? '#c8102e' : '#2f6fd0');
+  c.restore();
+  E(c, 0, -60, 6.2, 6.2, GOLD); E(c, 0, -60, 4.1, 4.1, '#c8102e'); E(c, -1.2, -61.2, 1.2, 1.2, 'rgba(255,255,255,.85)');
+  var cs = ['#f2c94c', '#c8102e', '#2f6fd0'];
+  for (i = 0; i < 11; i++) E(c, -16 + i * 3.2, -74 + 3 - (5 - Math.abs(i - 5)) * 0.4, 2.1, 2.1, cs[i % 3]);
+}
+function head2d(c, T, hy, t) {
+  head2dBase(c, T, hy, t);
+  if (!T.royal) return;
+  var i;
+  if (T.hk === 'no') {
+    P(c, [-15, hy - 15, -15, hy - 33, -8, hy - 24, 0, hy - 38, 8, hy - 24, 15, hy - 33, 15, hy - 15], GOLD);
+    RR(c, -15, hy - 18, 30, 5, 2, '#d9a82e'); E(c, 0, hy - 15.5, 2.6, 2.6, '#c8102e'); E(c, -8, hy - 15.5, 1.6, 1.6, '#2f6fd0'); E(c, 8, hy - 15.5, 1.6, 1.6, '#2f6fd0');
+  } else {
+    E(c, 0, hy - 15, 5.4, 5.4, GOLD); E(c, 0, hy - 15, 3.4, 3.4, '#c8102e'); E(c, -1, hy - 16, 1, 1, 'rgba(255,255,255,.85)');
+    P(c, [9, hy - 20, 15, hy - 40, 17, hy - 22], '#fff2b0'); P(c, [11, hy - 20, 15, hy - 36, 14, hy - 20], GOLD);
+  }
+  var tt = (t || 0) * 2.2;
+  for (i = 0; i < 3; i++) {
+    var ph = (Math.sin(tt + i * 2.1) + 1) / 2, sx = [-24, 22, 4][i], sy = [hy - 28, hy - 22, hy - 44][i], r = 1 + ph * 3.2;
+    c.fillStyle = 'rgba(255,240,170,' + (0.25 + ph * 0.7) + ')'; P(c, [sx, sy - r, sx + r * 0.3, sy - r * 0.3, sx + r, sy, sx + r * 0.3, sy + r * 0.3, sx, sy + r, sx - r * 0.3, sy + r * 0.3, sx - r, sy, sx - r * 0.3, sy - r * 0.3], c.fillStyle);
+  }
+}
+
+SR.trad = { list: list, price: 2, royalPrice: ROYAL_USD, pay: { link: 'https://alamawi7.gumroad.com/l/snowrush-outfit', linkRoyal: 'https://alamawi7.gumroad.com/l/snowrush-royal' }, body2d: body2d, head2d: head2d };
 })(window.SR = window.SR || {});

@@ -30,6 +30,18 @@ function bodyOf(T) {
   if (x.neck) { b.add(PRIM.cone4, { c: x.neck[0], p: [0, 0.6, CZ + rAt(0.66) * ZS + 0.02], s: [0.1, 0.17, 0.03], r: [PI, 0.78, 0] }); }
   if (x.bow) { b.add(PRIM.cone4, { c: x.bow[0], p: [-0.07, 0.67, 0.2], s: [0.05, 0.08, 0.03], r: [0, 0, PI / 2] }); b.add(PRIM.cone4, { c: x.bow[0], p: [0.07, 0.67, 0.2], s: [0.05, 0.08, 0.03], r: [0, 0, -PI / 2] }); }
   if (x.bead) ring(b, x.bead, 0.7, RT + 0.03, (RT + 0.03) * ZS, 18, 0.03, 0, PI * 2, CZ);
+  if (T.royal) {
+    var GD = '#f2c94c', cp = { off: 0.05, th0: PI * 0.5 + 0.3, thL: PI - 0.6, zs: 1.0 };
+    seg(b, 0.06, YT - 0.03, T.cape, cp); seg(b, 0.06, 0.12, GD, { off: 0.056, th0: PI * 0.5 + 0.3, thL: PI - 0.6, zs: 1.0, e: 0.4 });
+    seg(b, 0.06, YT - 0.03, GD, { off: 0.052, th0: PI * 0.5 + 0.3, thL: 0.05, zs: 1.0, e: 0.4 }); seg(b, 0.06, YT - 0.03, GD, { off: 0.052, th0: PI * 1.5 - 0.35, thL: 0.05, zs: 1.0, e: 0.4 });
+    seg(b, YB, YB + 0.1, GD, { off: 0.026, e: 0.45 });
+    for (var d = -0.3; d <= 0.31; d += 0.1) b.add(PRIM.sphL, { c: '#fff2b0', p: [Math.sin(d * 2.6) * (rAt(0.16) + 0.03), 0.145, CZ + Math.cos(d * 2.6) * (rAt(0.16) + 0.03) * ZS], s: [0.022, 0.022, 0.022], e: 0.6 });
+    b.add(PRIM.box, { c: GD, p: [0, 0.4, CZ + rAt(0.4) * ZS + 0.022], s: [0.07, 0.6, 0.012], e: 0.5 });
+    for (var j = 0; j < 4; j++) b.add(PRIM.sphL, { c: j % 2 ? '#c8102e' : '#2f6fd0', p: [0, 0.6 - j * 0.1, CZ + rAt(0.6 - j * 0.1) * ZS + 0.04], s: [0.03, 0.03, 0.03], e: 0.5 });
+    cyl(b, GD, [0, 0.52, CZ + rAt(0.52) * ZS + 0.025], [0.07, 0.012, 0.07], [PI / 2, 0, 0]);
+    b.add(PRIM.sphL, { c: '#c8102e', p: [0, 0.52, CZ + rAt(0.52) * ZS + 0.045], s: [0.045, 0.045, 0.045], e: 0.8 });
+    ring(b, [GD, '#c8102e', '#2f6fd0'], 0.7, RT + 0.035, (RT + 0.035) * ZS, 20, 0.03, 0, PI * 2, CZ);
+  }
   seg(b, YB, YB + 0.07, T.trim, { off: 0.016 + fl * 0.0 });
   seg(b, YT - 0.045, YT + 0.02, T.trim, { off: 0.02 });
   b.add(PRIM.box, { c: T.trim, p: [0, 0.4, CZ + rAt(0.4) * ZS + 0.012], s: [0.025, 0.58, 0.01] });
@@ -38,7 +50,7 @@ function bodyOf(T) {
 
 function headOf(T) {
   var b = new B(), k = T.hk, a = T.h1, c2 = T.h2, i;
-  if (k === 'no') return null;
+  if (k === 'no' && !T.royal) return null;
   if (k === 'gh') {
     b.add(PRIM.sph, { c: a, p: [0, 0.2, -0.05], s: [0.232, 0.14, 0.215] });
     b.add(PRIM.cyl16, { c: c2 === '#c8102e' ? '#1a1a1a' : c2, p: [0, 0.2, -0.03], s: [0.238, 0.028, 0.222] });
@@ -85,7 +97,16 @@ function headOf(T) {
     b.add(PRIM.cyl16, { c: '#e8c15a', p: [0, 0.22, -0.04], s: [0.153, 0.012, 0.148], e: 0.4 });
   } else if (k === 'sp') {
     b.add(PRIM.cyl16, { c: c2, p: [0, 0.22, -0.03], s: [0.195, 0.03, 0.185], e: 0.3 }); b.add(PRIM.cone8, { c: a, p: [0, 0.48, -0.03], s: [0.15, 0.5, 0.14], e: 0.5 }); b.add(PRIM.sphL, { c: '#fff6b0', p: [0, 0.74, -0.03], s: [0.02, 0.02, 0.02], e: 1 });
-  } else return null;
+  } else if (k !== 'no') return null;
+  if (T.royal) {
+    if (k === 'no') {
+      cyl(b, '#f2c94c', [0, 0.22, -0.03], [0.17, 0.045, 0.16], [0, 0, 0]);
+      for (i = 0; i < 7; i++) { var ca = i / 7 * PI * 2; b.add(PRIM.cone4, { c: '#f2c94c', p: [Math.sin(ca) * 0.15, 0.31, -0.03 + Math.cos(ca) * 0.14], s: [0.04, 0.12, 0.04], e: 0.5 }); b.add(PRIM.sphL, { c: i % 2 ? '#c8102e' : '#2f6fd0', p: [Math.sin(ca) * 0.15, 0.37, -0.03 + Math.cos(ca) * 0.14], s: [0.022, 0.022, 0.022], e: 0.7 }); }
+    } else {
+      b.add(PRIM.sphL, { c: '#f2c94c', p: [0, 0.26, 0.19], s: [0.05, 0.05, 0.05], e: 0.6 }); b.add(PRIM.sphL, { c: '#c8102e', p: [0, 0.26, 0.225], s: [0.032, 0.032, 0.032], e: 0.9 });
+      b.add(PRIM.cone4, { c: '#fff2b0', p: [0.1, 0.4, 0.1], s: [0.03, 0.22, 0.015], r: [0, 0, -0.3], e: 0.4 });
+    }
+  }
   return b.build();
 }
 

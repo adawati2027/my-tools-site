@@ -16,11 +16,11 @@ module.exports = async function (sc, h) {
   }
   if (sc === 'trad') {
     await open(390, 844, true);
-    const ids = (process.argv[3] || 'jo,sa,jp,mx').split(',');
+    const ids = (process.argv[3] || 'jo+,sa+,jp+,mx+,jo').split(',');
     const own = {}; ids.forEach(i => own[i] = 1);
     await ev("localStorage.setItem('sr_tradown','" + JSON.stringify(own) + "');localStorage.setItem('sr_coins','99999');var d=new Date(),p=n=>('0'+n).slice(-2),t=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());localStorage.setItem('sr_daily',JSON.stringify({last:t,max:t,streak:1}));location.reload()"); await sleep(5000);
     await ev("window.__ui=[];var _c=document.getElementById('srShop');new MutationObserver(function(){window.__ui.push(_c.className+'@'+Math.round(performance.now()))}).observe(_c,{attributes:true});document.getElementById('srShopBtn').click()"); await sleep(1200); console.log('mut', await ev('JSON.stringify(window.__ui)'), await ev('document.getElementById("srShop").className'));
-    await ev("document.querySelectorAll('.sr-tab')[3].click()"); await sleep(600); await shot('tr_shop');
+    await ev("document.querySelectorAll('.sr-tab')[3].click()"); await sleep(600); await ev('document.getElementById("srShopGrid").parentElement.scrollTop=0'); await shot('tr_shop'); await ev('(function(){var h=document.querySelector(".sr-sec");if(h)h.scrollIntoView()})()'); await sleep(400); await shot('tr_royal');
     await ev("document.querySelector('#srShopList, .sr-grid, #srItems')&&0");
     await ev("(function(){var l=SR.trad.list;var i=l.findIndex(x=>x.id==='" + ids[0] + "');localStorage.setItem('sr_trad',i);})()");
     await ev('location.reload()'); await sleep(2500);

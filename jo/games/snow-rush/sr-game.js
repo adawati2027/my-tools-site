@@ -982,15 +982,15 @@ function renderShop() {
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
 var TRAD_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-function buyTrad() {
-  var P = SR.trad.pay;
+function buyTrad(it) {
+  var P = { link: it && it.royal ? SR.trad.pay.linkRoyal : SR.trad.pay.link };
   if (!P.link) { toast('الشراء غير مفعّل بعد — قريبًا'); AU.tick(false); return; }
   try { window.open(P.link, '_blank', 'noopener'); } catch (e) {}
 }
 function redeemTrad(it, idx, key, btn) {
   if (!key) { toast('الصق المفتاح أولًا'); return; }
   btn.disabled = true;
-  fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key }) })
+  fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: it.royal ? 'royal' : 'std' }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
     .then(function (d) {
       btn.disabled = false;
@@ -1003,17 +1003,18 @@ function redeemTrad(it, idx, key, btn) {
 function renderTrad(host) {
   SR.trad.list.forEach(function (it, idx) {
     var owned = idx === 0 || !!save.tradOwn[it.id], eq = save.trad === idx;
-    var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (idx ? ' lux' : '');
+    if (it.royal && !SR.trad.list[idx - 1].royal) { var hd = document.createElement('div'); hd.className = 'sr-sec'; hd.textContent = '✦ الأطقم الملكية — ذهب وجواهر وعباءة ✦'; host.appendChild(hd); }
+    var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (idx ? ' lux' : '') + (it.royal ? ' royal' : '');
     var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
     var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : ' gold');
     if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
     else if (TRAD_NATIVE) { b.textContent = 'في نسخة الموقع'; b.disabled = true; }
-    else b.textContent = 'اشترِ بـ $' + SR.trad.price;
+    else b.textContent = 'اشترِ بـ $' + it.usd;
     b.addEventListener('click', function () {
       if (eq || TRAD_NATIVE && !owned) return;
-      if (!owned) { buyTrad(); return; }
+      if (!owned) { buyTrad(it); return; }
       AU.ui(); save.trad = idx; persist(); renderShop();
     });
     d.appendChild(b);
