@@ -11,58 +11,40 @@ var FB = { apiKey: 'AIzaSyAO8ZKfiaKlqTIw8xUfEp5xHFy0ilBztKQ', authDomain: 'adawa
 var stage = $('srStage');
 
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, String(v)); } catch (e) {} return null; }
-function pid() {
-  var p = ls('sr_pid');
-  if (!p || !/^[a-z0-9]{16,40}$/.test(p)) {
-    p = ''; var a = new Uint8Array(24);
-    try { (window.crypto || window.msCrypto).getRandomValues(a); } catch (e) { for (var j = 0; j < 24; j++) a[j] = Math.random() * 256; }
-    for (var i = 0; i < a.length; i++) p += (a[i] % 36).toString(36);
-    ls('sr_pid', p);
-  }
-  return p;
-}
+function me() { return SR.sync ? SR.sync.uid() : ''; }
+function signed() { return !!(SR.sync && SR.sync.active()); }
 function cleanName(s) {
   s = String(s || '');
   try { s = s.replace(new RegExp('[^\\p{L}\\p{N} ._\\-]', 'gu'), ''); } catch (e) { s = s.replace(/[<>&"'`\\\/\u0000-\u001f]/g, ''); }
   return s.replace(/\s+/g, ' ').trim().slice(0, 16);
 }
 function name() { return cleanName(ls('sr_name')); }
-function best() { return Math.min(MAXS, Math.max(0, parseInt(ls('sr_best'), 10) || 0)); }
+function best() { return signed() ? SR.sync.best() : Math.min(MAXS, Math.max(0, parseInt(ls('sr_best'), 10) || 0)); }
 function busy() { var u = stage && stage.getAttribute('data-ui'); return u === 'run' || u === 'pause'; }
 function timeout(p, ms) {
   return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); });
 }
 
-var dbP = null;
-function loadScript(src, integ) {
-  return new Promise(function (res, rej) {
-    var s = document.createElement('script'); s.src = src; s.integrity = integ; s.crossOrigin = 'anonymous'; s.async = false;
-    s.onload = res; s.onerror = function () { rej(new Error('load')); }; document.head.appendChild(s);
-  });
-}
 function getDb() {
   if (DEV && window.__srFakeDb) return Promise.resolve(window.__srFakeDb);
-  if (dbP) return dbP;
-  dbP = timeout(loadScript(SDK[0][0], SDK[0][1]).then(function () { return loadScript(SDK[1][0], SDK[1][1]); }), 12000).then(function () {
-    if (!firebase.apps.length) firebase.initializeApp(FB);
-    return firebase.firestore();
-  }).catch(function (e) { dbP = null; throw e; });
-  return dbP;
+  return timeout(SR.sync.db(), 15000);
 }
 function ts() { return window.firebase && firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : 0; }
 
 var syncing = false, again = false;
+function sentOk(n, b) { return ls('sr_s2u') === me() && b <= (parseInt(ls('sr_sent'), 10) || 0) && ls('sr_sentname') === n; }
 function sync() {
-  var n = name(), b = best();
-  if (!n || b < 1) return Promise.resolve(false);
-  var sent = parseInt(ls('sr_sent'), 10) || 0;
-  if (b <= sent && ls('sr_sentname') === n) return Promise.resolve(true);
+  if (!signed()) return Promise.resolve(false);
+  var n = name();
+  if (!n) return Promise.resolve(false);
   if (syncing) { again = true; return Promise.resolve(false); }
   syncing = true;
-  return getDb().then(function (db) {
-    return timeout(db.collection(COL).doc(pid()).set({ name: n, score: Math.max(b, sent), t: ts() }), 10000);
-  }).then(function () {
-    ls('sr_sent', Math.max(b, sent)); ls('sr_sentname', n); return true;
+  return SR.sync.idle().then(function () {
+    var b = best(); if (b < 1) return false;
+    if (sentOk(n, b)) return true;
+    return getDb().then(function (db) {
+      return timeout(db.collection(COL).doc(me()).set({ name: n, score: b, t: ts() }), 10000);
+    }).then(function () { ls('sr_s2u', me()); ls('sr_sent', b); ls('sr_sentname', n); return true; });
   }).catch(function () { return false; }).then(function (ok) {
     syncing = false; if (again) { again = false; sync(); } return ok;
   });
@@ -83,7 +65,7 @@ function agg(min) {
     var n = v && parseInt(v.integerValue, 10); if (!(n >= 0)) throw new Error('shape'); return n;
   }), 9000);
 }
-function myScore() { var sent = parseInt(ls('sr_sent'), 10) || 0; return name() && sent > 0 ? Math.max(sent, best()) : 0; }
+function myScore() { var sent = parseInt(ls('sr_sent'), 10) || 0; return signed() && ls('sr_s2u') === me() && name() && sent > 0 ? Math.max(sent, best()) : 0; }
 function getRank() {
   var sc = myScore(); if (sc < 1) return Promise.reject(new Error('none'));
   return Promise.all([agg(sc), agg(null)]).then(function (a) { return { rank: a[0] + 1, total: Math.max(a[1], a[0] + 1), score: sc }; });
@@ -103,9 +85,9 @@ function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 function render(arr) {
   listEl.textContent = '';
   if (!arr.length) { var e = document.createElement('li'); e.className = 'msg'; e.textContent = 'لا أحد بعد. كن الأول!'; listEl.appendChild(e); return; }
-  var me = pid();
+  var mid = me();
   arr.forEach(function (d, i) {
-    listEl.appendChild(row(d.id === me ? 'me' : '', [span('sr-lbr', i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1)), span('sr-lbn', d.name), span('sr-lbs', fmt(d.score))]));
+    listEl.appendChild(row(d.id === mid ? 'me' : '', [span('sr-lbr', i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1)), span('sr-lbn', d.name), span('sr-lbs', fmt(d.score))]));
   });
 }
 function fail() {
@@ -129,13 +111,14 @@ function openBoard() {
   lastFocus = document.activeElement;
   $('srLbName').value = name(); setMsg('');
   boardEl.classList.add('on');
-  var p = name() && best() > (parseInt(ls('sr_sent'), 10) || 0) ? sync() : Promise.resolve();
+  authUI(); var p = sync();
   load().then(function () { return p; }).then(function (ok) { if (ok) load(); });
 }
 function closeBoard() { boardEl.classList.remove('on'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
 
 function saveName(raw, msgFn) {
   var n = cleanName(raw);
+  if (!signed()) { msgFn(SR.sync && SR.sync.signedIn() ? 'حفظ الحساب غير متاح حالياً.' : 'سجّل الدخول أولاً لتدخل لوحة الشرف.'); if (SR.sync && !SR.sync.signedIn()) SR.sync.signIn(); return false; }
   if (n.length < 2) { msgFn('اكتب اسماً من حرفين على الأقل.'); return false; }
   ls('sr_name', n);
   if (best() < 1) { msgFn('تم حفظ اسمك. العب لتدخل اللوحة.'); return true; }
@@ -144,10 +127,20 @@ function saveName(raw, msgFn) {
   return true;
 }
 
-var rowEl = $('srNameRow'), lbEl = $('srOvLb');
+var rowEl = $('srNameRow'), lbEl = $('srOvLb'), signRow = $('srSignRow'), lbSign = $('srLbSign');
+function authUI() {
+  var g = !(SR.sync && SR.sync.signedIn());
+  if (signRow && !g) signRow.hidden = true;
+  if (lbSign) { lbSign.hidden = !g; }
+}
+if (SR.sync) SR.sync.onChange(function () {
+  authUI();
+  if (signed() && name() && best() >= 1) whenIdle(sync).then(function (ok) { if (ok && boardEl.classList.contains('on')) load(); });
+});
 SR.board = {
   onOver: function (isBest) {
-    rowEl.hidden = true; lbEl.hidden = true; lbEl.textContent = '';
+    rowEl.hidden = true; lbEl.hidden = true; lbEl.textContent = ''; authUI();
+    if (!signed()) { signRow.hidden = !(SR.sync && !SR.sync.signedIn() && best() >= 1); return; }
     if (!isBest || best() < 1) { if (name() && myScore() > 0) { lbEl.hidden = false; lbEl.textContent = ''; getRank().then(function (r) { lbEl.textContent = '🏆 ' + rankText(r); }, function () { lbEl.hidden = true; }); } return; }
     if (!name()) { $('srNameIn').value = ''; rowEl.hidden = false; return; }
     lbEl.hidden = false; lbEl.textContent = 'جارٍ تسجيل نتيجتك في لوحة الشرف...';
@@ -160,7 +153,7 @@ SR.board = {
 };
 
 function bindBtn(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); fn(e); }); }
-bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard);
+bindBtn('srSignIn', function () { SR.sync.signIn(); }); bindBtn('srSignIn2', function () { SR.sync.signIn(); }); bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard);
 bindBtn('srLbSave', function () { saveName($('srLbName').value, setMsg); });
 bindBtn('srNameSave', function () {
   saveName($('srNameIn').value, function (t) { lbEl.hidden = !t; lbEl.textContent = t; });

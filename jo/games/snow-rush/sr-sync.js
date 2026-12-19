@@ -1,0 +1,116 @@
+(function (SR) {
+'use strict';
+var DEV = /[?&]dev=1/.test(location.search);
+var COL = 'snowrush_users';
+var CHEAP = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h3','h4','h5','h6','o0','o1','o2','o3','p0','p1','p2','p3','t0','t1','t2','t3'];
+var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
+var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false;
+var q = Promise.resolve(), pending = 0, subs = [];
+
+function now() { return Date.now(); }
+function ts() { return window.firebase && firebase.firestore && firebase.firestore.FieldValue ? firebase.firestore.FieldValue.serverTimestamp() : { __ts: 1 }; }
+function timeout(p, ms) {
+  return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); });
+}
+function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function int(v, lo, hi) { v = Math.floor(+v); if (!(v >= lo)) return lo; return v > hi ? hi : v; }
+function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
+
+function norm(d) {
+  var u = d.upg || {}, o = {}; for (var k in (d.owned || {})) o[k] = 1;
+  return { coins: int(d.coins, 0, 1e12), best: int(d.best, 0, 500000), shields: int(d.shields, 0, 5), sled: int(d.sled, 0, 99), hat: int(d.hat, 0, 99), out: int(d.out, 0, 99), pen: int(d.pen, 0, 99), trl: int(d.trl, 0, 99),
+    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7) };
+}
+function buildCreate(l) {
+  var owned = { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 }, capped = false;
+  for (var k in (l.owned || {})) { if (CHEAP.indexOf(k) >= 0) owned[k] = 1; else capped = true; }
+  function eq(p, v) { v = int(v, 0, 99); if (owned[p + v]) return v; capped = true; return 0; }
+  function up(v) { v = int(v, 0, 5); if (v > CAP.upg) { capped = true; return CAP.upg; } return v; }
+  var coins = int(l.coins, 0, 1e12), best = int(l.best, 0, 500000), sh = int(l.shields, 0, CAP.shields);
+  if (coins > CAP.coins) { coins = CAP.coins; capped = true; }
+  if (best > CAP.best) { best = CAP.best; capped = true; }
+  var u = l.upg || {};
+  return { capped: capped, doc: { coins: coins, best: best, shields: sh, sled: eq('s', l.sled), hat: eq('h', l.hat), out: eq('o', l.out), pen: eq('p', l.pen), trl: eq('t', l.trl),
+    owned: owned, upg: { m: up(u.m), d: up(u.d), r: up(u.r) }, dailyDay: 0, dailyStreak: 0, lastBuy: '' } };
+}
+function setPath(o, p, v) { var a = p.split('.'); for (var i = 0; i < a.length - 1; i++) { if (!o[a[i]] || typeof o[a[i]] !== 'object') o[a[i]] = {}; o = o[a[i]]; } o[a[a.length - 1]] = v; }
+
+function apply(force) { if (srv && H && (force || H.canApply())) { dirty = false; H.apply(srv); } else dirty = true; }
+function resync() {
+  if (!ref) return Promise.resolve();
+  return timeout(ref.get(), 12000).then(function (s) { if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); } emit(); }, function () {});
+}
+function fail() {
+  if (H) H.toast('تعذّر حفظ تقدّمك، حدّثنا حالتك من الحساب');
+  return resync();
+}
+function enqueue(fn) {
+  if (!uid) return Promise.resolve();
+  pending++;
+  q = q.then(function () { return srv ? fn() : null; }).catch(fail).then(function () { pending--; if (!pending && dirty) apply(); emit(); });
+  return q;
+}
+function commit(f) {
+  var u = {}; for (var k in f) u[k] = f[k]; u.updatedAt = ts();
+  return timeout(ref.update(u), 12000).then(function () { var t = now(); for (var k in f) { if (k === 'runAt') runAtL = t; else setPath(srv, k, f[k]); } });
+}
+
+function onUser(u) {
+  if (!u) { uid = ''; ref = null; srv = null; blocked = false; emit(); return; }
+  if (u.uid === uid && srv) return;
+  uid = u.uid; srv = null; blocked = false; ref = window.__srDb.collection(COL).doc(uid);
+  timeout(ref.get(), 15000).then(function (s) {
+    if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); return; }
+    var c = buildCreate(H.local()), d = c.doc;
+    var full = {}; for (var k in d) full[k] = d[k]; full.runAt = ts(); full.updatedAt = ts();
+    return timeout(ref.set(full), 12000).then(function () {
+      srv = norm(d); runAtL = now(); apply(true);
+      H.toast(c.capped ? 'نُقل تقدّمك إلى حسابك، بحدّ أقصى ٣٠٬٠٠٠ عملة وعناصر الأسعار المنخفضة' : 'تم حفظ تقدّمك في حسابك ✓');
+    });
+  }).catch(function () { srv = null; blocked = true; }).then(emit);
+}
+
+function init(hooks) {
+  H = hooks; if (inited) return; inited = true;
+  var loader = DEV && window.__srLoadFb ? window.__srLoadFb() : (typeof loadFirebaseAuth === 'function' ? loadFirebaseAuth() : Promise.reject(new Error('no auth')));
+  loader.then(function (fb) { window.__srDb = fb.db; fb.auth.onAuthStateChanged(onUser); }).catch(function () { blocked = true; emit(); });
+}
+function dbReady() {
+  if (window.__srDb) return Promise.resolve(window.__srDb);
+  var loader = DEV && window.__srLoadFb ? window.__srLoadFb() : (typeof loadFirebaseAuth === 'function' ? loadFirebaseAuth() : Promise.reject(new Error('no auth')));
+  return loader.then(function (fb) { window.__srDb = fb.db; return fb.db; });
+}
+
+SR.sync = {
+  init: init,
+  db: dbReady,
+  active: function () { return !!(uid && srv && ref); },
+  signedIn: function () { return !!uid; },
+  blocked: function () { return blocked; },
+  uid: function () { return uid; },
+  best: function () { return srv ? srv.best : 0; },
+  idle: function () { return q; },
+  onChange: function (f) { subs.push(f); },
+  signIn: function () { if (typeof openAuthModal === 'function') openAuthModal(); },
+  runEnd: function (a) {
+    return enqueue(function () {
+      var w = 6000 - (now() - runAtL);
+      return (w > 0 ? delay(w) : Promise.resolve()).then(function () {
+        var secs = Math.min(600, Math.max(0, (now() - runAtL) / 1000 - 2));
+        var gain = Math.max(0, Math.min(a.coins | 0, Math.floor(100 + 40 * secs)));
+        var best = Math.max(srv.best, Math.min(a.score | 0, srv.best + Math.floor(2000 + 1000 * secs), 500000));
+        return commit({ coins: srv.coins + gain, best: best, shields: Math.max(0, Math.min(srv.shields, a.shields | 0)), runAt: ts() });
+      });
+    });
+  },
+  buy: function (tab, key, idx, cost) {
+    return enqueue(function () {
+      var f = { coins: srv.coins - cost, lastBuy: key }; f['owned.' + key] = 1; f[tab] = idx; return commit(f);
+    });
+  },
+  equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
+  shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
+  upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
+  claim: function (day, streak, reward) { return enqueue(function () { return commit({ coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }); }); }
+};
+})(window.SR = window.SR || {});

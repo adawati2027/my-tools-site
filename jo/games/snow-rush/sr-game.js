@@ -4,6 +4,8 @@ var A = SR.art, AU = SR.audio, T = A.T;
 function $(id) { return document.getElementById(id); }
 var stage = $('srStage'), cv = $('srCanvas'), ctx = cv.getContext('2d', { alpha: false });
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var CALM = true; try { CALM = localStorage.getItem('sr_calm') !== '0'; } catch (e) {}
+function SK(v) { return v * (CALM ? 1 : 2.2); }
 var DEV = /[?&]dev=1/.test(location.search);
 var COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
 var PI = Math.PI, TAU = PI * 2, rnd = Math.random;
@@ -22,7 +24,7 @@ try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if
 function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); }
 
 /* ---------- constants ---------- */
-var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 15.8;
+var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 13.6, RG = 32;
 var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9 };
 var DIM = {};
 DIM[TY.TREE] = { len: 0.9, hw: 0.4, lo: 0, hi: 2.4 }; DIM[TY.ROCK] = { len: 1.0, hw: 0.44, lo: 0, hi: 0.66 };
@@ -137,15 +139,15 @@ var TPL = [
 ];
 function tw(tp, rush) {
   var w = tp[1] * (rush ? 1 + tp[0] * 2.5 : 1), rows = tp[2].join(''), tn = Math.min(tier, TIERMAX);
-  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.35, 1 - 0.09 * tn); else if (/[YW]/.test(rows) || tp[3]) w *= 1 + 0.2 * tn;
+  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.35, 1 - 0.09 * tn) * (runT < 120 ? 1.6 : 1); else if (/[YW]/.test(rows) || tp[3]) w *= 1 + 0.2 * tn;
   return w;
 }
 var HARD = 'TIYW';
-function tierStart(n) { return 32 * n + 2 * n * n; }
+function tierStart(n) { return 110 * n + 12 * n * n; }
 function tierOf(t) { var n = 0; while (n < TIERMAX && t >= tierStart(n + 1)) n++; return n; }
-function speedBase(d) { return 15 + 19 * (1 - Math.exp(-d / 1800)) + 0.75 * Math.min(tier, TIERMAX); }
-function D() { return Math.min(1, Math.max(trav / 2800, runT / 140)); }
-function gapSec() { return Math.max(0.5, 1.18 - 0.52 * D() - 0.022 * Math.min(tier, TIERMAX)); }
+function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX); }
+function D() { return Math.min(1, Math.max(trav / 4800, runT / 240)); }
+function gapSec() { return Math.max(0.7, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX)); }
 function rowGap() { return gapSec() * Math.max(17, speed); }
 var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
 function pickKind() {
@@ -189,9 +191,9 @@ function spawnChunk() {
     placeRow(cells, front);
     var pi = cells.indexOf('P');
     if (pi >= 0) {
-      var v = Math.max(speed, 17) * 1.02, T0 = 2 * RV / G, zn = front - 1.5;
-      for (var q = 1; q <= 7; q++) { var t = T0 * q / 8, yy = RV * t - G * t * t / 2; addThing(TY.COIN, (pi - 1) * LW, zn + v * t, yy + 0.3); }
-      front = Math.max(front + rowGap(), zn + v * T0 + 6); continue;
+      var v = Math.max(speed, 14) * 1.03, T0 = 2 * RV / RG, zn = front - 1.5;
+      for (var q = 1; q <= 7; q++) { var t = T0 * q / 8, yy = RV * t - RG * t * t / 2; addThing(TY.COIN, (pi - 1) * LW, zn + v * t, yy + 0.3); }
+      front = Math.max(front + rowGap(), zn + v * T0 + 8); continue;
     }
     front += mult === 0 ? 2.9 : rowGap() * mult;
   }
@@ -281,7 +283,7 @@ function moveLane(d) {
   var h = heroPos(); for (var i = 0; i < 6; i++) emit(0, h.x - d * 20, h.g - 4, -d * (60 + rnd() * 120), -(30 + rnd() * 90), 0.4 + rnd() * 0.3, 2 + rnd() * 2.5, '#fff');
 }
 function doJump() {
-  P.vy = JV; P.grounded = false; P.slideT = 0; P.fast = false; P.jumpBuf = 0; P.sqY = 1.28; P.sqV = 0; AU.jump();
+  P.vy = JV; P.ramp = false; P.grounded = false; P.slideT = 0; P.fast = false; P.jumpBuf = 0; P.sqY = 1.28; P.sqV = 0; AU.jump();
   var h = heroPos(); for (var i = 0; i < 10; i++) emit(0, h.x + (rnd() - 0.5) * 60, h.g - 2, (rnd() - 0.5) * 220, -(40 + rnd() * 120), 0.5 + rnd() * 0.3, 2 + rnd() * 3, '#fff');
 }
 function jump() {
@@ -297,7 +299,7 @@ function addPower(kind) {
   if (kind === 'shield') { P.shield = true; popup('درع!', h.x, h.y - 130, '#7fd6ff', 30); }
   else if (kind === 'magnet') { P.magnet = upgDur('m'); popup('مغناطيس!', h.x, h.y - 130, '#ff8a8a', 30); }
   else if (kind === 'dbl') { P.dbl = upgDur('d'); popup('عملات مضاعفة!', h.x, h.y - 130, '#ffe066', 30); }
-  else if (kind === 'rocket') { P.rocket = upgDur('r'); P.slideT = 0; P.jumpBuf = 0; P.invuln = Math.max(P.invuln, 0.5); AU.boost(); kick = 1; flash = 0.6; popup('صاروخ!', h.x, h.y - 130, '#ffb05a', 32); }
+  else if (kind === 'rocket') { P.rocket = upgDur('r'); P.ramp = false; P.slideT = 0; P.jumpBuf = 0; P.invuln = Math.max(P.invuln, 0.5); AU.boost(); kick = 1; flash = 0.6; popup('صاروخ!', h.x, h.y - 130, '#ffb05a', 32); }
   for (var i = 0; i < 18; i++) { var a = rnd() * TAU, v = 80 + rnd() * 220; emit(1, h.x, h.y - 50, Math.cos(a) * v, Math.sin(a) * v - 60, 0.7, 5 + rnd() * 5, '#fff3a8', 3); }
   hud.dirty = true;
 }
@@ -320,7 +322,7 @@ function resetWorld() {
 function seedScenery() { for (var z = 6; z < ZFAR; z += 3 + rnd() * 3) { var sd = rnd() < 0.5 ? -1 : 1, r = rnd(); addScen(r < 0.55 ? 0 : r < 0.8 ? 1 : r < 0.9 ? 2 : 3, sd * (RW + 0.9 + rnd() * 6), z); } }
 function resetPlayer() {
   P.lane = 0; P.x = 0; P.y = 0; P.vy = 0; P.grounded = true; P.slideT = 0; P.sqY = 1; P.sqV = 0; P.tilt = 0; P.jumpBuf = P.slideBuf = P.coyote = 0; P.fast = false;
-  P.shield = false; P.magnet = P.rocket = P.dbl = P.invuln = 0; P.combo = P.chain = 0; P.comboT = P.chainT = 0; P.lastChange = -9; P.prevX = 0;
+  P.shield = false; P.ramp = false; P.magnet = P.rocket = P.dbl = P.invuln = 0; P.combo = P.chain = 0; P.comboT = P.chainT = 0; P.lastChange = -9; P.prevX = 0;
 }
 function toMenu() {
   cub.on = false; runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
@@ -335,7 +337,7 @@ function startRun() {
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
-  cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); kick = 1.4; shake = RM ? 0 : 22; flash = 0.8; timeScale = 0.4; tsHold = 0.35;
+  cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
   var h = heroPos(); fall.x = h.x; fall.y = h.y; fall.gy = h.g; fall.vx = (rnd() < 0.5 ? -1 : 1) * (80 + rnd() * 140); fall.vy = -520; fall.rot = 0; fall.vr = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 4); fall.bounces = 0;
   var cols = ['#58b2ff', '#fff', '#ff9f1c', '#bfe9ff', A.SLEDS[save.sled].a];
   for (var i = 0; i < 40; i++) { var a = rnd() * TAU, v = 120 + rnd() * 460; emit(2, h.x, h.y - 40, Math.cos(a) * v, Math.sin(a) * v - 200, 0.8 + rnd() * 0.5, 4 + rnd() * 7, cols[(rnd() * cols.length) | 0], (rnd() - 0.5) * 14); }
@@ -345,6 +347,7 @@ function crash() {
 }
 function gameOver() {
   state = 'over'; var nb = score > save.best; if (nb) save.best = score; save.coins += run.coins; persist();
+  if (SR.sync) SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields });
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
@@ -375,11 +378,11 @@ function updatePlayer(dt) {
     P.rocket -= dt; P.y += (2.3 - P.y) * Math.min(1, dt * 5); P.vy = 0; P.grounded = false;
     if (P.rocket <= 0) { P.rocket = 0; P.invuln = 1.3; hud.dirty = true; P.sqY = 1.15; }
   } else if (!P.grounded) {
-    P.vy -= (P.fast ? G * 2.6 : G) * dt; P.y += P.vy * dt;
+    P.vy -= (P.fast ? G * 2.6 : P.ramp ? RG : G) * dt; P.y += P.vy * dt;
     if (P.y <= 0) {
-      P.y = 0; P.vy = 0; P.grounded = true; P.fast = false; P.sqY = 0.62; P.sqV = 0; if (P.landCd <= 0) { AU.land(); P.landCd = 0.12; }
+      P.y = 0; P.vy = 0; P.grounded = true; P.fast = false; P.ramp = false; P.sqY = 0.62; P.sqV = 0; if (P.landCd <= 0) { AU.land(); P.landCd = 0.12; }
       var h = heroPos(); for (var i = 0; i < 12; i++) emit(0, h.x + (rnd() - 0.5) * 80, h.g - 2, (rnd() - 0.5) * 300, -(40 + rnd() * 160), 0.5 + rnd() * 0.4, 2.5 + rnd() * 3.5, '#fff');
-      if (!RM) shake = Math.max(shake, 3);
+      if (!RM && !CALM) shake = Math.max(shake, 2);
       if (P.jumpBuf > 0) doJump(); else if (P.slideBuf > 0) { P.slideT = 0.58; AU.slide(); }
     }
   } else { P.coyote = 0.09; }
@@ -394,15 +397,15 @@ function hitThing(e, kind) {
     if (P.rocket > 0) { smash(e); }
     return;
   }
-  if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.9; if (!RM) shake = Math.max(shake, 12); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
+  if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
   if (save.shields > 0) {
-    save.shields--; sv('sr_shields', save.shields); P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.9; if (!RM) shake = Math.max(shake, 12); flash = 0.5;
+    save.shields--; sv('sr_shields', save.shields); P.invuln = 1.1; AU.shieldBreak(); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5;
     var h2 = heroPos(); popup(save.shields > 0 ? 'درع احتياطي! بقي ' + save.shields : 'آخر درع احتياطي!', h2.x, h2.y - 120, '#7fd6ff', 24); hud.dirty = true; return;
   }
   crash();
 }
 function smash(e, soft) {
-  e.hit = true; e.on = false; if (!soft) { AU.smash(); run.bonus += 20; if (!RM) shake = Math.max(shake, 8); }
+  e.hit = true; e.on = false; if (!soft) { AU.smash(); run.bonus += 20; if (!RM) shake = Math.max(shake, SK(3)); }
   var s = scl(e.z), x = sxAt(e.x, e.z), y = syAt(e.z) - e.y * s, cols = e.t === TY.ICE ? ['#bff0ff', '#7fd9ff', '#fff'] : e.t === TY.TREE ? ['#2f9162', '#1d6a4c', '#fff'] : e.t === TY.BAR ? ['#e8362f', '#fff', '#a56a35'] : ['#93a5c6', '#6f7fa0', '#fff'];
   for (var i = 0; i < 22; i++) { var a = rnd() * TAU, v = 100 + rnd() * 380; emit(2, x, y - s * 0.6, Math.cos(a) * v, Math.sin(a) * v - 180, 0.7 + rnd() * 0.4, 4 + rnd() * 6, cols[(rnd() * cols.length) | 0], (rnd() - 0.5) * 12); }
 }
@@ -431,14 +434,14 @@ function updateThings(dt, ds) {
     if (e.t === TY.RAMP) {
       if (!e.passed && e.z - e.len / 2 <= ZP && Math.abs(e.x - P.x) < 0.6) {
         e.passed = true;
-        if (P.rocket <= 0 && P.y < 0.6) { P.vy = RV; P.y = 0.05; P.grounded = false; P.fast = false; P.slideT = 0; P.sqY = 1.35; AU.jump(); kick = Math.max(kick, 0.6); flash = Math.max(flash, 0.25); popup('انطلاقة!', heroPos().x, heroPos().y - 120, '#fff', 26); }
+        if (P.rocket <= 0 && P.y < 0.6) { P.vy = RV; P.ramp = true; P.y = 0.05; P.grounded = false; P.fast = false; P.slideT = 0; P.sqY = 1.35; AU.jump(); kick = Math.max(kick, 0.6); flash = Math.max(flash, 0.25); popup('انطلاقة!', heroPos().x, heroPos().y - 120, '#fff', 26); }
       }
       continue;
     }
-    var hl = e.len / 2 + 0.3, zlo = Math.min(e.z, e.pz), zhi = Math.max(e.z, e.pz);
+    var hl = e.len / 2 + 0.2, zlo = Math.min(e.z, e.pz), zhi = Math.max(e.z, e.pz);
     var lat = Math.abs(e.x - P.x);
     if (zhi >= ZP - hl && zlo <= ZP + hl) {
-      if (lat < P.hw + e.hw) {
+      if (lat < P.hw + e.hw - 0.05 - 0.1 * Math.max(0, 1 - runT / 150)) {
         var lo = d.lo, hi = d.hi, hitV = ptop > lo + 0.04 && P.y < hi - (e.t === TY.ROCK ? 0.14 : 0.06);
         if (hitV) { if (P.invuln > 0 && P.rocket <= 0) { /* grace */ } else { hitThing(e); if (state === 'dying') return; } }
       }
@@ -460,10 +463,6 @@ function collectCoin(e) {
   if (P.dbl > 0) popup('+2', x, y - 30, '#ffe680', 20);
 }
 function upgDur(id) { return id === 'm' ? 9 + 2 * save.upg.m : id === 'd' ? 12 + 3 * save.upg.d : 5.5 + 0.7 * save.upg.r; }
-function onTier() {
-  var el = $('srTier'); el.innerHTML = (tier >= TIERMAX ? 'المرحلة القصوى' : 'المرحلة ' + (tier + 1)) + '<small>السرعة والعقبات تزداد!</small>';
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); AU.tier(); kick = Math.max(kick, 0.55); if (!RM) flash = Math.max(flash, 0.18);
-}
 function startCub() {
   save.cubT -= CUB_EVERY; cub.on = true; cub.t = 0; cub.puff = 0; cub.side = P.lane > 0 ? -1 : 1; cub.x = cub.side > 0 ? cam.W + 70 : -70; cub.y = cam.H * 0.82; AU.cub();
   popup('دبّ صغير يطاردك!', cam.W / 2, cam.H * 0.3, '#fff', 26);
@@ -514,8 +513,8 @@ function updateCam(dt) {
   cam.camX += (P.x * 0.55 - cam.camX) * Math.min(1, dt * 6);
   var th2 = 2.4 + clamp(P.y, 0, 3) * 0.2 - boostAmt * 0.12; cam.camH += (th2 - cam.camH) * Math.min(1, dt * 7);
   kick = Math.max(0, kick - dt * 3.2); boostAmt += ((P.rocket > 0 ? 1 : 0) - boostAmt) * Math.min(1, dt * 4);
-  var fv = 1 + 0.2 * boostAmt + 0.055 * kick + 0.04 * Math.min(1, speed / 34); cam.f = cam.baseF * (RM ? 1 + 0.06 * boostAmt : fv);
-  shake = Math.max(0, shake - dt * 36); flash = Math.max(0, flash - dt * 2.2);
+  var fv = 1 + SK(0.12) * boostAmt + SK(0.03) * kick + SK(0.025) * Math.min(1, speed / 34); cam.f = cam.baseF * (RM ? 1 + 0.06 * boostAmt : fv);
+  shake = Math.max(0, shake - dt * 44); flash = Math.max(0, flash - dt * 2.2);
 }
 function emitSpray(dt, ds) {
   if (P.grounded && state === 'run' && P.rocket <= 0) {
@@ -535,7 +534,7 @@ function update(rdt) {
     updatePlayer(dt); P.rocket = 0; updateCam(dt); updateParticles(dt); emitSpray(dt, ds0); emitCosmetics(dt); return;
   }
   if (state === 'run') {
-    introT += dt; runT += dt; var nt = tierOf(runT); if (nt !== tier) { tier = nt; onTier(); }
+    introT += dt; runT += dt; var nt = tierOf(runT); if (nt !== tier) { tier = nt; }
     save.cubT += dt; if (!cub.on && save.cubT >= CUB_EVERY) startCub();
     var target = speedBase(trav) * (P.rocket > 0 ? 1.5 : 1) * Math.min(1, 0.4 + introT * 0.45);
     speed += (target - speed) * Math.min(1, dt * (P.rocket > 0 ? 2 : 3));
@@ -654,7 +653,7 @@ function render() {
   var W = cam.W, H = cam.H, sx = 0, sy = 0;
   if (shake > 0.2 && !RM) { sx = (rnd() - 0.5) * shake; sy = (rnd() - 0.5) * shake; }
   ctx.save(); ctx.translate(sx, sy);
-  if (!RM && state !== 'menu') { var roll = -P.tilt * 0.035; ctx.translate(W / 2, H * 0.6); ctx.rotate(roll); ctx.translate(-W / 2, -H * 0.6); }
+  if (!RM && state !== 'menu') { var roll = -P.tilt * SK(0.016); ctx.translate(W / 2, H * 0.6); ctx.rotate(roll); ctx.translate(-W / 2, -H * 0.6); }
   A.theme(phase); sceneX.time = time; sceneX.night = T.night; A.drawSky(ctx, cam, T, time); A.drawMountains(ctx, cam, T); A.drawGround(ctx, cam, T, trav, segs.length ? zoneAtZ : null);
   var FX = SR.fx; if (FX) { FX.groundTex(ctx, cam, T, trav, segs.length ? zoneAtZ : null); if (state !== 'menu') FX.trailDraw(ctx, cam, trav, ZP, T); }
   if (tun > 0.01) {
@@ -755,13 +754,13 @@ function updateShieldRow() {
 }
 function buyShield() {
   if (state !== 'menu' || save.shields >= SHIELD_MAX || save.coins < SHIELD_COST) { AU.tick(false); return; }
-  save.coins -= SHIELD_COST; save.shields++; persist(); AU.buy(); updateMenuStats(); toast('تم شراء درع احتياطي 🛡️');
+  save.coins -= SHIELD_COST; save.shields++; persist(); if (SR.sync) SR.sync.shield(SHIELD_COST); AU.buy(); updateMenuStats(); toast('تم شراء درع احتياطي 🛡️');
 }
 
 /* ---------- daily reward ---------- */
 var LADDER = [100, 200, 300, 300, 300, 400, 500], dailyAuto = false;
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
-function todayStr() { if (DEV && window.__sr_today) return window.__sr_today; var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStr() { if (DEV && window.__sr_today) return window.__sr_today; if (SR.sync && SR.sync.active()) return new Date().toISOString().slice(0, 10); var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 function dayNum(x) { var p = x.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
 function dailyInfo() {
   var eff = todayStr(); if (daily.max > eff) eff = daily.max; if (daily.last > eff) eff = daily.last;
@@ -787,7 +786,7 @@ function openDaily() { AU.ensure(); AU.ui(); renderDaily(false); $('srDaily').cl
 function closeDaily() { $('srDaily').classList.remove('on'); AU.ui(); }
 function claimDaily() {
   var i = dailyInfo(); if (i.claimed) return false;
-  save.coins += i.reward; daily.last = i.eff; daily.max = i.eff; daily.streak = i.day; saveDaily(); persist(); return i.reward;
+  save.coins += i.reward; daily.last = i.eff; daily.max = i.eff; daily.streak = i.day; saveDaily(); persist(); if (SR.sync) SR.sync.claim(dayNum(i.eff), i.day, i.reward); return i.reward;
 }
 function claimClick() {
   var r = claimDaily(); if (!r) return;
@@ -841,8 +840,8 @@ function renderShop() {
     if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم'; else b.innerHTML = (poor ? '🔒 ' : '') + '<i class="sr-cd"></i>' + fmt(it.cost);
     b.addEventListener('click', function () {
       if (eq) return;
-      if (!owned) { if (save.coins < it.cost) { toast('تحتاج إلى ' + fmt(it.cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; } save.coins -= it.cost; save.owned[key] = 1; AU.buy(); }
-      else AU.ui();
+      if (!owned) { if (save.coins < it.cost) { toast('تحتاج إلى ' + fmt(it.cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; } save.coins -= it.cost; save.owned[key] = 1; AU.buy(); if (SR.sync) SR.sync.buy(shopTab, key, idx, it.cost); }
+      else { AU.ui(); if (SR.sync) SR.sync.equip(shopTab, idx); }
       save[shopTab] = idx; persist(); updateMenuStats(); renderShop();
     });
     d.appendChild(b); host.appendChild(d); shopPreview(cvs, shopTab, idx);
@@ -861,7 +860,7 @@ function renderUpg(host) {
     if (full) b.textContent = '✓'; else b.innerHTML = (poor ? '🔒 ' : '') + '<i class="sr-cd"></i>' + fmt(cost);
     b.addEventListener('click', function () {
       if (full) return; if (save.coins < cost) { toast('تحتاج إلى ' + fmt(cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; }
-      save.coins -= cost; save.upg[u.id]++; persist(); AU.buy(); updateMenuStats(); renderShop();
+      save.coins -= cost; save.upg[u.id]++; persist(); AU.buy(); if (SR.sync) SR.sync.upgrade(u.id, cost); updateMenuStats(); renderShop();
     });
     d.appendChild(b); host.appendChild(d);
   });
@@ -922,7 +921,8 @@ function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute'
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', startRun); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop);
 bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield);
-bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', startRun);
+bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', startRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
+function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);
 document.querySelectorAll('.sr-mute').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); toggleMute(); AU.ui(); }); });
 document.querySelectorAll('.sr-tab').forEach(function (b) { b.addEventListener('click', function () { shopTab = b.getAttribute('data-tab'); AU.ui(); renderShop(); }); });
@@ -989,8 +989,18 @@ function frame(now) {
   render();
 }
 if (SR.real) SR.real.start(); if (SR.fx) { SR.fx.init(); SR.fx.onChange = function () { resize(); }; }
+function applyServer(s) {
+  var d = s.dailyDay ? new Date(s.dailyDay * 864e5).toISOString().slice(0, 10) : '', ok = Object.keys(s.owned), same = save.coins === s.coins && save.best === s.best && save.shields === s.shields && daily.last === d && daily.streak === s.dailyStreak && Object.keys(save.owned).length === ok.length && ok.every(function (k) { return save.owned[k]; });
+  ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { if (save[k] !== s[k]) same = false; }); ['m', 'd', 'r'].forEach(function (k) { if (save.upg[k] !== s.upg[k]) same = false; });
+  if (same) return;
+  save.coins = s.coins; save.best = s.best; save.shields = s.shields; ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { save[k] = s[k]; });
+  save.owned = {}; ok.forEach(function (k) { save.owned[k] = 1; }); save.upg = { m: s.upg.m, d: s.upg.d, r: s.upg.r };
+  daily.last = d; daily.max = d; daily.streak = s.dailyStreak; saveDaily(); persist(); updateMenuStats();
+  if (curUI === 'shop') renderShop(); if ($('srDaily').classList.contains('on')) renderDaily(false);
+}
+if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return { coins: save.coins, best: save.best, shields: save.shields, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trl: save.trl, owned: save.owned, upg: save.upg }; }, apply: applyServer, canApply: function () { return state !== 'run' && state !== 'dying'; }, toast: toast }); }, DEV ? 300 : 2500);
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
-window.__sr = DEV ? { get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
+window.__sr = DEV ? { get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});
