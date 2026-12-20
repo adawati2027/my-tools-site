@@ -1,17 +1,20 @@
 (function (SR) {
 'use strict';
-var fx = SR.fx = { q: 2, max: 2, ready: false, avg: 0, onChange: null, ev: [] };
+var fx = SR.fx = { q: 2, max: 2, rs: 1, ready: false, avg: 0, onChange: null, ev: [] };
 var mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
 if (mem <= 2 || cores <= 4) { fx.q = 1; fx.max = 1; }
 try { var sv = JSON.parse(localStorage.getItem('sr_fxq') || 'null'); if (sv && Date.now() - sv.t < 864e5 && sv.m < fx.max) { fx.max = sv.m; fx.q = Math.min(fx.q, sv.m); } } catch (e) {}
 function saveQ() { try { localStorage.setItem('sr_fxq', JSON.stringify({ m: fx.max, t: Date.now() })); } catch (e) {} }
 Object.defineProperty(fx, 'dprCap', { get: function () { return fx.q >= 2 ? 2.5 : fx.q === 1 ? 1.6 : 1; } });
 var acc = 0, cnt = 0, up = 0, lastUp = -99, clock = 0;
+function glOn() { return !!(SR.gl && SR.gl.on); }
+fx.applyRs = function () { if (SR.gl && SR.gl.on) SR.gl.setQuality(fx.q); };
 fx.tick = function (dt) {
   if (dt > 0.2 || dt <= 0) return; clock += dt; acc += dt; cnt++;
   if (cnt < 40) return; var avg = acc / cnt; acc = 0; cnt = 0; fx.avg = avg;
-  if (avg > 0.0215 && fx.q > 0) { if (clock - lastUp < 14) fx.max = Math.min(fx.max, fx.q - 1); fx.q--; up = 0; fx.ev.push('dn' + fx.q); if (clock > 8 && fx.q < fx.max) { fx.max = fx.q; saveQ(); } if (fx.onChange) fx.onChange(fx.q); }
-  else if (avg < 0.0125 && fx.q < fx.max) { if (++up >= 4) { up = 0; fx.q++; lastUp = clock; fx.ev.push('up' + fx.q); if (fx.onChange) fx.onChange(fx.q); } }
+  if (avg > 0.0215 && glOn() && fx.rs > 0.7001) { fx.rs = Math.max(0.7, fx.rs - 0.1); up = 0; fx.ev.push('rs' + fx.rs.toFixed(1)); fx.applyRs(); }
+  else if (avg > 0.0215 && fx.q > 0) { if (clock - lastUp < 14) fx.max = Math.min(fx.max, fx.q - 1); fx.q--; fx.rs = glOn() ? 0.9 : 1; up = 0; fx.ev.push('dn' + fx.q); if (clock > 8 && fx.q < fx.max) { fx.max = fx.q; saveQ(); } if (fx.onChange) fx.onChange(fx.q); }
+  else if (avg < 0.0125 && (fx.rs < 1 || fx.q < fx.max)) { if (++up >= 4) { up = 0; if (fx.rs < 0.9999) { fx.rs = Math.min(1, fx.rs + 0.1); fx.applyRs(); } else { fx.q++; fx.rs = glOn() ? 0.8 : 1; lastUp = clock; fx.ev.push('up' + fx.q); if (fx.onChange) fx.onChange(fx.q); } } }
   else up = 0;
 };
 

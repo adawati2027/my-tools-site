@@ -102,7 +102,7 @@ G.resize = function (W, H, dpr) {
   if (skyU) { skyU.uRes.value.set(W, H); }
   G.mods.forEach(function (m) { if (m.resize) m.resize(W, H); });
 };
-G.pixelRatio = function () { var d = G.baseDpr; if (G.q === 1) d = Math.min(d, 1.5); else if (G.q === 0) d = Math.min(d, 1.15); while (G.W * G.H * d * d > 1.7e6 && d > 0.75) d -= 0.125; return d; };
+G.pixelRatio = function () { var d = G.baseDpr; if (G.q === 1) d = Math.min(d, 1.5); else if (G.q === 0) d = Math.min(d, 1.15); while (G.W * G.H * d * d > 1.7e6 && d > 0.75) d -= 0.125; if (SR.fx && SR.fx.rs < 1) d = Math.max(0.55, d * SR.fx.rs); return d; };
 
 G.setQuality = function (q) {
   var was = G.q; G.q = q; if (!renderer) return;
