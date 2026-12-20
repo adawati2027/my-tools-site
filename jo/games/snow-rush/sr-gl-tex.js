@@ -135,6 +135,41 @@ X.plaster = function () {
   });
 };
 
+/* cut limestone / ashlar courses — crisp joints, per-block tone, pores and weathering streaks */
+X.ashlar = function () {
+  return make('ashlar', 512, 1.6, 1.8, function (c, b, n, r) {
+    c.fillStyle = '#d9d3c6'; c.fillRect(0, 0, n, n); b.fillStyle = '#6a6a6a'; b.fillRect(0, 0, n, n);
+    var rows = 8, rh = n / rows, i, j, k;
+    for (i = 0; i < rows; i++) {
+      var y = i * rh, cols = 3 + ((r() * 2) | 0), bw = n / cols, off = (i & 1) ? bw * 0.5 : 0;
+      for (j = 0; j < cols + 1; j++) {
+        var x0 = j * bw - off, tone = 0.9 + r() * 0.16, v = (r() - 0.5) * 7;
+        (function (x, tn, vv) {
+          wrapAt(n, x, y, bw, rh, function (px, py) {
+            c.fillStyle = 'rgb(' + ((236 * tn + vv) | 0) + ',' + ((230 * tn + vv) | 0) + ',' + ((216 * tn + vv) | 0) + ')'; c.fillRect(px, py, bw, rh);
+            var g = c.createLinearGradient(0, py, 0, py + rh); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(60,45,30,.13)');
+            c.fillStyle = g; c.fillRect(px, py, bw, rh);
+            b.fillStyle = 'rgb(' + ((150 + tn * 40) | 0) + ',' + ((150 + tn * 40) | 0) + ',' + ((150 + tn * 40) | 0) + ')'; b.fillRect(px, py, bw, rh);
+            c.fillStyle = 'rgba(70,56,40,.6)'; c.fillRect(px, py, 2, rh); c.fillRect(px, py + rh - 2, bw, 2);
+            c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(px + 2, py + 2, bw - 2, 1.5);
+            b.fillStyle = '#0c0c0c'; b.fillRect(px, py, 3, rh); b.fillRect(px, py + rh - 3, bw, 3);
+            b.fillStyle = '#d0d0d0'; b.fillRect(px + 3, py + 3, bw - 3, 2);
+          });
+        })(x0, tone, v);
+        for (k = 0; k < 26; k++) {
+          var px2 = x0 + 4 + r() * (bw - 8), py2 = y + 4 + r() * (rh - 8), sz = 0.8 + r() * 2.2;
+          wrapAt(n, px2, py2, sz, sz, function (ax, ay) { c.fillStyle = r() < 0.7 ? 'rgba(80,66,48,.28)' : 'rgba(255,255,250,.3)'; c.fillRect(ax, ay, sz, sz); b.fillStyle = 'rgba(20,20,20,.5)'; b.fillRect(ax, ay, sz, sz); });
+        }
+      }
+    }
+    for (i = 0; i < 18; i++) {
+      var sx = r() * n, sl = 50 + r() * 140, sy = r() * n * 0.8;
+      wrapAt(n, sx - 3, sy, 6, sl, function (ax, ay) { var g2 = c.createLinearGradient(0, ay, 0, ay + sl); g2.addColorStop(0, 'rgba(70,58,44,.16)'); g2.addColorStop(1, 'rgba(70,58,44,0)'); c.fillStyle = g2; c.fillRect(ax, ay, 4 + r() * 3, sl); });
+    }
+    noise(c, n, 0.06, 13);
+  });
+};
+
 /* painted clapboard siding */
 X.clap = function () {
   return make('clap', 512, 1.3, 1.5, function (c, b, n, r) {

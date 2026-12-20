@@ -66,7 +66,7 @@ function cityPool(key, v) {
 function lmPool(id) {
   var nm = 'lm:' + id; if (pools[nm]) return pools[nm];
   var lm = TW.landmark(id); if (!lm) return null;
-  var p = new Pool(nm, lm.geo, [tmat('plaster'), XM.roofM, XM.miscM], 4, 0); p.lm = lm; return p;
+  var p = new Pool(nm, lm.geo, [tmat('ashlar'), XM.roofM, XM.miscM], 4, 0); p.lm = lm; return p;
 }
 function lmSignTex(n) {
   var cv = document.createElement('canvas'); cv.width = 768; cv.height = 192; var g = cv.getContext('2d'), W = 768, H = 192;
