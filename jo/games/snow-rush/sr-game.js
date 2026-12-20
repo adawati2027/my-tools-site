@@ -44,11 +44,11 @@ var cam = {
   W: 0, H: 0, hor: 0, f: 0, camH: 2.4, camX: 0, curve: 0, LW: LW, RW: RW, scroll: 0, unit: 0, fov: 1,
   curveW: function (z) { var d = (z - ZP) / 30; return cam.curve * d * d; }
 };
-var dpr = 1, vigCv = null;
+var dpr = 1, vigCv = null, glRetry = false;
 function glFail(why) {
   if (!GLON) return; GLON = false;
   try { if (SR.gl.canvas) SR.gl.canvas.style.display = 'none'; SR.gl.dispose(); } catch (e) {}
-  if (why === 'slow') { try { localStorage.setItem('sr_gl', '0'); } catch (e) {} }
+  if (why === 'slow') { try { localStorage.setItem('sr_gl', '0:' + Date.now()); } catch (e) {} } else glRetry = true;
   if (DEV) console.warn('GL fallback: ' + why);
 }
 function glSetup(W, H) {
@@ -416,6 +416,7 @@ function resetPlayer() {
   P.shield = false; P.ramp = false; P.magnet = P.rocket = P.dbl = P.invuln = 0; P.combo = P.chain = 0; P.comboT = P.chainT = 0; P.lastChange = -9; P.prevX = 0;
 }
 function toMenu() {
+  if (glRetry) { try { var rk = +sessionStorage.getItem('sr_glr') || 0; if (Date.now() - rk > 120000) { sessionStorage.setItem('sr_glr', String(Date.now())); location.reload(); return; } } catch (e) {} }
   raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
 }
