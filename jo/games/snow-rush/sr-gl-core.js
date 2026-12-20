@@ -48,7 +48,16 @@ G.patchRim = function (m, k) {
   m.customProgramCacheKey = function () { return 'emrim' + k; };
   return m;
 };
-G.lambert = function (o) { var m = new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})); return G.patchRise(G.patchEm(m)); };
+G.lambert = function (o) {
+  var m = G.patchRise(G.patchEm(new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})))), ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh) {
+    ob(sh);
+    sh.vertexShader = 'varying float vWY;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvWY=mvPosition.y+cameraPosition.y;');
+    sh.fragmentShader = 'varying float vWY;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb*=mix(.64,1.,smoothstep(0.,1.6,vWY));');
+  };
+  m.customProgramCacheKey = function () { return ck.call(m) + 'A'; };
+  return m;
+};
 
 G.probe = function () {
   var force = /[?&]gl=force/.test(location.search);
@@ -116,7 +125,7 @@ var SKY_FS = [
 ' float hy=p.y/max(uHor,1.);',
 ' if(uStarA>.02&&hy<.98){vec2 cell=floor(p/9.);float r=h21(cell);if(r>.93){vec2 c=(cell+.5+(vec2(h21(cell+3.1),h21(cell+7.7))-.5)*.5)*9.;float d=length(p-c);float tw=.45+.55*sin(uTime*2.+r*40.);col+=vec3(1.)*smoothstep(1.8,0.,d)*uStarA*tw*(1.-hy*.5);}}',
 ' float ds=length(p-uSunP),sr=uUnit*.085;',
-' if(uSunA>.02){col+=uSun*exp(-ds/(sr*2.4))*.55*uSunA;col=mix(col,uSun,smoothstep(sr*1.04,sr*.94,ds)*uSunA);}',
+' if(uSunA>.02){col+=uSun*exp(-ds/(sr*2.4))*.7*uSunA+uSun*exp(-ds/(sr*7.))*.18*uSunA;col=mix(col,mix(uSun,vec3(1.,.98,.92),.55),smoothstep(sr*1.12,sr*.9,ds)*uSunA);}',
 ' if(uNight>.05){float dm=length(p-uMoonP),mr=sr*.8;col+=vec3(.75,.82,1.)*exp(-dm/(sr*2.6))*.28*uNight;float disc=smoothstep(mr*1.04,mr*.94,dm);float cut=smoothstep(mr*.9,mr*.8,length(p-uMoonP-vec2(mr*.3,-mr*.12)));col=mix(col,vec3(.95,.97,1.),disc*(1.-cut*.9)*uNight);}',
 ' if(uCloud>.05&&hy<.95){vec2 q=vec2(p.x/uUnit*1.1+uTime*.012-uScroll*.00012*2.,p.y/uUnit*3.4);float n=fbm(q*vec2(1.4,2.6)+vec2(1.7,0.));float band=smoothstep(.0,.12,hy)*(1.-smoothstep(.55,.92,hy));float cl=smoothstep(.5,.78,n)*band*uCloud;float hi=smoothstep(.52,.9,fbm(q*vec2(1.4,2.6)+vec2(1.7,-.35)));vec3 cc=mix(uFog,vec3(1.),(1.-uNight)*.55*(1.-hi*.4));cc=mix(cc*.82,cc,hi);col=mix(col,cc,cl*.62);}',
 ' col*=mix(vec3(1.),uTint,.55);col*=1.-uTun*.85;',
@@ -150,7 +159,7 @@ function buildOverlay() {
 }
 
 /* ---------- mountains ---------- */
-var MT_FS = 'uniform vec3 uRock,uCap,uFog,uTint;uniform float uHaze,uTun,uNight;varying vec3 vC;varying vec3 vP;\nvoid main(){float g1=sin(vP.x*1.15+sin(vP.y*.37+vP.x*.05)*1.8);float g2=sin(vP.x*3.1+vP.y*.9);float gl=g1*.6+g2*.4;float cp=smoothstep(.3,.7,vC.y+gl*.13);vec3 c=mix(uRock,uCap,cp);float rk=1.-cp;c*=mix(.62,1.12,vC.x);c*=1.+rk*gl*.16;c*=1.-rk*.09*smoothstep(.55,.8,sin(vP.y*.8+g1*.6));c=mix(c,c*vec3(.86,.93,1.08),rk*.5);float hz=clamp(.30+.6*(1.-vC.z)+uHaze,0.,1.);c=mix(c,uFog,hz);c*=mix(vec3(1.),uTint,.55);c*=1.-uTun*.85;c=pow(max(c,0.),vec3(2.2));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}';
+var MT_FS = 'uniform vec3 uRock,uCap,uFog,uTint;uniform float uHaze,uTun,uNight;varying vec3 vC;varying vec3 vP;\nfloat mh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float mv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1,0)),f.x),mix(mh(i+vec2(0,1)),mh(i+vec2(1,1)),f.x),f.y);}\nvoid main(){float g1=mv(vP.xy*vec2(.5,.9))*2.-1.;float g2=mv(vP.xy*vec2(1.9,2.6)+4.)*2.-1.;float gl=g1*.6+g2*.4;float cp=smoothstep(.3,.7,vC.y+gl*.13);vec3 c=mix(uRock,uCap,cp);float rk=1.-cp;c*=mix(.62,1.12,vC.x);c*=1.+rk*gl*.16;c*=1.-rk*.09*smoothstep(.55,.8,sin(vP.y*.8+g1*.6));c=mix(c,c*vec3(.86,.93,1.08),rk*.5);float hz=clamp(.30+.6*(1.-vC.z)+uHaze,0.,1.);c=mix(c,uFog,hz);c*=mix(vec3(1.),uTint,.55);c*=1.-uTun*.85;c=pow(max(c,0.),vec3(2.2));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}';
 var MT_VS = 'varying vec3 vC;varying vec3 vP;void main(){vC=color;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 function buildMountains() {
   var defs = [{ z: -150, seed: 11, n: 16, spread: 215, hMin: 46, hMax: 74, rMin: 22, rMax: 40, L: 440, par: 0.18, haze: 0.18, key: 'mF', x: 'far' }, { z: -105, seed: 29, n: 14, spread: 150, hMin: 20, hMax: 33, rMin: 14, rMax: 26, L: 304, par: 0.42, haze: 0.0, key: 'mN', x: 'near' }];

@@ -190,15 +190,25 @@ M.orbCore = function () { var b = new B(); b.add(PRIM.oct, { c: '#ffffff', s: [0
 
 /* ---------- mountains ---------- */
 M.mountains = function (seed, n, spread, hMin, hMax, rMin, rMax) {
-  var b = new B(), i;
+  var b = new B(), i, S = 26, R = 13, LX = -0.55, LY = 0.45, LZ = 0.6, LL = Math.sqrt(LX * LX + LY * LY + LZ * LZ);
   for (i = 0; i < n; i++) {
     var x = -spread + (i + hash(i + seed) * 0.8) * (spread * 2 / n), h = hMin + hash(i * 3 + seed * 5) * (hMax - hMin), r = rMin + hash(i * 7 + seed) * (rMax - rMin);
-    var g = new T3.ConeGeometry(1, 1, 6, 1, true).toNonIndexed(); g.deleteAttribute('uv'); var p = g.attributes.position;
-    for (var j = 0; j < p.count; j++) { var px = p.getX(j), py = p.getY(j), pz = p.getZ(j); if (py < 0) { var kk = 1 + (hash(Math.round(px * 40 + pz * 70) + i + seed) - 0.5) * 0.5; p.setXYZ(j, px * kk, py, pz * kk); } else p.setXYZ(j, px + (hash(i + seed) - 0.5) * 0.2, py, pz); }
-    g.computeVertexNormals(); g.translate(0, 0.5, 0); g.scale(r, h, r * 0.8); g.translate(x, -8, 0);
+    var ph0 = hash(i * 11 + seed) * 6.283, ph1 = hash(i * 13 + seed) * 6.283, ph2 = hash(i * 17 + seed) * 6.283, ph3 = hash(i * 19 + seed) * 6.283, lean = (hash(i + seed) - 0.5) * 0.2;
+    var pos = new Float32Array((R + 1) * S * 3), idx = [], k, s, q = 0;
+    for (k = 0; k <= R; k++) {
+      var t = k / R, w = Math.pow(1 - t, 1.12);
+      for (s = 0; s < S; s++) {
+        var th = s / S * 6.2832, rg = 1 + 0.26 * Math.sin(th * 3 + ph0 + t * 3.5) + 0.16 * Math.sin(th * 7 + ph1 + t * 8) + 0.09 * Math.sin(th * 13 + ph2 + t * 15) * (1 - t * 0.5), rr = w * rg;
+        pos[q++] = (Math.cos(th) * rr + lean * t) * r; pos[q++] = (t + 0.03 * Math.sin(th * 5 + ph3) * w) * h - 8; pos[q++] = Math.sin(th) * rr * r * 0.8;
+      }
+    }
+    for (k = 0; k < R; k++) for (s = 0; s < S; s++) { var a = k * S + s, bb = k * S + (s + 1) % S, c = (k + 1) * S + s, d = (k + 1) * S + (s + 1) % S; idx.push(a, c, bb, bb, c, d); }
+    var g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    if (g.attributes.normal.getX(3 * S) < 0) { for (var f = 0; f < idx.length; f += 3) { var tmp = idx[f + 1]; idx[f + 1] = idx[f + 2]; idx[f + 2] = tmp; } g.setIndex(idx); g.computeVertexNormals(); }
+    g = g.toNonIndexed(); g.translate(x, 0, 0);
     var nr = g.attributes.normal, pp = g.attributes.position, ca = new Float32Array(pp.count * 3);
-    for (j = 0; j < pp.count; j++) {
-      var yy = (pp.getY(j) + 8) / h, lit = 0.62 + 0.38 * Math.max(0, -nr.getX(j) * 0.55 + nr.getY(j) * 0.4 + nr.getZ(j) * 0.55), snow = yy > 0.52 ? 1 : yy > 0.4 ? (yy - 0.4) / 0.12 : 0, base = 0.72 + 0.28 * yy;
+    for (var j = 0; j < pp.count; j++) {
+      var yy = (pp.getY(j) + 8) / h, ny = nr.getY(j), lit = 0.55 + 0.45 * Math.max(0, (nr.getX(j) * LX + ny * LY + nr.getZ(j) * LZ) / LL), sv = yy + (ny - 0.55) * 0.3, snow = Math.max(0, Math.min(1, (sv - 0.44) / 0.12));
       ca[j * 3] = lit; ca[j * 3 + 1] = snow; ca[j * 3 + 2] = Math.max(0, Math.min(1, yy));
     }
     g.setAttribute('color', new T3.BufferAttribute(ca, 3)); g.setAttribute('aEm', new T3.BufferAttribute(new Float32Array(pp.count), 1)); b.p.push(g);
