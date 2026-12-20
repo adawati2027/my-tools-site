@@ -139,7 +139,7 @@ function cityBanner(ci) {
   var c = CD.list[ci]; if (!c) return;
   if (!bannerEl) {
     var st = $('srToast').parentNode; bannerEl = document.createElement('div'); bannerEl.id = 'srCity'; bannerEl.setAttribute('role', 'status');
-    bannerEl.style.cssText = 'position:absolute;left:12px;top:21%;transform:translate(0,-14px);max-width:62%;text-align:left;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:19;padding:10px 22px 12px;border-radius:18px;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.45);box-shadow:0 6px 22px rgba(0,0,0,.28);';
+    bannerEl.style.cssText = 'position:absolute;left:12px;top:60%;transform:translate(0,-14px);max-width:62%;text-align:left;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;z-index:19;padding:10px 22px 12px;border-radius:18px;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.45);box-shadow:0 6px 22px rgba(0,0,0,.28);';
     st.appendChild(bannerEl);
   }
   bannerEl.style.background = c.ac; bannerEl.style.border = '2px solid rgba(255,255,255,.85)';
@@ -802,7 +802,7 @@ function render() {
   ctx.globalCompositeOperation = 'lighter';
   for (i = 0; i < k; i++) {
     e = dl[i]; if (e._s || (e.t !== TY.COIN && e.t !== TY.ORB) || e.z < 1) continue;
-    var s = cam.f / e.z, pj = G3.proj(cam, e.x + cam.curveW(e.z), e.y, e.z, trav), x = pj[0], y = pj[1], al = e.z > ZFAR - 16 ? clamp((ZFAR - e.z) / 16, 0, 1) : 1;
+    var s = cam.f / e.z, x = cam.W / 2 + (e.x - cam.camX + cam.curveW(e.z)) * s, y = cam.hor + (cam.camH - e.y) * s, al = e.z > ZFAR - 16 ? clamp((ZFAR - e.z) / 16, 0, 1) : 1;
     ctx.globalAlpha = al * (T.night > 0.3 ? 0.9 : 0.5); A.drawHalo(ctx, e.t === TY.COIN ? 'gold' : 'blue', x, y, s * (e.t === TY.COIN ? 0.62 : 1.0), 1);
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
