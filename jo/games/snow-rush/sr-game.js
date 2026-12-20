@@ -495,10 +495,6 @@ function hitThing(e, kind) {
     return;
   }
   if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
-  if (save.shields > 0) {
-    save.shields--; sv('sr_shields', save.shields); P.invuln = 1.1; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5;
-    var h2 = heroPos(); popup(save.shields > 0 ? 'درع احتياطي! بقي ' + save.shields : 'آخر درع احتياطي!', h2.x, h2.y - 120, '#7fd6ff', 24); hud.dirty = true; return;
-  }
   crash();
 }
 function smash(e, soft) {
@@ -646,7 +642,7 @@ function update(rdt) {
     fall.vy += 1700 * dt; fall.x += fall.vx * dt; fall.y += fall.vy * dt; fall.rot += fall.vr * dt;
     if (fall.y > fall.gy) { fall.y = fall.gy; if (fall.bounces < 3) { fall.vy = -Math.abs(fall.vy) * 0.42; fall.vx *= 0.65; fall.vr *= 0.6; fall.bounces++; if (fall.bounces < 3) { for (var i = 0; i < 10; i++) emit(0, fall.x, fall.gy, (rnd() - 0.5) * 300, -(40 + rnd() * 160), 0.6, 3 + rnd() * 3, '#fff'); } } else { fall.vy = 0; fall.vx *= 0.9; fall.vr *= 0.9; } }
     updateSpring(dt); P.sqY += (0.9 - P.sqY) * 0.1; updateCam(dt);
-    if (dieT > 1.15) { if (reviveOffer) { reviveT -= rdt; var rs = Math.max(0, Math.ceil(reviveT)); if ($('srReviveT').textContent !== String(rs)) $('srReviveT').textContent = rs; if (reviveT <= 0) { reviveOffer = false; gameOver(); } } else if (!raceSeed && save.lives > 0) offerRevive(); else gameOver(); }
+    if (dieT > 1.15) { if (reviveOffer) { reviveT -= rdt; var rs = Math.max(0, Math.ceil(reviveT)); if ($('srReviveT').textContent !== String(rs)) $('srReviveT').textContent = rs; if (reviveT <= 0) { reviveOffer = false; gameOver(); } } else if (!raceSeed && (save.lives > 0 || save.shields > 0)) offerRevive(); else gameOver(); }
   } else if (state === 'over') {
     speed *= Math.exp(-dt * 3); updateCam(dt);
   }
@@ -932,19 +928,20 @@ function redeemLives() {
     })
     .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
-function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
+function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveGo').hidden = save.lives < 1; $('srReviveShield').hidden = save.shields < 1; $('srReviveS').textContent = fmt(save.shields); $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
 function declineRevive() { if (!reviveOffer) return; reviveOffer = false; gameOver(); }
-function doRevive() {
-  if (!reviveOffer || save.lives < 1) return;
-  reviveOffer = false; save.lives--; persist();
+function doRevive(useShield) {
+  if (!reviveOffer || (useShield ? save.shields < 1 : save.lives < 1)) return;
+  reviveOffer = false; if (useShield) save.shields--; else save.lives--; persist();
   resetPlayer(); P.invuln = 2.6; state = 'run'; dieT = 0; timeScale = 1; tsHold = -1; speed = Math.max(9, Math.min(26, crashSpeed * 0.8)); flash = 0.35; shake = 0;
   th.forEach(function (e) { if (e.on && e.z < 36) e.on = false; });
   setUI('run'); AU.ui(); AU.startMusic(); AU.setIntensity(0.5); hud.dirty = true; last = performance.now();
-  var h = heroPos(); popup('فرصة ثانية! ♥', h.x, h.y - 130, '#ff7a9c', 32);
+  var h = heroPos(); if (useShield) popup('درع احتياطي! 🛡️', h.x, h.y - 130, '#7fd6ff', 32); else popup('فرصة ثانية! ♥', h.x, h.y - 130, '#ff7a9c', 32);
 }
 
 /* ---------- daily reward ---------- */
 var LADDER = [100, 200, 300, 300, 300, 400, 500], dailyAuto = false;
+function dayShield(d, i) { if (d !== 7) return false; return i && i.claimed && i.day === 7 ? !!daily.sh : save.shields < SHIELD_MAX; }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function todayStr() { if (DEV && window.__sr_today) return window.__sr_today; if (SR.sync && SR.sync.active()) return new Date().toISOString().slice(0, 10); var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 function dayNum(x) { var p = x.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
@@ -954,7 +951,7 @@ function dailyInfo() {
   if (claimed) day = daily.streak || 1;
   else if (daily.last && dayNum(eff) - dayNum(daily.last) === 1) day = daily.streak % 7 + 1;
   else { day = 1; reset = !!daily.last; }
-  return { eff: eff, claimed: claimed, day: day, reset: reset, reward: LADDER[day - 1] };
+  return { eff: eff, claimed: claimed, day: day, reset: reset, reward: LADDER[day - 1], gotShield: claimed && !!daily.sh };
 }
 function saveDaily() { sv('sr_daily', JSON.stringify(daily)); }
 function updateGift() { var b = $('srGiftBtn'), i = dailyInfo(); if (i.eff > daily.max) { daily.max = i.eff; saveDaily(); } b.classList.toggle('done', i.claimed); }
@@ -962,17 +959,18 @@ function renderDaily(burst) {
   var i = dailyInfo(), host = $('srDays'), html = '';
   for (var d = 1; d <= 7; d++) {
     var done = d < i.day || (d === i.day && i.claimed);
-    html += '<div class="sr-day' + (done ? ' past' : '') + (d === i.day ? ' cur' : '') + (d === 7 ? ' d7' : '') + '">' + (done ? '<span class="ck">✓</span>' : '') + '<small>اليوم ' + d + '</small><b><i class="sr-cd"></i>' + fmt(LADDER[d - 1]) + '</b></div>';
+    html += '<div class="sr-day' + (done ? ' past' : '') + (d === i.day ? ' cur' : '') + (d === 7 ? ' d7' : '') + '">' + (done ? '<span class="ck">✓</span>' : '') + '<small>اليوم ' + d + '</small><b>' + (dayShield(d, i) ? '🛡️ درع' : '<i class="sr-cd"></i>' + fmt(LADDER[d - 1])) + '</b></div>';
   }
   host.innerHTML = html;
-  $('srDLead').textContent = i.claimed ? 'استلمت مكافأة اليوم! عُد غداً لتحصل على ' + fmt(LADDER[i.day % 7]) + ' عملة.' : i.reset ? 'انقطعت سلسلتك فنبدأ من اليوم الأول. ادخل كل يوم لتزداد المكافأة!' : i.day > 1 ? 'سلسلتك ' + (i.day - 1) + ' أيام. ادخل كل يوم ولا تفوّت يوماً!' : 'ادخل كل يوم لتزداد مكافأتك. إن فاتك يوم تبدأ السلسلة من جديد.';
-  var cb = $('srClaim'); cb.disabled = i.claimed; cb.classList.toggle('dis', i.claimed); cb.classList.toggle('go', !i.claimed); cb.textContent = i.claimed ? (burst ? 'تم الاستلام +' + fmt(i.reward) + ' ✓' : 'تم الاستلام ✓') : 'استلم';
+  $('srDLead').textContent = i.claimed ? 'استلمت مكافأة اليوم! عُد غداً لتحصل على ' + (i.day % 7 === 6 && save.shields < SHIELD_MAX ? 'درع احتياطي هدية 🛡️' : fmt(LADDER[i.day % 7]) + ' عملة') + '.' : i.reset ? 'انقطعت سلسلتك فنبدأ من اليوم الأول. ادخل كل يوم لتزداد المكافأة!' : i.day > 1 ? 'سلسلتك ' + (i.day - 1) + ' أيام. ادخل كل يوم ولا تفوّت يوماً!' : 'ادخل كل يوم لتزداد مكافأتك. إن فاتك يوم تبدأ السلسلة من جديد.';
+  var cb = $('srClaim'); cb.disabled = i.claimed; cb.classList.toggle('dis', i.claimed); cb.classList.toggle('go', !i.claimed); cb.textContent = i.claimed ? (burst ? 'تم الاستلام ' + (i.day === 7 && i.gotShield ? '🛡️' : '+' + fmt(i.reward)) + ' ✓' : 'تم الاستلام ✓') : 'استلم';
 }
 function openDaily() { AU.ensure(); AU.ui(); renderDaily(false); $('srDaily').classList.add('on'); }
 function closeDaily() { $('srDaily').classList.remove('on'); AU.ui(); }
 function claimDaily() {
   var i = dailyInfo(); if (i.claimed) return false;
-  save.coins += i.reward; daily.last = i.eff; daily.max = i.eff; daily.streak = i.day; saveDaily(); persist(); if (SR.sync) SR.sync.claim(dayNum(i.eff), i.day, i.reward); return i.reward;
+  var sh = dayShield(i.day, i); if (sh) save.shields++; else save.coins += i.reward;
+  daily.last = i.eff; daily.max = i.eff; daily.streak = i.day; daily.sh = sh ? 1 : 0; saveDaily(); persist(); if (SR.sync) SR.sync.claim(dayNum(i.eff), i.day, sh ? 0 : i.reward, sh); return { coins: sh ? 0 : i.reward, shield: sh };
 }
 function claimClick() {
   var r = claimDaily(); if (!r) return;
@@ -1159,7 +1157,7 @@ var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', startRun); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', doRevive); bind('srReviveNo', declineRevive);
+bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', startRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);

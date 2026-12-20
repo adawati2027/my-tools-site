@@ -242,12 +242,17 @@ service cloud.firestore {
           && d.coins is int && d.coins == o.coins - [500,2000,10000,50000,150000][o.upg[k]];
       }
       function claimGift(o, d) {
-        return d.diff(o).affectedKeys().hasOnly(['coins','dailyDay','dailyStreak','updatedAt'])
+        return d.diff(o).affectedKeys().hasOnly(['coins','shields','dailyDay','dailyStreak','updatedAt'])
           && d.dailyDay is int && d.dailyDay == math.floor(request.time.toMillis() / 86400000)
           && d.dailyDay > o.dailyDay
           && d.dailyStreak is int
           && d.dailyStreak == (o.dailyDay == d.dailyDay - 1 ? o.dailyStreak % 7 + 1 : 1)
-          && d.coins is int && d.coins == o.coins + [100,200,300,300,300,400,500][d.dailyStreak - 1];
+          && d.coins is int && d.shields is int
+          && (d.dailyStreak < 7
+              ? (d.coins == o.coins + [100,200,300,300,300,400][d.dailyStreak - 1] && d.shields == o.shields)
+              : (o.shields < 5
+                  ? (d.coins == o.coins && d.shields == o.shields + 1)
+                  : (d.coins == o.coins + 500 && d.shields == o.shields)));
       }
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create: if request.auth != null && request.auth.uid == uid

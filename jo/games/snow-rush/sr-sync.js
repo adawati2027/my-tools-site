@@ -111,6 +111,6 @@ SR.sync = {
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
-  claim: function (day, streak, reward) { return enqueue(function () { return commit({ coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }); }); }
+  claim: function (day, streak, reward, shield) { return enqueue(function () { var f = { coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }; if (shield) f.shields = srv.shields + 1; return commit(f); }); }
 };
 })(window.SR = window.SR || {});
