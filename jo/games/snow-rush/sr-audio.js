@@ -23,9 +23,13 @@ function ensure() {
     var n = AC.sampleRate; noiseBuf = AC.createBuffer(1, n, AC.sampleRate);
     var d = noiseBuf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
   }
-  if (AC.state === 'suspended') AC.resume();
+  if (AC.state !== 'running') { try { var rp = AC.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} }
   return true;
 }
+function wake() { if (AC && AC.state !== 'running') ensure(); }
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); setTimeout(wake, 300); } });
+window.addEventListener('pageshow', wake); window.addEventListener('focus', wake);
+['touchstart', 'pointerdown', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, true); });
 function now() { return AC.currentTime; }
 function tone(t, f, dur, type, vol, f2, dest) {
   var o = AC.createOscillator(), g = AC.createGain();
