@@ -889,7 +889,7 @@ function buyShield() {
 }
 
 /* ---------- extra lives (paid) ---------- */
-var LIVES_LINK = 'https://alamawi7.gumroad.com/l/snowrush-lives', LIVES_PACK = 10, LIVES_MAX = 99, LIVES_ON = false;
+var LIVES_LINK = 'https://alamawi7.gumroad.com/l/snowrush-lives', LIVES_PACK = 10, LIVES_MAX = 99, LIVES_ON = true;
 function updateLivesRow() {
   var r = $('srLivesRow'); if (!r) return;
   r.hidden = !LIVES_ON || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
