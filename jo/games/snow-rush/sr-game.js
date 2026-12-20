@@ -890,16 +890,34 @@ function buyShield() {
 
 /* ---------- extra lives (paid) ---------- */
 var LIVES_LINK = 'https://alamawi7.gumroad.com/l/snowrush-lives', LIVES_PACK = 10, LIVES_MAX = 99, LIVES_ON = true;
+var IAP_IDS = { std: 'sr_outfit', royal: 'sr_royal', lives: 'sr_lives10' }, iapBusy = false, iapPrice = {}, iapLoaded = false;
+function iapP() { var C = window.Capacitor; try { return C && C.isNativePlatform && C.isNativePlatform() && C.isPluginAvailable && C.isPluginAvailable('NativePurchases') ? C.Plugins.NativePurchases : null; } catch (e) { return null; } }
+function iapLoad() {
+  var P = iapP(); if (!P || iapLoaded) return; iapLoaded = true;
+  P.getProducts({ productIdentifiers: [IAP_IDS.std, IAP_IDS.royal, IAP_IDS.lives], productType: 'inapp' })
+    .then(function (r) { (r.products || []).forEach(function (p) { iapPrice[p.identifier] = p.priceString; }); updateLivesRow(); if ($('srShop') && $('srShop').classList.contains('on')) renderShop(); })
+    .catch(function () { iapLoaded = false; });
+}
+function iapBuy(pid, granted) {
+  var P = iapP(); if (!P) { toast('الشراء غير متاح الآن'); AU.tick(false); return; }
+  if (iapBusy) return; iapBusy = true;
+  P.purchaseProduct({ productIdentifier: pid, productType: 'inapp', quantity: 1, isConsumable: true })
+    .then(function () { iapBusy = false; granted(); })
+    .catch(function (e) { iapBusy = false; var m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast('تعذّر إتمام الشراء، حاول لاحقًا'); AU.tick(false); });
+}
+function grantLives(n) { save.lives = Math.min(LIVES_MAX, save.lives + n); persist(); AU.buy(); updateLivesRow(); toast('تمت إضافة ' + n + ' فرص ♥'); }
 function updateLivesRow() {
   var r = $('srLivesRow'); if (!r) return;
-  r.hidden = !LIVES_ON || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()), ip = !!iapP();
+  r.hidden = !LIVES_ON || (nat && !ip);
+  if (ip) { iapLoad(); if ($('srLivesBuy')) $('srLivesBuy').textContent = 'اشترِ 10 فرص — ' + (iapPrice[IAP_IDS.lives] || '$3'); if ($('srLivesKeyT')) $('srLivesKeyT').hidden = true; }
   if ($('srLivesOpen2')) $('srLivesOpen2').hidden = r.hidden;
   $('srLivesCount').textContent = 'لديك ' + fmt(save.lives) + ' · كمّل من مكان السقوط';
   if ($('srLivesN')) $('srLivesN').textContent = fmt(save.lives);
 }
 function openLives() { AU.ui(); updateLivesRow(); $('srLivesKey').hidden = true; $('srLives').classList.add('on'); }
 function closeLives() { AU.ui(); $('srLives').classList.remove('on'); }
-function buyLives() { try { window.open(LIVES_LINK, '_blank', 'noopener'); } catch (e) {} $('srLivesKey').hidden = false; }
+function buyLives() { if (iapP()) { iapBuy(IAP_IDS.lives, function () { grantLives(LIVES_PACK); }); return; } try { window.open(LIVES_LINK, '_blank', 'noopener'); } catch (e) {} $('srLivesKey').hidden = false; }
 function redeemLives() {
   var inp = $('srLivesIn'), btn = $('srLivesRedeem'), key = inp.value.trim();
   if (!key) { toast('الصق المفتاح أولًا'); return; }
@@ -908,7 +926,7 @@ function redeemLives() {
     .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
     .then(function (d) {
       btn.disabled = false;
-      if (d && d.ok) { var n = Math.max(1, Math.min(50, +d.lives || LIVES_PACK)); save.lives = Math.min(LIVES_MAX, save.lives + n); persist(); inp.value = ''; AU.buy(); updateLivesRow(); toast('تمت إضافة ' + n + ' فرص ♥'); return; }
+      if (d && d.ok) { inp.value = ''; grantLives(Math.max(1, Math.min(50, +d.lives || LIVES_PACK))); return; }
       var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
       toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
     })
@@ -1019,7 +1037,8 @@ function renderShop() {
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
 var TRAD_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-function buyTrad(it) {
+function buyTrad(it, idx) {
+  if (iapP()) { iapBuy(it && it.royal ? IAP_IDS.royal : IAP_IDS.std, function () { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.buy(); toast('تم فتح زي ' + it.name); renderShop(); }); return; }
   var P = { link: it && it.royal ? SR.trad.pay.linkRoyal : SR.trad.pay.link };
   if (!P.link) { toast('الشراء غير مفعّل بعد — قريبًا'); AU.tick(false); return; }
   try { window.open(P.link, '_blank', 'noopener'); } catch (e) {}
@@ -1038,6 +1057,7 @@ function redeemTrad(it, idx, key, btn) {
     .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
 function renderTrad(host) {
+  iapLoad();
   SR.trad.list.forEach(function (it, idx) {
     var owned = idx === 0 || !!save.tradOwn[it.id], eq = save.trad === idx;
     if (it.royal && !SR.trad.list[idx - 1].royal) { var hd = document.createElement('div'); hd.className = 'sr-sec'; hd.textContent = '✦ الأطقم الملكية — ذهب وجواهر وعباءة ✦'; host.appendChild(hd); }
@@ -1047,11 +1067,11 @@ function renderTrad(host) {
     var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : ' gold');
     if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
-    else if (TRAD_NATIVE) { b.textContent = 'في نسخة الموقع'; b.disabled = true; }
-    else b.textContent = 'اشترِ بـ $' + it.usd;
+    else if (TRAD_NATIVE && !iapP()) { b.textContent = 'في نسخة الموقع'; b.disabled = true; }
+    else b.textContent = 'اشترِ بـ ' + (iapP() && iapPrice[it.royal ? IAP_IDS.royal : IAP_IDS.std] || '$' + it.usd);
     b.addEventListener('click', function () {
-      if (eq || TRAD_NATIVE && !owned) return;
-      if (!owned) { buyTrad(it); return; }
+      if (eq || TRAD_NATIVE && !owned && !iapP()) return;
+      if (!owned) { buyTrad(it, idx); return; }
       AU.ui(); save.trad = idx; persist(); renderShop();
     });
     d.appendChild(b);
