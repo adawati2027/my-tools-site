@@ -59,9 +59,10 @@ function build() {
 }
 
 function tmat(n) { return XM.tmc[n] || (XM.tmc[n] = XM.tm(XM.X[n]())); }
+var TINT = [new T3.Color(1, 1, 1), new T3.Color(1.06, 1.02, 0.95), new T3.Color(0.94, 0.97, 1.05), new T3.Color(1.04, 0.98, 0.98), new T3.Color(0.96, 1.03, 0.96), new T3.Color(0.9, 0.9, 0.92)];
 function cityPool(key, v) {
   var id = 'ch:' + key + ':' + v; if (pools[id]) return pools[id];
-  var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 64, 0); p.st = st; return p;
+  var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 40, 0).useColor(); p.st = st; return p;
 }
 G.lmMats = function () { return [tmat('ashlar'), XM.roofM, XM.miscM, glossM()]; };
 var GLM = null;
@@ -112,7 +113,7 @@ function signPool(ci) {
 }
 function warm(S) {
   if (!CD || !TW || !TW.style) return;
-  if (!warmQ.length && S.warmKey !== S.city + ':' + S.cityNext) { S.warmKey = S.city + ':' + S.cityNext; [S.city, S.cityNext].forEach(function (ci) { var c = CD.list[ci]; if (!c) return; warmQ.push(function () { cityPool(c.hs, 0); }, function () { cityPool(c.hs, 1); }, function () { signPool(ci); }); c.lm.forEach(function (id) { warmQ.push(function () { var p = lmPool(id); if (p) lmSignPool(id, p.lm); }); }); }); }
+  if (!warmQ.length && S.warmKey !== S.city + ':' + S.cityNext) { S.warmKey = S.city + ':' + S.cityNext; [S.city, S.cityNext].forEach(function (ci) { var c = CD.list[ci]; if (!c) return; var wi; for (wi = 0; wi < (TW.NV || 2); wi++) (function (q) { warmQ.push(function () { cityPool(c.hs, q); }); })(wi); warmQ.push(function () { signPool(ci); }); c.lm.forEach(function (id) { warmQ.push(function () { var p = lmPool(id); if (p) lmSignPool(id, p.lm); }); }); }); }
   if (warmQ.length) warmQ.shift()();
 }
 var TMIX = { pine: [0.38, 0.76, 1, 1.01, 1.02], mix: [0.2, 0.4, 0.55, 0.8, 1], bare: [0.1, 0.2, 0.3, 0.65, 1], palm: [0.1, 0.2, 0.4, 0.45, 0.5] };
@@ -138,7 +139,7 @@ function scen(S, cam, trav, time) {
       case 3: pools.snowman.push(x, h - 0.04, -z, 1, a, 1, e.x < 0 ? 0.35 : -0.35); break;
       case 4: pools.mound.push(x, h - 0.05, -z, 0.85 + v * 0.2, 0.35 * a, 0.6, 0); break;
       case 5:
-        if (S.cityGeo && e.c != null && k !== 4) { var cc = CD.list[e.c], cp = cityPool(cc.hs, k & 1), hy2 = h - 0.2, yw2 = e.x < 0 ? PI / 2 - CD.TILT_H : -PI / 2 + CD.TILT_H; if (G.q < 1 && z > 34) break; cp.push(x, hy2, -z, 1, a, 1, yw2); if (G.q >= 1 && z < 40 && cp.st.chim) smoke(cp.st.chim, x, hy2, -z, a, yw2, e.a, time); break; }
+        if (S.cityGeo && e.c != null && k !== 4) { var cc = CD.list[e.c], cp = cityPool(cc.hs, k), hy2 = h - 0.2, yw2 = e.x < 0 ? PI / 2 - CD.TILT_H : -PI / 2 + CD.TILT_H; if (G.q < 1 && z > 34) break; var tv = hash(e.a * 5.7 + 3), tw = hash(e.a * 9.1 + 7), ts = 0.92 + tv * 0.26; cp.push(x, hy2, -z, 1, a * ts, 1, yw2, TINT[(tw * TINT.length) | 0]); if (G.q >= 1 && z < 40 && cp.st.chim) smoke(cp.st.chim, x, hy2, -z, a, yw2, e.a, time); break; }
         k = clamp(k, 0, 4); var hy = h - (k === 4 ? 0.04 : 0.15), yw = e.x < 0 ? 0.6 : -0.6; pools['house' + k].push(x, hy, -z, 1, a, 1, yw); if (G.q >= 1 && z < 58) smoke(CHIM[k], x, hy, -z, a, yw, e.a, time); break;
       case 6: pools.fence.push(x, h, -z, 1, a, 1, 0); break;
       case 7: pools.lamp.push(x, h, -z, 1, a, 1, 0); if (z < 50 && (S.T.night > 0.2 || S.tun > 0.3)) G.glow(x, h + 2.45, -z, 1.1, 1, 0.9, 0.55, 0.55 * a); break;

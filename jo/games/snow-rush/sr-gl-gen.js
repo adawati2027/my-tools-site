@@ -94,8 +94,33 @@ var EX = {
   redcols: function (b, sp) { b.face(0, function () { var i; for (i = 0; i <= sp.nx; i++) { var x = -sp.wx + i * 2 * sp.wx / sp.nx; this.cyl(2, x, 0, sp.wz + 0.12, 0.06, 0.06, sp.fl * sp.fh + 0.1, 8, '#a02a22', 0); } this.box(2, 0, sp.fl * sp.fh + 0.12, sp.wz + 0.12, sp.wx * 2 + 0.1, 0.1, 0.12, '#3a8a6a', 0, 0.5); }); },
   step: function (b, sp) { b.face(0, function () { var x = 0; this.box(2, x, 0.05, sp.wz + 0.3, 0.8, 0.1, 0.26, '#d8d4cc', 0, 0.5, 16); this.box(2, x, 0.12, sp.wz + 0.24, 0.7, 0.07, 0.14, '#c8c4bc', 0, 0.5); this.lump(x, 0.14, sp.wz + 0.3, 0.38, 0.04, 0.14); }); }
 };
+var NV = 5;
+function hsl(hex, dh, ds, dl) {
+  if (typeof hex !== 'string' || hex.charAt(0) !== '#' || hex.length !== 7) return hex;
+  var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, sa = 0, d = mx - mn;
+  if (d > 0) { sa = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; }
+  h = (h + dh + 1) % 1; sa = Math.max(0, Math.min(1, sa + ds)); l = Math.max(0.12, Math.min(0.97, l + dl));
+  function f(p, q, t) { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }
+  var q = l < 0.5 ? l * (1 + sa) : l + sa - l * sa, p = 2 * l - q, o = sa === 0 ? [l, l, l] : [f(p, q, h + 1 / 3), f(p, q, h), f(p, q, h - 1 / 3)];
+  return '#' + o.map(function (x) { var n = Math.round(x * 255).toString(16); return n.length < 2 ? '0' + n : n; }).join('');
+}
+var WK = ['wall', 'band', 'par'], RK = ['rc'], AK = ['wc', 'sh', 'tc', 'dc'];
+function derive(base, v, n) {
+  var o = {}, k, q = ((v / n) | 0), sd = (v * 2654435761 + 12345) >>> 0, r = function () { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+  for (k in base) o[k] = base[k];
+  var dh = (r() - 0.5) * 0.07, dl = (r() - 0.5) * 0.12 + (q === 2 ? -0.06 : 0), ds = (r() - 0.5) * 0.1;
+  WK.forEach(function (w) { if (o[w]) o[w] = hsl(o[w], dh, ds, dl); });
+  RK.forEach(function (w) { if (o[w]) o[w] = hsl(o[w], (r() - 0.5) * 0.08, 0, (r() - 0.5) * 0.14); });
+  if (r() < 0.6) AK.forEach(function (w) { if (o[w]) o[w] = hsl(o[w], (r() - 0.5) * 0.25, 0.05, (r() - 0.5) * 0.18); });
+  var fl = base.fl || D.fl, df = q === 1 ? 1 : q === 2 ? -1 : r() < 0.5 ? 2 : -1;
+  o.fl = Math.max(1, fl + df); if (fl > 6) o.fl = Math.max(4, Math.round(fl * (0.75 + r() * 0.55)));
+  o.wx = (base.wx || D.wx) * (0.9 + r() * 0.2); o.nx = Math.max(2, (base.nx || D.nx) + (r() < 0.3 ? 1 : 0));
+  if (r() < 0.35) o.bal = base.bal ? 0 : 1;
+  var ex = (base.ex || []).slice(); if (ex.length > 1 && r() < 0.5) ex.shift(); o.ex = ex;
+  return o;
+}
 function gen(key, v) {
-  var base = S[key][v % S[key].length], sp = {}, k; for (k in D) sp[k] = D[k]; for (k in base) sp[k] = base[k];
+  var L = S[key].length, base = v < L ? S[key][v] : derive(S[key][v % L], v, L), sp = {}, k; for (k in D) sp[k] = D[k]; for (k in base) sp[k] = base[k];
   P.setSeed(key.length * 131 + v * 17 + 7); var b = new HB(key.length * 3 + v + 1), H = sp.fl * sp.fh + 0.1, wx = sp.wx, wz = sp.wz, ctx = { top: H };
   b.box(2, 0, 0.07, 0, wx * 2 + 0.06, 0.14, wz * 2 + 0.06, sp.pl, 0, 0.45, 16);
   b.box(0, 0, H / 2, 0, wx * 2, H, wz * 2, sp.wall, 0, sp.tile, 16, 0.07, 0);
@@ -108,5 +133,6 @@ function gen(key, v) {
   var tris = g.attributes.position.count / 3;
   return { geo: g, fd: wz + Math.max(bal, st, rd, bay, 0.3), hw: wx, tex: sp.tex, rtex: sp.rtex, chim: b.info.chim || null, H: ctx.top, tris: tris };
 }
-T.style = function (key, v) { var id = key + ':' + (v | 0) % S[key].length; return cache[id] || (cache[id] = gen(key, v | 0)); };
+T.NV = NV;
+T.style = function (key, v) { v = ((v | 0) % NV + NV) % NV; var id = key + ':' + v; return cache[id] || (cache[id] = gen(key, v)); };
 })(window.SR = window.SR || {});

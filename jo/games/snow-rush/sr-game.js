@@ -80,7 +80,7 @@ function resize() {
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
 var phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
-var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0 };
+var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0 };
 var runT = 0, tier = 0, spawnN = { haz: 0, mov: 0, coin: 0 }, simHits = 0, TIERMAX = 8;
 var cub = { on: false, t: 0, x: 0, y: 0, side: 1, puff: 0 }, CUB_EVERY = 120, CUB_LIFE = 15;
 var P = {
@@ -221,7 +221,7 @@ var HARD = 'TIYW';
 function tierStart(n) { return 110 * n + 12 * n * n; }
 function tierOf(t) { var n = 0; while (n < TIERMAX && t >= tierStart(n + 1)) n++; return n; }
 function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX); }
-function D() { return Math.min(1, Math.max(trav / 4800, runT / 240)); }
+function D() { return Math.min(1, Math.max(trav / 4000, runT / 200)); }
 function gapSec() { return Math.max(0.7, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX)); }
 function rowGap() { return gapSec() * Math.max(17, speed); }
 var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
@@ -274,7 +274,7 @@ function spawnChunk() {
     front += mult === 0 ? 2.9 : rowGap() * mult;
   }
   if (/[YW]/.test(rows.join(''))) front += rowGap() * 0.8;
-  front += rowGap() * 0.45;
+  front += rowGap() * (0.45 - 0.17 * d);
 }
 var segs = [], segCd = 110, lastSeg = '', tun = 0, tunSent = 0, zoneNow = '', lastPlank = 0;
 var SEGDEF = {
@@ -301,7 +301,7 @@ function emitRow(sg) {
   sg.i++; if (!sg.cz) sg.cz = [0, 0];
   for (si = 0; si < 2; si++) {
     s = si ? 1 : -1; z = sg.a + sg.cz[si]; if (z > ZFAR + 3 || sg.cz[si] > sg.L) continue;
-    v = (rnd() * 2) | 0; st = TW.style(c.hs, v); hw = st.hw; fd = st.fd; half = hw * Math.cos(CD.TILT_H) + fd * Math.sin(CD.TILT_H);
+    if (!sg.pv) sg.pv = [-1, -1]; v = (rnd() * (TW.NV || 2)) | 0; if (v === sg.pv[si]) v = (v + 1 + ((rnd() * ((TW.NV || 2) - 1)) | 0)) % (TW.NV || 2); sg.pv[si] = v; st = TW.style(c.hs, v); hw = st.hw; fd = st.fd; half = hw * Math.cos(CD.TILT_H) + fd * Math.sin(CD.TILT_H);
     if (blocked(s, z + half, half)) { sg.cz[si] += 1.5; continue; }
     x = s * (RW + CD.EDGE + fd * Math.cos(CD.TILT_H) + hw * Math.sin(CD.TILT_H));
     e = addScen(5, x, z + half, v);
@@ -388,6 +388,7 @@ function slide() {
   if (P.grounded) { P.slideT = 0.58; P.sqY = 0.7; P.sqV = 0; AU.slide(); } else { P.fast = true; P.slideBuf = 0.25; }
 }
 function addPower(kind) {
+  run.pw++;
   AU.power(); var h = heroPos();
   if (kind === 'shield') { P.shield = true; popup('درع!', h.x, h.y - 130, '#7fd6ff', 30); }
   else if (kind === 'magnet') { P.magnet = upgDur('m'); popup('مغناطيس!', h.x, h.y - 130, '#ff8a8a', 30); }
@@ -429,7 +430,7 @@ function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
   resetWorld(); resetPlayer(); seedScenery();
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
-  run.coins = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
+  run.coins = 0; run.pw = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
   if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
   else if (CD) cityBanner(cityIdx);
@@ -447,11 +448,14 @@ function crash() {
   if (raceSeed && SR.race) SR.race.finish(score);
 }
 function gameOver() {
-  state = 'over'; var nb = score > save.best; if (nb) save.best = score; save.coins += run.coins; persist();
+  state = 'over'; var nb = score > save.best; if (nb) save.best = score;
+  var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
+  save.coins += run.coins; persist();
   if (SR.sync) SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields });
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
+  if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
   if (SR.board) SR.board.onOver(nb);
   lastShare = score;
@@ -899,7 +903,7 @@ function setUI(name) {
   stage.setAttribute('data-ui', name);
   if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
 }
-function updateMenuStats() { updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
+function updateMenuStats() { if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 2000, SHIELD_MAX = 5;
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;

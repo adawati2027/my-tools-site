@@ -196,10 +196,10 @@ M.mountains = function (seed, n, spread, hMin, hMax, rMin, rMax) {
     var ph0 = hash(i * 11 + seed) * 6.283, ph1 = hash(i * 13 + seed) * 6.283, ph2 = hash(i * 17 + seed) * 6.283, ph3 = hash(i * 19 + seed) * 6.283, lean = (hash(i + seed) - 0.5) * 0.2;
     var pos = new Float32Array((R + 1) * S * 3), idx = [], k, s, q = 0;
     for (k = 0; k <= R; k++) {
-      var t = k / R, w = Math.pow(1 - t, 1.12);
+      var t = k / R, w = Math.pow(1 - t, 1.7) * 0.5 + (1 - t) * 0.5, tt = Math.sin(t * 3.1416);
       for (s = 0; s < S; s++) {
-        var th = s / S * 6.2832, rg = 1 + 0.26 * Math.sin(th * 3 + ph0 + t * 3.5) + 0.16 * Math.sin(th * 7 + ph1 + t * 8) + 0.09 * Math.sin(th * 13 + ph2 + t * 15) * (1 - t * 0.5), rr = w * rg;
-        pos[q++] = (Math.cos(th) * rr + lean * t) * r; pos[q++] = (t + 0.03 * Math.sin(th * 5 + ph3) * w) * h - 8; pos[q++] = Math.sin(th) * rr * r * 0.8;
+        var th = s / S * 6.2832, rg = 1 + 0.3 * Math.sin(th * 3 + ph0 + t * 3.5) + 0.2 * Math.sin(th * 7 + ph1 + t * 8) + 0.12 * Math.sin(th * 13 + ph2 + t * 15) * (1 - t * 0.5) + 0.16 * tt * Math.sin(th * 5 + ph3 + t * 11), rr = w * rg;
+        pos[q++] = (Math.cos(th) * rr + lean * t) * r; pos[q++] = (t + 0.055 * Math.sin(th * 5 + ph3) * w + 0.035 * tt * Math.sin(th * 9 + ph1)) * h - 8; pos[q++] = Math.sin(th) * rr * r * 0.8;
       }
     }
     for (k = 0; k < R; k++) for (s = 0; s < S; s++) { var a = k * S + s, bb = k * S + (s + 1) % S, c = (k + 1) * S + s, d = (k + 1) * S + (s + 1) % S; idx.push(a, c, bb, bb, c, d); }
