@@ -78,13 +78,14 @@ function lmPool(id) {
   var p = new Pool(nm, lm.geo, [tmat('ashlar'), XM.roofM, XM.miscM, glossM()], 4, 0); p.lm = lm; return p;
 }
 function lmSignTex(n) {
+  var top = SRI.nm(n[1], n[0]), ar = SRI.keep(n[1]);
   var cv = document.createElement('canvas'); cv.width = 768; cv.height = 192; var g = cv.getContext('2d'), W = 768, H = 192;
   g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#23303d'; g.fillRect(8, 8, W - 16, H - 16);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-  var fs = 64; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(n[0]).width > W - 60 && fs > 28) { fs -= 3; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
-  g.fillText(n[0], W / 2, 62);
-  g.direction = 'rtl'; g.fillStyle = '#ffe9a6'; fs = 58; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(n[1]).width > W - 60 && fs > 26) { fs -= 3; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
-  g.fillText(n[1], W / 2, 135);
+  var fs = 64; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(top).width > W - 60 && fs > 28) { fs -= 3; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
+  g.fillText(top, W / 2, 62);
+  g.direction = 'rtl'; g.fillStyle = '#ffe9a6'; fs = 58; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(ar).width > W - 60 && fs > 26) { fs -= 3; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
+  g.fillText(ar, W / 2, 135);
   var t = new T3.CanvasTexture(cv); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 function lmSignPool(id, lm) {
@@ -93,17 +94,18 @@ function lmSignPool(id, lm) {
   return new Pool(nm, geo, G.patchRise(new T3.MeshBasicMaterial({ map: lmSignTex(n), side: T3.DoubleSide })), 4, 0);
 }
 function signTex(c) {
+  var nm = SRI.nm(c.ar, c.en);
   var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; var g = cv.getContext('2d'), W = 1024, H = 512;
   function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   g.fillStyle = '#f7f9fc'; rr(0, 0, W, H, 46); g.fill(); g.fillStyle = c.ac; rr(18, 18, W - 36, H - 36, 34); g.fill();
   var gr = g.createLinearGradient(0, 18, 0, H - 18); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = gr; rr(18, 18, W - 36, H - 36, 34); g.fill();
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 4;
-  g.font = '600 66px "Segoe UI",Arial,sans-serif'; g.fillText('Welcome to', W / 2, 105);
-  var fs = 150; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(c.en).width > W - 120 && fs > 50) { fs -= 6; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
-  g.fillText(c.en, W / 2, 238);
+  g.font = '600 66px "Segoe UI",Arial,sans-serif'; g.fillText(SRI.W, W / 2, 105);
+  var fs = 150; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; while (g.measureText(nm).width > W - 120 && fs > 50) { fs -= 6; g.font = '800 ' + fs + 'px "Segoe UI",Arial,sans-serif'; }
+  g.fillText(nm, W / 2, 238);
   g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(W / 2 - 230, 318, 460, 4);
   g.direction = 'rtl'; g.fillStyle = '#ffe9a6'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 6;
-  var at = 'مرحباً بكم في ' + c.ar; fs = 92; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(at).width > W - 110 && fs > 40) { fs -= 4; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
+  var at = SRI.keep('مرحباً بكم في ' + c.ar); fs = 92; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; while (g.measureText(at).width > W - 110 && fs > 40) { fs -= 4; g.font = '700 ' + fs + 'px Tahoma,"Segoe UI",Arial,sans-serif'; }
   g.fillText(at, W / 2, 408);
   var t = new T3.CanvasTexture(cv); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
 }

@@ -212,3 +212,5 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 .sr-lbt{display:flex;gap:6px;justify-content:center;margin:6px 0 2px;}
 .sr-lbt button{flex:1;max-width:150px;font:inherit;font-weight:900;font-size:14px;padding:7px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,24,70,.3);color:#fff;cursor:pointer;}
 .sr-lbt button.on{background:#ffd54a;color:#3a2a00;border-color:#ffd54a;}
+html.sr-ltr #srStage,html.sr-ltr .sr-days,html.sr-ltr #srRaceHud{direction:ltr;}
+html.sr-ltr #srLbList,html.sr-ltr .sr-shl,html.sr-ltr .sr-up,html.sr-ltr #srRaceList,html.sr-ltr .sr-msn,html.sr-ltr .sr-pass{text-align:left;}

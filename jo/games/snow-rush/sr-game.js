@@ -1209,8 +1209,8 @@ function closeShop() { shopStop(); AU.ui(); setUI(shopFrom === 'over' ? 'over' :
 
 /* ---------- share ---------- */
 function shareScore() {
-  var url = 'https://adawati.space/jo/games/snow-rush/', txt = '🐧 في لعبة «انزلاق الثلج» وصلت إلى ' + fmt(lastShare) + ' نقطة! هل تستطيع تجاوزي؟';
-  if (navigator.share) { navigator.share({ title: 'انزلاق الثلج', text: txt, url: url }).catch(function () {}); return; }
+  var url = 'https://adawati.space/jo/games/snow-rush/', txt = SRI.t('🐧 في لعبة «انزلاق الثلج» وصلت إلى ') + fmt(lastShare) + SRI.t(' نقطة! هل تستطيع تجاوزي؟');
+  if (navigator.share) { navigator.share({ title: SRI.t('انزلاق الثلج'), text: txt, url: url }).catch(function () {}); return; }
   var full = txt + ' ' + url;
   function fb() { var ta = document.createElement('textarea'); ta.value = full; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('تم نسخ النتيجة ✓'); } catch (e) { toast('تعذّر النسخ'); } document.body.removeChild(ta); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(function () { toast('تم نسخ النتيجة ✓'); }, fb); else fb();
