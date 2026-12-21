@@ -73,6 +73,11 @@
 .sr-chip i{font-style:normal;font-size:15px;opacity:.95;}
 .sr-chip.r{border-color:#ffb05a}.sr-chip.s{border-color:#7fd6ff}.sr-chip.m{border-color:#ff8a8a}.sr-chip.d{border-color:#ffe066}
 @keyframes srPop{from{transform:scale(.4)}to{transform:scale(1)}}
+#srBoostBtn{position:absolute;right:12px;bottom:max(18px,env(safe-area-inset-bottom));pointer-events:auto;border:0;border-radius:18px;padding:9px 14px 8px;background:linear-gradient(#ffd24a,#ff9a1f);color:#4a2400;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #b4600a,0 8px 18px rgba(0,0,0,.35);text-align:center;line-height:1.15;animation:srBoostPulse .9s ease-in-out infinite;-webkit-tap-highlight-color:transparent;}
+#srBoostBtn b{display:block;font-size:20px;}#srBoostBtn small{display:block;font-size:11px;font-weight:700;opacity:.8;}
+#srBoostBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b4600a;}
+@keyframes srBoostPulse{50%{transform:scale(1.07);}}
+#srBoostTimer{position:absolute;right:12px;bottom:max(18px,env(safe-area-inset-bottom));padding:4px 10px;border-radius:12px;background:rgba(20,40,100,.55);color:#ffd24a;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none;direction:ltr;}
 #srPauseBtn{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,100,.5);color:#fff;font-size:16px;cursor:pointer;pointer-events:auto;padding:0;-webkit-tap-highlight-color:transparent;}
 .sr-panel{margin:auto;width:calc(100% - 44px);max-width:340px;border:1.5px solid rgba(255,255,255,.4);border-radius:26px;padding:20px 18px 18px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(10,20,70,.5);background:linear-gradient(rgba(60,110,200,.62),rgba(26,60,140,.7));box-sizing:border-box;}
 .sr-panel h2{margin:0 0 12px;font-size:28px;font-weight:900;text-shadow:0 3px 0 #1f4fa8,0 5px 12px rgba(0,0,0,.35);color:#fff;}
@@ -262,6 +267,7 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
       <div class="sr-top"><div class="sr-score" id="srScore">0</div><div class="sr-coinbox" id="srCoinBox"><i></i><span id="srCoinN">0</span></div></div>
       <div id="srCombo"></div><div id="srPw"></div>
       <button id="srPauseBtn" type="button" aria-label="إيقاف مؤقت">❚❚</button>
+      <button id="srBoostBtn" type="button" hidden><b>⚡ ×2</b><small>تسريع دقيقتين</small></button><div id="srBoostTimer" hidden>⚡ <span id="srBoostT">2:00</span></div>
     </div>
     <div class="sr-ov on" id="srMenu">
       <button class="sr-mute" type="button" aria-label="كتم الصوت"></button>
