@@ -215,6 +215,12 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 .sr-wpick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
 .sr-wpick button{font:800 15px system-ui,Tahoma,sans-serif;padding:7px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:rgba(10,24,70,.4);color:#fff;cursor:pointer;}
 .sr-wpick button.on{background:#ffd54a;color:#3a2600;border-color:#fff;}
+
+.sr-btn.usd{background:linear-gradient(#5be08a,#1fa85a);box-shadow:0 5px 0 #137a3f,0 9px 14px rgba(10,80,40,.35);color:#fff;}
+.sr-btn.usd:active{box-shadow:0 1px 0 #137a3f,0 3px 8px rgba(10,80,40,.35);}
+.sr-pay{display:flex;gap:6px;width:100%;}
+.sr-pay .sr-btn{flex:1;margin:0;padding:9px 6px;}
+.sr-pay .sr-btn .sr-cd{margin-inline-end:3px;}
 </style>
 </head>
 <body class="sr-full">
@@ -244,13 +250,14 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
       <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
       <div class="sr-shieldrow" id="srLivesRow"><div class="sr-shl"><span class="ic">♥</span><div><b>فرص ثانية</b><small id="srLivesCount"></small></div></div><button class="sr-btn gold" id="srLivesOpen" type="button">اشترِ</button></div>
       <div class="sr-bot">
+        <button class="sr-btn gold" id="srContinue" type="button" hidden></button>
         <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
         <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
         <button class="sr-btn ghost" id="srRaceBtn" type="button" style="font-size:17px;padding:10px;width:100%;max-width:300px">🏁 سباق الأصدقاء (حتى ٤)</button>
         <div class="sr-hint" id="srMenuHint"></div>
       </div>
     </div>
-    <div class="sr-ov" id="srPausePanel"><div class="sr-panel"><h2>متوقفة مؤقتاً</h2>
+    <div class="sr-ov" id="srPausePanel"><div class="sr-panel"><h2>متوقفة مؤقتاً</h2><div class="sr-hint" style="margin-bottom:8px">تقدّمك محفوظ — ارجع إليه حتى بعد ساعات</div>
       <button class="sr-btn go" id="srResume" type="button" style="font-size:22px;animation:none">استمر</button>
       <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn ghost" id="srRestart" type="button">↻ إعادة</button><button class="sr-btn ghost" id="srHome" type="button">القائمة</button><button class="sr-btn ghost sr-mute" type="button" style="position:static;width:auto;height:auto;border-radius:18px;font-size:20px;flex:0 0 auto;min-width:60px"></button></div>
       <button class="sr-btn ghost" id="srCalm" type="button" aria-pressed="true" style="margin-top:9px;font-size:15px">تقليل الاهتزاز: مفعّل</button>
@@ -283,7 +290,8 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
       <h2>♥ فرص ثانية</h2>
       <div class="sr-hint">إذا سقطت، كمّل من نفس المكان بدل أن تبدأ من جديد.</div>
       <div class="sr-big" id="srLivesN">0</div>
-      <button class="sr-btn gold" id="srLivesBuy" type="button">اشترِ 10 فرص — $3</button>
+      <button class="sr-btn usd" id="srLivesBuy" type="button">اشترِ 10 فرص — $3</button>
+      <button class="sr-btn gold" id="srLivesCoin" type="button">أو بالذهب</button>
       <button class="sr-btn ghost sm" id="srLivesKeyT" type="button">عندي مفتاح</button>
       <div class="sr-key" id="srLivesKey" hidden><div class="sr-hint">بعد الشراء يصلك مفتاح بالبريد. الصقه هنا.</div><input id="srLivesIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="sr-btn gold sm" id="srLivesRedeem" type="button">تفعيل</button></div>
       <button class="sr-btn ghost" id="srLivesClose" type="button">رجوع</button>
@@ -351,9 +359,9 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 <script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-art.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-sync.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-sync.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=12"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=24"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=2"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>

@@ -27,9 +27,11 @@ try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') 
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
 save.trad = 0; save.tradOwn = {};
 try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && save.tradOwn[SR.trad.list[te].id]) save.trad = te; } catch (e) {}
+save.usdOwn = {}; save.usdEq = {};
+try { var uo = JSON.parse(ld('sr_usdown', '{}')), ue = JSON.parse(ld('sr_usdeq', '{}')); if (uo && typeof uo === 'object') for (var uk in uo) if (/^[shopt]d{1,2}$/.test(uk)) save.usdOwn[uk] = 1; if (ue && typeof ue === 'object') ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { var v = ue[k] | 0; if (v > 0 && save.usdOwn[{ sled: 's', hat: 'h', out: 'o', pen: 'p', trl: 't' }[k] + v]) { save.usdEq[k] = v; save[k] = v; } }); } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
@@ -421,6 +423,7 @@ function toMenu() {
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
 }
 function startRun() { raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); beginRun(); }
+function freshRun() { snapBank(); startRun(); }
 function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd(raceSeed); beginRun(); }
 function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
@@ -433,6 +436,7 @@ function beginRun() {
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
+  snapClear();
   crashSpeed = speed; reviveOffer = false; cub.on = false; state = 'dying'; dieT = 0; AU.hit(); AU.over(); AU.setIntensity(0); buzz([70,40,140]); kick = 0.8; shake = RM ? 0 : SK(9); flash = 0.8; timeScale = 0.4; tsHold = 0.35;
   var h = heroPos(); fall.x = h.x; fall.y = h.y; fall.gy = h.g; fall.vx = (rnd() < 0.5 ? -1 : 1) * (80 + rnd() * 140); fall.vy = -520; fall.rot = 0; fall.vr = (rnd() < 0.5 ? -1 : 1) * (6 + rnd() * 4); fall.bounces = 0;
   var cols = ['#58b2ff', '#fff', '#ff9f1c', '#bfe9ff', A.SLEDS[save.sled].a];
@@ -456,7 +460,31 @@ var lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
 function countUp(el, to, ms) { var t0 = performance.now(); (function f(now) { var k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
 function confettiBurst() { var cols = ['#ffd23f', '#ff5a8a', '#58b2ff', '#4ddc8c', '#fff']; for (var i = 0; i < 70; i++) emit(1, cam.W / 2, cam.H * 0.3, (rnd() - 0.5) * 700, -(100 + rnd() * 500), 1.3 + rnd(), 4 + rnd() * 5, cols[(rnd() * 5) | 0], 4); }
 function pause(on) {
-  if (state !== 'run') return; paused = on; setUI(on ? 'pause' : 'run'); if (on) AU.stopMusic(); else { AU.startMusic(); last = performance.now(); }
+  if (state !== 'run') return; paused = on; setUI(on ? 'pause' : 'run'); if (on) { AU.stopMusic(); snapSave(); } else { AU.startMusic(); last = performance.now(); }
+}
+var SNAP_KEY = 'sr_snap', SNAP_TTL = 7 * 864e5;
+function snapSave() {
+  if (state !== 'run' || raceSeed || trav < 60) return;
+  try { localStorage.setItem(SNAP_KEY, JSON.stringify({ t: Date.now(), trav: Math.round(trav), runT: Math.round(runT * 10) / 10, bonus: Math.round(run.bonus), coins: run.coins, near: run.near, combo: run.bestCombo, speed: Math.round(speed * 10) / 10, score: score })); } catch (e) {}
+}
+function snapClear() { try { localStorage.removeItem(SNAP_KEY); } catch (e) {} }
+function snapGet() {
+  try { var s = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); if (s && s.trav > 0 && Date.now() - s.t < SNAP_TTL) return s; } catch (e) {} return null;
+}
+function snapBank() {
+  var s = snapGet(); snapClear(); if (!s) return;
+  if (s.coins > 0) { save.coins += s.coins; if (SR.sync) SR.sync.runEnd({ coins: s.coins, score: 0, shields: save.shields }); }
+  if (s.score > save.best) save.best = s.score; persist();
+}
+function resumeSnap() {
+  var s = snapGet(); if (!s) return; snapClear(); startRun();
+  trav = s.trav; runT = s.runT; tier = tierOf(runT); run.bonus = s.bonus; run.coins = s.coins; run.near = s.near || 0; run.bestCombo = s.combo || 0; run.dist = trav; speed = s.speed || speed; introT = 2; score = s.score || 0;
+  if (CD) { cityIdx = cityAt(runT); if (cityGeo()) spawnSign(cityIdx, 24, true); else cityBanner(cityIdx); }
+  hud.dirty = true; pause(true); toast('أكمل رحلتك من ' + fmt(trav) + ' م');
+}
+function updateContinue() {
+  var b = $('srContinue'); if (!b) return; var s = snapGet(); b.hidden = !s;
+  if (s) { var m = Math.max(1, Math.round((Date.now() - s.t) / 60000)); b.textContent = '▶ تابع رحلتك · ' + fmt(s.trav) + ' م' + (m >= 120 ? ' · قبل ' + Math.round(m / 60) + ' ساعة' : ''); }
 }
 
 /* ---------- update ---------- */
@@ -628,7 +656,7 @@ function update(rdt) {
     updatePlayer(dt); P.rocket = 0; updateCam(dt); updateParticles(dt); emitSpray(dt, ds0); emitCosmetics(dt); return;
   }
   if (state === 'run') {
-    introT += dt; runT += dt; var nt = tierOf(runT); if (nt !== tier) { tier = nt; }
+    introT += dt; runT += dt; if (((runT * 0.25) | 0) !== (((runT - dt) * 0.25) | 0)) snapSave(); var nt = tierOf(runT); if (nt !== tier) { tier = nt; }
     save.cubT += dt; if (!cub.on && save.cubT >= CUB_EVERY) startCub();
     var target = speedBase(trav) * (P.rocket > 0 ? 1.5 : 1) * Math.min(1, 0.4 + introT * 0.45);
     speed += (target - speed) * Math.min(1, dt * (P.rocket > 0 ? 2 : 3));
@@ -871,7 +899,7 @@ function setUI(name) {
   stage.setAttribute('data-ui', name);
   if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
 }
-function updateMenuStats() { $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
+function updateMenuStats() { updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 2000, SHIELD_MAX = 5;
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
@@ -902,12 +930,26 @@ function iapBuy(pid, granted) {
     .then(function () { iapBusy = false; granted(); })
     .catch(function (e) { iapBusy = false; var m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast('تعذّر إتمام الشراء، حاول لاحقًا'); AU.tick(false); });
 }
+var COIN_PRICE = { std: 20000, royal: 60000, lives: 8000 }, spendBusy = false;
+function spendCoins(key, cost, done) {
+  if (save.coins < cost) { toast('تحتاج إلى ' + fmt(cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; }
+  var sy = SR.sync;
+  if (sy && sy.signedIn() && !sy.active()) { toast('انتظر لحظة حتى يُحمَّل حسابك'); AU.tick(false); return; }
+  if (sy && sy.active()) {
+    if (spendBusy) return; spendBusy = true;
+    sy.spend(key, cost).then(function (ok) { spendBusy = false; if (ok) { save.coins -= cost; persist(); updateMenuStats(); done(); } else AU.tick(false); });
+    return;
+  }
+  save.coins -= cost; persist(); updateMenuStats(); done();
+}
+function buyLivesCoins() { spendCoins('x_lives', COIN_PRICE.lives, function () { grantLives(LIVES_PACK); }); }
 function grantLives(n) { save.lives = Math.min(LIVES_MAX, save.lives + n); persist(); AU.buy(); updateLivesRow(); toast('تمت إضافة ' + n + ' فرص ♥'); }
 function updateLivesRow() {
   var r = $('srLivesRow'); if (!r) return;
   var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()), ip = !!iapP();
-  r.hidden = !LIVES_ON || (nat && !ip);
-  if (ip) { iapLoad(); if ($('srLivesBuy')) $('srLivesBuy').textContent = 'اشترِ 10 فرص — ' + (iapPrice[IAP_IDS.lives] || '$3'); if ($('srLivesKeyT')) $('srLivesKeyT').hidden = true; }
+  r.hidden = !LIVES_ON; var usdOk = !nat || ip;
+  if ($('srLivesBuy')) $('srLivesBuy').hidden = !usdOk; if ($('srLivesKeyT')) $('srLivesKeyT').hidden = !usdOk || ip; if ($('srLivesCoin')) { var lc = $('srLivesCoin'); lc.innerHTML = 'أو بالذهب · <i class="sr-cd"></i>' + fmt(COIN_PRICE.lives); lc.className = 'sr-btn ' + (save.coins >= COIN_PRICE.lives ? 'gold' : 'dis'); }
+  if (ip) { iapLoad(); if ($('srLivesBuy')) $('srLivesBuy').textContent = 'اشترِ 10 فرص — ' + (iapPrice[IAP_IDS.lives] || '$3'); }
   if ($('srLivesOpen2')) $('srLivesOpen2').hidden = r.hidden;
   $('srLivesCount').textContent = 'لديك ' + fmt(save.lives) + ' · كمّل من مكان السقوط';
   if ($('srLivesN')) $('srLivesN').textContent = fmt(save.lives);
@@ -1018,7 +1060,7 @@ function renderShop() {
   if (shopTab === 'trad') { renderTrad(host); return; }
   var cat = SHOP[shopTab], list = cat.list;
   list.forEach(function (it, idx) {
-    var key = cat.p + idx, owned = !!save.owned[key], eq = save[shopTab] === idx, poor = !owned && save.coins < it.cost, lux = it.cost >= LUX;
+    var key = cat.p + idx, usdItem = !save.owned[key] && !!save.usdOwn[key], owned = !!save.owned[key] || usdItem, eq = save[shopTab] === idx, poor = !owned && save.coins < it.cost, lux = it.cost >= LUX;
     var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (lux ? ' lux' : '');
     var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
@@ -1027,15 +1069,22 @@ function renderShop() {
     b.addEventListener('click', function () {
       if (eq) return;
       if (!owned) { if (save.coins < it.cost) { toast('تحتاج إلى ' + fmt(it.cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; } save.coins -= it.cost; save.owned[key] = 1; AU.buy(); if (SR.sync) SR.sync.buy(shopTab, key, idx, it.cost); }
-      else { AU.ui(); if (SR.sync) SR.sync.equip(shopTab, idx); }
+      else { AU.ui(); if (usdItem) save.usdEq[shopTab] = idx; else { delete save.usdEq[shopTab]; if (SR.sync) SR.sync.equip(shopTab, idx); } }
       save[shopTab] = idx; persist(); updateMenuStats(); renderShop();
     });
-    d.appendChild(b); host.appendChild(d); shopPreview(cvs, shopTab, idx);
+    d.appendChild(b);
+    if (!owned && iapP()) {
+      var tr = it.cost >= 50000 ? 'royal' : 'std', ub = document.createElement('button'); ub.type = 'button'; ub.className = 'sr-btn sm usd'; ub.textContent = iapPrice[IAP_IDS[tr]] || (tr === 'royal' ? '$5' : '$2');
+      ub.addEventListener('click', function () { iapBuy(IAP_IDS[tr], function () { save.usdOwn[key] = 1; save.usdEq[shopTab] = idx; save[shopTab] = idx; persist(); AU.buy(); toast('تم فتح ' + it.name); renderShop(); }); });
+      d.appendChild(ub);
+    }
+    host.appendChild(d); shopPreview(cvs, shopTab, idx);
     if (lux && idx > 0) shopAnim.push({ cvs: cvs, kind: shopTab, idx: idx });
   });
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
 var TRAD_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function buyTradCoins(it, idx) { var tier = it.royal ? 'royal' : 'std'; spendCoins('x_' + tier, COIN_PRICE[tier], function () { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.buy(); toast('تم فتح زي ' + it.name); renderShop(); }); }
 function buyTrad(it, idx) {
   if (iapP()) { iapBuy(it && it.royal ? IAP_IDS.royal : IAP_IDS.std, function () { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.buy(); toast('تم فتح زي ' + it.name); renderShop(); }); return; }
   var P = { link: it && it.royal ? SR.trad.pay.linkRoyal : SR.trad.pay.link };
@@ -1064,17 +1113,22 @@ function renderTrad(host) {
     var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
     var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : ' gold');
-    if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
-    else if (TRAD_NATIVE && !iapP()) { b.textContent = 'في نسخة الموقع'; b.disabled = true; }
-    else b.textContent = 'اشترِ بـ ' + (iapP() && iapPrice[it.royal ? IAP_IDS.royal : IAP_IDS.std] || '$' + it.usd);
-    b.addEventListener('click', function () {
-      if (eq || TRAD_NATIVE && !owned && !iapP()) return;
-      if (!owned) { buyTrad(it, idx); return; }
-      AU.ui(); save.trad = idx; persist(); renderShop();
-    });
+    var tier = it.royal ? 'royal' : 'std', cp = COIN_PRICE[tier], usdOk = !TRAD_NATIVE || iapP();
+    var b = document.createElement('div'); b.className = 'sr-pay';
+    if (owned) {
+      var ub = document.createElement('button'); ub.type = 'button'; ub.className = 'sr-btn sm' + (eq ? ' ghost' : ''); ub.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
+      ub.addEventListener('click', function () { if (eq) return; AU.ui(); save.trad = idx; persist(); renderShop(); });
+      b.appendChild(ub);
+    } else {
+      var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'sr-btn sm ' + (save.coins >= cp ? 'gold' : 'dis'); cb.innerHTML = (save.coins >= cp ? '' : '🔒 ') + '<i class="sr-cd"></i>' + fmt(cp);
+      cb.addEventListener('click', function () { buyTradCoins(it, idx); }); b.appendChild(cb);
+      if (usdOk) {
+        var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || '$' + it.usd;
+        db.addEventListener('click', function () { buyTrad(it, idx); }); b.appendChild(db);
+      }
+    }
     d.appendChild(b);
-    if (!owned && !TRAD_NATIVE) {
+    if (!owned && !TRAD_NATIVE && usdOk) {
       var row = document.createElement('div'); row.className = 'sr-key'; row.hidden = true;
       var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'الصق المفتاح هنا'; inp.setAttribute('dir', 'ltr'); inp.autocomplete = 'off'; inp.maxLength = 64;
       var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'sr-btn sm'; ok.textContent = 'تفعيل';
@@ -1157,14 +1211,15 @@ function toggleMute() { AU.setMute(!AU.isMuted()); syncMute(); }
 var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
-bind('srPlay', startRun); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
-bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', startRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
+bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
+bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesCoin', buyLivesCoins); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
+bind('srPauseBtn', function () { pause(true); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);
 document.querySelectorAll('.sr-mute').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); toggleMute(); AU.ui(); }); });
 document.querySelectorAll('.sr-tab').forEach(function (b) { b.addEventListener('click', function () { shopTab = b.getAttribute('data-tab'); AU.ui(); renderShop(); }); });
-document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'run' && !paused) pause(true); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'run') { if (!paused) pause(true); else snapSave(); } });
+window.addEventListener('pagehide', function () { if (state === 'run') snapSave(); });
 window.addEventListener('blur', function () { if (state === 'run' && !paused) pause(true); });
 
 /* full-screen toggle (same pattern as other games) */
@@ -1235,6 +1290,7 @@ function applyServer(s) {
   if (same) return;
   save.coins = s.coins; save.best = s.best; save.shields = s.shields; ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { save[k] = s[k]; });
   save.owned = {}; ok.forEach(function (k) { save.owned[k] = 1; }); save.upg = { m: s.upg.m, d: s.upg.d, r: s.upg.r };
+  for (var ek in save.usdEq) save[ek] = save.usdEq[ek];
   daily.last = d; daily.max = d; daily.streak = s.dailyStreak; saveDaily(); persist(); updateMenuStats();
   if (curUI === 'shop') renderShop(); if ($('srDaily').classList.contains('on')) renderDaily(false);
 }

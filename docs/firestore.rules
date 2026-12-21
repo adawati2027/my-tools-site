@@ -227,6 +227,14 @@ service cloud.firestore {
           && d.owned[d.lastBuy] == 1
           && d.coins is int && d.coins == o.coins - price()[d.lastBuy];
       }
+      function spendPrice() {
+        return {'x_std': 20000, 'x_royal': 60000, 'x_lives': 8000};
+      }
+      function spendOne(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','lastBuy','updatedAt'])
+          && d.lastBuy is string && d.lastBuy in spendPrice()
+          && d.coins is int && d.coins == o.coins - spendPrice()[d.lastBuy];
+      }
       function equipOnly(o, d) {
         return d.diff(o).affectedKeys().hasOnly(['sled','hat','out','pen','trl','updatedAt']);
       }
@@ -268,6 +276,7 @@ service cloud.firestore {
           || buyItem(resource.data, request.resource.data)
           || equipOnly(resource.data, request.resource.data)
           || buyShield(resource.data, request.resource.data)
+          || spendOne(resource.data, request.resource.data)
           || upgradeOne(resource.data, request.resource.data, 'm')
           || upgradeOne(resource.data, request.resource.data, 'd')
           || upgradeOne(resource.data, request.resource.data, 'r')

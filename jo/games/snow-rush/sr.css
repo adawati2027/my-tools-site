@@ -180,3 +180,9 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 .sr-wpick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
 .sr-wpick button{font:800 15px system-ui,Tahoma,sans-serif;padding:7px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:rgba(10,24,70,.4);color:#fff;cursor:pointer;}
 .sr-wpick button.on{background:#ffd54a;color:#3a2600;border-color:#fff;}
+
+.sr-btn.usd{background:linear-gradient(#5be08a,#1fa85a);box-shadow:0 5px 0 #137a3f,0 9px 14px rgba(10,80,40,.35);color:#fff;}
+.sr-btn.usd:active{box-shadow:0 1px 0 #137a3f,0 3px 8px rgba(10,80,40,.35);}
+.sr-pay{display:flex;gap:6px;width:100%;}
+.sr-pay .sr-btn{flex:1;margin:0;padding:9px 6px;}
+.sr-pay .sr-btn .sr-cd{margin-inline-end:3px;}

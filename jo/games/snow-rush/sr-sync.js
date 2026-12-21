@@ -108,6 +108,10 @@ SR.sync = {
       var f = { coins: srv.coins - cost, lastBuy: key }; f['owned.' + key] = 1; f[tab] = idx; return commit(f);
     });
   },
+  spend: function (key, cost) {
+    var ok = false;
+    return enqueue(function () { if (srv.coins < cost) return null; return commit({ coins: srv.coins - cost, lastBuy: key }).then(function () { ok = true; }); }).then(function () { return ok; });
+  },
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
