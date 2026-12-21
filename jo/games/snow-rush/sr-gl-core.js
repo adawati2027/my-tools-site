@@ -230,6 +230,8 @@ G.render = function (S) {
   ovU.uShaft.value = shA * 0.5; ovU.uHaze.value = (0.2 + 0.1 * night) * (1 - tun); ovU.uVig.value = 0.3 + 0.2 * tun + 0.1 * night; ovU.uGrain.value = oq >= 2 ? 0.028 : 0.012;
   G.v3(T.fog_v, ovU.uFog.value); G.v3(T.sun_v, ovU.uSun.value); ovU.uSun.value.lerp(tmpV.set(1, 0.9, 0.7), 0.5);
   for (var k = 0; k < G.mods.length; k++) { var m = G.mods[k]; if (m.frame) m.frame(S, G, dt); }
+  if (G.post && G.post.active() && G.post.render(renderer, scene, camera, T, night, tun, nowT, S.speed)) return true;
+  if (G.post && G.post.rel) G.post.rel();
   renderer.render(scene, camera);
   return true;
 };
