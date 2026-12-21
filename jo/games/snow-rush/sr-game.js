@@ -1076,10 +1076,44 @@ var shopTab = 'sled', shopFrom = 'menu', shopAnim = [], shopTimer = 0;
 var SHOP = { sled: { list: A.SLEDS, p: 's' }, hat: { list: A.HATS, p: 'h' }, out: { list: A.OUTS, p: 'o' }, pen: { list: A.PENS, p: 'p' }, trl: { list: A.TRAILS, p: 't' } };
 var UPG = [{ id: 'm', ic: '🧲', nm: 'مغناطيس أقوى', unit: 'ث' }, { id: 'd', ic: '×2', nm: 'عملات مضاعفة أطول', unit: 'ث' }, { id: 'r', ic: '🚀', nm: 'صاروخ أطول', unit: 'ث' }];
 var UCOST = [500, 2000, 10000, 50000, 150000], LUX = 10000;
+var TIERC = ['150,175,230', '150,200,255', '110,230,170', '190,130,255', '255,205,80'], ZOOM = { hat: [1.7, -90], out: [1.35, -62], sled: [1.15, -58], pen: [1.0, -62], trad: [1.2, -66] };
+function shopTier(kind, idx) {
+  if (!idx) return 0;
+  if (kind === 'trad') return SR.trad.list[idx].royal ? 4 : 3;
+  var cs = SHOP[kind].list[idx].cost; return cs <= 300 ? 1 : cs < 3000 ? 2 : cs < LUX ? 3 : 4;
+}
+function shopBg(c, w, h, tier, t) {
+  var tc = TIERC[tier], g = c.createRadialGradient(w / 2, h * 0.55, 4, w / 2, h * 0.55, w * 0.62);
+  g.addColorStop(0, 'rgba(' + tc + ',' + (tier ? 0.6 : 0.42) + ')'); g.addColorStop(1, 'rgba(' + tc + ',0.05)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  if (tier >= 3) {
+    c.save(); c.translate(w / 2, h * 0.55); c.rotate(t * 0.3);
+    for (var i = 0; i < 10; i++) { c.rotate(TAU / 10); c.fillStyle = 'rgba(' + tc + ',0.11)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-w * 0.08, -w * 0.8); c.lineTo(w * 0.08, -w * 0.8); c.fill(); }
+    c.restore();
+  }
+}
+function shopStars(c, w, tier, t) {
+  var s = w / 150;
+  for (var i = 0; i < tier; i++) {
+    var cx = (11 + i * 12) * s, cy = 12 * s, r = 5.2 * s; c.fillStyle = '#ffd54a'; c.strokeStyle = 'rgba(80,40,0,.55)'; c.lineWidth = 1.2 * s; c.beginPath();
+    for (var q = 0; q < 10; q++) { var rr = q % 2 ? r * 0.45 : r, an = -Math.PI / 2 + q * Math.PI / 5; c[q ? 'lineTo' : 'moveTo'](cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); }
+    c.closePath(); c.stroke(); c.fill();
+  }
+}
+function shopSpark(c, w, h, tier, t) {
+  var tc = TIERC[tier]; c.save(); c.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < 7; i++) {
+    var ph = (t * 0.7 + i * 0.37) % 1, a = Math.sin(ph * Math.PI), x = w * (0.12 + ((i * 53) % 77) / 100 * 0.8), y = h * (0.12 + ((i * 37) % 71) / 100 * 0.7), r = (3 + (i % 3) * 1.6) * (w / 150) * a;
+    c.fillStyle = 'rgba(255,255,255,' + (0.9 * a) + ')'; c.beginPath();
+    c.moveTo(x, y - r * 2); c.lineTo(x + r * 0.45, y - r * 0.45); c.lineTo(x + r * 2, y); c.lineTo(x + r * 0.45, y + r * 0.45); c.lineTo(x, y + r * 2); c.lineTo(x - r * 0.45, y + r * 0.45); c.lineTo(x - r * 2, y); c.lineTo(x - r * 0.45, y - r * 0.45); c.closePath(); c.fill();
+  }
+  c.restore();
+}
 function shopPreview(cvs, kind, idx, t) {
   var c = cvs.getContext('2d'), w = cvs.width, h = cvs.height; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
+  var tier = shopTier(kind, idx); shopBg(c, w, h, tier, t == null ? 0.4 : t);
   var k = w / 150, tt = t == null ? 0.4 : t, hs = { x: w / 2, y: h - 14, k: k * 0.96, tilt: 0, sw: 1, sh: 1, t: tt, blink: 1, flap: 0.1, grounded: false, speedN: 0.2, flame: 0.3, boost: 0, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false };
   if (kind !== 'trl') hs[kind] = idx; else hs.y = h * 0.62;
+  var zm = ZOOM[kind]; if (zm) { var K = hs.k * zm[0]; hs.k = K; hs.x = w / 2; hs.y = h * 0.5 - K * zm[1]; }
   if (kind === 'trl' && idx > 0) {
     var tr = A.TRAILS[idx], N = 22; if (tr.k === 1) c.globalCompositeOperation = 'lighter';
     for (var i = 0; i < N; i++) {
@@ -1093,6 +1127,8 @@ function shopPreview(cvs, kind, idx, t) {
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
   A.hero(c, hs);
+  if (tier >= 3) shopSpark(c, w, h, tier, tt);
+  shopStars(c, w, tier, tt);
 }
 function shopTick() {
   var t = performance.now() / 1000; for (var i = 0; i < shopAnim.length; i++) { var a = shopAnim[i]; if (a.cvs.isConnected !== false) shopPreview(a.cvs, a.kind, a.idx, t); }
@@ -1108,8 +1144,8 @@ function renderShop() {
   var cat = SHOP[shopTab], list = cat.list;
   list.forEach(function (it, idx) {
     var key = cat.p + idx, usdItem = !save.owned[key] && !!save.usdOwn[key], owned = !!save.owned[key] || usdItem, eq = save[shopTab] === idx, poor = !owned && save.coins < it.cost, lux = it.cost >= LUX;
-    var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (lux ? ' lux' : '');
-    var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
+    var d = document.createElement('div'); d.className = 'sr-item t' + shopTier(shopTab, idx) + (eq ? ' eq' : '') + (lux ? ' lux' : '');
+    var cvs = document.createElement('canvas'); cvs.width = 220; cvs.height = 220; d.appendChild(cvs);
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm' + (owned ? (eq ? ' ghost' : '') : (poor ? ' dis' : ' gold'));
     if (owned) b.textContent = eq ? 'مُفعَّل ✓' : 'استخدم'; else b.innerHTML = (poor ? '🔒 ' : '') + '<i class="sr-cd"></i>' + fmt(it.cost);
@@ -1126,7 +1162,7 @@ function renderShop() {
       d.appendChild(ub);
     }
     host.appendChild(d); shopPreview(cvs, shopTab, idx);
-    if (lux && idx > 0) shopAnim.push({ cvs: cvs, kind: shopTab, idx: idx });
+    if (shopTier(shopTab, idx) >= 3) shopAnim.push({ cvs: cvs, kind: shopTab, idx: idx });
   });
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
@@ -1156,8 +1192,8 @@ function renderTrad(host) {
   SR.trad.list.forEach(function (it, idx) {
     var owned = idx === 0 || !!save.tradOwn[it.id], eq = save.trad === idx;
     if (it.royal && !SR.trad.list[idx - 1].royal) { var hd = document.createElement('div'); hd.className = 'sr-sec'; hd.textContent = '✦ الأطقم الملكية — ذهب وجواهر وعباءة ✦'; host.appendChild(hd); }
-    var d = document.createElement('div'); d.className = 'sr-item' + (eq ? ' eq' : '') + (idx ? ' lux' : '') + (it.royal ? ' royal' : '');
-    var cvs = document.createElement('canvas'); cvs.width = 150; cvs.height = 150; d.appendChild(cvs);
+    var d = document.createElement('div'); d.className = 'sr-item t' + shopTier('trad', idx) + (eq ? ' eq' : '') + (idx ? ' lux' : '') + (it.royal ? ' royal' : '');
+    var cvs = document.createElement('canvas'); cvs.width = 220; cvs.height = 220; d.appendChild(cvs);
     var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name; d.appendChild(nm);
     var sb = document.createElement('div'); sb.className = 'sb'; sb.textContent = it.sub; d.appendChild(sb);
     var tier = it.royal ? 'royal' : 'std', cp = COIN_PRICE[tier], usdOk = !TRAD_NATIVE || iapP();
@@ -1186,7 +1222,9 @@ function renderTrad(host) {
       d.appendChild(hk); d.appendChild(row);
     }
     host.appendChild(d); shopPreview(cvs, 'trad', idx);
+    if (it.royal) shopAnim.push({ cvs: cvs, kind: 'trad', idx: idx });
   });
+  if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
 function renderUpg(host) {
   UPG.forEach(function (u) {
