@@ -59,6 +59,16 @@ G.lambert = function (o) {
   return m;
 };
 
+G.glossy = function (o) {
+  var m = G.lambert(o), ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh) {
+    ob(sh); sh.uniforms.uSkyR = G.rimC;
+    sh.fragmentShader = 'uniform vec3 uSkyR;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 Vn=normalize(vViewPosition);float fr=pow(1.-clamp(dot(normal,Vn),0.,1.),2.4);vec3 Rf=reflect(-Vn,normal);vec3 Lw=normalize(directionalLights[0].direction);float sp=pow(max(dot(Rf,Lw),0.),36.);float sk=smoothstep(-.35,.75,Rf.y);vec3 env=mix(uSkyR*.55,uSkyR*1.35+vec3(.06,.08,.1),sk);totalEmissiveRadiance+=env*(.22+.62*fr)+directionalLights[0].color*sp*1.1;}');
+  };
+  m.customProgramCacheKey = function () { return ck.call(m) + 'G'; };
+  return m;
+};
+
 G.probe = function () {
   var force = /[?&]gl=force/.test(location.search);
   if (/[?&]gl=0/.test(location.search)) return false;

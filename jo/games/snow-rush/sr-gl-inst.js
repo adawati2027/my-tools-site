@@ -63,10 +63,13 @@ function cityPool(key, v) {
   var id = 'ch:' + key + ':' + v; if (pools[id]) return pools[id];
   var st = TW.style(key, v), p = new Pool(id, st.geo, [tmat(st.tex), tmat(st.rtex || 'shingle'), XM.miscM], 64, 0); p.st = st; return p;
 }
+G.lmMats = function () { return [tmat('ashlar'), XM.roofM, XM.miscM, glossM()]; };
+var GLM = null;
+function glossM() { return GLM || (GLM = G.glossy({ side: T3.DoubleSide })); }
 function lmPool(id) {
   var nm = 'lm:' + id; if (pools[nm]) return pools[nm];
   var lm = TW.landmark(id); if (!lm) return null;
-  var p = new Pool(nm, lm.geo, [tmat('ashlar'), XM.roofM, XM.miscM], 4, 0); p.lm = lm; return p;
+  var p = new Pool(nm, lm.geo, [tmat('ashlar'), XM.roofM, XM.miscM, glossM()], 4, 0); p.lm = lm; return p;
 }
 function lmSignTex(n) {
   var cv = document.createElement('canvas'); cv.width = 768; cv.height = 192; var g = cv.getContext('2d'), W = 768, H = 192;

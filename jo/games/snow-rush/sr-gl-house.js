@@ -11,7 +11,7 @@ var SNOW = '#f5f9ff', GLASS = '#ffd98f', GLASS2 = '#f1a955';
 function HB(seed) { this.G = [0, 1, 2].map(function () { return { p: [], n: [], u: [], c: [], e: [] }; }); this.t = { c: 1, s: 0, x: 0, z: 0 }; this.rs = (seed * 7919 + 13) >>> 0; this.info = {}; }
 HB.prototype.rnd = function () { this.rs = (this.rs * 1664525 + 1013904223) >>> 0; return this.rs / 4294967296; };
 HB.prototype.V = function (gi, x, y, z, nx, ny, nz, u, v, c, em) {
-  var t = this.t, g = this.G[gi];
+  var t = this.t, g = this.G[gi] || (this.G[gi] = { p: [], n: [], u: [], c: [], e: [] });
   g.p.push(t.c * x + t.s * z + t.x, y, -t.s * x + t.c * z + t.z); g.n.push(t.c * nx + t.s * nz, ny, -t.s * nx + t.c * nz); g.u.push(u, v); g.c.push(c.r, c.g, c.b); g.e.push(em);
 };
 HB.prototype.quad = function (gi, P0, P1, P2, P3, n, ch, em, tile, uo, vo) {
