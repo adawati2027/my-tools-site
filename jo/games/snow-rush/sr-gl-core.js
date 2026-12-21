@@ -135,7 +135,7 @@ var SKY_FS = [
 ' float hy=p.y/max(uHor,1.);',
 ' if(uStarA>.02&&hy<.98){vec2 cell=floor(p/9.);float r=h21(cell);if(r>.93){vec2 c=(cell+.5+(vec2(h21(cell+3.1),h21(cell+7.7))-.5)*.5)*9.;float d=length(p-c);float tw=.45+.55*sin(uTime*2.+r*40.);col+=vec3(1.)*smoothstep(1.8,0.,d)*uStarA*tw*(1.-hy*.5);}}',
 ' float ds=length(p-uSunP),sr=uUnit*.085;',
-' if(uSunA>.02){col+=uSun*exp(-ds/(sr*2.4))*.7*uSunA+uSun*exp(-ds/(sr*7.))*.18*uSunA;col=mix(col,mix(uSun,vec3(1.,.98,.92),.55),smoothstep(sr*1.12,sr*.9,ds)*uSunA);}',
+' if(uSunA>.02){col+=uSun*exp(-ds/(sr*2.4))*.7*uSunA+uSun*exp(-ds/(sr*7.))*.18*uSunA;float dk=smoothstep(sr*1.12,sr*.9,ds);vec3 dc=mix(uSun,vec3(1.,.96,.82),.5)*(1.05+.5*(1.-clamp(ds/sr,0.,1.)));col=mix(col,dc,dk*uSunA);col+=uSun*vec3(1.,.82,.5)*smoothstep(sr*2.3,sr*1.05,ds)*(1.-dk)*.55*uSunA;}',
 ' if(uNight>.05){float dm=length(p-uMoonP),mr=sr*.8;col+=vec3(.75,.82,1.)*exp(-dm/(sr*2.6))*.28*uNight;float disc=smoothstep(mr*1.04,mr*.94,dm);float cut=smoothstep(mr*.9,mr*.8,length(p-uMoonP-vec2(mr*.3,-mr*.12)));col=mix(col,vec3(.95,.97,1.),disc*(1.-cut*.9)*uNight);}',
 ' if(uCloud>.05&&hy<.95){vec2 q=vec2(p.x/uUnit*1.1+uTime*.012-uScroll*.00012*2.,p.y/uUnit*3.4);float n=fbm(q*vec2(1.4,2.6)+vec2(1.7,0.));float band=smoothstep(.0,.12,hy)*(1.-smoothstep(.55,.92,hy));float cl=smoothstep(.5,.78,n)*band*uCloud;float hi=smoothstep(.52,.9,fbm(q*vec2(1.4,2.6)+vec2(1.7,-.35)));vec3 cc=mix(uFog,vec3(1.),(1.-uNight)*.55*(1.-hi*.4));cc=mix(cc*.82,cc,hi);col=mix(col,cc,cl*.62);}',
 ' col*=mix(vec3(1.),uTint,.55);col*=1.-uTun*.85;',
@@ -157,7 +157,11 @@ var OV_FS = [
 ' float vg=smoothstep(.28,.98,length(q*vec2(.82,1.)));float a=vg*uVig;vec3 rgb=uVigC*a;',
 ' float hy=(p.y-uHor)/uUnit;float hz=exp(-hy*hy*70.)*uHaze;rgb+=uFog*hz;a+=hz*(1.-a);',
 ' if(uShaft>.001){vec2 d=p-uSunP;float r=length(d)/uUnit;float an=atan(d.y,d.x);float ray=.5+.5*sin(an*7.+sin(an*3.+uTime*.1)*1.5);ray=ray*ray*(.7+.3*sin(an*13.-uTime*.05));',
-'  float fall=exp(-r*1.25)*smoothstep(0.,.18,r);rgb+=uSun*ray*fall*uShaft*.2;rgb+=uSun*exp(-r*r*2.4)*uShaft*.16;}',
+'  float fall=exp(-r*1.25)*smoothstep(0.,.18,r);rgb+=uSun*ray*fall*uShaft*.2;rgb+=uSun*exp(-r*r*2.4)*uShaft*.16;',
+'  vec2 cen=uRes*.5;vec2 dir=cen-uSunP;float vis=smoothstep(1.25,.45,length((uSunP-cen)/uRes)*2.)*uShaft;',
+'  for(int i=0;i<3;i++){float fi=float(i);float k=.5+fi*.55;float rr=.05+.035*mod(fi+1.,3.);vec2 gp=uSunP+dir*k;float gd=length(p-gp)/uUnit;',
+'   float ring=smoothstep(.012,0.,abs(gd-rr))*.5+smoothstep(rr,rr*.2,gd)*.35;',
+'   vec3 gc=mix(uSun,vec3(.7,.85,1.),.35+.3*fi/2.);rgb+=gc*ring*vis*.13;}}',
 ' float g=(h21(p+fract(uTime)*91.)-.5)*uGrain;rgb+=g*.5*(1.-a);',
 ' gl_FragColor=vec4(rgb,a);}'].join('\n');
 var ovU, ovMesh;
@@ -217,7 +221,7 @@ G.render = function (S) {
   /* sky */
   var sU = skyU; sU.uHor.value = horG; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
-  var shx = dx, shy = dy; sU.uSunP.value.set(W * 0.3 + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
+  var shx = dx, shy = dy; sU.uSunP.value.set(W * 0.35 + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
   sU.uRes.value.set(W, H);
   /* mountains */
   for (var i = 0; i < mtn.length; i++) {

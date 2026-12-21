@@ -78,7 +78,7 @@ function drawSky(c, cam, t, time) {
     }
     c.globalAlpha = 1;
   }
-  var sx = W * 0.3, sy = hor - hor * (0.15 + t.sunY * 1.6), sr = Math.min(W, H * 0.7) * 0.085; t.sx = sx; t.sy = sy;
+  var sx = W * 0.35, sy = hor - hor * (0.15 + t.sunY * 1.6), sr = Math.min(W, H * 0.7) * 0.085; t.sx = sx; t.sy = sy;
   if (t.sunA > 0.02) {
     c.globalAlpha = t.sunA; drawHalo(c, t.sunY < 0.12 ? 'orange' : 'yellow', sx, sy, sr * 4.2, 0.9);
     ell(c, sx, sy, sr, sr, t.sun); c.globalAlpha = 1;
