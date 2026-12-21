@@ -200,3 +200,10 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 .sr-mr.ok .sr-mt span{color:#b8ffd2;}
 .sr-mr.fresh .sr-mt{animation:srMPop .7s ease-out;}
 @keyframes srMPop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.sr-pass{width:100%;max-width:320px;margin:6px auto 0;background:rgba(20,40,100,.32);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:6px 11px;text-align:right;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:900;}
+.sr-pass:empty{display:none;}
+.sr-pass span{background:rgba(255,255,255,.2);border-radius:10px;padding:1px 9px;font-size:12.5px;}
+.sr-pass .sr-mb{flex:0 0 100%;}
+.sr-lbt{display:flex;gap:6px;justify-content:center;margin:6px 0 2px;}
+.sr-lbt button{flex:1;max-width:150px;font:inherit;font-weight:900;font-size:14px;padding:7px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,24,70,.3);color:#fff;cursor:pointer;}
+.sr-lbt button.on{background:#ffd54a;color:#3a2a00;border-color:#ffd54a;}

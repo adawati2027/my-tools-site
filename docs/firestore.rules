@@ -131,6 +131,24 @@ service cloud.firestore {
       allow delete: if isAdmin() || (request.auth != null && request.auth.uid == pid);
     }
 
+    match /snowrush_week/{wk}/s/{pid} {
+      function wOk() {
+        return request.auth != null && request.auth.uid == pid
+          && wk.matches('w[0-9]{4,5}')
+          && request.resource.data.keys().hasOnly(['name','score','t'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 16
+          && request.resource.data.score is int
+          && request.resource.data.score >= 1 && request.resource.data.score <= 500000
+          && request.resource.data.t == request.time
+          && getAfter(/databases/$(database)/documents/snowrush_users/$(pid)).data.best >= request.resource.data.score;
+      }
+      allow read: if true;
+      allow create: if wOk();
+      allow update: if wOk() && request.resource.data.score >= resource.data.score;
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == pid);
+    }
+
     match /snowrush_rooms/{code} {
       function pOk(e) {
         return e.keys().hasOnly(['n','s','a','r'])

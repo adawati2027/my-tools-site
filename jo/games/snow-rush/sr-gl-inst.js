@@ -2,7 +2,7 @@
 (function (SR) {
 'use strict';
 var G = SR.gl; if (!G) return; var T3 = G.T3, M = SR.glm, clamp = G.clamp, C = G.C, ZP = C.ZP, ZFAR = C.ZFAR, RW = C.RW;
-var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9 };
+var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10 };
 var ORBC = { magnet: [255, 90, 90], rocket: [255, 154, 46], dbl: [255, 210, 63], shield: [77, 184, 255] };
 var WHITE = new T3.Color(1, 1, 1), mat, matGlass, pools = {}, orbCol = {}, tc = new T3.Color();
 var CD = SR.cityData, TW = M && M.town, XM = null, CP = {}, SGN = null, warmQ = [], PI = Math.PI;
@@ -18,6 +18,11 @@ Pool.prototype.push = function (x, y, z, sx, sy, sz, yaw, c) {
   a[o + 8] = sn * sz; a[o + 9] = 0; a[o + 10] = cs * sz; a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1;
   if (c && this.col) { var q = this.col.array, p = this.n * 3; q[p] = c.r; q[p + 1] = c.g; q[p + 2] = c.b; }
   this.n++;
+};
+Pool.prototype.pushR = function (x, y, z, s, roll) {
+  if (this.n >= this.cap) return; var a = this.a, o = this.n * 16, c = Math.cos(roll) * s, sn = Math.sin(roll) * s;
+  a[o] = s; a[o + 1] = 0; a[o + 2] = 0; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = c; a[o + 6] = sn; a[o + 7] = 0;
+  a[o + 8] = 0; a[o + 9] = -sn; a[o + 10] = c; a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1; this.n++;
 };
 Pool.prototype.flush = function () { this.m.visible = this.n > 0; this.m.count = this.n; this.m.instanceMatrix.needsUpdate = true; if (this.col) this.col.needsUpdate = true; this.n = 0; };
 
@@ -53,7 +58,7 @@ function build() {
   for (k = 0; k < 4; k++) P('rib' + k, M.tunnelRib(k >> 1, k & 1), 36, 0, matDS);
   P('shell0', M.tunnelShell(false), 36, 0, matDS); P('shell1', M.tunnelShell(true), 36, 0, matDS);
   for (k = 0; k < 3; k++) { P('portal' + k, M.portal(k), 6, 1, matDS); P('cliff' + k, M.cliff(3 + k), 70, 1); }
-  P('tTree', M.tree('sp1'), 40, 1, folM); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1);
+  P('tTree', M.tree('sp1'), 40, 1, folM); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1); P('tBall', M.snowball(), 8, 1);
   P('coin', M.coin(), 128, 0); P('orb', M.orb(), 8, 0, matGlass).useColor(); P('orbCore', M.orbCore(), 8, 0).useColor();
   for (var n in ORBC) orbCol[n] = G.col(ORBC[n], new T3.Color());
 }
@@ -211,6 +216,7 @@ function things(S, cam, trav, time) {
       case TY.ICE: pools.tIce.push(x, 0, -z, 1.05, 1.05 * a, 1.05, e.a); break;
       case TY.BAR: pools.tBar.push(x, 0, -z, 1, a, 1, 0); break;
       case TY.RAMP: pools.tRamp.push(x, 0, -z, 1, 1, 1, 0); break;
+      case TY.BALL: pools.tBall.pushR(x, 0.64 * a, -z, a, -e.age * 7); if (q >= 1 && z < 30) G.glow(x, 0.4, -z, 1.6, 0.85, 0.92, 1, 0.12 * a); break;
       case TY.COIN:
         y = e.y; pools.coin.push(x, y, -z, 1, 1, 1, time * 6 + e.a);
         if (q >= 1 && z < 48) G.glow(x, y, -z, 0.8, 1, 0.8, 0.25, 0.32 * a); break;

@@ -31,6 +31,24 @@ function getDb() {
 }
 function ts() { return window.firebase && firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : 0; }
 
+function wkId() { return 'w' + Math.floor((Date.now() / 864e5 + 3) / 7); }
+function wkState() { var o = null; try { o = JSON.parse(ls('sr_wk')); } catch (e) {} var w = wkId(); if (!o || o.wk !== w) o = { wk: w, best: 0, sent: 0, name: '', uid: '' }; return o; }
+function wkSave(o) { ls('sr_wk', JSON.stringify(o)); }
+function wkNote(sc) { sc = Math.min(MAXS, Math.max(0, Math.floor(sc) || 0)); var o = wkState(); if (sc > o.best) { o.best = sc; } wkSave(o); }
+var wkBusy = false;
+function wkSync() {
+  if (!signed() || wkBusy) return Promise.resolve(false);
+  var n = name(), o = wkState(); if (!n || o.best < 1) return Promise.resolve(false);
+  if (o.uid === me() && o.sent >= o.best && o.name === n) return Promise.resolve(true);
+  wkBusy = true;
+  return SR.sync.idle().then(function () {
+    var b = Math.min(o.best, best()); if (b < 1) return false;
+    return getDb().then(function (db) {
+      return timeout(db.collection('snowrush_week').doc(o.wk).collection('s').doc(me()).set({ name: n, score: b, t: ts() }), 10000);
+    }).then(function () { o.sent = b; o.name = n; o.uid = me(); wkSave(o); return true; });
+  }).catch(function () { return false; }).then(function (ok) { wkBusy = false; return ok; });
+}
+var tab = 0;
 var syncing = false, again = false;
 function sentOk(n, b) { return ls('sr_s2u') === me() && b <= (parseInt(ls('sr_sent'), 10) || 0) && ls('sr_sentname') === n; }
 function sync() {
@@ -96,10 +114,12 @@ function fail() {
 var loadSeq = 0;
 function load() {
   var my = ++loadSeq; showMe(null);
-  getRank().then(function (r) { if (my === loadSeq) showMe(r); }, function () {});
+  if (!tab) getRank().then(function (r) { if (my === loadSeq) showMe(r); }, function () {});
+  if (tab) showMe(null);
   listEl.textContent = ''; var l = document.createElement('li'); l.className = 'msg'; l.textContent = 'جارٍ التحميل...'; listEl.appendChild(l);
   return getDb().then(function (db) {
-    return timeout(db.collection(COL).orderBy('score', 'desc').limit(20).get(), 10000);
+    var q = tab ? db.collection('snowrush_week').doc(wkId()).collection('s') : db.collection(COL);
+    return timeout(q.orderBy('score', 'desc').limit(20).get(), 10000);
   }).then(function (snap) {
     if (my !== loadSeq) return;
     var arr = []; snap.forEach(function (doc) { var d = doc.data(); arr.push({ id: doc.id, name: String(d.name || '').slice(0, 16), score: +d.score || 0 }); });
@@ -107,11 +127,12 @@ function load() {
   }).catch(function () { if (my === loadSeq) fail(); });
 }
 var lastFocus = null;
+function setTab(t) { tab = t; for (var i = 0; i < 2; i++) { var b = $('srLbT' + i); if (b) b.classList.toggle('on', i === t); } var h = $('srLbH'); if (h) h.textContent = t ? 'أفضل ٢٠ لاعباً هذا الأسبوع' : 'أفضل ٢٠ لاعباً'; load(); }
 function openBoard() {
   lastFocus = document.activeElement;
   $('srLbName').value = name(); setMsg('');
   boardEl.classList.add('on');
-  authUI(); var p = sync();
+  authUI(); var p = Promise.all([sync(), wkSync()]);
   load().then(function () { return p; }).then(function (ok) { if (ok) load(); });
 }
 function closeBoard() { boardEl.classList.remove('on'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
@@ -122,7 +143,7 @@ function saveName(raw, msgFn) {
   if (n.length < 2) { msgFn('اكتب اسماً من حرفين على الأقل.'); return false; }
   ls('sr_name', n);
   if (best() < 1) { msgFn('تم حفظ اسمك. العب لتدخل اللوحة.'); return true; }
-  msgFn('جارٍ التسجيل...');
+  msgFn('جارٍ التسجيل...'); wkSync();
   sync().then(function (ok) { msgFn(ok ? 'سُجّلت نتيجتك في لوحة الشرف.' : 'لوحة الشرف غير متاحة حالياً.'); if (ok && boardEl.classList.contains('on')) load(); });
   return true;
 }
@@ -138,7 +159,8 @@ if (SR.sync) SR.sync.onChange(function () {
   if (signed() && name() && best() >= 1) whenIdle(sync).then(function (ok) { if (ok && boardEl.classList.contains('on')) load(); });
 });
 SR.board = {
-  onOver: function (isBest) {
+  onOver: function (isBest, sc) {
+    wkNote(sc); if (signed() && name()) whenIdle(wkSync);
     rowEl.hidden = true; lbEl.hidden = true; lbEl.textContent = ''; authUI();
     if (!signed()) { signRow.hidden = !(SR.sync && !SR.sync.signedIn() && best() >= 1); return; }
     if (!isBest || best() < 1) { if (name() && myScore() > 0) { lbEl.hidden = false; lbEl.textContent = ''; getRank().then(function (r) { lbEl.textContent = '🏆 ' + rankText(r); }, function () { lbEl.hidden = true; }); } return; }
@@ -153,7 +175,7 @@ SR.board = {
 };
 
 function bindBtn(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); fn(e); }); }
-bindBtn('srSignIn', function () { SR.sync.signIn(); }); bindBtn('srSignIn2', function () { SR.sync.signIn(); }); bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard); bindBtn('srBoardBack', closeBoard);
+bindBtn('srSignIn', function () { SR.sync.signIn(); }); bindBtn('srSignIn2', function () { SR.sync.signIn(); }); bindBtn('srBoardBtn', openBoard); bindBtn('srBoardBtn2', openBoard); bindBtn('srBoardClose', closeBoard); bindBtn('srLbT0', function () { setTab(0); }); bindBtn('srLbT1', function () { setTab(1); }); bindBtn('srBoardBack', closeBoard);
 bindBtn('srLbSave', function () { saveName($('srLbName').value, setMsg); });
 bindBtn('srNameSave', function () {
   saveName($('srNameIn').value, function (t) { lbEl.hidden = !t; lbEl.textContent = t; });

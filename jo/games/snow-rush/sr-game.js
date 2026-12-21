@@ -29,18 +29,21 @@ save.trad = 0; save.tradOwn = {};
 try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && save.tradOwn[SR.trad.list[te].id]) save.trad = te; } catch (e) {}
 save.usdOwn = {}; save.usdEq = {};
 try { var uo = JSON.parse(ld('sr_usdown', '{}')), ue = JSON.parse(ld('sr_usdeq', '{}')); if (uo && typeof uo === 'object') for (var uk in uo) if (/^[shopt]d{1,2}$/.test(uk)) save.usdOwn[uk] = 1; if (ue && typeof ue === 'object') ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { var v = ue[k] | 0; if (v > 0 && save.usdOwn[{ sled: 's', hat: 'h', out: 'o', pen: 'p', trl: 't' }[k] + v]) { save.usdEq[k] = v; save[k] = v; } }); } catch (e) {}
+save.cities = {};
+try { var cj = JSON.parse(ld('sr_cities', '{}')); if (cj && typeof cj === 'object') for (var ck in cj) if (/^[A-Z]{2}:[a-z0-9]{2,20}$/.test(ck)) save.cities[ck] = 1; } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); sv('sr_cities', JSON.stringify(save.cities)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
-var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9 };
+var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10 };
 var DIM = {};
 DIM[TY.TREE] = { len: 0.9, hw: 0.4, lo: 0, hi: 2.4 }; DIM[TY.ROCK] = { len: 1.0, hw: 0.44, lo: 0, hi: 0.66 };
 DIM[TY.ICE] = { len: 1.0, hw: 0.5, lo: 0, hi: 2.2 }; DIM[TY.BAR] = { len: 0.6, hw: 0.5, lo: 0.58, hi: 1.8 };
 DIM[TY.RAMP] = { len: 3.0, hw: 0.5, lo: 0, hi: 0 }; DIM[TY.YETI] = { len: 1.0, hw: 0.42, lo: 0, hi: 1.9 };
-DIM[TY.BEAR] = { len: 1.1, hw: 0.5, lo: 0, hi: 1.6 };
+DIM[TY.BEAR] = { len: 1.1, hw: 0.5, lo: 0, hi: 1.6 }; DIM[TY.BALL] = { len: 1.2, hw: 0.56, lo: 0, hi: 1.25 };
+function ballV() { return 8 + 0.5 * Math.min(tier, TIERMAX); }
 
 var cam = {
   W: 0, H: 0, hor: 0, f: 0, camH: 2.4, camX: 0, curve: 0, LW: LW, RW: RW, scroll: 0, unit: 0, fov: 1,
@@ -106,7 +109,7 @@ function addThing(type, x, z, y) {
       var d = DIM[type];
       e.on = true; e.t = type; e.x = x; e.z = z; e.pz = z; e.y = y || 0; e.len = d ? d.len : 0.5; e.hw = d ? d.hw : 0.4; e.lane = Math.round(x / LW);
       e.a = rnd() * 6; e.dir = rnd() < 0.5 ? -1 : 1; e.age = 0; e.passed = false; e.hit = false; e._sh = 0; e.kind = '';
-      if (type === TY.COIN) spawnN.coin++; else if (type <= TY.BEAR && type !== TY.RAMP) { spawnN.haz++; if (type >= TY.YETI) spawnN.mov++; }
+      if (type === TY.COIN) spawnN.coin++; else if ((type <= TY.BEAR && type !== TY.RAMP) || type === TY.BALL) { spawnN.haz++; if (type >= TY.YETI) spawnN.mov++; }
       return e;
     }
   }
@@ -151,11 +154,19 @@ function cityBanner(ci) {
   bannerT = setTimeout(function () { bannerEl.style.opacity = '0'; bannerEl.style.transform = 'translate(0,-14px)'; }, 3400);
 }
 function hideBanner() { clearTimeout(bannerT); if (bannerEl) { bannerEl.style.opacity = '0'; } }
+function passCount() { var n = 0; for (var k in save.cities) n++; return n; }
+function discover(ci) {
+  if (!CD || state !== 'run' || raceSeed) return;
+  var c = CD.list[ci]; if (!c) return; var key = c.cc + ':' + c.k; if (save.cities[key]) return;
+  save.cities[key] = 1; var n = passCount(), r = 10, msg = '🛂 مدينة جديدة: ' + c.ar + ' · +10';
+  if (n % 5 === 0) { r += 50; if (save.shields < SHIELD_MAX) save.shields++; msg = '🛂 ختم جديد ' + n + '/' + CD.list.length + ' · +60 وعملة ودرع'; }
+  save.coins += r; persist(); setTimeout(function () { if (state === 'run') { AU.gift(); toast(msg); } }, 900);
+}
 function cityTick(ds) {
   if (!CD) return;
   if (state === 'run') {
     var ci = cityAt(runT);
-    if (ci !== cityIdx) { cityIdx = ci; if (cityGeo()) spawnSign(ci, ZFAR + 4, false); else cityBanner(ci); }
+    if (ci !== cityIdx) { cityIdx = ci; discover(ci); if (cityGeo()) spawnSign(ci, ZFAR + 4, false); else cityBanner(ci); }
     for (var i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && e.t === 13 && !e.sh && e.z < 20) { e.sh = 1; cityBanner(e.c); } }
   }
   if (cityGeo() && state !== 'menu') { lmCd -= ds; if (lmCd <= 0) lmCd = spawnLandmark(ZFAR + 2) ? 170 + rnd() * 90 : 12; }
@@ -210,11 +221,14 @@ var TPL = [
   [0.7, 2, ['T.T:.72', '.T.:.72', 'T.T:.72', '.T.:.72', '...'], 3],
   [0.7, 2, ['RRR:.7', 'BBB:.7', 'RRR:.7', '...'], 4],
   [0.75, 2, ['W..', '...', '.Y.', '...', '..W', '...'], 5],
+  [0.42, 1.4, ['.O.', '...', '...', '...'], 1],
+  [0.5, 1.4, ['O.T', '...', '.R.', '...'], 2],
+  [0.62, 1.2, ['O..', '...', '..O', '...', 'BBB'], 3],
   [0.8, 2, ['TRT:.7', 'BBB:.7', 'TRT:.7', 'I.I', '...'], 6]
 ];
 function tw(tp, rush) {
   var w = tp[1] * (rush ? 1 + tp[0] * 2.5 : 1), rows = tp[2].join(''), tn = Math.min(tier, TIERMAX);
-  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.35, 1 - 0.09 * tn) * (runT < 120 ? 1.6 : 1); else if (/[YW]/.test(rows) || tp[3]) w *= 1 + 0.2 * tn;
+  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.35, 1 - 0.09 * tn) * (runT < 120 ? 1.6 : 1); else if (/[YWO]/.test(rows) || tp[3]) w *= 1 + 0.2 * tn;
   return w;
 }
 var HARD = 'TIYW';
@@ -237,7 +251,7 @@ function placeRow(cells, z) {
     if (ch === 'T') addThing(TY.TREE, x, z); else if (ch === 'R') addThing(TY.ROCK, x, z); else if (ch === 'I') addThing(TY.ICE, x, z);
     else if (ch === 'B') addThing(TY.BAR, x, z); else if (ch === 'P') addThing(TY.RAMP, x, z);
     else if (ch === 'Y') { e = addThing(TY.YETI, x, z); if (e) e.kind = 'yeti'; } else if (ch === 'W') { e = addThing(TY.BEAR, x, z); if (e) e.kind = 'bear'; }
-    else if (ch === 'c') addThing(TY.COIN, x, z, 0.35); else if (ch === 'A') addThing(TY.COIN, x, z, 1.4);
+    else if (ch === 'O') { e = addThing(TY.BALL, x, z + 26); if (e) e.kind = 'ball'; } else if (ch === 'c') addThing(TY.COIN, x, z, 0.35); else if (ch === 'A') addThing(TY.COIN, x, z, 1.4);
     else if (ch === 'r') { addThing(TY.ROCK, x, z); addThing(TY.COIN, x, z, 1.45); }
     else if (ch === '*') { e = addThing(TY.ORB, x, z, 1.0); if (e) e.kind = pickKind(); }
   }
@@ -273,7 +287,7 @@ function spawnChunk() {
     }
     front += mult === 0 ? 2.9 : rowGap() * mult;
   }
-  if (/[YW]/.test(rows.join(''))) front += rowGap() * 0.8;
+  if (/[YWO]/.test(rows.join(''))) front += rowGap() * 0.8;
   front += rowGap() * (0.45 - 0.17 * d);
 }
 var segs = [], segCd = 110, lastSeg = '', tun = 0, tunSent = 0, zoneNow = '', lastPlank = 0;
@@ -429,11 +443,12 @@ function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd
 function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
   resetWorld(); resetPlayer(); seedScenery();
-  $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 240; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
+  $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 150; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   run.coins = 0; run.pw = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
   if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
   else if (CD) cityBanner(cityIdx);
+  discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
 }
 function crash() {
@@ -457,7 +472,7 @@ function gameOver() {
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
-  if (SR.board) SR.board.onOver(nb);
+  if (SR.board) SR.board.onOver(nb, score);
   lastShare = score;
 }
 var lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
@@ -539,7 +554,7 @@ function updateThings(dt, ds) {
   var h = P.rocket > 0 ? 2.8 : 0.95, ptop = P.y + (P.slideT > 0 ? 0.42 : 1.05), mag = P.magnet > 0 || P.rocket > 0;
   for (var i = 0; i < NTH; i++) {
     var e = th[i]; if (!e.on) continue;
-    e.pz = e.z; e.z -= ds; e.age += dt;
+    e.pz = e.z; e.z -= ds + (e.t === TY.BALL ? ballV() * dt : 0); e.age += dt;
     if (e.t === TY.YETI || e.t === TY.BEAR) {
       if (e.z < 58) { var tn2 = Math.min(tier, TIERMAX), sp = e.t === TY.YETI ? 1.7 + 0.12 * tn2 : 1.1 + 0.1 * tn2; e.x += e.dir * sp * dt; if (e.x > LW) { e.x = LW; e.dir = -1; } else if (e.x < -LW) { e.x = -LW; e.dir = 1; } }
     }
@@ -692,7 +707,7 @@ function heroState() {
   return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false, back: heroTurn, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
 }
 var sceneX = { cam: cam, time: 0, night: 0, a: 1, wx: 0, z: 0 };
-var MARK = {}; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3;
+var MARK = {}; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3; MARK[TY.BALL] = 1.7;
 function telegraph(e, x, y, s, z) {
   var hgt = MARK[e.t]; if (!hgt || z < 6 || z > 58) return;
   var al = clamp((58 - z) / 20, 0, 1) * clamp((z - 6) / 6, 0, 1), pul = 0.75 + 0.25 * Math.sin(time * 8 + e.a);
@@ -721,10 +736,19 @@ function drawEntity(e, isScen) {
     case TY.RAMP: { var zn = Math.max(0.9, z - 1.5), zf = z + 1.5, sn = cam.f / zn, sf = cam.f / zf; A.drawRamp(ctx, cam.W / 2 + (e.x - cam.camX + cam.curveW(zn)) * sn, cam.hor + cam.camH * sn, sn, cam.W / 2 + (e.x - cam.camX + cam.curveW(zf)) * sf, cam.hor + cam.camH * sf, sf); break; }
     case TY.YETI: A.drawBeast(ctx, x, y, s * 1.1, 'yeti', time + e.a, e.dir); break;
     case TY.BEAR: A.drawBeast(ctx, x, y, s * 1.15, 'bear', time + e.a, e.dir); break;
+    case TY.BALL: drawBall(x, y, s, e.age); break;
     case TY.COIN: { var cy = y - e.y * s; A.drawCoin(ctx, x, cy, 0.34 * s, time * 6 + e.a); break; }
     case TY.ORB: { var oy = y - (e.y + Math.sin(time * 3 + e.a) * 0.1) * s; A.drawOrb(ctx, x, oy, 0.46 * s, e.kind, time); break; }
   }
   ctx.globalAlpha = 1;
+}
+function drawBall(x, y, s, age) {
+  var r = 0.64 * s, cy = y - r, rot = -age * 7, i;
+  A.ell(ctx, x + 0.12 * s, y, 0.7 * s, 0.14 * s, 'rgba(40,70,130,.28)');
+  var g = ctx.createRadialGradient(x - r * 0.35, cy - r * 0.4, r * 0.1, x, cy, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.7, '#dbe7f8'); g.addColorStop(1, '#9db3d6');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, cy, r, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(95,120,165,.6)';
+  for (i = 0; i < 5; i++) { var a = rot + i * 1.256, px = Math.cos(a) * r * 0.62, py = Math.sin(a) * r * 0.62; ctx.beginPath(); ctx.ellipse(x + px * 0.5, cy + py, r * 0.14, r * 0.11, 0, 0, TAU); ctx.fill(); }
 }
 function drawSnowman(x, y, s) {
   A.ell(ctx, x + 0.2 * s, y, 0.5 * s, 0.11 * s, 'rgba(40,70,130,.22)');
@@ -903,7 +927,8 @@ function setUI(name) {
   stage.setAttribute('data-ui', name);
   if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
 }
-function updateMenuStats() { if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
+function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
+function updateMenuStats() { updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 2000, SHIELD_MAX = 5;
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
@@ -1244,8 +1269,8 @@ function simBot() {
   for (L = -1; L <= 1; L++) {
     var dist = 99, act = '';
     for (i = 0; i < NTH; i++) {
-      e = th[i]; if (!e.on || e.t >= TY.COIN || e.t === TY.RAMP) continue;
-      var dz = e.z - ZP, lat = Math.abs(e.x - L * LW), mv = e.t === TY.YETI || e.t === TY.BEAR;
+      e = th[i]; if (!e.on || (e.t >= TY.COIN && e.t !== TY.BALL) || e.t === TY.RAMP) continue;
+      var dz = e.z - ZP, lat = Math.abs(e.x - L * LW), mv = e.t === TY.YETI || e.t === TY.BEAR || e.t === TY.BALL;
       if (lat > (mv ? 1.15 : 0.8) || dz < -0.9 || dz > LA * 1.7) continue;
       if (dz < dist) { dist = dz; act = e.t === TY.ROCK ? 'j' : e.t === TY.BAR ? 's' : 'x'; }
     }
@@ -1303,5 +1328,5 @@ syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
 SR.game = { startRace: startRace, toMenu: function () { AU.ensure(); toMenu(); }, score: function () { return Math.floor(run.dist + run.bonus + run.coins * 10); }, running: function () { return state === 'run'; }, isRace: function () { return !!raceSeed; } };
-window.__sr = DEV ? { get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
+window.__sr = DEV ? { ball: function (x, z) { return addThing(TY.BALL, x || 0, z || 24); }, get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});

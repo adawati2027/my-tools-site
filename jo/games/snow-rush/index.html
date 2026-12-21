@@ -235,6 +235,13 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 .sr-mr.ok .sr-mt span{color:#b8ffd2;}
 .sr-mr.fresh .sr-mt{animation:srMPop .7s ease-out;}
 @keyframes srMPop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.sr-pass{width:100%;max-width:320px;margin:6px auto 0;background:rgba(20,40,100,.32);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:6px 11px;text-align:right;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:900;}
+.sr-pass:empty{display:none;}
+.sr-pass span{background:rgba(255,255,255,.2);border-radius:10px;padding:1px 9px;font-size:12.5px;}
+.sr-pass .sr-mb{flex:0 0 100%;}
+.sr-lbt{display:flex;gap:6px;justify-content:center;margin:6px 0 2px;}
+.sr-lbt button{flex:1;max-width:150px;font:inherit;font-weight:900;font-size:14px;padding:7px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(10,24,70,.3);color:#fff;cursor:pointer;}
+.sr-lbt button.on{background:#ffd54a;color:#3a2a00;border-color:#ffd54a;}
 </style>
 </head>
 <body class="sr-full">
@@ -263,6 +270,7 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
       <div class="sr-stats"><div class="sr-stat"><b id="srBest">0</b><span>أفضل نتيجة</span></div><div class="sr-stat"><b id="srTotal">0</b><span><i class="sr-cd"></i>عملاتك</span></div></div>
       <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
       <div class="sr-msn" id="srMsnMenu"></div>
+      <div class="sr-pass" id="srPass"></div>
       <div class="sr-shieldrow" id="srLivesRow"><div class="sr-shl"><span class="ic">♥</span><div><b>فرص ثانية</b><small id="srLivesCount"></small></div></div><button class="sr-btn gold" id="srLivesOpen" type="button">اشترِ</button></div>
       <div class="sr-bot">
         <button class="sr-btn gold" id="srContinue" type="button" hidden></button>
@@ -327,7 +335,7 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
     </div></div>
     <div class="sr-ov" id="srBoard"><div class="sr-panel">
       <button class="sr-topback" id="srBoardBack" type="button">رجوع ›</button>
-      <h2>🏆 لوحة الشرف</h2><div class="sr-hint">أفضل ٢٠ لاعباً</div>
+      <h2>🏆 لوحة الشرف</h2><div class="sr-lbt"><button id="srLbT0" class="on" type="button">كل الأوقات</button><button id="srLbT1" type="button">هذا الأسبوع</button></div><div class="sr-hint" id="srLbH">أفضل ٢٠ لاعباً</div>
       <ol id="srLbList"></ol><div class="sr-lbme" id="srLbMe" hidden></div><div class="sr-hint" id="srLbMsg"></div>
       <div class="sr-nm" id="srLbSign" hidden><div class="sr-nmt">🔐 سجّل الدخول لحفظ تقدّمك ودخول اللوحة</div><button class="sr-btn gold" id="srSignIn2" type="button">تسجيل الدخول</button></div>
       <div class="sr-nmf"><input id="srLbName" maxlength="16" placeholder="اسمك في اللوحة" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srLbSave" type="button">حفظ</button></div>
@@ -376,10 +384,10 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 <script src="jo/games/snow-rush/sr-art.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=16"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=17"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=27"></script>
-<script src="jo/games/snow-rush/sr-board.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=28"></script>
+<script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=2"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>

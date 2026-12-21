@@ -158,6 +158,12 @@ M.ice = function () {
   b.add(PRIM.cyl6, { c: '#e6f8ff', p: [0, 0.08, 0], s: [0.6, 0.16, 0.6], e: 0.2 });
   return b.build();
 };
+M.snowball = function () {
+  var b = new B(), i, n = 9;
+  b.add(PRIM.ico, { c: '#f1f7ff', s: [0.66, 0.64, 0.66], shade: 0.3 });
+  for (i = 0; i < n; i++) { var u = (i + 0.5) / n, th = i * 2.399, y = 1 - 2 * u, r = Math.sqrt(1 - y * y), k = 0.62; b.add(PRIM.sphL, { c: i % 3 ? '#9db3d6' : '#6d7fa3', p: [Math.cos(th) * r * k, y * k, Math.sin(th) * r * k], s: [0.17, 0.14, 0.17] }); }
+  return b.build();
+};
 M.barrier = function () {
   var b = new B(); [-0.55, 0.55].forEach(function (s) { b.add(PRIM.box, { c: '#7a4a26', p: [s, 0.9, 0], s: [0.16, 1.8, 0.16] }); b.add(PRIM.box, { c: '#fbfdff', p: [s, 1.82, 0], s: [0.22, 0.08, 0.22] }); });
   for (var i = 0; i < 6; i++) b.add(PRIM.box, { c: i % 2 ? '#fbfdff' : '#e53a30', p: [-0.46 + i * 0.184, 1.2, 0], s: [0.184, 1.2, 0.2], shade: 0.15 });
