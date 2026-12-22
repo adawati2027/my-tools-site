@@ -1111,7 +1111,7 @@ function shopSpark(c, w, h, tier, t) {
 function shopPreview(cvs, kind, idx, t) {
   var c = cvs.getContext('2d'), w = cvs.width, h = cvs.height; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
   var tier = shopTier(kind, idx); shopBg(c, w, h, tier, t == null ? 0.4 : t);
-  var k = w / 150, tt = t == null ? 0.4 : t, hs = { x: w / 2, y: h - 14, k: k * 0.96, tilt: 0, sw: 1, sh: 1, t: tt, blink: 1, flap: 0.1, grounded: false, speedN: 0.2, flame: 0.3, boost: 0, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false };
+  var k = w / 150, tt = t == null ? 0.4 : t, hs = { x: w / 2, y: h - 14, k: k * 0.96, tilt: 0, sw: 1, sh: 1, t: tt, blink: 1, flap: 0.1, grounded: false, speedN: 0.2, flame: 0.3, boost: 0, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: (kind === 'hat' || kind === 'out' || kind === 'pen') ? 0 : save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false };
   if (kind !== 'trl') hs[kind] = idx; else hs.y = h * 0.62;
   var zm = ZOOM[kind]; if (zm) { var K = hs.k * zm[0]; hs.k = K; hs.x = w / 2; hs.y = h * 0.5 - K * zm[1]; }
   if (kind === 'trl' && idx > 0) {
