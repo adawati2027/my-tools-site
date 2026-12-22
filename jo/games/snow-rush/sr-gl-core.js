@@ -207,7 +207,7 @@ G.render = function (S) {
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   U.uTime.value = nowT; U.uTrav.value = S.trav; U.uCurve.value = cam.curve; U.uTun.value = tun; U.uNight.value = night; U.uEmK.value = 0.85 + night * 0.9;
   var fogC = scene.fog.color; G.col(T.fog_v, fogC); fogC.multiplyScalar(1 - 0.82 * tun);
-  scene.fog.density = 0.0155 + 0.006 * tun + 0.002 * night; renderer.setClearColor(fogC, 1);
+  scene.fog.density = 0.0112 + 0.006 * tun + 0.002 * night; renderer.setClearColor(fogC, 1);
   /* lights */
   var tk = 1 - 0.74 * tun;
   var ey = clamp(0.5 + T.sunY * 1.2, 0.5, 0.86); sunDir.set(-0.62, ey, -0.18).normalize();
@@ -231,7 +231,7 @@ G.render = function (S) {
   }
   var oq = G.q, shA = oq >= 2 ? T.sunA * (1 - night) * (1 - tun) * clamp(T.sunY * 2.2 + 0.25, 0, 1) : 0;
   ovMesh.visible = oq >= 1; ovU.uRes.value.set(W, H); ovU.uHor.value = horG; ovU.uUnit.value = cam.unit; ovU.uTime.value = nowT; ovU.uSunP.value.copy(sU.uSunP.value);
-  ovU.uShaft.value = shA * 0.5; ovU.uHaze.value = (0.2 + 0.1 * night) * (1 - tun); ovU.uVig.value = 0.3 + 0.2 * tun + 0.1 * night; ovU.uGrain.value = oq >= 2 ? 0.028 : 0.012;
+  ovU.uShaft.value = shA * 0.5; ovU.uHaze.value = (0.13 + 0.08 * night) * (1 - tun); ovU.uVig.value = 0.3 + 0.2 * tun + 0.1 * night; ovU.uGrain.value = oq >= 2 ? 0.028 : 0.012;
   G.v3(T.fog_v, ovU.uFog.value); G.v3(T.sun_v, ovU.uSun.value); ovU.uSun.value.lerp(tmpV.set(1, 0.9, 0.7), 0.5);
   for (var k = 0; k < G.mods.length; k++) { var m = G.mods[k]; if (m.frame) m.frame(S, G, dt); }
   if (G.post && G.post.active() && G.post.render(renderer, scene, camera, T, night, tun, nowT, S.speed)) return true;
