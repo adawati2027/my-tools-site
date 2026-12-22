@@ -72,7 +72,7 @@ G.glossy = function (o) {
 G.probe = function () {
   var force = /[?&]gl=force/.test(location.search);
   if (/[?&]gl=0/.test(location.search)) return false;
-  if (!force && !/[?&]gl=1/.test(location.search)) { try { var sv = localStorage.getItem('sr_gl'); if (sv) { var ts = +sv.split(':')[1] || 0; if (ts && Date.now() - ts < 216e5) return false; localStorage.removeItem('sr_gl'); } } catch (e) {} }
+  if (!force && !/[?&]gl=1/.test(location.search)) { try { var sv = localStorage.getItem('sr_gl'); if (sv) { var ts = +sv.split(':')[1] || 0; if (ts && Date.now() - ts < 12e5) return false; localStorage.removeItem('sr_gl'); } } catch (e) {} }
   try {
     var c = document.createElement('canvas'), gl = c.getContext('webgl2', { failIfMajorPerformanceCaveat: !force, powerPreference: 'high-performance' });
     if (!gl) return false;

@@ -1365,7 +1365,7 @@ function frame(now) {
   var rdt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now; fpsN++; fpsT += rdt; if (fpsT > 1) { fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
   if (!paused && !(DEV && window.__freeze)) { update(rdt); if (state === 'run' && SR.fx) SR.fx.tick(rdt); }
   heroTurn = state === 'run' ? Math.min(1, heroTurn + rdt / 0.4) : 0;
-  if (GLON && state === 'run' && SR.fx && SR.fx.q === 0 && !GLQ) { if (rdt > 0.026) slowT += rdt; else slowT = Math.max(0, slowT - rdt * 2); if (slowT > 6) glFail('slow'); }
+  if (GLON && state === 'run' && SR.fx && SR.fx.q === 0 && !GLQ) { if (rdt > 0.036) slowT += rdt; else slowT = Math.max(0, slowT - rdt * 3); if (slowT > 12) glFail('slow'); }
   if (GLON) renderGL(); else render();
 }
 if (SR.real) SR.real.start(); if (SR.fx) { var qm = /[?&]q=([012])/.exec(location.search); SR.fx.init(); if (qm) { SR.fx.q = SR.fx.max = +qm[1]; } if (GLQ) SR.fx.tick = function () {}; SR.fx.onChange = function () { resize(); }; }
