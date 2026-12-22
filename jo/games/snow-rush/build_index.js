@@ -28,17 +28,19 @@ ${og}<link rel="stylesheet" href="../../../style.css?v=5">
 <body class="sr-full">`;
 const scripts = `
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="jo/games/snow-rush/sr-i18n.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-audio.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=8"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=9"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=12"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=25"></script>
-<script src="jo/games/snow-rush/sr-board.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-race.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=24"></script>
+<script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=30"></script>
+<script src="jo/games/snow-rush/sr-board.js?v=5"></script>
+<script src="jo/games/snow-rush/sr-race.js?v=3"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
 </body>

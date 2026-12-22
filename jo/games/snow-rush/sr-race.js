@@ -70,8 +70,27 @@ function entry() {
   view('<button class="sr-topback" data-a="back" type="button">رجوع ›</button><h2>🏁 سباق الأصدقاء</h2><div class="sr-hint">حتى ٤ لاعبين، نفس المسار تماماً، ويفوز الأعلى نقاطاً</div>' +
     '<div class="sr-nmf" style="margin-top:10px"><input id="srRaceName" maxlength="16" placeholder="اسمك" value="' + esc(myName()) + '" autocomplete="nickname"></div>' +
     '<button class="sr-btn go" data-a="create" type="button" style="font-size:22px;padding:13px;animation:none">إنشاء غرفة</button>' +
-    '<div class="sr-nmt" style="margin-top:12px">أو أدخل رمز غرفة صديقك</div><div class="sr-nmf"><input id="srRaceCode" maxlength="4" inputmode="numeric" placeholder="٠٠٠٠" style="letter-spacing:6px;direction:ltr"><button class="sr-btn gold" data-a="join" type="button">انضم</button></div>' +
+    '<div class="sr-nmt" style="margin-top:12px">أو أدخل رمز غرفة صديقك</div><div class="sr-nmf"><input id="srRaceCode" maxlength="4" inputmode="numeric" placeholder="٠٠٠٠" value="' + (S.pre || '') + '" style="letter-spacing:6px;direction:ltr"><button class="sr-btn gold" data-a="join" type="button">انضم</button></div>' +
     '<div class="sr-hint" id="srRaceMsg" style="margin-top:8px;min-height:20px"></div>');
+}
+var SHARE_URL = 'https://adawati.space/jo/games/snow-rush/?room=';
+function SRI_T(s) { return window.SRI ? SRI.t(s) : s; }
+function shareMsg() { var u = SHARE_URL + S.code; return { u: u, t: SRI_T('🐧 تحدّاني في سباق «انزلاق الثلج»! ادخل غرفتي برمز ' + S.code) + '\n' + u }; }
+function flash(t) {
+  var el = document.getElementById('srShrToast');
+  if (!el) { el = document.createElement('div'); el.id = 'srShrToast'; el.className = 'sr-shrt'; document.body.appendChild(el); }
+  el.textContent = window.SRI ? SRI.t(t) : t; el.classList.add('on'); clearTimeout(flash.h); flash.h = setTimeout(function () { el.classList.remove('on'); }, 2200);
+}
+function copyText(t) {
+  var fb = function () { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; };
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fb(); });
+  return Promise.resolve(fb());
+}
+function shareRoom(k) {
+  var m = shareMsg();
+  if (k === 'shWa') { window.open('https://wa.me/?text=' + encodeURIComponent(m.t), '_blank'); return; }
+  if (k === 'shIg' && navigator.share) { navigator.share({ text: m.t }).catch(function () {}); return; }
+  copyText(k === 'shCp' ? m.u : m.t).then(function (ok) { flash(!ok ? 'تعذّر النسخ' : k === 'shCp' ? 'تم نسخ الرابط ✓' : 'تم النسخ ✓ الصقه في Instagram'); });
 }
 function lobby() {
   S.mode = 'lobby'; show(true); setHud(false);
@@ -80,6 +99,7 @@ function lobby() {
   ps.forEach(function (x) { h += '<li class="' + (x.uid === me ? 'me' : '') + '"><span class="sr-lbr">' + (x.uid === d.host ? '👑' : '🐧') + '</span><span class="sr-lbn">' + esc(x.n) + '</span></li>'; });
   view('<button class="sr-topback" data-a="leave" type="button">خروج ›</button><h2>🏁 غرفة السباق</h2>' +
     '<div class="sr-hint">رمز الغرفة: شاركه مع أصدقائك</div><div class="sr-big" style="letter-spacing:8px">' + esc(S.code) + '</div>' +
+    '<div class="sr-shr"><button type="button" data-a="shWa" class="wa">WhatsApp</button><button type="button" data-a="shIg" class="ig">Instagram</button><button type="button" data-a="shCp">📋 نسخ الرابط</button></div>' +
     '<ol id="srRaceList">' + h + '</ol><div class="sr-hint">' + ps.length + ' / ' + MAXP + ' لاعبين</div>' +
     (isHost ? '<button class="sr-btn go ' + (ps.length < 2 ? 'dis' : '') + '" data-a="start" type="button" style="font-size:24px;padding:13px;animation:none">ابدأ السباق</button><div class="sr-hint" id="srRaceMsg" style="margin-top:6px">' + (ps.length < 2 ? 'بانتظار صديق واحد على الأقل' : '') + '</div>'
       : '<div class="sr-hint" id="srRaceMsg" style="margin-top:10px">بانتظار المضيف ليبدأ السباق…</div>'));
@@ -204,11 +224,15 @@ panel.addEventListener('click', function (e) {
   if (a === 'back') { S.mode = ''; show(false); }
   else if (a === 'sign') { if (SR.sync) SR.sync.signIn(); }
   else if (a === 'create') create(); else if (a === 'join') join();
+  else if (a === 'shWa' || a === 'shIg' || a === 'shCp') shareRoom(a);
   else if (a === 'start') start(); else if (a === 'again') again(); else if (a === 'leave') leave(); else if (a === 'watch') { S.watch = b.getAttribute('data-u'); results(); }
 });
 var rb = $('srRaceBtn'); if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); if (!S.ref) entry(); else show(true); });
 if (SR.sync && SR.sync.onChange) SR.sync.onChange(function () { if (S.mode === 'entry') entry(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('on') && S.mode === 'entry') { S.mode = ''; show(false); } });
+
+var rm = /[?&]room=(d{4})/.exec(location.search);
+if (rm) { S.pre = rm[1]; setTimeout(function () { if (!S.ref && S.mode !== 'run') entry(); }, 1800); }
 
 SR.race = {
   left: function () { if (S.keep) { S.keep = false; return; } if (S.ref) drop(); },
