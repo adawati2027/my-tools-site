@@ -21,7 +21,7 @@ function bodyOf(T) {
   if (x.poncho) { var pg = new T3.CylinderGeometry(RT + 0.01, 0.5, 0.46, 28, 1); b.add(pg, { c: x.poncho[0], p: [0, 0.5, CZ], s: [1, 1, 0.95] }); pg.dispose(); cyl(b, T.trim, [0, 0.285, CZ], [0.495, 0.02, 0.47]); }
   if (x.stripes) for (var y = 0.16; y < 0.62; y += 0.12) seg(b, y, y + 0.045, x.stripes[0], { off: 0.016 });
   if (x.vest) { seg(b, 0.28, YT - 0.02, x.vest[0], { off: 0.02, th0: 0.45, thL: PI - 0.5 }); seg(b, 0.28, YT - 0.02, x.vest[0], { off: 0.02, th0: PI + 0.05, thL: PI - 0.5 }); }
-  if (x.cloak) { seg(b, 0.14, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 0.5 + 0.25, thL: PI - 0.5, zs: 0.98 }); b.add(PRIM.box, { c: T.trim, p: [0, 0.69, -0.26], s: [0.38, 0.03, 0.04] }); }
+  if (x.cloak) { seg(b, 0.14, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 0.5 + 0.25, thL: 0.62, zs: 0.98 }); seg(b, 0.14, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 1.5 - 0.87, thL: 0.62, zs: 0.98 }); seg(b, 0.55, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 0.5 + 0.25, thL: PI - 0.5, zs: 0.98 }); seg(b, 0.14, 0.2, x.trim, { off: 0.034, th0: PI * 0.5 + 0.25, thL: PI - 0.5, zs: 0.98 }); b.add(PRIM.box, { c: T.trim, p: [0, 0.69, -0.26], s: [0.38, 0.03, 0.04] }); }
   if (x.tatreez) { b.add(PRIM.box, { c: x.tatreez[0], p: [0, 0.5, CZ + rAt(0.5) * ZS + 0.01], s: [0.14, 0.3, 0.02] }); b.add(PRIM.box, { c: x.tatreez[1] || x.tatreez[0], p: [0, 0.5, CZ + rAt(0.5) * ZS + 0.02], s: [0.07, 0.2, 0.02] }); }
   if (x.diag) b.add(PRIM.box, { c: x.diag[0], p: [0, 0.45, CZ + rAt(0.45) * ZS - 0.01], s: [0.62, 0.075, 0.05], r: [0, 0, 0.85] });
   if (x.sash) seg(b, 0.28, 0.35, x.sash[0], { off: 0.02 });
@@ -56,7 +56,7 @@ function headOf(T) {
     b.add(PRIM.cyl16, { c: c2 === '#c8102e' ? '#1a1a1a' : c2, p: [0, 0.2, -0.03], s: [0.238, 0.028, 0.222] });
     if (c2 === '#c8102e') { b.add(PRIM.cyl16, { c: c2, p: [0, 0.255, -0.05], s: [0.2, 0.02, 0.185] }); b.add(PRIM.cyl16, { c: c2, p: [0, 0.31, -0.05], s: [0.1, 0.02, 0.09] }); }
     b.add(PRIM.box, { c: a, p: [-0.21, 0.02, -0.05], s: [0.05, 0.28, 0.18], r: [0, 0, 0.1] }); b.add(PRIM.box, { c: a, p: [0.21, 0.02, -0.05], s: [0.05, 0.28, 0.18], r: [0, 0, -0.1] });
-    b.add(PRIM.box, { c: a, p: [0, 0.02, -0.2], s: [0.34, 0.3, 0.05] });
+    b.add(PRIM.box, { c: a, p: [0, 0.02, -0.2], s: [0.34, 0.3, 0.05] }); if (c2 === '#c8102e') { b.add(PRIM.box, { c: c2, p: [-0.09, 0.02, -0.226], s: [0.03, 0.3, 0.012] }); b.add(PRIM.box, { c: c2, p: [0.09, 0.02, -0.226], s: [0.03, 0.3, 0.012] }); b.add(PRIM.box, { c: c2, p: [0, 0.1, -0.226], s: [0.34, 0.03, 0.012] }); }
   } else if (k === 'tb') {
     b.add(PRIM.sph, { c: a, p: [0, 0.235, -0.03], s: [0.235, 0.075, 0.22] }); b.add(PRIM.sph, { c: c2, p: [0, 0.285, -0.03], s: [0.2, 0.07, 0.19] }); b.add(PRIM.sph, { c: a, p: [0, 0.335, -0.03], s: [0.15, 0.075, 0.14] });
     b.add(PRIM.sphL, { c: '#ffd23f', p: [0, 0.28, 0.17], s: [0.032, 0.032, 0.032], e: 0.8 });
