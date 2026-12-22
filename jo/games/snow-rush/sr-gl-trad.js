@@ -52,6 +52,21 @@ function headOf(T) {
   var b = new B(), k = T.hk, a = T.h1, c2 = T.h2, i;
   if (k === 'no' && !T.royal) return null;
   if (k === 'gh') {
+    if (/^(jo|ps|iq)+?$/.test(T.id)) {
+      var pc = c2, AG = '#151515', cx, cz, ci, cj, cy;
+      b.add(PRIM.sph, { c: a, p: [0, 0.2, -0.05], s: [0.232, 0.14, 0.215] });
+      for (ci = -3; ci <= 3; ci++) for (cj = -3; cj <= 3; cj++) { if ((ci + cj) & 1) continue; cx = ci * 0.062; cz = -0.05 + cj * 0.058; cy = 1 - (cx / 0.232) * (cx / 0.232) - ((cz + 0.05) / 0.215) * ((cz + 0.05) / 0.215); if (cy < 0.12) continue; b.add(PRIM.box, { c: pc, p: [cx, 0.2 + 0.14 * Math.sqrt(cy) + 0.004, cz], s: [0.052, 0.012, 0.05], r: [-(cz + 0.05) * 0.9, 0, cx * 0.9] }); }
+      b.add(PRIM.cyl16, { c: AG, p: [0, 0.205, -0.035], s: [0.243, 0.03, 0.228] }); b.add(PRIM.cyl16, { c: AG, p: [0, 0.255, -0.035], s: [0.228, 0.026, 0.213] });
+      [-1, 1].forEach(function (sd) {
+        b.add(PRIM.box, { c: a, p: [sd * 0.21, 0.02, -0.05], s: [0.05, 0.28, 0.18], r: [0, 0, sd * -0.1] });
+        for (cj = 0; cj < 5; cj++) for (ci = 0; ci < 3; ci++) if ((ci + cj) & 1) b.add(PRIM.box, { c: pc, p: [sd * 0.238, -0.1 + cj * 0.055, -0.1 + ci * 0.055], s: [0.012, 0.05, 0.05], r: [0, 0, sd * -0.1] });
+      });
+      b.add(PRIM.box, { c: a, p: [0, 0.02, -0.2], s: [0.34, 0.3, 0.05] });
+      for (cj = 0; cj < 6; cj++) for (ci = -3; ci <= 3; ci++) if ((ci + cj) & 1) b.add(PRIM.box, { c: pc, p: [ci * 0.045, 0.14 - cj * 0.047, -0.229], s: [0.043, 0.045, 0.012] });
+      for (ci = -3; ci <= 3; ci++) b.add(PRIM.cyl8, { c: pc, p: [ci * 0.047, -0.15, -0.225], s: [0.012, 0.04, 0.012] });
+      b.add(PRIM.box, { c: AG, p: [0, 0.12, -0.002], s: [0.34, 0.02, 0.02] });
+      return b.build();
+    }
     b.add(PRIM.sph, { c: a, p: [0, 0.2, -0.05], s: [0.232, 0.14, 0.215] });
     b.add(PRIM.cyl16, { c: c2 === '#c8102e' ? '#1a1a1a' : c2, p: [0, 0.2, -0.03], s: [0.238, 0.028, 0.222] });
     if (c2 === '#c8102e') { b.add(PRIM.cyl16, { c: c2, p: [0, 0.255, -0.05], s: [0.2, 0.02, 0.185] }); b.add(PRIM.cyl16, { c: c2, p: [0, 0.31, -0.05], s: [0.1, 0.02, 0.09] }); }
