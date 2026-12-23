@@ -23,7 +23,7 @@ function ld(k, d) { try { var v = localStorage.getItem(k); return v == null ? d 
 function sv(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
 var MS = SR.MS || [], MSN = MS.length;
 var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0, ms: Math.max(0, Math.min(MSN, +ld('sr_ms', 0) || 0)),
-  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
+  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), xs: Math.max(0, Math.min(99, +ld('sr_xs', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
 save.trad = 0; save.tradOwn = {};
@@ -34,7 +34,7 @@ save.cities = {};
 try { var cj = JSON.parse(ld('sr_cities', '{}')); if (cj && typeof cj === 'object') for (var ck in cj) if (/^[A-Z]{2}:[a-z0-9]{2,20}$/.test(ck)) save.cities[ck] = 1; } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_ms', save.ms); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); sv('sr_cities', JSON.stringify(save.cities)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_ms', save.ms); sv('sr_shields', save.shields); sv('sr_xs', save.xs); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); sv('sr_cities', JSON.stringify(save.cities)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
@@ -780,7 +780,7 @@ function update(rdt) {
     fall.vy += 1700 * dt; fall.x += fall.vx * dt; fall.y += fall.vy * dt; fall.rot += fall.vr * dt;
     if (fall.y > fall.gy) { fall.y = fall.gy; if (fall.bounces < 3) { fall.vy = -Math.abs(fall.vy) * 0.42; fall.vx *= 0.65; fall.vr *= 0.6; fall.bounces++; if (fall.bounces < 3) { for (var i = 0; i < 10; i++) emit(0, fall.x, fall.gy, (rnd() - 0.5) * 300, -(40 + rnd() * 160), 0.6, 3 + rnd() * 3, '#fff'); } } else { fall.vy = 0; fall.vx *= 0.9; fall.vr *= 0.9; } }
     updateSpring(dt); P.sqY += (0.9 - P.sqY) * 0.1; updateCam(dt);
-    if (dieT > 1.15) { if (reviveOffer) { reviveT -= rdt; var rs = Math.max(0, Math.ceil(reviveT)); if ($('srReviveT').textContent !== String(rs)) $('srReviveT').textContent = rs; if (reviveT <= 0) { reviveOffer = false; gameOver(); } } else if (!raceSeed && (save.lives > 0 || save.shields > 0)) offerRevive(); else gameOver(); }
+    if (dieT > 1.15) { if (reviveOffer) { reviveT -= rdt; var rs = Math.max(0, Math.ceil(reviveT)); if ($('srReviveT').textContent !== String(rs)) $('srReviveT').textContent = rs; if (reviveT <= 0) { reviveOffer = false; gameOver(); } } else if (!raceSeed && (save.lives > 0 || shN() > 0)) offerRevive(); else gameOver(); }
   } else if (state === 'over') {
     speed *= Math.exp(-dt * 3); updateCam(dt);
   }
@@ -922,7 +922,7 @@ function renderGL() {
   var hs = heroState(); if (state === 'dying' || state === 'over') { hs.x = fall.x; hs.y = fall.y; }
   var blinkInv = P.invuln > 0 && !P.shield && P.rocket <= 0 && state === 'run' && ((time * 14) | 0) % 2 === 0;
   if (P.shield && state === 'run') A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.8 + Math.sin(time * 6) * 0.15, time);
-  else if (save.shields > 0 && state === 'run' && !blinkInv) A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.38 + Math.sin(time * 5) * 0.08, time);
+  else if (shN() > 0 && state === 'run' && !blinkInv) A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.38 + Math.sin(time * 5) * 0.08, time);
   if (state === 'dying' || state === 'over') { for (i = 0; i < 3; i++) { var aa = time * 5 + i * TAU / 3; ctx.fillStyle = '#ffe066'; ctx.beginPath(); drawStarShape(fall.x + Math.cos(aa) * 36 * hs.k * 1.2, fall.y - 108 * hs.k + Math.sin(aa) * 8, 7 * hs.k * 1.1, aa); ctx.fill(); } }
   drawParticlesPass(false); drawParticlesPass(true);
   if (boostAmt > 0.05 && !RM) {
@@ -981,7 +981,7 @@ function render() {
   var blinkInv = P.invuln > 0 && !P.shield && P.rocket <= 0 && state === 'run' && ((time * 14) | 0) % 2 === 0;
   if (!blinkInv) { A.drawHalo(ctx, 'white', hs.x, hs.y - 52 * hs.k, 92 * hs.k, 0.14 + T.night * 0.34 + tun * 0.3); A.hero(ctx, hs); }
   if (P.shield && state === 'run') A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.8 + Math.sin(time * 6) * 0.15, time);
-  else if (save.shields > 0 && state === 'run' && !blinkInv) A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.38 + Math.sin(time * 5) * 0.08, time);
+  else if (shN() > 0 && state === 'run' && !blinkInv) A.bubble(ctx, hs.x, hs.y, hs.k * 1.1, 0.38 + Math.sin(time * 5) * 0.08, time);
   if (cub.on && state === 'run') A.cub(ctx, { x: cub.x, y: cub.y, k: hs.k * 0.82, t: time * (0.85 + speed / 70) });
   for (; k < n; k++) drawEntity(dl[k], dl[k]._s);
   // dizzy stars
@@ -1017,11 +1017,11 @@ function hudUpdate(dt) {
   var cc = save.coins + run.coins; if (cc !== hud.lastCoins) { hud.lastCoins = cc; elCoin.textContent = fmt(run.coins); }
   if (hud.coinBump > 0) { hud.coinBump = Math.max(0, hud.coinBump - dt * 6); elCoinBox.style.transform = 'scale(' + (1 + hud.coinBump * 0.18) + ')'; }
   var cm = P.combo >= 2 ? mult() * 1000 + P.combo : 0; if (cm !== hud.lastCombo) { hud.lastCombo = cm; elCombo.textContent = P.combo >= 2 ? 'كومبو ×' + P.combo : ''; elCombo.classList.toggle('on', P.combo >= 2); }
-  var pw = ''; if (P.shield) pw += 's'; if (P.magnet > 0) pw += 'm' + Math.ceil(P.magnet); if (P.dbl > 0) pw += 'd' + Math.ceil(P.dbl); if (P.rocket > 0) pw += 'r' + Math.ceil(P.rocket * 2); if (save.shields > 0) pw += 'k' + save.shields;
+  var pw = ''; if (P.shield) pw += 's'; if (P.magnet > 0) pw += 'm' + Math.ceil(P.magnet); if (P.dbl > 0) pw += 'd' + Math.ceil(P.dbl); if (P.rocket > 0) pw += 'r' + Math.ceil(P.rocket * 2); if (shN() > 0) pw += 'k' + shN();
   if (pw !== hud.lastPw) {
     hud.lastPw = pw; var h = '';
     if (P.rocket > 0) h += '<span class="sr-chip r">🚀</span>'; if (P.shield) h += '<span class="sr-chip s">🛡️</span>';
-    if (P.magnet > 0) h += '<span class="sr-chip m">🧲 <i>' + Math.ceil(P.magnet) + '</i></span>'; if (P.dbl > 0) h += '<span class="sr-chip d">×2 <i>' + Math.ceil(P.dbl) + '</i></span>'; if (save.shields > 0) h += '<span class="sr-chip k">🛡️ ×' + save.shields + '</span>';
+    if (P.magnet > 0) h += '<span class="sr-chip m">🧲 <i>' + Math.ceil(P.magnet) + '</i></span>'; if (P.dbl > 0) h += '<span class="sr-chip d">×2 <i>' + Math.ceil(P.dbl) + '</i></span>'; if (shN() > 0) h += '<span class="sr-chip k">🛡️ ×' + shN() + '</span>';
     elPw.innerHTML = h;
   }
 }
@@ -1049,10 +1049,11 @@ function openPass() {
 }
 function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
 function updateMenuStats() { updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
-var SHIELD_COST = 5000, SHIELD_MAX = 5;
+var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
+function shN() { return save.shields + save.xs; }
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
-  $('srShieldN').textContent = 'لديك ' + fmt(save.shields) + ' من ' + SHIELD_MAX + ' · يمتصّ ضربة واحدة';
+  $('srShieldN').textContent = 'لديك ' + fmt(shN()) + ' · يمتصّ ضربة واحدة'; updateShieldUsd();
   b.innerHTML = full ? 'مكتمل ✓' : '<i class="sr-cd"></i><span>' + fmt(SHIELD_COST) + '</span>';
   b.disabled = full || poor; b.classList.toggle('dis', full || poor); b.classList.toggle('gold', !(full || poor));
   b.setAttribute('aria-label', full ? 'لديك الحد الأقصى من الدروع' : 'شراء درع احتياطي بـ ' + fmt(SHIELD_COST) + ' عملة');
@@ -1062,14 +1063,51 @@ function buyShield() {
   save.coins -= SHIELD_COST; save.shields++; persist(); if (SR.sync) SR.sync.shield(SHIELD_COST); AU.buy(); updateMenuStats(); toast('تم شراء درع احتياطي 🛡️');
 }
 
+/* ---------- paid shield packs ---------- */
+var SHIELD_PACKS = [
+  { n: 1, usd: '$1', iap: 'sr_shield1', tier: 'sh1', link: '' },
+  { n: 5, usd: '$3', iap: 'sr_shield5', tier: 'sh5', link: '' },
+  { n: 10, usd: '$5', iap: 'sr_shield10', tier: 'sh10', link: '' }
+], shPick = null;
+function shUsdOk() { var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); return nat ? !!iapP() : SHIELD_PACKS.every(function (p) { return !!p.link; }); }
+function updateShieldUsd() { var b = $('srShieldUsd'); if (b) b.hidden = !shUsdOk(); }
+function updateShieldsOv() {
+  var ip = !!iapP(); if (ip) iapLoad();
+  SHIELD_PACKS.forEach(function (p, i) { var b = $('srShPack' + i); if (b) b.textContent = (p.n === 1 ? 'درع واحد' : p.n + ' دروع') + ' — ' + ((ip && iapPrice[p.iap]) || p.usd); });
+  $('srShKeyT').hidden = ip; $('srShN').textContent = fmt(shN());
+}
+function openShields() { AU.ui(); updateShieldsOv(); $('srShKey').hidden = true; $('srShieldsOv').classList.add('on'); }
+function closeShields() { AU.ui(); $('srShieldsOv').classList.remove('on'); }
+function grantShields(n) { save.xs = Math.min(XS_MAX, save.xs + n); persist(); AU.buy(); updateShieldRow(); updateShieldsOv(); toast('تمت إضافة ' + n + ' ' + (n === 1 ? 'درع' : 'دروع') + ' 🛡️'); }
+function buyShieldPack(i) {
+  var p = SHIELD_PACKS[i]; shPick = p;
+  if (iapP()) { iapBuy(p.iap, function () { grantShields(p.n); }); return; }
+  try { window.open(p.link, '_blank', 'noopener'); } catch (e) {} $('srShKey').hidden = false;
+}
+function redeemShields() {
+  var inp = $('srShIn'), btn = $('srShRedeem'), key = inp.value.trim();
+  if (!key) { toast('الصق المفتاح أولًا'); return; }
+  if (!shPick) { toast('اختر الباقة التي اشتريتها أولًا'); return; }
+  btn.disabled = true;
+  fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: shPick.tier }) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
+    .then(function (d) {
+      btn.disabled = false;
+      if (d && d.ok) { inp.value = ''; grantShields(shPick.n); return; }
+      var m = { invalid: 'المفتاح غير صحيح لهذه الباقة', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
+      toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
+    })
+    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
+}
+
 /* ---------- extra lives (paid) ---------- */
 var LIVES_LINK = 'https://alamawi7.gumroad.com/l/snowrush-lives', LIVES_PACK = 10, LIVES_MAX = 99, LIVES_ON = true;
 var IAP_IDS = { std: 'sr_outfit', royal: 'sr_royal', lives: 'sr_lives10' }, iapBusy = false, iapPrice = {}, iapLoaded = false;
 function iapP() { var C = window.Capacitor; try { return C && C.isNativePlatform && C.isNativePlatform() && C.isPluginAvailable && C.isPluginAvailable('NativePurchases') ? C.Plugins.NativePurchases : null; } catch (e) { return null; } }
 function iapLoad() {
   var P = iapP(); if (!P || iapLoaded) return; iapLoaded = true;
-  P.getProducts({ productIdentifiers: [IAP_IDS.std, IAP_IDS.royal, IAP_IDS.lives], productType: 'inapp' })
-    .then(function (r) { (r.products || []).forEach(function (p) { iapPrice[p.identifier] = p.priceString; }); updateLivesRow(); if ($('srShop') && $('srShop').classList.contains('on')) renderShop(); })
+  P.getProducts({ productIdentifiers: [IAP_IDS.std, IAP_IDS.royal, IAP_IDS.lives].concat(SHIELD_PACKS.map(function (p) { return p.iap; })), productType: 'inapp' })
+    .then(function (r) { (r.products || []).forEach(function (p) { iapPrice[p.identifier] = p.priceString; }); updateLivesRow(); updateShieldsOv(); if ($('srShop') && $('srShop').classList.contains('on')) renderShop(); })
     .catch(function () { iapLoaded = false; });
 }
 function iapBuy(pid, granted) {
@@ -1119,11 +1157,11 @@ function redeemLives() {
     })
     .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
-function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveGo').hidden = save.lives < 1; $('srReviveShield').hidden = save.shields < 1; $('srReviveS').textContent = fmt(save.shields); $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
+function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveGo').hidden = save.lives < 1; $('srReviveShield').hidden = shN() < 1; $('srReviveS').textContent = fmt(shN()); $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
 function declineRevive() { if (!reviveOffer) return; reviveOffer = false; gameOver(); }
 function doRevive(useShield) {
-  if (!reviveOffer || (useShield ? save.shields < 1 : save.lives < 1)) return;
-  reviveOffer = false; if (useShield) save.shields--; else save.lives--; persist();
+  if (!reviveOffer || (useShield ? shN() < 1 : save.lives < 1)) return;
+  reviveOffer = false; if (useShield) { if (save.shields > 0) save.shields--; else save.xs--; } else save.lives--; persist();
   resetPlayer(); P.invuln = 2.6; state = 'run'; dieT = 0; timeScale = 1; tsHold = -1; speed = Math.max(9, Math.min(26, crashSpeed * 0.8)); flash = 0.35; shake = 0;
   th.forEach(function (e) { if (e.on && e.z < 36) e.on = false; });
   setUI('run'); AU.ui(); AU.startMusic(); AU.setIntensity(0.5); hud.dirty = true; last = performance.now();
@@ -1398,7 +1436,7 @@ var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srPass', openPass); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
+bind('srGiftBtn', openDaily); bind('srPass', openPass); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srShieldUsd', openShields); bind('srShieldsClose', closeShields); bind('srShPack0', function () { buyShieldPack(0); }); bind('srShPack1', function () { buyShieldPack(1); }); bind('srShPack2', function () { buyShieldPack(2); }); bind('srShKeyT', function () { var k = $('srShKey'); k.hidden = !k.hidden; }); bind('srShRedeem', redeemShields); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);

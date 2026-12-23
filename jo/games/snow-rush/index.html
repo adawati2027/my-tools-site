@@ -277,6 +277,11 @@ html.sr-ltr .sr-up small{font-size:11px;}
 
 .srb15{right:calc(12px + 112px) !important;background:linear-gradient(#bfe6ff,#5aaef0) !important;color:#08305a !important;box-shadow:0 4px 0 #2a6fb0,0 8px 18px rgba(0,0,0,.35) !important;}
 #srBoostBtn15{animation:none;}
+
+.sr-shieldrow .sr-btns{display:flex;gap:6px;flex:0 0 auto;}
+.sr-shieldrow .sr-btns .sr-btn[hidden]{display:none;}
+#srShieldsOv{z-index:8;}
+#srShieldsOv .sr-big{font-size:48px;}
 </style>
 </head>
 <body class="sr-full">
@@ -304,7 +309,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
       <button class="sr-gift" id="srGiftBtn" type="button" aria-label="المكافأة اليومية">🎁<i class="sr-dot"></i></button>
       <h2 class="sr-ttl">انزلاق الثلج<small>انزل التلّ مع البطريق الصغير، تفادَ العقبات واجمع العملات</small></h2>
       <div class="sr-stats"><div class="sr-stat"><b id="srBest">0</b><span>أفضل نتيجة</span></div><div class="sr-stat"><b id="srTotal">0</b><span><i class="sr-cd"></i>عملاتك</span></div></div>
-      <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
+      <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><span class="sr-btns"><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button><button class="sr-btn usd" id="srShieldUsd" type="button" aria-label="شراء دروع بالدولار" hidden>$</button></span></div>
       <div class="sr-msn" id="srMsnMenu"></div>
       <div class="sr-pass" id="srPass"></div>
       <div class="sr-shieldrow" id="srLivesRow"><div class="sr-shl"><span class="ic">♥</span><div><b>فرص ثانية</b><small id="srLivesCount"></small></div></div><button class="sr-btn gold" id="srLivesOpen" type="button">اشترِ</button></div>
@@ -360,6 +365,17 @@ html.sr-ltr .sr-up small{font-size:11px;}
       <button class="sr-btn ghost sm" id="srLivesKeyT" type="button">عندي مفتاح</button>
       <div class="sr-key" id="srLivesKey" hidden><div class="sr-hint">بعد الشراء يصلك مفتاح بالبريد. الصقه هنا.</div><input id="srLivesIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="sr-btn gold sm" id="srLivesRedeem" type="button">تفعيل</button></div>
       <button class="sr-btn ghost" id="srLivesClose" type="button">رجوع</button>
+    </div></div>
+    <div class="sr-ov" id="srShieldsOv"><div class="sr-panel">
+      <h2>🛡️ دروع احتياطية</h2>
+      <div class="sr-hint">كل درع يمتصّ ضربة واحدة ويكمّل بك من مكان السقوط.</div>
+      <div class="sr-big" id="srShN">0</div>
+      <button class="sr-btn usd" id="srShPack0" type="button">درع واحد — $1</button>
+      <button class="sr-btn usd" id="srShPack1" type="button">5 دروع — $3</button>
+      <button class="sr-btn usd" id="srShPack2" type="button">10 دروع — $5</button>
+      <button class="sr-btn ghost sm" id="srShKeyT" type="button">عندي مفتاح</button>
+      <div class="sr-key" id="srShKey" hidden><div class="sr-hint">اختر الباقة التي اشتريتها ثم الصق المفتاح الذي وصلك بالبريد.</div><input id="srShIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"><button class="sr-btn gold sm" id="srShRedeem" type="button">تفعيل</button></div>
+      <button class="sr-btn ghost" id="srShieldsClose" type="button">رجوع</button>
     </div></div>
     <div class="sr-ov" id="srShop"><div class="sr-panel">
       <button class="sr-topback" id="srShopBack" type="button">رجوع ›</button>
@@ -428,7 +444,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
 <script src="jo/games/snow-rush/sr-sync.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=38"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=39"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=3"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>

@@ -242,3 +242,8 @@ html.sr-ltr .sr-up small{font-size:11px;}
 
 .srb15{right:calc(12px + 112px) !important;background:linear-gradient(#bfe6ff,#5aaef0) !important;color:#08305a !important;box-shadow:0 4px 0 #2a6fb0,0 8px 18px rgba(0,0,0,.35) !important;}
 #srBoostBtn15{animation:none;}
+
+.sr-shieldrow .sr-btns{display:flex;gap:6px;flex:0 0 auto;}
+.sr-shieldrow .sr-btns .sr-btn[hidden]{display:none;}
+#srShieldsOv{z-index:8;}
+#srShieldsOv .sr-big{font-size:48px;}
