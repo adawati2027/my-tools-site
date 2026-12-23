@@ -1049,7 +1049,7 @@ function openPass() {
 }
 function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
 function updateMenuStats() { updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
-var SHIELD_COST = 2000, SHIELD_MAX = 5;
+var SHIELD_COST = 5000, SHIELD_MAX = 5;
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
   $('srShieldN').textContent = 'لديك ' + fmt(save.shields) + ' من ' + SHIELD_MAX + ' · يمتصّ ضربة واحدة';

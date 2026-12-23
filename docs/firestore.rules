@@ -274,7 +274,7 @@ service cloud.firestore {
       function buyShield(o, d) {
         return d.diff(o).affectedKeys().hasOnly(['coins','shields','updatedAt'])
           && d.shields is int && d.shields == o.shields + 1 && d.shields <= 5
-          && d.coins is int && d.coins == o.coins - 2000;
+          && d.coins is int && d.coins == o.coins - 5000;
       }
       function upgradeOne(o, d, k) {
         return d.diff(o).affectedKeys().hasOnly(['coins','upg','updatedAt'])
