@@ -2,7 +2,7 @@
 (function (SR) {
 'use strict';
 var G = SR.gl; if (!G) return; var T3 = G.T3, M = SR.glm, U = G.uni, clamp = G.clamp, C = G.C, ZP = C.ZP, A = SR.art, PI = Math.PI;
-var TY = { YETI: 6, BEAR: 7 };
+var TY = { YETI: 6, BEAR: 7, DINO: 11 };
 
 /* ---------- glow points (additive) ---------- */
 var GL = { max: 420, n: 0, pos: null, col: null, siz: null, pts: null, u: null };
@@ -131,7 +131,7 @@ function frameCub(S, g, dt) {
 }
 
 /* ---------- beasts ---------- */
-var bz = { yeti: [], bear: [] };
+var bz = { yeti: [], bear: [] }, dz = [];
 function frameBeasts(S, g) {
   var th = S.th, cam = S.cam, ni = 0, nb = 0, i, e, t = S.time, trk = { yeti: 0, bear: 0 };
   for (i = 0; i < th.length; i++) {
@@ -144,6 +144,16 @@ function frameBeasts(S, g) {
     ud.main.position.y = Math.abs(Math.sin(ph)) * 0.04;
     if (kind === 'yeti') G.glow(e.x + cam.curveW(z) , 1.7, -z + 0.3, 0.5, 1, 0.2, 0.15, 0.5 * a);
   }
+  var nd = 0;
+  for (i = 0; i < th.length; i++) {
+    e = th[i]; if (!e.on || e.t !== TY.DINO || e.z < 1.2 || e.z > C.ZFAR || nd >= 3) continue;
+    var d = dz[nd]; if (!d) { d = dz[nd] = M.dino(); G.scene.add(d); } nd++;
+    var zz = e.z, aa = zz > C.ZFAR - 12 ? clamp((C.ZFAR - zz) / 12, 0.02, 1) : zz < 2.2 ? clamp(zz - 1.2, 0.02, 1) : 1, du = d.userData, pp = t * 5.5 + e.a, sw2 = Math.sin(pp);
+    d.visible = true; d.position.set(e.x + cam.curveW(zz), 0, -zz); d.rotation.y = (e.dir || 0) * 0.12; d.scale.setScalar(aa);
+    du.ll.rotation.x = sw2 * 0.55; du.lr.rotation.x = -sw2 * 0.55; du.main.position.y = Math.abs(sw2) * 0.09;
+    du.jaw.position.y = 2.8 + Math.abs(sw2) * 0.09; du.jaw.rotation.x = 0.1 + 0.28 * Math.max(0, Math.sin(t * 2.4));
+  }
+  for (i = nd; i < dz.length; i++) dz[i].visible = false;
   for (var k in bz) for (i = trk[k]; i < bz[k].length; i++) bz[k][i].visible = false;
 }
 

@@ -108,6 +108,9 @@ SR.audio = {
   record: function () { if (!ok()) return; var t = now(); [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(t + i * 0.09, f, 0.25, 'triangle', 0.2); }); },
   cheer: function () { if (!ok()) return; var t = now(); [880, 1175, 1480].forEach(function (f, i) { tone(t + i * 0.07, f, 0.14, 'triangle', 0.13, f * 1.12); }); tone(t + 0.24, 1760, 0.2, 'sine', 0.1); },
   cub: function () { if (!ok()) return; var t = now(); tone(t, 700, 0.1, 'triangle', 0.1, 1000); tone(t + 0.11, 900, 0.12, 'triangle', 0.1, 1250); },
+  rumble: function () { if (!ok()) return; var t = now(); noise(t, 2.4, 0.3, 160, 70, 'lowpass'); tone(t, 55, 2.2, 'sawtooth', 0.09, 38); tone(t + 0.8, 70, 1.4, 'square', 0.05, 40); },
+  wind: function () { if (!ok()) return; var t = now(); noise(t, 3.2, 0.2, 500, 2400, 'bandpass'); noise(t + 2.6, 5, 0.13, 1800, 500, 'bandpass'); },
+  roar: function () { if (!ok()) return; var t = now(); noise(t, 1.0, 0.26, 900, 180, 'lowpass'); tone(t, 150, 0.9, 'sawtooth', 0.16, 55); tone(t + 0.03, 190, 0.8, 'square', 0.07, 70); tone(t + 0.15, 95, 0.7, 'sawtooth', 0.1, 45); },
   tier: function () { if (!ok()) return; var t = now(); [392, 523, 659, 784].forEach(function (f, i) { tone(t + i * 0.08, f, 0.22, 'sawtooth', 0.07, f); tone(t + i * 0.08, f * 2, 0.2, 'triangle', 0.1); }); },
   gift: function () { if (!ok()) return; var t = now(); [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { tone(t + i * 0.07, f, 0.22, 'triangle', 0.17); }); },
   tick: function (hi) { if (!ok()) return; tone(now(), hi ? 880 : 520, 0.12, 'sine', 0.2); }

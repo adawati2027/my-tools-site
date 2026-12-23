@@ -37,13 +37,13 @@ function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('s
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
-var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10 };
+var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10, DINO: 11 };
 var DIM = {};
 DIM[TY.TREE] = { len: 0.9, hw: 0.4, lo: 0, hi: 2.4 }; DIM[TY.ROCK] = { len: 1.0, hw: 0.44, lo: 0, hi: 0.66 };
 DIM[TY.ICE] = { len: 1.0, hw: 0.5, lo: 0, hi: 2.2 }; DIM[TY.BAR] = { len: 0.6, hw: 0.5, lo: 0.58, hi: 1.8 };
 DIM[TY.RAMP] = { len: 3.0, hw: 0.5, lo: 0, hi: 0 }; DIM[TY.YETI] = { len: 1.0, hw: 0.42, lo: 0, hi: 1.9 };
-DIM[TY.BEAR] = { len: 1.1, hw: 0.5, lo: 0, hi: 1.6 }; DIM[TY.BALL] = { len: 1.2, hw: 0.56, lo: 0, hi: 1.25 };
-function ballV() { return 8 + 0.5 * Math.min(tier, TIERMAX); }
+DIM[TY.BEAR] = { len: 1.1, hw: 0.5, lo: 0, hi: 1.6 }; DIM[TY.BALL] = { len: 1.2, hw: 0.56, lo: 0, hi: 1.25 }; DIM[TY.DINO] = { len: 2.2, hw: 0.95, lo: 0, hi: 4 };
+function ballV() { return 8 + 0.5 * Math.min(tier, TIERMAX) + 1.2 * ST; }
 
 var cam = {
   W: 0, H: 0, hor: 0, f: 0, camH: 2.4, camX: 0, curve: 0, LW: LW, RW: RW, scroll: 0, unit: 0, fov: 1,
@@ -100,7 +100,7 @@ function boostStep(dt) {
   }
 }
 function boostGo(m) { if (boost.on || boost.btn <= 0 || state !== 'run') return; boost.top = m === 1.5 ? 1.5 : BOOST_MUL; boost.on = true; boost.t = 0; boost.mul = boost.top; boost.btn = 0; kick = 0.7; flash = 0.25; AU.ui(); popup(boost.top === 1.5 ? 'تسريع ×1.5' : 'تسريع ×2', cam.W / 2, cam.H * 0.4, '#ffd24a', 34); boostUI(); }
-var runT = 0, tier = 0, spawnN = { haz: 0, mov: 0, coin: 0 }, simHits = 0, TIERMAX = 8;
+var ST = 0, runT = 0, tier = 0, spawnN = { haz: 0, mov: 0, coin: 0 }, simHits = 0, TIERMAX = 8;
 var cub = { on: false, t: 0, x: 0, y: 0, side: 1, puff: 0 }, CUB_EVERY = 120, CUB_LIFE = 15;
 var P = {
   lane: 0, x: 0, y: 0, vy: 0, grounded: true, slideT: 0, sqY: 1, sqV: 0, tilt: 0, blink: 0, bnext: 2, flap: 0, prevX: 0,
@@ -240,19 +240,86 @@ var TPL = [
   [0.42, 1.4, ['.O.', '...', '...', '...'], 1],
   [0.5, 1.4, ['O.T', '...', '.R.', '...'], 2],
   [0.62, 1.2, ['O..', '...', '..O', '...', 'BBB'], 3],
-  [0.8, 2, ['TRT:.7', 'BBB:.7', 'TRT:.7', 'I.I', '...'], 6]
+  [0.8, 2, ['TRT:.7', 'BBB:.7', 'TRT:.7', 'I.I', '...'], 6],
+  [0.7, 2, ['Y..', '...', '..W', '...', 'Y..', '...'], 0, 0.3],
+  [0.7, 2, ['O.T:.8', '...', '.O.', '...', 'T.O', '...'], 0, 0.3],
+  [0.7, 2, ['RBR:.75', 'TRT:.75', 'BBB:.75', '...'], 0, 0.3],
+  [0.8, 2, ['Y..', '.W.', '..Y', '...'], 0, 1],
+  [0.8, 2, ['O.O', '...', 'TRT:.7', 'I.I', '...'], 0, 1],
+  [0.8, 2, ['T.T:.7', '.TI:.7', 'RB.:.7', 'T.T:.7', '...'], 0, 1],
+  [0.8, 2, ['W..', '.Y.', '..W', '.Y.', 'W..', '...'], 0, 2],
+  [0.8, 2, ['O..', '.O.', '..O', '...', 'O..', '...'], 0, 2],
+  [0.8, 2, ['O.O', 'TRT:.6', 'O.O', 'RBR:.6', '...'], 0, 2],
+  [0.8, 2, ['.O.', 'Y..', '...', '..O', 'W..', '...'], 0, 2.5]
 ];
 function tw(tp, rush) {
   var w = tp[1] * (rush ? 1 + tp[0] * 2.5 : 1), rows = tp[2].join(''), tn = Math.min(tier, TIERMAX);
-  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.35, 1 - 0.09 * tn) * (runT < 120 ? 1.6 : 1); else if (/[YWO]/.test(rows) || tp[3]) w *= 1 + 0.2 * tn;
+  if (rows.replace(/[c.:s]/g, '').length === 0) w *= Math.max(0.2, 1 - 0.09 * tn - 0.1 * ST) * (runT < 120 ? 1.6 : 1); else if (/[YWO]/.test(rows) || tp[3]) w *= 1 + 0.2 * (tn + 1.5 * ST);
   return w;
 }
 var HARD = 'TIYW';
 function tierStart(n) { return 110 * n + 12 * n * n; }
 function tierOf(t) { var n = 0; while (n < TIERMAX && t >= tierStart(n + 1)) n++; return n; }
-function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX); }
+function stg(s) { return s < 20000 ? 0 : s < 30000 ? (s - 20000) / 10000 : s < 40000 ? 1 + (s - 30000) / 10000 : s < 70000 ? 2 + (s - 40000) / 30000 : 3; }
+function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX) + 2.4 * ST; }
 function D() { return Math.min(1, Math.max(trav / 4000, runT / 200)); }
-function gapSec() { return Math.max(0.7, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX)); }
+var ev = { k: '', t: 0, quiet: false, sp: 0, n: 0, last: -1, avCd: null, blCd: null, dnCd: null, ann: 0, bliz: 0, blizEl: null, herd: 0, dn: 0 };
+function evReset() { ev.k = ''; ev.t = 0; ev.quiet = false; ev.sp = 0; ev.n = 0; ev.last = -1; ev.avCd = ev.blCd = ev.dnCd = null; ev.ann = 0; ev.bliz = 0; ev.dn = 0; ST = 0; if (ev.blizEl) ev.blizEl.style.opacity = 0; }
+function evMsg(txt, c, s) { popup(txt, cam.W / 2, cam.H * 0.3, c || '#fff', s || 30); }
+function startEv(k) {
+  ev.k = k; ev.t = 0; ev.n = 0; ev.sp = 0;
+  if (k === 'av') { ev.t = -2.2; ev.quiet = true; AU.rumble(); evMsg('⚠ انهيار ثلجي! ⚠', '#ffd23f', 34); if (!RM) shake = Math.max(shake, SK(5)); }
+  else if (k === 'bl') { AU.wind(); evMsg('❄ عاصفة ثلجية!', '#bfe4ff', 32); }
+  else { ev.quiet = true; ev.herd = score >= 90000 ? 2 : 1; AU.roar(); evMsg('🦖 ديناصور! 🦖', '#7dff8a', 36); if (!RM) shake = Math.max(shake, SK(7)); flash = Math.max(flash, 0.2); }
+}
+function endEv() {
+  var k = ev.k; ev.k = ''; ev.quiet = false;
+  if (k === 'av') { ev.avCd = 2400 + rnd() * 1200; run.bonus += 150; hud.dirty = true; evMsg('نجوت من الانهيار! +150', '#7fffa8', 26); AU.cheer(); }
+  else if (k === 'bl') ev.blCd = 3000 + rnd() * 1400;
+  else { ev.dnCd = 2000 + rnd() * 1400; }
+}
+function spawnVolley() {
+  var lanes = [-1, 0, 1], a = rnd() < 0.62 ? P.lane : lanes[(rnd() * 3) | 0];
+  if (a === ev.last && rnd() < 0.6) a = lanes[(rnd() * 3) | 0];
+  ev.last = a; var b = null; if (rnd() < 0.4) { b = lanes[(rnd() * 3) | 0]; if (b === a) b = null; }
+  [a, b].forEach(function (l) { if (l === null) return; var e = addThing(TY.BALL, l * LW, ZFAR + 32); if (e) e.kind = 'ball'; });
+}
+function evTick(dt, ds) {
+  var A2 = ST >= 2, B2 = ST >= 2.5, C2 = ST >= 3;
+  if (A2 && ev.avCd === null) ev.avCd = 350; if (B2 && ev.blCd === null) ev.blCd = 1800; if (C2 && ev.dnCd === null) ev.dnCd = 500;
+  var msgs = [[20000, '⚡ تسارعت الوتيرة!'], [30000, '🔥 صعوبة أعلى!'], [40000, '❄ مفاجآت جديدة!'], [70000, '🦖 عصر الديناصورات!']];
+  if (ev.ann < msgs.length && score >= msgs[ev.ann][0]) { evMsg(msgs[ev.ann][1], '#fff', 34); AU.tier(); ev.ann++; }
+  if (ev.k === '') {
+    {
+      if (C2) ev.dnCd -= ds; if (B2) ev.blCd -= ds; if (A2) ev.avCd -= ds;
+      if (C2 && ev.dnCd <= 0) startEv('dino'); else if (B2 && ev.blCd <= 0) startEv('bl'); else if (A2 && ev.avCd <= 0) startEv('av');
+    }
+  } else {
+    ev.t += dt;
+    if (ev.k === 'av') {
+      if (ev.t >= 0 && ev.t < 7.5) { ev.sp -= dt; if (ev.sp <= 0) { ev.sp = 0.85 - 0.1 * Math.min(1, (ST - 2)); spawnVolley(); } }
+      if (!RM && ev.t > -1.2 && ev.t < 6) shake = Math.max(shake, SK(1.6));
+      if (ev.t > 9.9) endEv();
+    } else if (ev.k === 'bl') { if (ev.t > 11) endEv(); }
+    else {
+      if (ev.n < ev.herd && ev.t >= ev.n * 1.7) {
+        var side = ev.n % 2 ? -ev.dn : (ev.dn = rnd() < 0.5 ? -1 : 1), e = addThing(TY.DINO, side * LW * 0.5, front + 10);
+        if (e) { e.kind = 'dino'; e.dir = side; front = Math.max(front, e.z + 8); }
+        if (ev.n) { AU.roar(); } ev.n++;
+      }
+      if (ev.n >= ev.herd && ev.t > (ev.herd - 1) * 1.7 + 4.4) endEv();
+    }
+  }
+  var tg = ev.k === 'bl' ? (ev.t < 1.5 ? ev.t / 1.5 : ev.t > 9.5 ? Math.max(0, (11 - ev.t) / 1.5) : 1) : 0;
+  ev.bliz += (tg - ev.bliz) * Math.min(1, dt * 3);
+  if (ev.bliz > 0.01 && !ev.blizEl) {
+    var st = $('srToast').parentNode, el = document.createElement('div'); el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3;background:radial-gradient(ellipse at 50% 72%,rgba(238,246,255,.12) 0%,rgba(238,246,255,.55) 45%,rgba(238,246,255,.9) 100%)';
+    st.insertBefore(el, $('srToast')); ev.blizEl = el;
+  }
+  if (ev.blizEl) ev.blizEl.style.opacity = (ev.bliz * (RM ? 0.45 : 0.8)).toFixed(3);
+}
+function gapSec() { return Math.max(0.58, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX) - 0.04 * ST); }
 function rowGap() { return gapSec() * Math.max(17, speed); }
 var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
 function pickKind() {
@@ -281,8 +348,8 @@ function spawnChunk() {
   } else {
     var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
-      var tp = TPL[i]; if (tp[0] > d + 0.001 || i === lastTpl || (tp[3] && tier < tp[3])) continue;
-      if ((genMode === 'coins' || calm) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
+      var tp = TPL[i]; if (tp[0] > d + 0.001 || i === lastTpl || (tp[3] && tier < tp[3]) || (tp[4] && ST < tp[4])) continue;
+      if ((genMode === 'coins' || calm || ev.quiet) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
       cand.push(i); tot += tw(tp, rush);
     }
     var r = grnd() * tot, pick = cand[0];
@@ -440,7 +507,7 @@ function mult() { return 1 + Math.min(4, Math.floor(P.combo / 3)); }
 /* ---------- run control ---------- */
 function resetWorld() {
   if (SR.fx) SR.fx.trailReset();
-  segs.length = 0; segCd = 110; lastSeg = ''; cityIdx = cityStart; lmCd = 200; lmI = 0; lmSide = 1; signSide = 1; hideBanner(); tun = 0; tunSent = 0; zoneNow = ''; if (AU.setZone) AU.setZone(0);
+  evReset(); segs.length = 0; segCd = 110; lastSeg = ''; cityIdx = cityStart; lmCd = 200; lmI = 0; lmSide = 1; signSide = 1; hideBanner(); tun = 0; tunSent = 0; zoneNow = ''; if (AU.setZone) AU.setZone(0);
   th.forEach(function (e) { e.on = false; }); sc.forEach(function (e) { e.on = false; }); pa.forEach(function (e) { e.on = false; }); pop.forEach(function (e) { e.on = false; });
 }
 function seedScenery() { for (var z = 6; z < ZFAR; z += 3 + rnd() * 3) { var sd = rnd() < 0.5 ? -1 : 1, r = rnd(); addScen(r < 0.55 ? 0 : r < 0.8 ? 1 : r < 0.9 ? 2 : 3, sd * (RW + 0.9 + rnd() * 6), z); } }
@@ -450,7 +517,7 @@ function resetPlayer() {
 }
 function toMenu() {
   if (glRetry) { try { var rk = +sessionStorage.getItem('sr_glr') || 0; if (Date.now() - rk > 120000) { sessionStorage.setItem('sr_glr', String(Date.now())); location.reload(); return; } } catch (e) {} }
-  raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
+  raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; evReset(); runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
 }
 function startRun() { raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); beginRun(); }
@@ -573,9 +640,10 @@ function updateThings(dt, ds) {
     var e = th[i]; if (!e.on) continue;
     e.pz = e.z; e.z -= ds + (e.t === TY.BALL ? ballV() * dt : 0); e.age += dt;
     if (e.t === TY.YETI || e.t === TY.BEAR) {
-      if (e.z < 58) { var tn2 = Math.min(tier, TIERMAX), sp = e.t === TY.YETI ? 1.7 + 0.12 * tn2 : 1.1 + 0.1 * tn2; e.x += e.dir * sp * dt; if (e.x > LW) { e.x = LW; e.dir = -1; } else if (e.x < -LW) { e.x = -LW; e.dir = 1; } }
+      if (e.z < 58) { var tn2 = Math.min(tier, TIERMAX), sp = (e.t === TY.YETI ? 1.7 + 0.12 * tn2 : 1.1 + 0.1 * tn2) + 0.25 * ST; e.x += e.dir * sp * dt; if (e.x > LW) { e.x = LW; e.dir = -1; } else if (e.x < -LW) { e.x = -LW; e.dir = 1; } }
     }
     if (e.z < -3) { e.on = false; continue; }
+    if (e.t === TY.DINO && e.z < 24 && !RM) shake = Math.max(shake, SK(2.4));
     if (e.t === TY.COIN || e.t === TY.ORB) {
       if (mag && e.t === TY.COIN && e.z > ZP - 0.6 && e.z < ZP + (P.rocket > 0 ? 22 : 15) && Math.abs(e.x - P.x) < (P.rocket > 0 ? 5 : 3.6)) {
         var k = Math.min(1, dt * 9); e.x += (P.x - e.x) * k; e.z += (ZP - e.z) * k * 0.9; e.y += (P.y + 0.45 - e.y) * k;
@@ -606,6 +674,7 @@ function updateThings(dt, ds) {
     }
     if (!e.passed && e.z < ZP - hl - 0.15) {
       e.passed = true; var ld = lat;
+      if (e.t === TY.DINO && state === 'run') { run.bonus += 300; hud.dirty = true; AU.cheer(); evMsg('نجوت من الديناصور! +300', '#7dff8a', 26); }
       if (state === 'run') {
         if (e.t === TY.ROCK && ld < 0.55 && P.y > 0.3) comboHit('قفزة رائعة!', false);
         else if (e.t === TY.BAR && ld < 0.55 && P.slideT > 0) comboHit('انزلاق ماهر!', false);
@@ -695,6 +764,7 @@ function update(rdt) {
     introT += dt; runT += dt; if (((runT * 0.25) | 0) !== (((runT - dt) * 0.25) | 0)) snapSave(); var nt = tierOf(runT); if (nt !== tier) { tier = nt; }
     save.cubT += dt; if (!cub.on && save.cubT >= CUB_EVERY) startCub();
     boostStep(dt);
+    ST = stg(score); evTick(dt, speed * dt);
     var target = speedBase(trav) * Math.max(P.rocket > 0 ? 1.5 : 1, boost.mul) * Math.min(1, 0.4 + introT * 0.45);
     speed += (target - speed) * Math.min(1, dt * (P.rocket > 0 ? 2 : 3));
     var ds = speed * dt; trav += ds; run.sd += ds / boost.mul; if (SR.fx) SR.fx.trailPush(trav, P.x, P.grounded); run.dist = trav; score = Math.floor(run.sd + run.bonus + run.coins * 10);
@@ -725,7 +795,7 @@ function heroState() {
   return { x: h.x, y: h.y, k: h.s * 1.15 / 100, tilt: P.tilt + (sl ? 0 : 0), sw: sw, sh: sy, t: time, blink: ob, flap: P.flap, grounded: P.grounded && P.rocket <= 0, speedN: clamp(speed / 34, 0, 1), flame: P.rocket > 0 ? 1 : (state === 'run' ? 0.5 : 0.2), boost: boostAmt, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trad: save.trad, lq: SR.fx ? SR.fx.q : 2, crashed: false, back: heroTurn, focus: P.rocket > 0 || sl, mouth: P.rocket > 0 && time % 1 > 0.5, headDip: sl ? 12 : 0, g: h.g };
 }
 var sceneX = { cam: cam, time: 0, night: 0, a: 1, wx: 0, z: 0 };
-var MARK = {}; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3; MARK[TY.BALL] = 1.7;
+var MARK = {}; MARK[TY.DINO] = 4.2; MARK[TY.TREE] = 2.9; MARK[TY.ROCK] = 1.0; MARK[TY.ICE] = 2.2; MARK[TY.BAR] = 2.0; MARK[TY.YETI] = 2.2; MARK[TY.BEAR] = 2.3; MARK[TY.BALL] = 1.7;
 function telegraph(e, x, y, s, z) {
   var hgt = MARK[e.t]; if (!hgt || z < 6 || z > 58) return;
   var al = clamp((58 - z) / 20, 0, 1) * clamp((z - 6) / 6, 0, 1), pul = 0.75 + 0.25 * Math.sin(time * 8 + e.a);
@@ -755,10 +825,27 @@ function drawEntity(e, isScen) {
     case TY.YETI: A.drawBeast(ctx, x, y, s * 1.1, 'yeti', time + e.a, e.dir); break;
     case TY.BEAR: A.drawBeast(ctx, x, y, s * 1.15, 'bear', time + e.a, e.dir); break;
     case TY.BALL: drawBall(x, y, s, e.age); break;
+    case TY.DINO: drawDino(x, y, s, time + e.a); break;
     case TY.COIN: { var cy = y - e.y * s; A.drawCoin(ctx, x, cy, 0.34 * s, time * 6 + e.a); break; }
     case TY.ORB: { var oy = y - (e.y + Math.sin(time * 3 + e.a) * 0.1) * s; A.drawOrb(ctx, x, oy, 0.46 * s, e.kind, time); break; }
   }
   ctx.globalAlpha = 1;
+}
+function drawDino(x, y, s, t) {
+  var sw = Math.sin(t * 6), bob = Math.abs(sw) * 0.07 * s, mo = (0.16 + 0.17 * Math.max(0, Math.sin(t * 2.4))) * s, i;
+  A.ell(ctx, x, y, 1.2 * s, 0.2 * s, 'rgba(30,55,115,.4)');
+  ctx.fillStyle = '#2e6e3c'; A.rr(ctx, x - 0.85 * s, y - 1.35 * s + (sw > 0 ? 0 : 0.09 * s), 0.6 * s, 1.35 * s, 0.22 * s); ctx.fill(); A.rr(ctx, x + 0.25 * s, y - 1.35 * s + (sw > 0 ? 0.09 * s : 0), 0.6 * s, 1.35 * s, 0.22 * s); ctx.fill();
+  A.ell(ctx, x - 0.55 * s, y - 0.08 * s, 0.42 * s, 0.14 * s, '#245a31'); A.ell(ctx, x + 0.55 * s, y - 0.08 * s, 0.42 * s, 0.14 * s, '#245a31');
+  ctx.fillStyle = '#fff'; for (i = -1; i <= 1; i += 2) for (var k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(x + i * 0.55 * s + k * 0.17 * s - 0.05 * s, y - 0.1 * s); ctx.lineTo(x + i * 0.55 * s + k * 0.17 * s + 0.05 * s, y - 0.1 * s); ctx.lineTo(x + i * 0.55 * s + k * 0.17 * s, y + 0.07 * s); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = '#f0a93a'; for (i = -2; i <= 2; i++) { var px = x + i * 0.3 * s, py = y - 3.05 * s - bob - (2 - Math.abs(i)) * 0.06 * s; ctx.beginPath(); ctx.moveTo(px - 0.13 * s, py + 0.15 * s); ctx.lineTo(px, py - 0.22 * s); ctx.lineTo(px + 0.13 * s, py + 0.15 * s); ctx.closePath(); ctx.fill(); }
+  A.ell(ctx, x, y - 1.85 * s - bob, 1.0 * s, 1.15 * s, '#4fa35d'); A.ell(ctx, x, y - 1.7 * s - bob, 0.6 * s, 0.9 * s, '#d6e9a8'); A.ell(ctx, x + 0.45 * s, y - 2.0 * s - bob, 0.45 * s, 0.7 * s, 'rgba(20,80,40,.18)');
+  A.ell(ctx, x - 0.8 * s, y - 1.9 * s - bob, 0.13 * s, 0.26 * s, '#4fa35d'); A.ell(ctx, x + 0.8 * s, y - 1.9 * s - bob, 0.13 * s, 0.26 * s, '#4fa35d');
+  var hy = y - 3.0 * s - bob;
+  A.ell(ctx, x, hy, 0.8 * s, 0.62 * s, '#5cb86a'); A.ell(ctx, x, hy + 0.2 * s, 0.62 * s, 0.3 * s + mo * 0.4, '#7fd48a');
+  ctx.fillStyle = '#8f2a2a'; ctx.beginPath(); ctx.ellipse(x, hy + 0.3 * s + mo * 0.3, 0.5 * s, 0.08 * s + mo * 0.5, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#fff'; for (i = -3; i <= 3; i++) { var tx = x + i * 0.14 * s, ty = hy + 0.27 * s + mo * 0.3 - (0.04 * s + mo * 0.45); ctx.beginPath(); ctx.moveTo(tx - 0.05 * s, ty); ctx.lineTo(tx + 0.05 * s, ty); ctx.lineTo(tx, ty + 0.12 * s); ctx.closePath(); ctx.fill(); }
+  A.ell(ctx, x, hy + 0.1 * s, 0.07 * s, 0.045 * s, '#2a5a35');
+  for (i = -1; i <= 1; i += 2) { A.ell(ctx, x + i * 0.32 * s, hy - 0.2 * s, 0.14 * s, 0.14 * s, '#fff'); A.ell(ctx, x + i * 0.31 * s, hy - 0.19 * s, 0.05 * s, 0.09 * s, '#111'); ctx.strokeStyle = '#1f4a2a'; ctx.lineWidth = Math.max(2, 0.06 * s); ctx.beginPath(); ctx.moveTo(x + i * 0.5 * s, hy - 0.4 * s); ctx.lineTo(x + i * 0.14 * s, hy - 0.27 * s); ctx.stroke(); }
 }
 function drawBall(x, y, s, age) {
   var r = 0.64 * s, cy = y - r, rot = -age * 7, i;
@@ -1325,8 +1412,8 @@ function simBot() {
   for (L = -1; L <= 1; L++) {
     var dist = 99, act = '';
     for (i = 0; i < NTH; i++) {
-      e = th[i]; if (!e.on || (e.t >= TY.COIN && e.t !== TY.BALL) || e.t === TY.RAMP) continue;
-      var dz = e.z - ZP, lat = Math.abs(e.x - L * LW), mv = e.t === TY.YETI || e.t === TY.BEAR || e.t === TY.BALL;
+      e = th[i]; if (!e.on || (e.t >= TY.COIN && e.t !== TY.BALL && e.t !== TY.DINO) || e.t === TY.RAMP) continue;
+      var dz = e.z - ZP, lat = Math.abs(e.x - L * LW), mv = e.t === TY.YETI || e.t === TY.BEAR || e.t === TY.BALL || e.t === TY.DINO;
       if (lat > (mv ? 1.15 : 0.8) || dz < -0.9 || dz > LA * 1.7) continue;
       if (dz < dist) { dist = dz; act = e.t === TY.ROCK ? 'j' : e.t === TY.BAR ? 's' : 'x'; }
     }
@@ -1384,5 +1471,5 @@ syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
 SR.game = { startRace: startRace, toMenu: function () { AU.ensure(); toMenu(); }, score: function () { return Math.floor(run.sd + run.bonus + run.coins * 10); }, running: function () { return state === 'run'; }, isRace: function () { return !!raceSeed; } };
-window.__sr = DEV ? { boost: boost, ball: function (x, z) { return addThing(TY.BALL, x || 0, z || 24); }, get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
+window.__sr = DEV ? { get ev() { return ev; }, get ST() { return ST; }, bot: simBot, boost: boost, ball: function (x, z) { return addThing(TY.BALL, x || 0, z || 24); }, get gl() { return GLON; }, get state() { return state; }, get score() { return score; }, get fps() { return fps; }, P: P, th: th, run: run, cam: cam, save: save, set god(v) { window.__god = v; }, start: startRun, jump: jump, slide: slide, lane: moveLane, get trav() { return trav; }, set trav(v) { trav = v; }, get paused() { return paused; }, seg: function (k, a) { segs.length = 0; newSeg(k); if (a != null) { var q = segs[0]; q.b = a + q.L; q.a = a; } return segs[0] && segs[0].kind; }, get tun() { return tun; }, get nseg() { return segs.length; }, get nsc() { return sc.filter(function (e) { return e.on; }).length; }, get speed() { return speed; }, get tier() { return tier; }, sc: sc, get city() { return cityIdx; }, set city(v) { cityStart = cityIdx = v; }, get cityStart() { return cityStart; }, lm: function () { return spawnLandmark(ZFAR - 10); }, get runT() { return runT; }, set runT(v) { runT = v; }, get cub() { return cub; }, update: update, sim: simRun, over: function (sc, c) { score = sc; run.coins = c; gameOver(); }, daily: { info: dailyInfo, claim: claimDaily, data: daily, setToday: function (v) { window.__sr_today = v; }, open: function () { renderDaily(false); $('srDaily').classList.add('on'); }, claimClick: claimClick, upd: updateMenuStats } } : { get fps() { return fps; } };
 })(window.SR = window.SR || {});

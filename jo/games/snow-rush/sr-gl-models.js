@@ -407,4 +407,26 @@ M.beast = function (kind) {
   [par.ll, par.lr, par.al, par.ar].forEach(function (m) { m.castShadow = true; root.add(m); });
   root.scale.setScalar(yeti ? 1.08 : 1.02); root.userData = par; return root;
 };
+/* ---------- dinosaur ---------- */
+M.dino = function () {
+  var root = new T3.Group(), par = {}, mt = rp(new T3.MeshLambertMaterial({ vertexColors: true, flatShading: true })), G1 = '#4fa35d', G2 = '#2e6e3c', BL = '#d6e9a8', OR = '#f0a93a';
+  var b = new B(), i;
+  b.add(PRIM.sph, { c: G1, p: [0, 2.0, 0], s: [0.95, 1.15, 0.85], shade: 0.3 }).add(PRIM.sph, { c: BL, p: [0, 1.85, 0.4], s: [0.6, 0.9, 0.5] });
+  b.add(PRIM.sph, { c: G2, p: [0, 1.35, -1.0], s: [0.42, 0.4, 1.1] }).add(PRIM.sph, { c: G2, p: [0, 1.0, -2.0], s: [0.25, 0.25, 0.8] });
+  b.add(PRIM.sph, { c: G1, p: [0, 3.15, 0.35], s: [0.72, 0.58, 0.78] }).add(PRIM.sph, { c: '#7fd48a', p: [0, 2.95, 0.7], s: [0.55, 0.3, 0.6] });
+  b.add(PRIM.sph, { c: '#24472b', p: [-0.16, 3.1, 1.28], s: [0.05, 0.05, 0.04] }).add(PRIM.sph, { c: '#24472b', p: [0.16, 3.1, 1.28], s: [0.05, 0.05, 0.04] });
+  b.add(PRIM.sphL, { c: '#fff', p: [-0.38, 3.42, 0.95], s: [0.15, 0.15, 0.1], e: 0.6 }).add(PRIM.sphL, { c: '#fff', p: [0.38, 3.42, 0.95], s: [0.15, 0.15, 0.1], e: 0.6 });
+  b.add(PRIM.sphL, { c: '#111', p: [-0.38, 3.42, 1.04], s: [0.07, 0.1, 0.05] }).add(PRIM.sphL, { c: '#111', p: [0.38, 3.42, 1.04], s: [0.07, 0.1, 0.05] });
+  [[0, 3.75, 0.1, 0.4], [0, 3.1, -0.5, 0.36], [0, 2.7, -0.75, 0.42], [0, 2.1, -0.9, 0.46], [0, 1.5, -1.3, 0.34]].forEach(function (q) { b.add(PRIM.cone6, { c: OR, p: [q[0], q[1], q[2]], s: [0.18, q[3], 0.18] }); });
+  b.add(PRIM.sph, { c: G1, p: [-0.88, 2.2, 0.35], s: [0.14, 0.3, 0.14] }).add(PRIM.sph, { c: G1, p: [0.88, 2.2, 0.35], s: [0.14, 0.3, 0.14] });
+  par.main = new T3.Mesh(b.build(), mt); par.main.castShadow = true; root.add(par.main);
+  var jb = new B(); jb.add(PRIM.sph, { c: '#8f2a2a', p: [0, 0, 0.5], s: [0.5, 0.1, 0.55] }); jb.add(PRIM.sph, { c: '#7fd48a', p: [0, -0.06, 0.55], s: [0.5, 0.12, 0.6] });
+  for (i = -2; i <= 2; i++) jb.add(PRIM.cone6, { c: '#fff', p: [i * 0.17, 0.1, 0.95 - Math.abs(i) * 0.06], s: [0.05, 0.14, 0.05] });
+  par.jaw = new T3.Mesh(jb.build(), mt); par.jaw.position.set(0, 2.8, 0.35); root.add(par.jaw);
+  var lb = new B(); lb.add(PRIM.sph, { c: G2, p: [0, -0.62, 0], s: [0.3, 0.78, 0.36] }); lb.add(PRIM.sph, { c: '#245a31', p: [0, -1.38, 0.2], s: [0.4, 0.14, 0.5] });
+  for (i = -1; i <= 1; i++) lb.add(PRIM.cone6, { c: '#fff', p: [i * 0.2, -1.36, 0.68], s: [0.07, 0.16, 0.07], r: [PI / 2, 0, 0] });
+  par.ll = new T3.Mesh(lb.build(), mt); par.lr = new T3.Mesh(lb.build(), mt); par.ll.position.set(-0.58, 1.46, 0); par.lr.position.set(0.58, 1.46, 0);
+  [par.ll, par.lr].forEach(function (m) { m.castShadow = true; root.add(m); });
+  root.userData = par; return root;
+};
 })(window.SR = window.SR || {});
