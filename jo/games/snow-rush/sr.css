@@ -207,6 +207,15 @@ body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:1
 @keyframes srMPop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 .sr-pass{width:100%;max-width:320px;margin:6px auto 0;background:rgba(20,40,100,.32);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:6px 11px;text-align:right;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:900;}
 .sr-pass:empty{display:none;}
+.sr-pass{cursor:pointer;}
+#srPassOv{overflow:auto;}
+#srPassOv .sr-panel{margin:max(12px,env(safe-area-inset-top)) auto 12px;}
+#srPassList{list-style:none;margin:8px 0 10px;padding:0;max-height:min(52vh,380px);overflow:auto;text-align:right;-webkit-overflow-scrolling:touch;}
+#srPassList li{display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;border-radius:12px;background:rgba(10,24,70,.34);font-weight:800;font-size:15px;}
+#srPassList li.no{opacity:.5;}
+#srPassList li.hd{background:none;opacity:1;font-size:13px;color:#ffd23f;padding:6px 4px 2px;}
+#srPassList li .st{margin-inline-start:auto;font-size:12px;border:2px solid #ffd23f;color:#ffd23f;border-radius:8px;padding:1px 7px;transform:rotate(-6deg);}
+#srPassList li.no .st{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.6);transform:none;}
 .sr-pass span{background:rgba(255,255,255,.2);border-radius:10px;padding:1px 9px;font-size:12.5px;}
 .sr-pass .sr-mb{flex:0 0 100%;}
 .sr-lbt{display:flex;gap:6px;justify-content:center;margin:6px 0 2px;}
