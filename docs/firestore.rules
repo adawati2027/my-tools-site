@@ -193,7 +193,22 @@ service cloud.firestore {
 
     match /snowrush_users/{uid} {
       function sKeys() {
-        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt'];
+        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt','msIdx'];
+      }
+      function msThr() {
+        return [3000,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000,65000,70000,75000,80000,85000,90000,95000,100000,150000,200000];
+      }
+      function msCum() {
+        return [0,50,150,350,600,1100,1850,11850,22850,34850,47850,61850,76850,93350,111350,130850,151850,173850,196850,220850,245350,270350,305350,355350];
+      }
+      function msOk(d) {
+        return d.get('msIdx', 0) is int && d.get('msIdx', 0) >= 0 && d.get('msIdx', 0) <= 23
+          && (d.get('msIdx', 0) == 0 || msThr()[d.get('msIdx', 0) - 1] <= d.best);
+      }
+      function msClaim(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','msIdx','updatedAt'])
+          && d.msIdx is int && d.msIdx > o.get('msIdx', 0) && msOk(d)
+          && d.coins is int && d.coins == o.coins + msCum()[d.msIdx] - msCum()[o.get('msIdx', 0)];
       }
       function price() {
         return {'s1': 150, 's2': 250, 's3': 600, 's4': 500, 's5': 500, 's6': 2000, 's7': 2000, 's8': 10000, 's9': 10000, 's10': 50000, 's11': 150000, 's12': 400000, 's13': 1000000, 'h1': 120, 'h2': 200, 'h3': 500, 'h4': 500, 'h5': 2000, 'h6': 10000, 'h7': 50000, 'h8': 150000, 'h9': 400000, 'h10': 1000000, 'p1': 500, 'p2': 2000, 'p3': 10000, 'p4': 50000, 'p5': 150000, 'p6': 400000, 'p7': 1000000, 'o1': 500, 'o2': 2000, 'o3': 10000, 'o4': 50000, 'o5': 150000, 'o6': 400000, 'o7': 1000000, 't1': 500, 't2': 2000, 't3': 10000, 't4': 50000, 't5': 150000, 't6': 400000, 't7': 1000000};
@@ -220,7 +235,7 @@ service cloud.firestore {
           && d.owned is map && d.owned.keys().hasAll(['s0','h0','o0','p0','t0'])
           && d.owned.keys().hasOnly(cheap()) && d.owned.values().hasOnly([1])
           && eqOk(d) && d.upg is map && upgOk(d, 0, 3)
-          && d.dailyDay == 0 && d.dailyStreak == 0 && d.lastBuy == ''
+          && d.dailyDay == 0 && d.dailyStreak == 0 && d.lastBuy == '' && (!('msIdx' in d) || (d.msIdx is int && d.msIdx >= 0 && d.msIdx <= 23))
           && d.runAt == request.time && d.updatedAt == request.time;
       }
       function secs(o) {
@@ -283,7 +298,6 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(sKeys())
-        && request.resource.data.keys().hasAll(sKeys())
         && validNew(request.resource.data);
       allow update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(sKeys())
@@ -298,7 +312,8 @@ service cloud.firestore {
           || upgradeOne(resource.data, request.resource.data, 'm')
           || upgradeOne(resource.data, request.resource.data, 'd')
           || upgradeOne(resource.data, request.resource.data, 'r')
-          || claimGift(resource.data, request.resource.data));
+          || claimGift(resource.data, request.resource.data)
+          || msClaim(resource.data, request.resource.data));
       allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
     }
 

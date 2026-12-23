@@ -3,6 +3,8 @@
 var DEV = /[?&]dev=1/.test(location.search);
 var COL = 'snowrush_users';
 var CHEAP = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h3','h4','h5','h6','o0','o1','o2','o3','p0','p1','p2','p3','t0','t1','t2','t3'];
+var MS = [[3000,50],[5000,100],[10000,200],[15000,250],[20000,500],[25000,750],[30000,10000],[35000,11000],[40000,12000],[45000,13000],[50000,14000],[55000,15000],[60000,16500],[65000,18000],[70000,19500],[75000,21000],[80000,22000],[85000,23000],[90000,24000],[95000,24500],[100000,25000],[150000,35000],[200000,50000]];
+SR.MS = MS;
 var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
 var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false;
 var q = Promise.resolve(), pending = 0, subs = [];
@@ -19,7 +21,7 @@ function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
 function norm(d) {
   var u = d.upg || {}, o = {}; for (var k in (d.owned || {})) o[k] = 1;
   return { coins: int(d.coins, 0, 1e12), best: int(d.best, 0, 500000), shields: int(d.shields, 0, 5), sled: int(d.sled, 0, 99), hat: int(d.hat, 0, 99), out: int(d.out, 0, 99), pen: int(d.pen, 0, 99), trl: int(d.trl, 0, 99),
-    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7) };
+    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length) };
 }
 function buildCreate(l) {
   var owned = { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 }, capped = false;
@@ -29,9 +31,9 @@ function buildCreate(l) {
   var coins = int(l.coins, 0, 1e12), best = int(l.best, 0, 500000), sh = int(l.shields, 0, CAP.shields);
   if (coins > CAP.coins) { coins = CAP.coins; capped = true; }
   if (best > CAP.best) { best = CAP.best; capped = true; }
-  var u = l.upg || {};
+  var u = l.upg || {}, ms = int(l.ms, 0, MS.length); while (ms > 0 && MS[ms - 1][0] > best) ms--;
   return { capped: capped, doc: { coins: coins, best: best, shields: sh, sled: eq('s', l.sled), hat: eq('h', l.hat), out: eq('o', l.out), pen: eq('p', l.pen), trl: eq('t', l.trl),
-    owned: owned, upg: { m: up(u.m), d: up(u.d), r: up(u.r) }, dailyDay: 0, dailyStreak: 0, lastBuy: '' } };
+    owned: owned, upg: { m: up(u.m), d: up(u.d), r: up(u.r) }, dailyDay: 0, dailyStreak: 0, lastBuy: '', msIdx: ms } };
 }
 function setPath(o, p, v) { var a = p.split('.'); for (var i = 0; i < a.length - 1; i++) { if (!o[a[i]] || typeof o[a[i]] !== 'object') o[a[i]] = {}; o = o[a[i]]; } o[a[a.length - 1]] = v; }
 
@@ -115,6 +117,7 @@ SR.sync = {
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
+  milestone: function (idx, reward) { return enqueue(function () { return commit({ coins: srv.coins + reward, msIdx: idx }); }); },
   claim: function (day, streak, reward, shield) { return enqueue(function () { var f = { coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }; if (shield) f.shields = srv.shields + 1; return commit(f); }); }
 };
 })(window.SR = window.SR || {});

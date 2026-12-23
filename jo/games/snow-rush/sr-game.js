@@ -21,7 +21,8 @@ function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 /* ---------- storage ---------- */
 function ld(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
 function sv(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
-var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0,
+var MS = SR.MS || [], MSN = MS.length;
+var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0, ms: Math.max(0, Math.min(MSN, +ld('sr_ms', 0) || 0)),
   shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
@@ -33,7 +34,7 @@ save.cities = {};
 try { var cj = JSON.parse(ld('sr_cities', '{}')); if (cj && typeof cj === 'object') for (var ck in cj) if (/^[A-Z]{2}:[a-z0-9]{2,20}$/.test(ck)) save.cities[ck] = 1; } catch (e) {}
 var daily = { last: '', streak: 0, max: '' };
 try { var dj = JSON.parse(ld('sr_daily', '{}')), DRE = /^\d{4}-\d{2}-\d{2}$/; if (dj && typeof dj === 'object') { if (DRE.test(dj.last)) daily.last = dj.last; if (DRE.test(dj.max)) daily.max = dj.max; daily.streak = Math.max(0, Math.min(7, dj.streak | 0)); } } catch (e) {}
-function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); sv('sr_cities', JSON.stringify(save.cities)); }
+function persist() { sv('sr_best', save.best); sv('sr_coins', save.coins); sv('sr_sled', save.sled); sv('sr_hat', save.hat); sv('sr_out', save.out); sv('sr_pen', save.pen); sv('sr_trl', save.trl); sv('sr_ms', save.ms); sv('sr_shields', save.shields); sv('sr_lives', save.lives); sv('sr_cubT', Math.floor(save.cubT)); sv('sr_upg', JSON.stringify(save.upg)); sv('sr_owned', JSON.stringify(save.owned)); sv('sr_trad', save.trad); sv('sr_tradown', JSON.stringify(save.tradOwn)); sv('sr_usdown', JSON.stringify(save.usdOwn)); sv('sr_usdeq', JSON.stringify(save.usdEq)); sv('sr_cities', JSON.stringify(save.cities)); }
 
 /* ---------- constants ---------- */
 var ZP = 3.8, ZFAR = 76, LW = 1.05, RW = 1.62, G = 46, JV = 12.6, RV = 14, RG = 21;
@@ -549,12 +550,13 @@ function crash() {
 function gameOver() {
   state = 'over'; var nb = score > save.best; if (nb) save.best = score;
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
-  save.coins += run.coins; persist();
-  if (SR.sync) SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields });
+  save.coins += run.coins; var msR = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) msR += MS[msN++][1]; if (msR) { save.ms = msN; save.coins += msR; } persist();
+  if (SR.sync) { SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields }); if (msR) SR.sync.milestone(msN, msR); }
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
   if (SR.board) SR.board.onOver(nb, score);
   lastShare = score;
@@ -1457,16 +1459,16 @@ function frame(now) {
 }
 if (SR.real) SR.real.start(); if (SR.fx) { var qm = /[?&]q=([012])/.exec(location.search); SR.fx.init(); if (qm) { SR.fx.q = SR.fx.max = +qm[1]; } if (GLQ) SR.fx.tick = function () {}; SR.fx.onChange = function () { resize(); }; }
 function applyServer(s) {
-  var d = s.dailyDay ? new Date(s.dailyDay * 864e5).toISOString().slice(0, 10) : '', ok = Object.keys(s.owned), same = save.coins === s.coins && save.best === s.best && save.shields === s.shields && daily.last === d && daily.streak === s.dailyStreak && Object.keys(save.owned).length === ok.length && ok.every(function (k) { return save.owned[k]; });
+  var d = s.dailyDay ? new Date(s.dailyDay * 864e5).toISOString().slice(0, 10) : '', ok = Object.keys(s.owned), same = save.coins === s.coins && save.ms === s.ms && save.best === s.best && save.shields === s.shields && daily.last === d && daily.streak === s.dailyStreak && Object.keys(save.owned).length === ok.length && ok.every(function (k) { return save.owned[k]; });
   ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { if (save[k] !== s[k]) same = false; }); ['m', 'd', 'r'].forEach(function (k) { if (save.upg[k] !== s.upg[k]) same = false; });
   if (same) return;
-  save.coins = s.coins; save.best = s.best; save.shields = s.shields; ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { save[k] = s[k]; });
+  save.coins = s.coins; save.ms = s.ms; save.best = s.best; save.shields = s.shields; ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { save[k] = s[k]; });
   save.owned = {}; ok.forEach(function (k) { save.owned[k] = 1; }); save.upg = { m: s.upg.m, d: s.upg.d, r: s.upg.r };
   for (var ek in save.usdEq) save[ek] = save.usdEq[ek];
   daily.last = d; daily.max = d; daily.streak = s.dailyStreak; saveDaily(); persist(); updateMenuStats();
   if (curUI === 'shop') renderShop(); if ($('srDaily').classList.contains('on')) renderDaily(false);
 }
-if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return { coins: save.coins, best: save.best, shields: save.shields, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trl: save.trl, owned: save.owned, upg: save.upg }; }, apply: applyServer, canApply: function () { return state !== 'run' && state !== 'dying'; }, toast: toast }); }, DEV ? 300 : 2500);
+if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return { coins: save.coins, ms: save.ms, best: save.best, shields: save.shields, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trl: save.trl, owned: save.owned, upg: save.upg }; }, apply: applyServer, canApply: function () { return state !== 'run' && state !== 'dying'; }, toast: toast }); }, DEV ? 300 : 2500);
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);
