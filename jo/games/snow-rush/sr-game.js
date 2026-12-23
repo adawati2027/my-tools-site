@@ -1066,7 +1066,7 @@ function iapBuy(pid, granted) {
     .then(function () { iapBusy = false; granted(); })
     .catch(function (e) { iapBusy = false; var m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast('تعذّر إتمام الشراء، حاول لاحقًا'); AU.tick(false); });
 }
-var COIN_PRICE = { std: 20000, royal: 60000, lives: 8000 }, spendBusy = false;
+var COIN_PRICE = { std: 20000, royal: 60000 }, spendBusy = false;
 function spendCoins(key, cost, done) {
   if (save.coins < cost) { toast('تحتاج إلى ' + fmt(cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; }
   var sy = SR.sync;
@@ -1078,13 +1078,12 @@ function spendCoins(key, cost, done) {
   }
   save.coins -= cost; persist(); updateMenuStats(); done();
 }
-function buyLivesCoins() { spendCoins('x_lives', COIN_PRICE.lives, function () { grantLives(LIVES_PACK); }); }
 function grantLives(n) { save.lives = Math.min(LIVES_MAX, save.lives + n); persist(); AU.buy(); updateLivesRow(); toast('تمت إضافة ' + n + ' فرص ♥'); }
 function updateLivesRow() {
   var r = $('srLivesRow'); if (!r) return;
   var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()), ip = !!iapP();
   r.hidden = !LIVES_ON; var usdOk = !nat || ip;
-  if ($('srLivesBuy')) $('srLivesBuy').hidden = !usdOk; if ($('srLivesKeyT')) $('srLivesKeyT').hidden = !usdOk || ip; if ($('srLivesCoin')) { var lc = $('srLivesCoin'); lc.innerHTML = 'أو بالذهب · <i class="sr-cd"></i>' + fmt(COIN_PRICE.lives); lc.className = 'sr-btn ' + (save.coins >= COIN_PRICE.lives ? 'gold' : 'dis'); }
+  if ($('srLivesBuy')) $('srLivesBuy').hidden = !usdOk; if ($('srLivesKeyT')) $('srLivesKeyT').hidden = !usdOk || ip;
   if (ip) { iapLoad(); if ($('srLivesBuy')) $('srLivesBuy').textContent = 'اشترِ 10 فرص — ' + (iapPrice[IAP_IDS.lives] || '$3'); }
   if ($('srLivesOpen2')) $('srLivesOpen2').hidden = r.hidden;
   $('srLivesCount').textContent = 'لديك ' + fmt(save.lives) + ' · كمّل من مكان السقوط';
@@ -1386,7 +1385,7 @@ var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesCoin', buyLivesCoins); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
+bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);
