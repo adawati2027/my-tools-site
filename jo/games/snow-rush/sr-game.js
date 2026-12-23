@@ -84,22 +84,22 @@ function resize() {
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
 var phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
-var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1 };
+var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
-  var b = $('srBoostBtn'), t = $('srBoostTimer'); if (!b || !t) return;
-  b.hidden = !(state === 'run' && boost.btn > 0 && !boost.on); t.hidden = !(boost.on && boost.t < BOOST_DUR);
+  var b = $('srBoostBtn'), b2 = $('srBoostBtn15'), t = $('srBoostTimer'); if (!b || !t) return;
+  b.hidden = !(state === 'run' && boost.btn > 0 && !boost.on); if (b2) b2.hidden = b.hidden; t.hidden = !(boost.on && boost.t < BOOST_DUR);
   if (!t.hidden) { var r = Math.ceil(BOOST_DUR - boost.t); $('srBoostT').textContent = ((r / 60) | 0) + ':' + (r % 60 < 10 ? '0' : '') + (r % 60); }
 }
 function boostStep(dt) {
   if (boost.btn > 0) { boost.btn -= dt; if (boost.btn <= 0) { boost.btn = 0; boostUI(); } }
   if (boost.on) {
     boost.t += dt; var e = (boost.t - BOOST_DUR) / BOOST_EASE;
-    boost.mul = e <= 0 ? BOOST_MUL : e >= 1 ? 1 : 1 + (BOOST_MUL - 1) * (1 - e * e * (3 - 2 * e));
+    boost.mul = e <= 0 ? boost.top : e >= 1 ? 1 : 1 + (boost.top - 1) * (1 - e * e * (3 - 2 * e));
     if (boost.t >= BOOST_DUR + BOOST_EASE) { boost.on = false; boost.mul = 1; }
     boostUI();
   }
 }
-function boostGo() { if (boost.on || boost.btn <= 0 || state !== 'run') return; boost.on = true; boost.t = 0; boost.mul = BOOST_MUL; boost.btn = 0; kick = 0.7; flash = 0.25; AU.ui(); popup('تسريع ×2', cam.W / 2, cam.H * 0.4, '#ffd24a', 34); boostUI(); }
+function boostGo(m) { if (boost.on || boost.btn <= 0 || state !== 'run') return; boost.top = m === 1.5 ? 1.5 : BOOST_MUL; boost.on = true; boost.t = 0; boost.mul = boost.top; boost.btn = 0; kick = 0.7; flash = 0.25; AU.ui(); popup(boost.top === 1.5 ? 'تسريع ×1.5' : 'تسريع ×2', cam.W / 2, cam.H * 0.4, '#ffd24a', 34); boostUI(); }
 var runT = 0, tier = 0, spawnN = { haz: 0, mov: 0, coin: 0 }, simHits = 0, TIERMAX = 8;
 var cub = { on: false, t: 0, x: 0, y: 0, side: 1, puff: 0 }, CUB_EVERY = 120, CUB_LIFE = 15;
 var P = {
@@ -1298,7 +1298,7 @@ function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute'
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
 bind('srGiftBtn', openDaily); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesCoin', buyLivesCoins); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
-bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', boostGo); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
+bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);
 document.querySelectorAll('.sr-mute').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); toggleMute(); AU.ui(); }); });

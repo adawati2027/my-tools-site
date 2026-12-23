@@ -77,6 +77,8 @@
 #srBoostBtn b{display:block;font-size:20px;}#srBoostBtn small{display:block;font-size:11px;font-weight:700;opacity:.8;}
 #srBoostBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b4600a;}
 @keyframes srBoostPulse{50%{transform:scale(1.07);}}
+.srb15{right:calc(12px + 112px) !important;background:linear-gradient(#bfe6ff,#5aaef0) !important;color:#08305a !important;box-shadow:0 4px 0 #2a6fb0,0 8px 18px rgba(0,0,0,.35) !important;}
+#srBoostBtn15{animation:none;}
 #srBoostTimer{position:absolute;right:12px;bottom:max(18px,env(safe-area-inset-bottom));padding:4px 10px;border-radius:12px;background:rgba(20,40,100,.55);color:#ffd24a;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none;direction:ltr;}
 #srPauseBtn{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,100,.5);color:#fff;font-size:16px;cursor:pointer;pointer-events:auto;padding:0;-webkit-tap-highlight-color:transparent;}
 .sr-panel{margin:auto;width:calc(100% - 44px);max-width:340px;border:1.5px solid rgba(255,255,255,.4);border-radius:26px;padding:20px 18px 18px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(10,20,70,.5);background:linear-gradient(rgba(60,110,200,.62),rgba(26,60,140,.7));box-sizing:border-box;}
@@ -285,7 +287,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
       <div class="sr-top"><div class="sr-score" id="srScore">0</div><div class="sr-coinbox" id="srCoinBox"><i></i><span id="srCoinN">0</span></div></div>
       <div id="srCombo"></div><div id="srPw"></div>
       <button id="srPauseBtn" type="button" aria-label="إيقاف مؤقت">❚❚</button>
-      <button id="srBoostBtn" type="button" hidden><b>⚡ ×2</b><small>تسريع دقيقتين</small></button><div id="srBoostTimer" hidden>⚡ <span id="srBoostT">2:00</span></div>
+      <button id="srBoostBtn" type="button" hidden><b>⚡ ×2</b><small>تسريع دقيقتين</small></button><button id="srBoostBtn15" class="srb15" type="button" hidden><b>⚡ ×1.5</b><small>تسريع دقيقتين</small></button><div id="srBoostTimer" hidden>⚡ <span id="srBoostT">2:00</span></div>
     </div>
     <div class="sr-ov on" id="srMenu">
       <button class="sr-mute" type="button" aria-label="كتم الصوت"></button>
@@ -411,7 +413,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
 <script src="jo/games/snow-rush/sr-sync.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=24"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=32"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=33"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=3"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
