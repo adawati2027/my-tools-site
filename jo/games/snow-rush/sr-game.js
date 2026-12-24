@@ -1053,7 +1053,7 @@ var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
 function shN() { return save.shields + save.xs; }
 function updateShieldRow() {
   var b = $('srShieldBuy'), full = save.shields >= SHIELD_MAX, poor = save.coins < SHIELD_COST;
-  $('srShieldN').textContent = 'لديك ' + fmt(shN()) + ' · يمتصّ ضربة واحدة'; updateShieldUsd();
+  $('srShieldN').textContent = 'لديك ' + fmt(shN()); updateShieldUsd();
   b.innerHTML = full ? 'مكتمل ✓' : '<i class="sr-cd"></i><span>' + fmt(SHIELD_COST) + '</span>';
   b.disabled = full || poor; b.classList.toggle('dis', full || poor); b.classList.toggle('gold', !(full || poor));
   b.setAttribute('aria-label', full ? 'لديك الحد الأقصى من الدروع' : 'شراء درع احتياطي بـ ' + fmt(SHIELD_COST) + ' عملة');
