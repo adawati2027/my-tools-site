@@ -27,7 +27,13 @@ function ensure() {
   return true;
 }
 function wake() { if (AC && AC.state !== 'running') ensure(); }
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); setTimeout(wake, 300); } });
+var hiddenAt = 0;
+function rebuild() { if (!AC) return; try { AC.close(); } catch (e) {} AC = null; ensure(); if (musicOn) nextT = now() + 0.1; }
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (AC && hiddenAt && (Date.now() - hiddenAt > 1500 || AC.state !== 'running')) rebuild();
+  hiddenAt = 0; wake(); setTimeout(wake, 300);
+});
 window.addEventListener('pageshow', wake); window.addEventListener('focus', wake);
 ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, true); });
 function now() { return AC.currentTime; }
