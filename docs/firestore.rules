@@ -159,7 +159,7 @@ service cloud.firestore {
       }
       function mineOk(d, o) {
         return d.p.diff(o.p).affectedKeys().hasOnly([request.auth.uid])
-          && d.p.size() <= 4
+          && d.p.size() <= 8
           && (!(request.auth.uid in d.p) || pOk(d.p[request.auth.uid]));
       }
       allow get: if request.auth != null;

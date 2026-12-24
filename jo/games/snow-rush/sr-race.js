@@ -2,7 +2,7 @@
 'use strict';
 function $(id) { return document.getElementById(id); }
 var DEV = /[?&]dev=1/.test(location.search);
-var COL = 'snowrush_rooms', MAXP = 4, STALE = 15000;
+var COL = 'snowrush_rooms', MAXP = 8, STALE = 15000;
 var panel = $('srRace'), hudEl = $('srRaceHud');
 var S = { db: null, ref: null, code: '', data: null, unsub: null, mode: '', round: 0, seen: {}, pT: 0, hT: 0, lastSent: -1, done: false, keep: false, busy: false };
 
@@ -26,7 +26,7 @@ function getDb() {
 function errText(e) {
   var c = e && e.code || '';
   if (c === 'permission-denied') return 'السباق غير مفعّل على الخادم بعد، حاول لاحقاً';
-  if (e && e.message === 'full') return 'الغرفة ممتلئة (٤ لاعبين)';
+  if (e && e.message === 'full') return 'الغرفة ممتلئة (٨ لاعبين)';
   if (e && e.message === 'none') return 'لا توجد غرفة بهذا الرمز';
   if (e && e.message === 'started') return 'بدأ السباق في هذه الغرفة';
   return 'تعذّر الاتصال، حاول مرة أخرى';
@@ -67,7 +67,7 @@ function entry() {
     view('<button class="sr-topback" data-a="back" type="button">رجوع ›</button><h2>🏁 سباق الأصدقاء</h2><div class="sr-nmt">🔐 سجّل الدخول أولاً لتتسابق مع أصدقائك</div><button class="sr-btn gold" data-a="sign" type="button">تسجيل الدخول</button>');
     return;
   }
-  view('<button class="sr-topback" data-a="back" type="button">رجوع ›</button><h2>🏁 سباق الأصدقاء</h2><div class="sr-hint">حتى ٤ لاعبين، نفس المسار تماماً، ويفوز الأعلى نقاطاً</div>' +
+  view('<button class="sr-topback" data-a="back" type="button">رجوع ›</button><h2>🏁 سباق الأصدقاء</h2><div class="sr-hint">حتى ٨ لاعبين، نفس المسار تماماً، ويفوز الأعلى نقاطاً</div>' +
     '<div class="sr-nmf" style="margin-top:10px"><input id="srRaceName" maxlength="16" placeholder="اسمك" value="' + esc(myName()) + '" autocomplete="nickname"></div>' +
     '<button class="sr-btn go" data-a="create" type="button" style="font-size:22px;padding:13px;animation:none">إنشاء غرفة</button>' +
     '<div class="sr-nmt" style="margin-top:12px">أو أدخل رمز غرفة صديقك</div><div class="sr-nmf"><input id="srRaceCode" maxlength="4" inputmode="numeric" placeholder="٠٠٠٠" value="' + (S.pre || '') + '" style="letter-spacing:6px;direction:ltr"><button class="sr-btn gold" data-a="join" type="button">انضم</button></div>' +
