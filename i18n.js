@@ -229,6 +229,18 @@ window.__ui = function(k, n) {
   } catch (e) {}
 })();
 
+// Native app only: a stray pinch/double-tap leaves the WebView zoomed and panned so no button can be hit until restart. Lock the zoom.
+(function() {
+  try {
+    if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+    var st = document.createElement('style'); st.textContent = 'html,body{touch-action:manipulation}';
+    (document.head || document.documentElement).appendChild(st);
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(n) { document.addEventListener(n, function(e) { e.preventDefault(); }, { passive: false }); });
+  } catch (e) {}
+})();
+
 // AdSense is web-only per Google's policy — never serve/render it inside the
 // native app's WebView (that's AdMob's job instead). Disable push() so any
 // adsbygoogle.push({}) call on the page becomes a no-op, and hide the ad slots.
