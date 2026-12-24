@@ -7,7 +7,7 @@ var MS = [[3000,50],[5000,100],[10000,200],[15000,250],[20000,500],[25000,750],[
 SR.MS = MS;
 var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
 var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false;
-var q = Promise.resolve(), pending = 0, subs = [];
+var q = Promise.resolve(), pending = 0, subs = [], opTag = '?';
 
 function now() { return Date.now(); }
 function ts() { return window.firebase && firebase.firestore && firebase.firestore.FieldValue ? firebase.firestore.FieldValue.serverTimestamp() : { __ts: 1 }; }
@@ -42,14 +42,15 @@ function resync() {
   if (!ref) return Promise.resolve();
   return timeout(ref.get(), 12000).then(function (s) { if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); } emit(); }, function () {});
 }
-function fail() {
-  if (H) H.toast('تعذّر حفظ تقدّمك، حدّثنا حالتك من الحساب');
+function fail(e, tag) {
+  var c = e && (e.code || e.message) || '?'; try { console.warn('[sr-sync]', tag, c, e); } catch (x) {}
+  if (H) H.toast('تعذّر حفظ تقدّمك، حدّثنا حالتك من الحساب (' + tag + ': ' + String(c).replace('permission-denied', 'denied') + ')');
   return resync();
 }
 function enqueue(fn) {
   if (!uid) return Promise.resolve();
-  pending++;
-  q = q.then(function () { return srv ? fn() : null; }).catch(fail).then(function () { pending--; if (!pending && dirty) apply(); emit(); });
+  pending++; var tag = opTag;
+  q = q.then(function () { return srv ? fn() : null; }).catch(function (e) { return fail(e, tag); }).then(function () { pending--; if (!pending && dirty) apply(); emit(); });
   return q;
 }
 function commit(f) {
@@ -120,4 +121,5 @@ SR.sync = {
   milestone: function (idx, reward) { return enqueue(function () { return commit({ coins: srv.coins + reward, msIdx: idx }); }); },
   claim: function (day, streak, reward, shield) { return enqueue(function () { var f = { coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }; if (shield) f.shields = srv.shields + 1; return commit(f); }); }
 };
+['runEnd', 'buy', 'spend', 'equip', 'shield', 'upgrade', 'milestone', 'claim'].forEach(function (k) { var f = SR.sync[k]; SR.sync[k] = function () { opTag = k; return f.apply(this, arguments); }; });
 })(window.SR = window.SR || {});
