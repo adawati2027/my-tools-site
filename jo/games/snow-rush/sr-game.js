@@ -1065,9 +1065,9 @@ function buyShield() {
 
 /* ---------- paid shield packs ---------- */
 var SHIELD_PACKS = [
-  { n: 1, usd: '$1', iap: 'sr_shield1', tier: 'sh1', link: '' },
-  { n: 5, usd: '$3', iap: 'sr_shield5', tier: 'sh5', link: '' },
-  { n: 10, usd: '$5', iap: 'sr_shield10', tier: 'sh10', link: '' }
+  { n: 1, usd: '$1', iap: 'sr_shield1', tier: 'sh1', link: 'https://alamawi7.gumroad.com/l/snowrush-shield1' },
+  { n: 5, usd: '$3', iap: 'sr_shield5', tier: 'sh5', link: 'https://alamawi7.gumroad.com/l/snowrush-shield5' },
+  { n: 10, usd: '$5', iap: 'sr_shield10', tier: 'sh10', link: 'https://alamawi7.gumroad.com/l/snowrush-shield10' }
 ], shPick = null;
 function shUsdOk() { var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); return nat ? !!iapP() : SHIELD_PACKS.every(function (p) { return !!p.link; }); }
 function updateShieldUsd() { var b = $('srShieldUsd'); if (b) b.hidden = !shUsdOk(); }
