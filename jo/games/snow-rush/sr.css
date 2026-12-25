@@ -245,5 +245,10 @@ html.sr-ltr .sr-up small{font-size:11px;}
 
 .sr-shieldrow .sr-btns{display:flex;gap:6px;flex:0 0 auto;}
 .sr-shieldrow .sr-btns .sr-btn[hidden]{display:none;}
+.sr-shieldrow .sr-btn{min-width:0;padding:7px 10px;font-size:14px;border-radius:14px;}
+.sr-shieldrow .sr-btn.usd{padding:7px 12px;}
+.sr-shieldrow .sr-shl{flex:1 1 auto;min-width:0;}
+.sr-shieldrow .sr-shl b,.sr-shieldrow .sr-shl small{white-space:nowrap;}
+.sr-shieldrow .sr-btns{gap:5px;}
 #srShieldsOv{z-index:8;}
 #srShieldsOv .sr-big{font-size:48px;}
