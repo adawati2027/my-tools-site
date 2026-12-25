@@ -91,6 +91,7 @@ const countryTools = [
   `${BASE}/jo/calculators/package-customs/`,
   `${BASE}/jo/emergency-numbers/`,
   `${BASE}/jo/prayer-times/`,
+  `${BASE}/ramadan/`,
   `${BASE}/jo/weather/`,
   `${BASE}/jo/fuel-prices/`,
   `${BASE}/jo/holidays/`,
