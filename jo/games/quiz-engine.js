@@ -1120,6 +1120,10 @@ function initSoloMode() {
   box.style.cssText = 'margin-bottom:12px;padding:14px;background:var(--surface-2);border-radius:10px;text-align:center;';
   box.innerHTML = '<div style="font-weight:800;font-size:17px;">' + st('title') + '</div>' +
     '<div style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">' + st('sub') + '</div>';
+  const diffEl = document.getElementById('difficultySelectArea');
+  const lbl = diffEl && diffEl.previousElementSibling;
+  if (QUIZ_CONFIG.difficulties && lbl && !lbl.id) box.appendChild(lbl);
+  else if (lbl && !lbl.id && !QUIZ_CONFIG.difficulties && !QUIZ_CONFIG.categories) lbl.style.display = 'none';
   ['categorySelectArea', 'difficultySelectArea'].forEach(function(id) {
     const el = document.getElementById(id);
     if (el) { el.style.justifyContent = 'center'; box.appendChild(el); }
