@@ -2830,45 +2830,53 @@ window.addEventListener('offline', initOfflineBanner);
 
 (function() {
   var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app&utm_source=site&utm_medium=';
+  var APPLE = 'https://apps.apple.com/app/id6824287485';
   function isNative() {
     return window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   }
-  function badgeHTML(where) {
-    if (where === 'top') return '<span style="font-size:15px">▶</span><span>' + __ui('app_get') + '</span>';
+  function badgeHTML(where, store) {
+    var apple = store === 'apple';
+    if (where === 'top') return apple ? '<span style="font-size:15px"></span><span>App Store</span>' : '<span style="font-size:15px">▶</span><span>' + __ui('app_get') + '</span>';
+    if (apple) return '<span style="font-size:22px"></span><span><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + __ui('app_get_on') + '</small>App Store</span>';
     return '<span style="font-size:22px">▶</span><span><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + __ui('app_get_on') + '</small>' + __ui('app_play') + '</span>';
   }
   window.addEventListener('adawati-lang', function() {
-    document.querySelectorAll('[data-app-badge]').forEach(function(a) { a.innerHTML = badgeHTML(a.getAttribute('data-app-badge')); });
+    document.querySelectorAll('[data-app-badge]').forEach(function(a) { a.innerHTML = badgeHTML(a.getAttribute('data-app-badge'), a.getAttribute('data-store')); });
     document.querySelectorAll('[data-app-notice]').forEach(function(d) { d.textContent = __ui('app_notice'); });
   });
-  function build(where) {
+  function build(where, store) {
     var a = document.createElement('a');
-    a.href = PLAY + where;
+    a.href = store === 'apple' ? APPLE : PLAY + where;
+    a.setAttribute('data-store', store === 'apple' ? 'apple' : 'play');
     a.target = '_blank';
     a.rel = 'noopener';
     a.setAttribute('data-app-badge', where);
     a.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#111;border:1px solid #555;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;margin:10px 0;';
-    a.innerHTML = badgeHTML('home');
+    a.innerHTML = badgeHTML('home', store);
     if (where === 'top') {
       a.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;background:#111;border:1px solid #555;color:#fff;text-decoration:none;font:700 12px/1.2 system-ui,sans-serif;margin:0;white-space:nowrap;';
-      a.innerHTML = badgeHTML('top');
+      a.innerHTML = badgeHTML('top', store);
     }
     return a;
   }
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('[data-app-badge]');
+    if (a && window.gtag) gtag('event', 'install_click', { store: a.getAttribute('data-store'), placement: a.getAttribute('data-app-badge'), page: location.pathname });
+  });
   document.addEventListener('DOMContentLoaded', function() {
     if (isNative()) return;
     var ph = document.querySelector('.page-header');
     if (ph && ph.firstElementChild && !ph.querySelector('[data-app-badge]')) {
-      ph.insertBefore(build('top'), ph.firstElementChild.nextSibling);
+      var t1 = build('top'); ph.insertBefore(t1, ph.firstElementChild.nextSibling); ph.insertBefore(build('top', 'apple'), t1.nextSibling);
     }
     var ft =document.querySelector('.footer-brand-block');
-    if (ft) ft.appendChild(build('footer'));
+    if (ft) { ft.appendChild(build('footer')); ft.appendChild(build('footer', 'apple')); }
     else {
       var sf = document.querySelector('footer.footer');
       if (sf) {
         var w = document.createElement('div');
         w.style.cssText = 'text-align:center';
-        w.appendChild(build('footer'));
+        w.appendChild(build('footer')); w.appendChild(build('footer', 'apple'));
         sf.insertBefore(w, sf.firstChild);
       }
     }
@@ -2879,7 +2887,7 @@ window.addEventListener('offline', initOfflineBanner);
         var box = document.createElement('div');
         box.style.cssText = 'max-width:900px;margin:24px auto;padding:0 16px;text-align:center;';
         box.innerHTML = '<div style="padding:18px;border:1px solid var(--border,#ddd);border-radius:14px"><div data-app-notice style="font-weight:700;margin-bottom:4px">' + __ui('app_notice') + '</div></div>';
-        box.firstChild.appendChild(build('home'));
+        box.firstChild.appendChild(build('home')); box.firstChild.appendChild(build('home', 'apple'));
         f.parentNode.insertBefore(box, f);
       }
     }
