@@ -1101,10 +1101,84 @@ function showResult() {
   } else {
     document.getElementById('challengeShareArea').style.display = 'none';
     document.getElementById('leaderboardArea').style.display = 'none';
+    if (soloMode) showSoloExtras();
   }
 }
 
+let soloMode = false;
+const SOLO_T = {
+  ar: { title: '🎮 العب الآن', sub: 'بدون تسجيل — ابدأ مباشرة', btn: 'ابدأ الاختبار ▶', or: 'أو تحدَّ أصحابك على الأسئلة نفسها 👇', again: '🔄 العب مرة ثانية', chal: '🏆 تحدَّ أصحابك', more: '🎯 اختبارات أخرى', app: '📲 حمّل تطبيق Adawati مجاناً', play: 'Google Play', ios: 'App Store' },
+  en: { title: '🎮 Play now', sub: 'No sign-up — start right away', btn: 'Start the quiz ▶', or: 'Or challenge your friends on the same questions 👇', again: '🔄 Play again', chal: '🏆 Challenge friends', more: '🎯 More quizzes', app: '📲 Get the Adawati app free', play: 'Google Play', ios: 'App Store' }
+};
+function st(k) { return SOLO_T[quizLang][k]; }
+
+function initSoloMode() {
+  const area = document.getElementById('challengeStartArea');
+  if (!area || document.getElementById('soloBox')) return;
+  const box = document.createElement('div');
+  box.id = 'soloBox';
+  box.style.cssText = 'margin-bottom:12px;padding:14px;background:var(--surface-2);border-radius:10px;text-align:center;';
+  box.innerHTML = '<div style="font-weight:800;font-size:17px;">' + st('title') + '</div>' +
+    '<div style="font-size:13px;color:var(--text-muted);margin:4px 0 10px;">' + st('sub') + '</div>';
+  ['categorySelectArea', 'difficultySelectArea'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) { el.style.justifyContent = 'center'; box.appendChild(el); }
+  });
+  const btn = document.createElement('button');
+  btn.id = 'soloStartBtn';
+  btn.textContent = st('btn');
+  btn.style.cssText = 'width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:800;cursor:pointer;';
+  btn.onclick = startSolo;
+  box.appendChild(btn);
+  area.parentNode.insertBefore(box, area);
+  const sep = document.createElement('div');
+  sep.id = 'soloSep';
+  sep.style.cssText = 'font-size:13px;color:var(--text-muted);text-align:center;margin:0 0 8px;';
+  sep.textContent = st('or');
+  area.parentNode.insertBefore(sep, area);
+}
+
+function startSolo() {
+  soloMode = true; challengeMode = false; challengeId = null;
+  pickQuestions();
+  ['soloBox', 'soloSep', 'challengeStartArea', 'resultArea'].forEach(function(id) {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  currentQ = 0; score = 0; quizStartTime = Date.now();
+  document.getElementById('quizArea').style.display = 'block';
+  loadQuestion();
+  if (typeof gtag === 'function') gtag('event', 'quiz_solo_start', { game_id: QUIZ_CONFIG.gameId });
+}
+
+function showSoloExtras() {
+  let ex = document.getElementById('soloExtras');
+  if (!ex) {
+    ex = document.createElement('div');
+    ex.id = 'soloExtras';
+    ex.style.cssText = 'margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:center;';
+    const row = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;';
+    const b = 'padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;';
+    ex.innerHTML =
+      '<div style="' + row + '"><button id="soloAgainBtn" style="' + b + 'background:var(--primary);color:#fff;border:none;">' + st('again') + '</button>' +
+      '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
+      '<a href="/jo/games/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>' +
+      '<div style="font-size:14px;font-weight:700;margin-top:6px;">' + st('app') + '</div>' +
+      '<div style="' + row + '"><a href="https://play.google.com/store/apps/details?id=space.adawati.app&referrer=utm_source%3Dsite%26utm_medium%3Dquiz_result" target="_blank" rel="noopener" style="' + b + 'background:#111;color:#fff;">' + st('play') + '</a>' +
+      '<a href="https://apps.apple.com/app/id6824287485" target="_blank" rel="noopener" style="' + b + 'background:#111;color:#fff;">' + st('ios') + '</a></div>';
+    document.getElementById('resultArea').appendChild(ex);
+    document.getElementById('soloAgainBtn').onclick = restart;
+    document.getElementById('soloChalBtn').onclick = function() {
+      soloMode = false;
+      document.getElementById('resultArea').style.display = 'none';
+      ['soloBox', 'soloSep', 'challengeStartArea'].forEach(function(id) { const el = document.getElementById(id); if (el) el.style.display = ''; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+  ex.style.display = 'flex';
+}
+
 function restart() {
+  if (soloMode) { startSolo(); return; }
   location.href = location.origin + location.pathname;
 }
 
@@ -1160,6 +1234,7 @@ if (urlChallengeId) {
 } else {
   initCategorySelector();
   initDifficultySelector();
+  initSoloMode();
   renderChallengeHistory();
   startChallengeHistorySync();
 }
