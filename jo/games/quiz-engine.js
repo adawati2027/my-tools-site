@@ -835,18 +835,49 @@ function downloadCanvasImage(blob, dataUrl) {
   setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 }
 
+// Premium share card (/share-card.js, loaded lazily; same-origin so CSP-safe). Any failure falls back to the old canvas/text path.
+function loadShareCard(cb) {
+  if (window.AdawatiShareCard) { cb(); return; }
+  if (loadShareCard.q) { loadShareCard.q.push(cb); return; }
+  loadShareCard.q = [cb];
+  const sc = document.createElement('script');
+  sc.src = '/share-card.js?v=1';
+  sc.onload = function() { const q = loadShareCard.q; loadShareCard.q = null; q.forEach(function(f) { f(); }); };
+  sc.onerror = function() { loadShareCard.q = null; };
+  document.head.appendChild(sc);
+}
+function cardOk() { return !!(window.AdawatiShareCard && AdawatiShareCard.supported && AdawatiShareCard.supported()); }
+function stripEmoji(t) { return String(t || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); }
+function qCard(rawText) {
+  const total = activeQuestions.length, pct = Math.round((score / total) * 100);
+  const rml = qResultMessages(), rm = rml.find(function(r) { return pct >= r.min; }) || rml[rml.length - 1];
+  const c = { tool: QUIZ_CONFIG.gameId || 'quiz', theme: 'glass', format: 'story', lang: quizLang === 'en' ? 'en' : 'ar',
+    title: stripEmoji(qShareTitle()), bigNumber: pct + '%', ring: pct / 100, unit: score + ' / ' + total, subtitle: stripEmoji(rm.msg) };
+  if (rawText) c.rawText = rawText;
+  return c;
+}
+
 function shareResult() {
   const pct = Math.round((score / activeQuestions.length) * 100);
   let text = qResultText(score, activeQuestions.length, pct);
   if (challengeMode && challengeId) text += buildLeaderboardShareText();
   const gid = encodeURIComponent(QUIZ_CONFIG.gameId || 'quiz');
-  const utm = 'utm_source=share&utm_medium=result&utm_campaign=' + gid;
+  const viaCard = cardOk();
+  const utm = 'utm_source=share&utm_medium=' + (viaCard ? 'card' : 'result') + '&utm_campaign=' + gid;
   const url = (challengeMode && challengeId)
     ? (location.origin + location.pathname + '?challenge=' + challengeId + '&' + utm)
     : (location.origin + location.pathname + '?' + utm);
-  const appLine = (quizLang === 'en' ? '\n📱 Get the Adawati app: ' : '\n📱 حمّل تطبيق أدواتي: ') + 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=utm_source%3Dshare%26utm_medium%3Dresult%26utm_campaign%3D' + gid;
+  const appLine = (quizLang === 'en' ? '\n📱 Get the Adawati app: ' : '\n📱 حمّل تطبيق Adawati: ') + 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=' + encodeURIComponent(utm) + '\n🍎 App Store: https://apps.apple.com/app/id6824287485';
   text += appLine;
 
+  if (viaCard) {
+    AdawatiShareCard.share(qCard(text + ' ' + url)).then(function(r) { if (r === 'failed') legacyShareResult(text, url); }, function() { legacyShareResult(text, url); });
+    return;
+  }
+  legacyShareResult(text, url);
+}
+
+function legacyShareResult(text, url) {
   try {
     const canvas = buildResultShareCanvas();
     // toDataURL is synchronous, unlike toBlob — calling navigator.share() from
@@ -1088,6 +1119,7 @@ function showResult() {
   document.getElementById('resultEmoji').textContent = rm.emoji;
   document.getElementById('resultScore').textContent = qt('score_label')(score, activeQuestions.length, pct);
   document.getElementById('resultMessage').textContent = rm.msg;
+  loadShareCard(function() { if (cardOk()) AdawatiShareCard.prepare(qCard()); });
 
   if (typeof gtag === 'function') gtag('event', 'quiz_completed', { game_id: QUIZ_CONFIG.gameId, score_pct: pct });
 
