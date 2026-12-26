@@ -353,7 +353,7 @@ function loadLangPack(lang) {
   if (_langPackPromises[lang]) return _langPackPromises[lang];
   var p = new Promise(function(resolve, reject) {
     var s = document.createElement('script');
-    s.src = I18N_BASE + 'i18n-lang-' + lang + '.js?v=2';
+    s.src = I18N_BASE + 'i18n-lang-' + lang + '.js?v=3';
     s.onload = function() { resolve(); };
     s.onerror = function() { reject(new Error('lang pack failed: ' + lang)); };
     document.head.appendChild(s);
@@ -2579,6 +2579,12 @@ async function initCountryDetect() {
   // Use sessionStorage so country detection is fresh each browser session
   let code = sessionStorage.getItem('adawati_country');
   if (!code) {
+    try {
+      var _cc = JSON.parse(localStorage.getItem('adawati_country_cache') || 'null');
+      if (_cc && _cc.c && Date.now() - _cc.t < 6048e5) { code = _cc.c; sessionStorage.setItem('adawati_country', code); }
+    } catch(e) {}
+  }
+  if (!code) {
     async function _tryIpLookup() {
       try {
         const r = await fetch('https://api.country.is/');
@@ -2594,8 +2600,12 @@ async function initCountryDetect() {
     // just the app's hub redirect. IP is a far more reliable signal for "what
     // country is this person actually in" than their UI language choice.
     code = await _tryIpLookup();
+    var _fromIp = !!code;
     if (!code) code = detectCountryFromLang();
-    if (code) sessionStorage.setItem('adawati_country', code);
+    if (code) {
+      sessionStorage.setItem('adawati_country', code);
+      if (_fromIp) { try { localStorage.setItem('adawati_country_cache', JSON.stringify({ c: code, t: Date.now() })); } catch(e) {} }
+    }
   }
   // Native app cold start: land the user on their own country hub instead of
   // the global English homepage. Web visitors are never redirected this way —

@@ -6,7 +6,7 @@ window.T.de = {
     hero_title:'Kostenlose Online-Tools zum Berechnen, Konvertieren und Produktivsein',
     hero_sub:'Schnelle und genaue Tools, die direkt in Ihrem Browser funktionieren — ohne Registrierung, 100% kostenlos',
     badge_count:'40+ Tools', badge_free:'100% Kostenlos', badge_noreg:'Ohne Registrierung', badge_privacy:'Lokale Verarbeitung',
-cty_global:'Global', cty_om:'Oman', cty_ae:'Vereinigte Arabische Emirate', cty_sa:'Saudi-Arabien', cty_us:'USA', cty_uk:'Vereinigtes Königreich', cty_jo:'Jordanien', cty_in:'Indien', cty_pk:'Pakistan', cty_bd:'Bangladesch', cty_eg:'Ägypten', cty_ph:'Philippinen', badge_privacy_full:'Die meisten Tools funktionieren lokal in Ihrem Browser', badge_count_full:'40+ Tools & Anleitungen', export_img_btn:'📸 Als Bild exportieren',
+cty_global:'Global', cty_om:'Oman', cty_ae:'Vereinigte Arabische Emirate', cty_sa:'Saudi-Arabien', cty_us:'USA', cty_uk:'Vereinigtes Königreich', cty_jo:'Jordanien', cty_in:'Indien', cty_pk:'Pakistan', cty_bd:'Bangladesch', cty_eg:'Ägypten', cty_ph:'Philippinen', badge_privacy_full:'Die meisten Tools funktionieren lokal in Ihrem Browser', badge_count_full:'200+ Tools & Anleitungen', export_img_btn:'📸 Als Bild exportieren',
     bmi_card_title:'BMI-Rechner', bmi_card_desc:'Berechnen Sie Ihren Body-Mass-Index',
     diet_card_title:'Kalorienrechner', diet_card_desc:'Berechnen Sie Ihren täglichen Bedarf + Ernährungsplan',
     loan_card_title:'Kreditrechner', loan_card_desc:'Berechnen Sie die Raten für jeden Kredit',

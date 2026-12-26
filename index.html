@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(!l&&/^ar(-|$)/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"")){l="ar";s.setItem("lang","ar")}if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Adawati — Free Online Tools | Calculators, Converters & More</title>
-<meta name="description" content="Free online calculators & converters: salary, currency, BMI, VAT, loan, percentage, age and 40+ more tools. No signup required.">
+<meta name="description" content="Free online calculators & converters: salary, currency, BMI, VAT, loan, percentage, age and 200+ more tools. No signup required.">
 <meta name="keywords" content="free online tools, percentage calculator, age calculator, currency converter, loan calculator, BMI calculator, image compressor, file converter, QR generator, compound interest calculator, unit converter, password generator">
 <meta name="robots" content="index, follow">
 <meta name="msvalidate.01" content="9C044CC8EFA44EEE79F39029667BC9F4">
@@ -35,7 +35,7 @@
 <link rel="alternate" hreflang="en-PH" href="https://adawati.space/ph/">
 <link rel="alternate" hreflang="x-default" href="https://adawati.space/">
 <meta property="og:title" content="Adawati — Free Online Tools | Calculators, Converters & More">
-<meta property="og:description" content="Free calculators, converters & guides: salary, currency, BMI, VAT, loan, percentage and 40+ more tools. No signup required.">
+<meta property="og:description" content="Free calculators, converters & guides: salary, currency, BMI, VAT, loan, percentage and 200+ more tools. No signup required.">
 <meta property="og:url" content="https://adawati.space/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -45,7 +45,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Adawati — Free Online Tools">
-<meta name="twitter:description" content="40+ free tools, calculators & guides: salary, currency, BMI, VAT, loan, Oman guides and more. No signup.">
+<meta name="twitter:description" content="200+ free tools, calculators & guides: salary, currency, BMI, VAT, loan, Oman guides and more. No signup.">
 <meta name="twitter:image" content="https://adawati.space/og-image.png">
 <meta name="google-site-verification" content="TxBnGw_c68hsATugAcctnv9xMJutUgmopiZXLB0Tg0c" />
 <meta name="google-site-verification" content="3BFeVoYHHNB51HEDh3xcpkziq7-rpmYuPEu8HAtso7U" />
@@ -59,7 +59,7 @@
       "@id": "https://adawati.space/#website",
       "name": "Adawati — Free Online Tools",
       "url": "https://adawati.space/",
-      "description": "40+ free tools, calculators & guides: salary, currency, BMI, VAT, loan, Oman practical guides and more. No signup required.",
+      "description": "200+ free tools, calculators & guides: salary, currency, BMI, VAT, loan, Oman practical guides and more. No signup required.",
       "inLanguage": ["en","ar","fr","es","de","ru"],
       "potentialAction": {
         "@type": "SearchAction",
@@ -104,6 +104,35 @@
 }
 </script>
 <style>html:not([lang="ar"]) .ar-only{display:none !important;}</style>
+<style id="ux-r2">
+:root{--tap:44px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+button,input,select,textarea{font-family:inherit}
+a.hero-badge{text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (hover:none){.tool-card-arrow{opacity:1;transform:none}}
+@media (max-width:768px){
+input[type=text],input[type=number],input[type=email],input[type=search],select,textarea{font-size:16px}
+.cat-tab,.lang-btn,.nav-links a,.lang-menu a{min-height:var(--tap)}
+.nav-toggle{width:var(--tap);height:var(--tap)}
+}
+@media (max-width:520px){
+.hero{padding:28px 16px 60px}
+.hero-label{margin-bottom:12px}
+.hero h1{font-size:26px;margin-bottom:12px}
+.hero p{display:none}
+.hero-badges{gap:8px}
+.hero-badge{padding:7px 14px}
+.hero + .stats-row{display:none}
+.tools-section{padding-top:20px}
+.section-heading{margin-bottom:14px}
+.section-heading h2{font-size:22px;margin-bottom:0}
+.section-heading p{display:none}
+.tools-search-wrap{margin-bottom:16px}
+.hero-badge:nth-child(n+3){display:none}
+}
+</style>
 </head>
 <body>
 
@@ -149,7 +178,8 @@
       <h1 data-i18n="hero_title">Free Online Tools for Calculation, Conversion &amp; Productivity</h1>
       <p data-i18n="hero_sub">Calculate, convert, create and use free tools directly from your browser — no install, works on mobile and desktop</p>
       <div class="hero-badges">
-        <span class="hero-badge">⚡ <span data-i18n="badge_count_full">40+ Tools &amp; Guides</span></span>
+        <span class="hero-badge">⚡ <span data-i18n="badge_count_full">200+ Tools &amp; Guides</span></span>
+        <a class="hero-badge" href="jo/" lang="ar" dir="rtl">🇯🇴 أدوات الأردن</a>
         <span class="hero-badge">✅ <span data-i18n="badge_free">100% Free</span></span>
         <span class="hero-badge">🔒 <span data-i18n="badge_privacy_full">Most tools work locally in your browser</span></span>
         <span class="hero-badge">🌍 <span data-i18n="badge_langs">6 Languages</span></span>
@@ -158,7 +188,7 @@
   </section>
 
   <div class="stats-row">
-    <div class="stat-item"><div class="stat-item-val" id="toolCountStat">40+</div><div class="stat-item-lbl" data-i18n="badge_count_full">Tools &amp; Guides</div></div>
+    <div class="stat-item"><div class="stat-item-val" id="toolCountStat">200+</div><div class="stat-item-lbl" data-i18n="badge_count_full">Tools &amp; Guides</div></div>
     <div class="stat-item"><div class="stat-item-val">6</div><div class="stat-item-lbl" data-i18n="stat_langs">Languages</div></div>
     <div class="stat-item"><div class="stat-item-val">🔒</div><div class="stat-item-lbl" data-i18n="stat_private">Local Processing</div></div>
     <div class="stat-item"><div class="stat-item-val">24/7</div><div class="stat-item-lbl" data-i18n="stat_available">Always Available</div></div>
@@ -190,7 +220,7 @@
     </div>
 
     <!-- Most used (site-wide, from GA top pages) -->
-    <div id="popularSection" style="margin-bottom:28px;">
+    <div id="popularSection" class="ar-only" style="margin-bottom:28px;">
       <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">🔥 <span data-i18n="popular_title">Most used</span></div>
       <div class="tools-grid">
         <a href="jo/students/parallel-results/" class="tool-card">
@@ -243,6 +273,9 @@
         </a>
       </div>
     </div>
+
+    <div data-install-cta="Get the free Adawati app — all your tools in your pocket" data-install-placement="home"></div>
+    <script>(function(){try{var m={ar:"حمّل تطبيق Adawati المجاني — أدواتك كلها في جيبك",fr:"Installez l'application gratuite Adawati — tous vos outils dans la poche",es:"Descarga la app gratuita Adawati — todas tus herramientas en el bolsillo",de:"Hol dir die kostenlose Adawati-App — alle Tools in deiner Tasche",ru:"Установите бесплатное приложение Adawati — все инструменты в кармане"},e=document.querySelector('[data-install-cta][data-install-placement="home"]'),t=m[localStorage.getItem("lang")];if(e&&t)e.setAttribute("data-install-cta",t)}catch(x){}})()</script>
 
     <div id="bundlesSection" style="margin-bottom:28px;">
       <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">🧩 Not Sure Where to Start? Pick Your Situation</div>
@@ -749,8 +782,6 @@ function updateToolCount() {
   const n = all.length;
   const s = document.getElementById('toolCountStat');
   const b = document.getElementById('toolCountBadge');
-  if (s) s.textContent = n >= 40 ? '40+' : n;
-  if (b) b.textContent = n >= 40 ? '40+' : n;
 }
 document.addEventListener('DOMContentLoaded', function(){ updateToolCount(); filterTools(); });
 function setCat(cat) {
@@ -1154,8 +1185,8 @@ document.addEventListener('click',function(e){
   document.addEventListener('DOMContentLoaded',function(){setTimeout(renderCountrySection,40);});
 })();
 </script>
-<script src="i18n-lang-en.js?v=4" defer></script>
-<script src="i18n.js?v=82" defer></script>
+<script src="i18n-lang-en.js?v=5" defer></script>
+<script src="i18n.js?v=83" defer></script>
 <script>
 (function(){
   var _orig=window.setLang;

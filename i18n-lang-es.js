@@ -6,7 +6,7 @@ window.T.es = {
     hero_title:'Herramientas gratuitas en línea para calcular, convertir y ser productivo',
     hero_sub:'Herramientas rápidas y precisas que funcionan en tu navegador — sin registro, 100% gratuito',
     badge_count:'40+ Herramientas', badge_free:'100% Gratis', badge_noreg:'Sin registro', badge_privacy:'Procesamiento local',
-cty_global:'Global', cty_om:'Omán', cty_ae:'Emiratos Árabes Unidos', cty_sa:'Arabia Saudita', cty_us:'Estados Unidos', cty_uk:'Reino Unido', cty_jo:'Jordania', cty_in:'India', cty_pk:'Pakistán', cty_bd:'Bangladés', cty_eg:'Egipto', cty_ph:'Filipinas', badge_privacy_full:'La mayoría de las herramientas funcionan localmente en tu navegador', badge_count_full:'40+ herramientas y guías', export_img_btn:'📸 Exportar como imagen',
+cty_global:'Global', cty_om:'Omán', cty_ae:'Emiratos Árabes Unidos', cty_sa:'Arabia Saudita', cty_us:'Estados Unidos', cty_uk:'Reino Unido', cty_jo:'Jordania', cty_in:'India', cty_pk:'Pakistán', cty_bd:'Bangladés', cty_eg:'Egipto', cty_ph:'Filipinas', badge_privacy_full:'La mayoría de las herramientas funcionan localmente en tu navegador', badge_count_full:'200+ herramientas y guías', export_img_btn:'📸 Exportar como imagen',
     bmi_card_title:'Calculadora de IMC', bmi_card_desc:'Calcula tu índice de masa corporal',
     diet_card_title:'Calculadora de calorías', diet_card_desc:'Calcula tus necesidades + plan de dieta',
     loan_card_title:'Calculadora de cuotas', loan_card_desc:'Calcula las cuotas para cualquier préstamo',

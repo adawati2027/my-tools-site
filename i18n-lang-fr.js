@@ -6,7 +6,7 @@ window.T.fr = {
     hero_title:'Outils gratuits en ligne pour calculer, convertir et être productif',
     hero_sub:'Outils rapides et précis, fonctionnant directement dans votre navigateur — sans inscription, 100% gratuit',
     badge_count:'40+ Outils', badge_free:'100% Gratuit', badge_noreg:'Sans inscription', badge_privacy:'Traitement local',
-cty_global:'Mondial', cty_om:'Oman', cty_ae:'Émirats arabes unis', cty_sa:'Arabie saoudite', cty_us:'États-Unis', cty_uk:'Royaume-Uni', cty_jo:'Jordanie', cty_in:'Inde', cty_pk:'Pakistan', cty_bd:'Bangladesh', cty_eg:'Égypte', cty_ph:'Philippines', badge_privacy_full:'La plupart des outils fonctionnent localement dans votre navigateur', badge_count_full:'40+ outils et guides', export_img_btn:'📸 Exporter en image',
+cty_global:'Mondial', cty_om:'Oman', cty_ae:'Émirats arabes unis', cty_sa:'Arabie saoudite', cty_us:'États-Unis', cty_uk:'Royaume-Uni', cty_jo:'Jordanie', cty_in:'Inde', cty_pk:'Pakistan', cty_bd:'Bangladesh', cty_eg:'Égypte', cty_ph:'Philippines', badge_privacy_full:'La plupart des outils fonctionnent localement dans votre navigateur', badge_count_full:'200+ outils et guides', export_img_btn:'📸 Exporter en image',
     bmi_card_title:'Calculateur d\'IMC', bmi_card_desc:'Calculez votre indice de masse corporelle',
     diet_card_title:'Calculateur de calories', diet_card_desc:'Calculez vos besoins quotidiens + plan alimentaire',
     loan_card_title:'Calculateur de mensualité', loan_card_desc:'Calculez les mensualités pour n\'importe quel prêt',
