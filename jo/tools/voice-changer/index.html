@@ -326,7 +326,7 @@
   try { var tf = new File([new Blob(['x'])], 't.wav', { type: 'audio/wav' }); if (native || (navigator.canShare && navigator.canShare({ files: [tf] }))) $('vcShare').hidden = false; } catch (e) {}
 
   function reset() {
-    jobId++; stopPlay(); orig = null; result = null; chunks = [];
+    jobId++; setBusy(false); stopPlay(); orig = null; result = null; chunks = [];
     $('vcStep2').hidden = true; $('vcStep1').hidden = false; $('vcOut').hidden = true; $('vcBar').style.width = '0'; $('vcTime').textContent = '00:00'; $('vcProg').textContent = '';
     $('vcRec').textContent = '🎙️ ابدأ التسجيل'; $('vcRec').classList.remove('on');
     msg('اضغط للتسجيل، وتحدّث قريباً من الميكروفون. يتوقف التسجيل تلقائياً بعد دقيقتين.');
@@ -371,6 +371,8 @@
     if (dur < 0.7) { msg('التسجيل قصير جداً، حاول مرة أخرى.'); return; }
     msg('⏳ جاري تجهيز التسجيل...');
     work().then(function (x) {
+      var pk = 0; for (var q = 0; q < x.length; q++) { var av = Math.abs(x[q]); if (av > pk) pk = av; }
+      if (pk < 0.004) { orig = null; msg('لم نسمع أي صوت في التسجيل. تأكد أن الميكروفون يعمل وقرّبه من فمك ثم سجّل مرة أخرى.'); return; }
       orig = x;
       $('vcStep1').hidden = true; $('vcStep2').hidden = false; $('vcProg').textContent = 'اضغط على أي صوت لتحويل تسجيلك.';
     }).catch(function (e) { orig = null; msg('تعذّر قراءة التسجيل (' + ((e && e.message) || e || 'خطأ') + '). سجّل مرة أخرى.'); });

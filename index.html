@@ -817,7 +817,7 @@ function getSmartRates() {
   if (_smartRatesPromise) return _smartRatesPromise;
   _smartRatesPromise = fetch('https://open.er-api.com/v6/latest/USD')
     .then(r => r.json()).then(d => { _smartRatesCache = d.rates; return d.rates; })
-    .catch(() => null);
+    .catch(() => { _smartRatesPromise = null; return null; });
   return _smartRatesPromise;
 }
 function smartRound(n) { return Math.round(n * 100) / 100; }
@@ -914,6 +914,8 @@ function trySmartSearch(q) {
   if (cur) {
     renderSmartAnswer('💱 Converting ' + cur.val + ' ' + cur.from + ' → ' + cur.to + '...');
     getSmartRates().then(rates => {
+      var cur_q = (document.getElementById('toolSearch').value || '').toLowerCase().trim();
+      if (cur_q !== q) return;
       if (!rates || !rates[cur.from] || !rates[cur.to]) {
         renderSmartAnswer('💱 <a href="currency-converter.html" style="text-decoration:underline;">Open Currency Converter →</a>');
         return;
