@@ -252,3 +252,9 @@ html.sr-ltr .sr-up small{font-size:11px;}
 .sr-shieldrow .sr-btns{gap:5px;}
 #srShieldsOv{z-index:8;}
 #srShieldsOv .sr-big{font-size:48px;}
+
+#srInv{background:rgba(20,40,110,.55);z-index:9;overflow-y:auto;}
+.sr-invrw{display:flex;gap:8px;justify-content:center;margin:8px 0;}
+.sr-invrw span{background:rgba(10,24,70,.35);border-radius:12px;padding:7px 10px;font-weight:900;font-size:18px;color:#ffe066;}
+.sr-invcode{margin:10px auto 6px;font-size:34px;font-weight:900;letter-spacing:7px;direction:ltr;color:#fff;background:rgba(10,24,70,.35);border-radius:14px;padding:8px 6px;text-shadow:0 2px 0 #1f4fa8;}
+.sr-btn[disabled]{opacity:.55;pointer-events:none;}

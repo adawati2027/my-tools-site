@@ -191,9 +191,43 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.host == request.auth.uid;
     }
 
+    match /snowrush_codes/{code} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null && code.matches('[A-Z2-9]{6}')
+        && request.resource.data.keys().hasOnly(['uid','t'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.t == request.time;
+      allow update, delete: if false;
+    }
+
+    match /snowrush_inv/{fid} {
+      allow get: if request.auth != null && (request.auth.uid == fid || request.auth.uid == resource.data.inviter);
+      allow list: if request.auth != null && resource.data.inviter == request.auth.uid;
+      allow create: if request.auth != null && request.auth.uid == fid
+        && request.resource.data.keys().hasOnly(['inviter','code','t','played','claimed'])
+        && request.resource.data.inviter is string && request.resource.data.inviter != fid
+        && request.resource.data.code is string && request.resource.data.code.matches('[A-Z2-9]{6}')
+        && request.resource.data.t == request.time
+        && request.resource.data.played == false && request.resource.data.claimed == false
+        && get(/databases/$(database)/documents/snowrush_codes/$(request.resource.data.code)).data.uid == request.resource.data.inviter
+        && (!exists(/databases/$(database)/documents/snowrush_users/$(fid))
+            || get(/databases/$(database)/documents/snowrush_users/$(fid)).data.best == 0);
+      allow update: if request.auth != null
+        && ((request.auth.uid == fid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['played'])
+              && request.resource.data.played == true && resource.data.played == false
+              && getAfter(/databases/$(database)/documents/snowrush_users/$(fid)).data.get('refGot', false) == true)
+          || (request.auth.uid == resource.data.inviter
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimed'])
+              && request.resource.data.claimed == true && resource.data.claimed == false && resource.data.played == true
+              && getAfter(/databases/$(database)/documents/snowrush_users/$(request.auth.uid)).data.get('refLast', '') == fid));
+      allow delete: if false;
+    }
+
     match /snowrush_users/{uid} {
       function sKeys() {
-        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt','msIdx'];
+        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt','msIdx','refN','refGot','refLast'];
       }
       function msThr() {
         return [3000,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000,65000,70000,75000,80000,85000,90000,95000,100000,150000,200000];
@@ -295,6 +329,29 @@ service cloud.firestore {
                   ? (d.coins == o.coins && d.shields == o.shields + 1)
                   : (d.coins == o.coins + 500 && d.shields == o.shields)));
       }
+      function invGet(f) {
+        return get(/databases/$(database)/documents/snowrush_inv/$(f)).data;
+      }
+      function invAfter(f) {
+        return getAfter(/databases/$(database)/documents/snowrush_inv/$(f)).data;
+      }
+      function refClaim(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','refN','refLast','updatedAt'])
+          && d.refN is int && d.refN == o.get('refN', 0) + 1 && d.refN <= 10
+          && d.coins is int && d.coins == o.coins + 1000
+          && d.refLast is string && d.refLast.size() >= 10 && d.refLast.size() <= 40
+          && invGet(d.refLast).inviter == uid
+          && invGet(d.refLast).played == true
+          && invGet(d.refLast).claimed == false
+          && invAfter(d.refLast).claimed == true;
+      }
+      function refBonus(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['coins','refGot','updatedAt'])
+          && d.refGot == true && o.get('refGot', false) == false && o.best >= 1
+          && d.coins is int && d.coins == o.coins + 500
+          && invGet(uid).played == false
+          && invAfter(uid).played == true;
+      }
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(sKeys())
@@ -313,7 +370,9 @@ service cloud.firestore {
           || upgradeOne(resource.data, request.resource.data, 'd')
           || upgradeOne(resource.data, request.resource.data, 'r')
           || claimGift(resource.data, request.resource.data)
-          || msClaim(resource.data, request.resource.data));
+          || msClaim(resource.data, request.resource.data)
+          || refClaim(resource.data, request.resource.data)
+          || refBonus(resource.data, request.resource.data));
       allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
     }
 

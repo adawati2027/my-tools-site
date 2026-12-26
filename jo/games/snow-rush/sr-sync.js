@@ -21,7 +21,7 @@ function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
 function norm(d) {
   var u = d.upg || {}, o = {}; for (var k in (d.owned || {})) o[k] = 1;
   return { coins: int(d.coins, 0, 1e12), best: int(d.best, 0, 500000), shields: int(d.shields, 0, 5), sled: int(d.sled, 0, 99), hat: int(d.hat, 0, 99), out: int(d.out, 0, 99), pen: int(d.pen, 0, 99), trl: int(d.trl, 0, 99),
-    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length) };
+    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length), refN: int(d.refN, 0, 10), refGot: !!d.refGot };
 }
 function buildCreate(l) {
   var owned = { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 }, capped = false;
@@ -56,6 +56,16 @@ function enqueue(fn) {
 function commit(f) {
   var u = {}; for (var k in f) u[k] = f[k]; u.updatedAt = ts();
   return timeout(ref.update(u), 12000).then(function () { var t = now(); for (var k in f) { if (k === 'runAt') runAtL = t; else setPath(srv, k, f[k]); } });
+}
+
+function commitB(f, fn) {
+  var u = {}; for (var k in f) u[k] = f[k]; u.updatedAt = ts();
+  var b = window.__srDb.batch(); b.update(ref, u); fn(b, window.__srDb);
+  return timeout(b.commit(), 15000).then(function () { for (var k in f) setPath(srv, k, f[k]); dirty = true; });
+}
+function refOp(f, fn) {
+  var ok = false;
+  return enqueue(function () { var v; try { v = f(); } catch (e) { return null; } return commitB(v, fn).then(function () { ok = true; }, function () {}); }).then(function () { return ok; });
 }
 
 function onUser(u) {
@@ -94,6 +104,13 @@ SR.sync = {
   best: function () { return srv ? srv.best : 0; },
   idle: function () { return q; },
   onChange: function (f) { subs.push(f); },
+  refN: function () { return srv ? srv.refN : 0; },
+  refClaim: function (fid) {
+    return refOp(function () { if (srv.refN >= 10) throw 0; return { coins: srv.coins + 1000, refN: srv.refN + 1, refLast: fid }; }, function (b, db) { b.update(db.collection('snowrush_inv').doc(fid), { claimed: true }); });
+  },
+  refBonus: function () {
+    return refOp(function () { if (srv.refGot) throw 0; return { coins: srv.coins + 500, refGot: true }; }, function (b, db) { b.update(db.collection('snowrush_inv').doc(uid), { played: true }); });
+  },
   signIn: function () { if (typeof openAuthModal === 'function') openAuthModal(); },
   runEnd: function (a) {
     return enqueue(function () {

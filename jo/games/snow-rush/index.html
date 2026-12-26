@@ -287,6 +287,12 @@ html.sr-ltr .sr-up small{font-size:11px;}
 .sr-shieldrow .sr-btns{gap:5px;}
 #srShieldsOv{z-index:8;}
 #srShieldsOv .sr-big{font-size:48px;}
+
+#srInv{background:rgba(20,40,110,.55);z-index:9;overflow-y:auto;}
+.sr-invrw{display:flex;gap:8px;justify-content:center;margin:8px 0;}
+.sr-invrw span{background:rgba(10,24,70,.35);border-radius:12px;padding:7px 10px;font-weight:900;font-size:18px;color:#ffe066;}
+.sr-invcode{margin:10px auto 6px;font-size:34px;font-weight:900;letter-spacing:7px;direction:ltr;color:#fff;background:rgba(10,24,70,.35);border-radius:14px;padding:8px 6px;text-shadow:0 2px 0 #1f4fa8;}
+.sr-btn[disabled]{opacity:.55;pointer-events:none;}
 </style>
 </head>
 <body class="sr-full">
@@ -323,6 +329,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
         <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
         <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
         <button class="sr-btn ghost" id="srRaceBtn" type="button" style="font-size:17px;padding:10px;width:100%;max-width:300px">🏁 سباق الأصدقاء (حتى ٨)</button>
+        <button class="sr-btn gold" id="srInvBtn" type="button" style="font-size:16px;padding:9px;width:100%;max-width:300px">🎁 ادعُ صديقاً واربح ١٠٠٠ 🪙 + 🛡️ + ♥</button>
         <div class="sr-hint" id="srMenuHint"></div>
       </div>
     </div>
@@ -344,6 +351,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
       <div class="sr-nm" id="srNameRow" hidden><div class="sr-nmt">🏆 اكتب اسمك لتدخل لوحة الشرف</div><div class="sr-nmf"><input id="srNameIn" maxlength="16" placeholder="اسمك" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srNameSave" type="button">حفظ</button></div></div>
       <div class="sr-nm" id="srSignRow" hidden><div class="sr-nmt">🔐 سجّل الدخول لحفظ تقدّمك ونتيجتك ودخول لوحة الشرف</div><button class="sr-btn gold" id="srSignIn" type="button">تسجيل الدخول</button></div>
       <div class="sr-hint" id="srOvLb" hidden></div>
+      <button class="sr-btn ghost sm" id="srInvBtn2" type="button" style="margin-bottom:8px">🎁 ادعُ صديقاً واربح ١٠٠٠ عملة</button>
       <button class="sr-btn go" id="srAgain" type="button" style="font-size:24px;padding:13px 20px">العب مرة أخرى</button>
       <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn gold" id="srShare" type="button">📤 شارك</button><button class="sr-btn ghost" id="srShopBtn2" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srLivesOpen2" type="button">♥ فرص</button><button class="sr-btn ghost" id="srHome2" type="button">القائمة</button></div>
       <button class="sr-btn ghost" id="srBoardBtn2" type="button" style="font-size:17px;padding:10px">🏆 لوحة الشرف</button>
@@ -404,6 +412,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
       <button class="sr-btn ghost" id="srBoardClose" type="button">رجوع</button>
     </div></div>
     <div class="sr-ov" id="srRace"></div>
+    <div class="sr-ov" id="srInv"></div>
     <div id="srRaceHud"></div>
     <button id="srFs" type="button" aria-label="إغلاق ملء الشاشة">✕</button>
     <div id="srToast" role="status"></div>
@@ -446,12 +455,13 @@ html.sr-ltr .sr-up small{font-size:11px;}
 <script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-art.js?v=9"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-sync.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-sync.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=40"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=41"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=3"></script>
+<script src="jo/games/snow-rush/sr-ref.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
 </body>
