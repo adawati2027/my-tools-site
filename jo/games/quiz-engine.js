@@ -1135,6 +1135,53 @@ function showResult() {
     document.getElementById('leaderboardArea').style.display = 'none';
     if (soloMode) showSoloExtras();
   }
+  showEndCta(pct);
+}
+
+// End-of-quiz install card (same look/placement scheme as the calculator CTA in i18n.js).
+// Not shown inside the Capacitor app. Click is tracked by i18n.js's global listener
+// (install_click, placement=quiz_end); we only fall back to our own gtag if it isn't loaded.
+const ENDCTA_T = {
+  ar: { h: 'أكمل اللعب في تطبيق Adawati', p: 'اختباراتك وألعابك المفضلة وأكثر من 300 أداة في مكان واحد — مجاني.', get: 'حمّل من', play: 'Google Play', ios: 'App Store' },
+  en: { h: 'Keep playing in the Adawati app', p: 'Your favourite quizzes, games and 300+ tools in one place — free.', get: 'Get it on', play: 'Google Play', ios: 'App Store' }
+};
+function endCtaIsNative() {
+  return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+}
+function showEndCta(pct) {
+  if (endCtaIsNative()) return;
+  const area = document.getElementById('resultArea');
+  if (!area) return;
+  let card = document.getElementById('quizEndCta');
+  const first = !card;
+  if (first) {
+    const t = ENDCTA_T[quizLang] || ENDCTA_T.ar;
+    const badge = 'display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#111;border:1px solid #555;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;margin:4px 6px;';
+    const lbl = function(icon, name) {
+      return '<span style="font-size:22px">' + icon + '</span><span style="text-align:start"><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + t.get + '</small>' + name + '</span>';
+    };
+    card = document.createElement('div');
+    card.id = 'quizEndCta';
+    card.setAttribute('data-hide-native', '');
+    card.style.cssText = 'margin:22px auto 4px;max-width:560px;padding:16px;border:1px solid var(--border,#ddd);border-radius:14px;text-align:center;background:var(--surface-2,#f3f4f6);color:var(--text,#111);';
+    card.innerHTML =
+      '<div style="font-weight:800;font-size:16px;line-height:1.6;">' + t.h + '</div>' +
+      '<div style="font-size:13px;color:var(--text-muted,#6b7280);line-height:1.7;margin:2px 0 8px;">' + t.p + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:center;" dir="ltr">' +
+      '<a data-store="play" data-placement="quiz_end" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=space.adawati.app&referrer=utm_source%3Dquiz%26utm_medium%3Dresult%26utm_campaign%3Dendcard" style="' + badge + '">' + lbl('▶', t.play) + '</a>' +
+      '<a data-store="apple" data-placement="quiz_end" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6824287485" style="' + badge + '">' + lbl('🍎', t.ios) + '</a>' +
+      '</div>';
+    card.addEventListener('click', function(e) {
+      const a = e.target && e.target.closest ? e.target.closest('a[data-store]') : null;
+      if (!a || window.adwInstall) return;
+      try { if (typeof gtag === 'function') gtag('event', 'install_click', { store: a.getAttribute('data-store'), placement: 'quiz_end', source: 'quiz_end', game_id: QUIZ_CONFIG.gameId }); } catch (err) {}
+    });
+  }
+  area.appendChild(card);
+  card.style.display = '';
+  try {
+    if (typeof gtag === 'function') gtag('event', 'install_view', { store: 'play', placement: 'quiz_end', source: 'quiz_end', game_id: QUIZ_CONFIG.gameId, score_pct: pct, transport_type: 'beacon' });
+  } catch (err) {}
 }
 
 let soloMode = false;
@@ -1202,10 +1249,7 @@ function showSoloExtras() {
     ex.innerHTML =
       '<div style="' + row + '"><a id="soloNextBtn" href="' + nextQuizHref() + '" style="' + b + 'background:var(--primary);color:#fff;">' + st('next') + '</a><button id="soloAgainBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('again') + '</button>' +
       '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
-      '<a href="/jo/games/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>' +
-      '<div style="font-size:14px;font-weight:700;margin-top:6px;">' + st('app') + '</div>' +
-      '<div style="' + row + '"><a href="https://play.google.com/store/apps/details?id=space.adawati.app&referrer=utm_source%3Dsite%26utm_medium%3Dquiz_result" target="_blank" rel="noopener" style="' + b + 'background:#111;color:#fff;">' + st('play') + '</a>' +
-      '<a href="https://apps.apple.com/app/id6824287485" target="_blank" rel="noopener" style="' + b + 'background:#111;color:#fff;">' + st('ios') + '</a></div>';
+      '<a href="/jo/games/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
     document.getElementById('resultArea').appendChild(ex);
     document.getElementById('soloAgainBtn').onclick = restart;
     document.getElementById('soloChalBtn').onclick = function() {
