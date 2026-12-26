@@ -1,5 +1,6 @@
 (function () {
   var L = 'ar';
+  try { var qp = /[?&]lang=(ar|en|fr|es|de|ru)(?:&|$)/.exec(location.search); if (qp) localStorage.setItem('lang', qp[1]); } catch (e) {}
   try { var sv = localStorage.getItem('lang'); if (/^(en|fr|es|de|ru)$/.test(sv)) L = sv; } catch (e) {}
   try { if (sessionStorage.getItem('sr_lang_rl') === L) sessionStorage.removeItem('sr_lang_rl'); } catch (e) {}
   var SRI = window.SRI = { lang: L, D: null, miss: {}, keep: function (s) { return '⁠' + s; } };
