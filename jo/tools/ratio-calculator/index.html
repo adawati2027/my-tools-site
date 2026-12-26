@@ -14,7 +14,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#2563eb">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>حاسبة النسبة والتناسب: إيجاد المجهول وتبسيط النسبة وتقسيم الكمية | أدواتي</title>
+<title>حاسبة النسبة والتناسب: إيجاد المجهول بالخطوات | أدواتي</title>
 <meta name="description" content="حاسبة النسبة والتناسب بالعربية: أوجد المجهول بضرب الطرفين في الوسطين، وبسّط النسبة بين عددين أو أكثر، وقسّم أي كمية حسب نسبة محددة مع خطوات الحل.">
 <meta name="keywords" content="حاسبة النسبة والتناسب, تبسيط النسبة, ايجاد المجهول في التناسب, طرفين في وسطين, تقسيم كمية بنسبة, النسبة بين عددين, مسائل النسبة والتناسب">
 <meta name="robots" content="index, follow">
@@ -151,9 +151,9 @@
     <div class="card-subtitle">أوجد القيمة المجهولة في تناسب، أو بسّط نسبة، أو قسّم كمية بنسبة معينة، مع الخطوات</div>
     <div class="divider"></div>
     <div class="tabs" role="tablist" id="modeTabs">
-      <button type="button" class="tab active" data-mode="solve" role="tab">أوجد المجهول</button>
-      <button type="button" class="tab" data-mode="simp" role="tab">بسّط نسبة</button>
-      <button type="button" class="tab" data-mode="split" role="tab">قسّم كمية</button>
+      <button type="button" class="tab active" data-mode="solve" role="tab" aria-selected="true">أوجد المجهول</button>
+      <button type="button" class="tab" data-mode="simp" role="tab" aria-selected="false">بسّط نسبة</button>
+      <button type="button" class="tab" data-mode="split" role="tab" aria-selected="false">قسّم كمية</button>
     </div>
 
     <div id="sec-solve" class="section active">
@@ -177,10 +177,10 @@
       <div class="row"><div><label for="tC">الجزء الثالث (اختياري)</label><input type="text" data-num inputmode="decimal" id="tC" placeholder="" autocomplete="off"></div><div><label for="tD">الجزء الرابع (اختياري)</label><input type="text" data-num inputmode="decimal" id="tD" placeholder="" autocomplete="off"></div></div>
     </div>
 
-    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rErr" role="alert" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
     <div id="rResult" style="display:none;margin-top:20px;">
       <div class="result-box show" style="margin-top:0;">
-        <div class="result-value" id="rMain" dir="ltr" style="font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere;"></div>
+        <div class="result-value" id="rMain" aria-live="polite" dir="ltr" style="font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere;"></div>
         <div class="result-label" id="rLbl"></div>
       </div>
       <div class="stat-grid" id="rStats"></div>
@@ -196,8 +196,8 @@
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">💡 كيف تعمل الأداة؟</h2>
     <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;">
       <li>اختر الوضع: «أوجد المجهول» لمسائل التناسب، أو «بسّط نسبة» لاختصار نسبة إلى أبسط صورة، أو «قسّم كمية» لتوزيع مبلغ أو كمية حسب نسبة.</li>
-      <li>النسبة بين عددين هي قسمة أحدهما على الآخر، وتُكتب على صورة أ : ب. والتناسب هو تساوي نسبتين: أ : ب = ج : د.</li>
-      <li>خاصية التناسب: حاصل ضرب الطرفين يساوي حاصل ضرب الوسطين، أي أ × د = ب × ج. ومنها نحسب أي قيمة مجهولة.</li>
+      <li>النسبة بين عددين هي قسمة أحدهما على الآخر، وتُكتب على صورة <span dir="ltr">أ : ب</span>. والتناسب هو تساوي نسبتين: <span dir="ltr">أ : ب = ج : د</span>.</li>
+      <li>خاصية التناسب: حاصل ضرب الطرفين يساوي حاصل ضرب الوسطين، أي <span dir="ltr">أ × د = ب × ج</span>. ومنها نحسب أي قيمة مجهولة.</li>
       <li>لتبسيط نسبة نقسم جميع أجزائها على قاسمها المشترك الأكبر، وإن كانت فيها فواصل عشرية نضربها أولاً في 10 أو 100 لنتخلص منها.</li>
       <li>لتقسيم كمية بنسبة نجمع أجزاء النسبة، ثم نقسم الكمية على هذا المجموع لنعرف قيمة الجزء الواحد، ونضربها في كل جزء.</li>
       <li>تعرض الأداة خطوات الحل والتحقق من الناتج حتى تتأكد منه بنفسك.</li>
@@ -205,20 +205,20 @@
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎯 أمثلة محسوبة</h2>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 1:</strong> إيجاد المجهول: 3 : 4 = 9 : د. نضرب الطرفين في الوسطين: 3 × د = 4 × 9 = 36، فـ د = 36 ÷ 3 = 12. التحقق: 3 × 12 = 36 = 4 × 9.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 2:</strong> وصفة طعام: تكفي 2 كوب من الأرز 4 أشخاص، فكم كوباً نحتاج لـ 10 أشخاص؟ نكتب 2 : 4 = ج : 10، فـ ج = (2 × 10) ÷ 4 = 5 أكواب.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 3:</strong> تبسيط نسبة: 12 : 18. القاسم المشترك الأكبر هو 6، فنحصل على 2 : 3. وهذا يعني أن الجزء الأول 40% والثاني 60% من المجموع.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 4:</strong> تبسيط نسبة عشرية: 1.5 : 2.5 نضربها في 10 فتصبح 15 : 25، ثم نقسم على 5 فنحصل على 3 : 5. وكذلك 0.75 : 1.5 : 2.25 تصبح 1 : 2 : 3.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 5:</strong> تقسيم كمية: نريد توزيع 1000 دينار بنسبة 2 : 3. مجموع الأجزاء 5، والجزء الواحد 1000 ÷ 5 = 200، فالحصتان 400 و600.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 6:</strong> تقسيم على ثلاثة أجزاء: 900 بنسبة 1 : 2 : 3. مجموع الأجزاء 6، والجزء الواحد 150، فالحصص 150 و300 و450.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 1:</strong> إيجاد المجهول: <span dir="ltr">3 : 4 = 9 : د</span>. نضرب الطرفين في الوسطين: <span dir="ltr">3 × د = 4 × 9 = 36</span>، فـ <span dir="ltr">د = 36 ÷ 3 = 12</span>. التحقق: <span dir="ltr">3 × 12 = 36 = 4 × 9</span>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 2:</strong> وصفة طعام: يكفي كوبان من الأرز 4 أشخاص، فكم كوباً نحتاج لـ 10 أشخاص؟ نكتب <span dir="ltr">2 : 4 = ج : 10</span>، فـ <span dir="ltr">ج = (2 × 10) ÷ 4 = 5</span> أكواب.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 3:</strong> تبسيط نسبة: <span dir="ltr">12 : 18</span>. القاسم المشترك الأكبر هو 6، فنحصل على <span dir="ltr">2 : 3</span>. وهذا يعني أن الجزء الأول 40% والثاني 60% من المجموع.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 4:</strong> تبسيط نسبة عشرية: <span dir="ltr">1.5 : 2.5</span> نضربها في 10 فتصبح <span dir="ltr">15 : 25</span>، ثم نقسم على 5 فنحصل على <span dir="ltr">3 : 5</span>. وكذلك <span dir="ltr">0.75 : 1.5 : 2.25</span> تصبح <span dir="ltr">1 : 2 : 3</span>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 5:</strong> تقسيم كمية: نريد توزيع 1000 دينار بنسبة <span dir="ltr">2 : 3</span>. مجموع الأجزاء 5، والجزء الواحد <span dir="ltr">1000 ÷ 5 = 200</span>، فالحصتان 400 و600.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 6:</strong> تقسيم على ثلاثة أجزاء: 900 بنسبة <span dir="ltr">1 : 2 : 3</span>. مجموع الأجزاء 6، والجزء الواحد 150، فالحصص 150 و300 و450.</p>
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">✅ نصائح للطلاب</h2>
     <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;">
       <li>تأكد أن وحدات القياس في أجزاء النسبة واحدة قبل أن تحسب؛ لا تقارن سنتيمترات بأمتار دون تحويل. يساعدك في ذلك <a href="unit-converter.html">محول الوحدات</a>.</li>
-      <li>في مسائل التناسب القيمتان المتقابلتان هما الطرفان (أ و د) أو الوسطان (ب و ج)، فاحرص على ترتيب القيم بالشكل نفسه في النسبتين.</li>
-      <li>للتحويل بين النسبة والنسبة المئوية: النسبة 1 : 4 تعني الجزء الأول 20% والثاني 80%، يمكنك التحقق منها في <a href="percentage-calculator.html">حاسبة النسبة المئوية</a>.</li>
-      <li>النسبة 0 : 5 تُبسّط إلى 0 : 1؛ والجزء الصفري يعني أنه لا حصة له في التقسيم.</li>
+      <li>في التناسب <span dir="ltr">أ : ب = ج : د</span>، الطرفان هما أ و د، والوسطان هما ب و ج، فاحرص على ترتيب القيم بالشكل نفسه في النسبتين.</li>
+      <li>للتحويل بين النسبة والنسبة المئوية: النسبة <span dir="ltr">1 : 4</span> تعني الجزء الأول 20% والثاني 80%، يمكنك التحقق منها في <a href="percentage-calculator.html">حاسبة النسبة المئوية</a>.</li>
+      <li>النسبة <span dir="ltr">0 : 5</span> تُبسّط إلى <span dir="ltr">0 : 1</span>؛ والجزء الصفري يعني أنه لا حصة له في التقسيم.</li>
     </ul>
   </div>
 
@@ -226,19 +226,19 @@
     <div class="card-title" style="font-size:15px;">❓ أسئلة شائعة</div>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">ما الفرق بين النسبة والتناسب؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">النسبة تقارن بين كميتين بقسمة إحداهما على الأخرى، مثل 3 : 4. أما التناسب فهو مساواة بين نسبتين، مثل 3 : 4 = 9 : 12.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">النسبة تقارن بين كميتين بقسمة إحداهما على الأخرى، مثل <span dir="ltr">3 : 4</span>. أما التناسب فهو مساواة بين نسبتين، مثل <span dir="ltr">3 : 4 = 9 : 12</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أحلّ مسألة تناسب بالطرفين والوسطين؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب الطرفين معاً واضرب الوسطين معاً وساوِ بينهما، ثم اقسم لتحصل على المجهول. في 3 : 4 = 9 : د يكون 3 × د = 4 × 9 فتكون د = 12.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب الطرفين معاً واضرب الوسطين معاً وساوِ بينهما، ثم اقسم لتحصل على المجهول. في <span dir="ltr">3 : 4 = 9 : د</span> يكون <span dir="ltr">3 × د = 4 × 9</span> فتكون <span dir="ltr">د = 12</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أبسّط نسبة فيها أعداد عشرية؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب جميع الأجزاء في 10 أو 100 أو 1000 حتى تصبح أعداداً صحيحة، ثم اقسمها على قاسمها المشترك الأكبر. مثال: 1.5 : 2.5 تصبح 15 : 25 ثم 3 : 5.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب جميع الأجزاء في 10 أو 100 أو 1000 حتى تصبح أعداداً صحيحة، ثم اقسمها على قاسمها المشترك الأكبر. مثال: <span dir="ltr">1.5 : 2.5</span> تصبح <span dir="ltr">15 : 25</span> ثم <span dir="ltr">3 : 5</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أقسم مبلغاً على شخصين بنسبة 2 : 3؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اجمع 2 + 3 = 5، ثم اقسم المبلغ على 5 لتعرف قيمة الجزء، واضربها في 2 للأول وفي 3 للثاني. لمبلغ 1000 تكون الحصتان 400 و600.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اجمع <span dir="ltr">2 + 3 = 5</span>، ثم اقسم المبلغ على 5 لتعرف قيمة الجزء، واضربها في 2 للأول وفي 3 للثاني. لمبلغ 1000 تكون الحصتان 400 و600.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">ماذا لو تركت أكثر من خانة فارغة في وضع المجهول؟</summary>
@@ -246,7 +246,7 @@
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">هل يمكن أن يكون أحد أجزاء النسبة صفراً؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">يمكن في وضع التبسيط والتقسيم، فالنسبة 0 : 5 تساوي 0 : 1. لكن في التناسب لا يجوز أن يكون المقسوم عليه صفراً، فستظهر رسالة تنبّهك.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">يمكن في وضع التبسيط والتقسيم، فالنسبة <span dir="ltr">0 : 5</span> تساوي <span dir="ltr">0 : 1</span>. لكن في التناسب لا يجوز أن يكون المقسوم عليه صفراً، فستظهر رسالة تنبّهك.</p>
     </details>
   </div>
 
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('#modeTabs .tab').forEach(function(b){
     b.addEventListener('click',function(){
       mode=b.getAttribute('data-mode');
-      document.querySelectorAll('#modeTabs .tab').forEach(function(x){x.classList.toggle('active',x===b);});
+      document.querySelectorAll('#modeTabs .tab').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false');});
       ['solve','simp','split'].forEach(function(m){$('sec-'+m).classList.toggle('active',m===mode);});
       render(null);run();
     });

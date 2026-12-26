@@ -99,7 +99,7 @@
      "name": "لماذا يتغير يوم عيد الميلاد كل سنة؟",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "لأن السنة العادية 365 يوماً، أي 52 أسبوعاً ويوم واحد، فينتقل التاريخ يوماً واحداً في الأسبوع كل سنة، ويومين بعد شباط في السنة الكبيسة."
+      "text": "لأن السنة العادية 365 يوماً، أي 52 أسبوعاً ويوم واحد، فينتقل التاريخ يوماً واحداً في الأسبوع كل سنة، ويومين إذا وقع 29 شباط بين التاريخين."
      }
     },
     {
@@ -145,10 +145,10 @@
     <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:#92400e;line-height:1.7;margin-bottom:14px;">⚠️ أداة حسابية للتقويم الميلادي فقط. للتاريخ الهجري استعمل محوّل التاريخ الهجري.</div>
 
     <div class="row"><div><label for="fDate">التاريخ الميلادي</label><input type="date" id="fDate" dir="ltr" style="text-align:center;"></div></div>
-    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rErr" role="alert" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
     <div id="rBox" style="display:none;margin-top:20px;">
       <div class="result-box show" style="margin-top:0;">
-        <div class="result-value" id="rMain" style="font-size:clamp(24px,7vw,40px);"></div>
+        <div class="result-value" id="rMain" aria-live="polite" style="font-size:clamp(24px,7vw,40px);"></div>
         <div class="result-label" id="rLbl">النتيجة</div>
       </div>
       <div id="rExtra" style="margin-top:12px;"></div>
@@ -175,7 +175,7 @@
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>رأس السنة:</strong> الجمعة 1 كانون الثاني 2027 هو اليوم رقم 1 من 365، ويقع في الأسبوع 53 من سنة 2026 بحسب ISO لأن الأسبوع يُنسب إلى السنة التي فيها أغلب أيامه.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>يوم ميلاد:</strong> من وُلد في 15 أيار 2005 وُلد يوم الأحد، وكان ترتيب ذلك اليوم 135 في سنته.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>يوم نادر:</strong> 29 شباط 2028 يصادف يوم الثلاثاء، ولا يتكرر هذا التاريخ إلا في السنوات الكبيسة: 2028، 2032، 2036، 2040.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>آخر يوم في السنة:</strong> 31 كانون الأول 2026 هو اليوم رقم 365 من 365، أي لم يبقَ من سنة 2026 شيء بعده. ومطلع سنة 2000، 1 كانون الثاني 2000، كان يوم السبت.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>آخر يوم في السنة:</strong> 31 كانون الأول 2026 هو اليوم رقم 365 من 365، أي آخر يوم في السنة. ومطلع سنة 2000، 1 كانون الثاني 2000، كان يوم السبت.</p>
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">✅ نصائح للاستفادة</h2>
@@ -199,7 +199,7 @@
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">لماذا يتغير يوم عيد الميلاد كل سنة؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">لأن السنة العادية 365 يوماً، أي 52 أسبوعاً ويوم واحد، فينتقل التاريخ يوماً واحداً في الأسبوع كل سنة، ويومين بعد شباط في السنة الكبيسة.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">لأن السنة العادية 365 يوماً، أي 52 أسبوعاً ويوم واحد، فينتقل التاريخ يوماً واحداً في الأسبوع كل سنة، ويومين إذا وقع 29 شباط بين التاريخين.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">ما هي السنة الكبيسة؟</summary>
@@ -211,7 +211,7 @@
     </details>
   </div>
 
-  <div data-install-cta="حمّل تطبيق Adawati مجانًا واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
+  <div data-install-cta="حمّل تطبيق Adawati مجاناً واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
 
 <!--related--><div class="card" style="margin-top:16px;"><h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🔗 أدوات ذات صلة</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;"><a href="jo/tools/week-number/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🗓️</span><span>رقم الأسبوع في السنة</span></a><a href="jo/tools/add-days/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>➕</span><span>إضافة أيام إلى تاريخ</span></a><a href="age-calculator.html" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🎂</span><span>حاسبة العمر</span></a><a href="hijri-converter.html" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🌙</span><span>محوّل التاريخ الهجري</span></a><a href="date-diff.html" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>📆</span><span>الفرق بين تاريخين</span></a></div></div><!--/related-->
 </div></main>

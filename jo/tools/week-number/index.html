@@ -147,10 +147,10 @@
     <div class="tabs"><button type="button" class="tab active" data-mode="date">من تاريخ</button><button type="button" class="tab" data-mode="week">من رقم أسبوع</button></div>
 <div class="section active" id="secDate"><div class="row"><div><label for="fDate">التاريخ</label><input type="date" id="fDate" dir="ltr" style="text-align:center;"></div></div></div>
 <div class="section" id="secWeek"><div class="row"><div><label for="fWeek">رقم الأسبوع</label><input type="text" data-num inputmode="numeric" id="fWeek" placeholder="مثال: 20"></div><div><label for="fYear">السنة</label><input type="text" data-num inputmode="numeric" id="fYear" placeholder="مثال: 2027"></div></div></div>
-    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rErr" role="alert" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
     <div id="rBox" style="display:none;margin-top:20px;">
       <div class="result-box show" style="margin-top:0;">
-        <div class="result-value" id="rMain" style="font-size:clamp(24px,7vw,40px);"></div>
+        <div class="result-value" id="rMain" aria-live="polite" style="font-size:clamp(24px,7vw,40px);"></div>
         <div class="result-label" id="rLbl">النتيجة</div>
       </div>
       <div id="rExtra" style="margin-top:12px;"></div>
@@ -174,7 +174,7 @@
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎯 أمثلة محسوبة</h2>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>اليوم:</strong> السبت 26 كانون الأول 2026 يقع في الأسبوع 52 من سنة 2026، ويمتد الأسبوع من الاثنين 21 كانون الأول 2026 إلى الأحد 27 كانون الأول 2026.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>أواخر السنة:</strong> السبت 26 كانون الأول 2026 يقع في الأسبوع 52 من سنة 2026، ويمتد الأسبوع من الاثنين 21 كانون الأول 2026 إلى الأحد 27 كانون الأول 2026.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>بين سنتين:</strong> الجمعة 1 كانون الثاني 2027 هو في الأسبوع 53 من سنة 2026 بحسب ISO (لأن سنة 2026 فيها 53 أسبوعاً)، لكنه في الأسبوع 1 بترقيم إكسل.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>بداية الأسبوع الأول:</strong> الاثنين 4 كانون الثاني 2027 هو أول أيام الأسبوع 1 من سنة 2027.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>من الرقم إلى التاريخ:</strong> الأسبوع 20 من سنة 2027 يبدأ الاثنين 17 أيار 2027 وينتهي الأحد 23 أيار 2027.</p>
@@ -185,7 +185,7 @@
       <li>في الجداول الدراسية والمشاريع اتفق مع زملائك على نظام الترقيم قبل استعمال الأرقام، لأن النظامين قد يعطيان رقمين مختلفين لنفس اليوم.</li>
       <li>لحساب المدة بين تاريخين بالأيام والأسابيع استعمل <a href="date-diff.html">حاسبة الفرق بين تاريخين</a>.</li>
       <li>لخطة أسبوعية بأيام العمل فقط استعمل <a href="jo/tools/working-days/">حاسبة أيام العمل</a>.</li>
-      <li>عدّاد المناسبات في <a href="jo/tools/event-countdown/">العدّ التنازلي</a> يعرض لك الأيام المتبقية على موعد مهم.</li>
+      <li><a href="jo/tools/event-countdown/">عدّاد المناسبات التنازلي</a> يعرض لك الأيام المتبقية على موعد مهم.</li>
     </ul>
   </div>
 
@@ -213,7 +213,7 @@
     </details>
   </div>
 
-  <div data-install-cta="حمّل تطبيق Adawati مجانًا واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
+  <div data-install-cta="حمّل تطبيق Adawati مجاناً واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
 
 <!--related--><div class="card" style="margin-top:16px;"><h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🔗 أدوات ذات صلة</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;"><a href="jo/tools/day-of-week/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>📅</span><span>ما هو اليوم؟</span></a><a href="jo/tools/working-days/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>💼</span><span>حاسبة أيام العمل</span></a><a href="date-diff.html" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>📆</span><span>الفرق بين تاريخين</span></a><a href="jo/tools/event-countdown/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>⏰</span><span>عدّاد تنازلي لمناسبتك</span></a><a href="jo/holidays/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🏖️</span><span>العطل الرسمية</span></a></div></div><!--/related-->
 </div></main>

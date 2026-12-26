@@ -14,7 +14,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#2563eb">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>حاسبة الكسور: جمع وطرح وضرب وقسمة وتبسيط الكسور بالخطوات | أدواتي</title>
+<title>حاسبة الكسور: جمع وطرح وضرب وقسمة بالخطوات | أدواتي</title>
 <meta name="description" content="حاسبة الكسور بالعربية: جمع وطرح وضرب وقسمة الكسور والأعداد الكسرية وتبسيط الكسر، مع النتيجة كعدد كسري وعدد عشري ونسبة مئوية وخطوات الحل.">
 <meta name="keywords" content="حاسبة الكسور, تبسيط الكسور, جمع الكسور, طرح الكسور, ضرب الكسور, قسمة الكسور, العدد الكسري, الكسر غير الفعلي, توحيد المقامات">
 <meta name="robots" content="index, follow">
@@ -153,15 +153,15 @@
     <label for="op">العملية</label>
     <select id="op"><option value="add">جمع ( + )</option><option value="sub">طرح ( − )</option><option value="mul">ضرب ( × )</option><option value="div">قسمة ( ÷ )</option><option value="simp">تبسيط الكسر الأول فقط</option></select>
     <div style="font-size:14px;font-weight:800;margin-top:18px;">الكسر الأول</div>
-    <div class="row"><div><label for="aw">عدد صحيح (اختياري)</label><input type="text" data-num inputmode="decimal" id="aw" placeholder="0" autocomplete="off" aria-label="العدد الصحيح"></div><div><label for="an">البسط</label><input type="text" data-num inputmode="decimal" id="an" placeholder="مثال: 1" autocomplete="off"></div><div><label for="ad">المقام</label><input type="text" data-num inputmode="decimal" id="ad" placeholder="مثال: 2" autocomplete="off"></div></div>
+    <div class="row"><div><label for="aw">عدد صحيح (اختياري)</label><input type="text" data-num inputmode="decimal" id="aw" placeholder="0" autocomplete="off" aria-label="عدد صحيح (اختياري) - الكسر الأول"></div><div><label for="an">البسط</label><input type="text" data-num inputmode="decimal" id="an" placeholder="مثال: 1" autocomplete="off" aria-label="البسط - الكسر الأول"></div><div><label for="ad">المقام</label><input type="text" data-num inputmode="decimal" id="ad" placeholder="مثال: 2" autocomplete="off" aria-label="المقام - الكسر الأول"></div></div>
     <div id="blk2"><div style="font-size:14px;font-weight:800;margin-top:18px;">الكسر الثاني</div>
-    <div class="row"><div><label for="bw">عدد صحيح (اختياري)</label><input type="text" data-num inputmode="decimal" id="bw" placeholder="0" autocomplete="off" aria-label="العدد الصحيح"></div><div><label for="bn">البسط</label><input type="text" data-num inputmode="decimal" id="bn" placeholder="مثال: 1" autocomplete="off"></div><div><label for="bd">المقام</label><input type="text" data-num inputmode="decimal" id="bd" placeholder="مثال: 2" autocomplete="off"></div></div></div>
+    <div class="row"><div><label for="bw">عدد صحيح (اختياري)</label><input type="text" data-num inputmode="decimal" id="bw" placeholder="0" autocomplete="off" aria-label="عدد صحيح (اختياري) - الكسر الثاني"></div><div><label for="bn">البسط</label><input type="text" data-num inputmode="decimal" id="bn" placeholder="مثال: 1" autocomplete="off" aria-label="البسط - الكسر الثاني"></div><div><label for="bd">المقام</label><input type="text" data-num inputmode="decimal" id="bd" placeholder="مثال: 2" autocomplete="off" aria-label="المقام - الكسر الثاني"></div></div></div>
     <div style="margin-top:8px;font-size:12px;color:var(--text-muted);line-height:1.7;">للعدد الكسري مثل 2 ¾ اكتب 2 في العدد الصحيح و3 في البسط و4 في المقام. للسالب ضع (-) قبل البسط، أو قبل العدد الصحيح إن استعملته.</div>
 
-    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rErr" role="alert" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
     <div id="rResult" style="display:none;margin-top:20px;">
       <div class="result-box show" style="margin-top:0;">
-        <div class="result-value" id="rMain" dir="ltr" style="font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere;"></div>
+        <div class="result-value" id="rMain" aria-live="polite" dir="ltr" style="font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere;"></div>
         <div class="result-label" id="rLbl"></div>
       </div>
       <div class="stat-grid" id="rStats"></div>
@@ -186,17 +186,17 @@
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎯 أمثلة محسوبة</h2>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 1:</strong> جمع ½ + ⅓: المضاعف المشترك الأصغر للمقامين 2 و3 هو 6، فيصبح الجمع 3/6 + 2/6 = 5/6، أي ما يقارب 0.833333 أو 83.3333%.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 2:</strong> طرح ¾ − ⅙: المضاعف المشترك الأصغر للمقامين 4 و6 هو 12، فنحصل على 9/12 − 2/12 = 7/12.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 3:</strong> ضرب ⅔ × 9/10: نضرب البسطين 2 × 9 = 18 والمقامين 3 × 10 = 30، فيكون الناتج 18/30، ونبسطه بقسمته على 6 فيصبح 3/5 = 0.6 = 60%.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 4:</strong> قسمة ¾ ÷ ½: نضرب ¾ في مقلوب ½ وهو 2/1، فينتج 6/4، وبعد القسمة على 2 يصبح 3/2، أي عدد كسري هو 1 ½ أو 1.5.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 5:</strong> تبسيط 18/24: القاسم المشترك الأكبر للعددين 18 و24 هو 6، فنقسم كلاً منهما على 6 ونحصل على ¾ = 0.75.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 6:</strong> جمع الأعداد الكسرية 1 ½ + 2 ¾: نحوّلهما إلى 3/2 و11/4، ونوحّد المقام: 6/4 + 11/4 = 17/4، أي 4 ¼.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 1:</strong> جمع <span dir="ltr">½ + ⅓</span>: المضاعف المشترك الأصغر للمقامين 2 و3 هو 6، فيصبح الجمع <span dir="ltr">3/6 + 2/6 = 5/6</span>، أي ما يقارب 0.833333 أو 83.3333%.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 2:</strong> طرح <span dir="ltr">¾ − ⅙</span>: المضاعف المشترك الأصغر للمقامين 4 و6 هو 12، فنحصل على <span dir="ltr">9/12 − 2/12 = 7/12</span>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 3:</strong> ضرب <span dir="ltr">⅔ × 9/10</span>: نضرب البسطين <span dir="ltr">2 × 9 = 18</span> والمقامين <span dir="ltr">3 × 10 = 30</span>، فيكون الناتج <span dir="ltr">18/30</span>، ونبسطه بقسمته على 6 فيصبح <span dir="ltr">3/5 = 0.6 = 60%</span>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 4:</strong> قسمة <span dir="ltr">¾ ÷ ½</span>: نضرب ¾ في مقلوب ½ وهو <span dir="ltr">2/1</span>، فينتج <span dir="ltr">6/4</span>، وبعد القسمة على 2 يصبح <span dir="ltr">3/2</span>، أي عدد كسري هو 1 ½ أو 1.5.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 5:</strong> تبسيط <span dir="ltr">18/24</span>: القاسم المشترك الأكبر للعددين 18 و24 هو 6، فنقسم كلاً منهما على 6 ونحصل على <span dir="ltr">¾ = 0.75</span>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 6:</strong> جمع الأعداد الكسرية <span dir="ltr">1 ½ + 2 ¾</span>: نحوّلهما إلى <span dir="ltr">3/2</span> و<span dir="ltr">11/4</span>، ونوحّد المقام: <span dir="ltr">6/4 + 11/4 = 17/4</span>، أي 4 ¼.</p>
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">✅ نصائح للطلاب</h2>
     <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;">
-      <li>قبل أن تبسّط يدوياً جرّب القسمة على 2 ثم 3 ثم 5؛ فإن لم ينجح أي منها فالكسر غالباً مبسّط أصلاً.</li>
+      <li>قبل أن تبسّط يدوياً جرّب القسمة على 2 ثم 3 ثم 5؛ وإن لم ينجح أي منها فجرّب 7 ثم 11 وما بعدهما من الأعداد الأولية، فإن لم تجد عاملاً مشتركاً فالكسر مبسّط.</li>
       <li>عند الجمع والطرح لا تجمع المقامين أبداً؛ المقام الموحد هو المضاعف المشترك الأصغر وليس مجموع المقامين.</li>
       <li>إن ظهر بجانب العدد العشري الرمز ≈ فمعناه أن الكسر يعطي عدداً عشرياً دورياً، وقد قُرّب إلى ست منازل.</li>
       <li>لتبسيط الكسور الكبيرة أو معرفة المضاعف المشترك الأصغر بسرعة جرّب <a href="jo/tools/gcd-lcm-calculator/">حاسبة القاسم المشترك الأكبر والمضاعف المشترك الأصغر</a>.</li>
@@ -207,23 +207,23 @@
     <div class="card-title" style="font-size:15px;">❓ أسئلة شائعة</div>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أبسّط كسراً؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اقسم البسط والمقام على القاسم المشترك الأكبر لهما. مثال: في الكسر 18/24 القاسم المشترك الأكبر هو 6، فنقسم عليه البسط والمقام وينتج ¾.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اقسم البسط والمقام على القاسم المشترك الأكبر لهما. مثال: في الكسر <span dir="ltr">18/24</span> القاسم المشترك الأكبر هو 6، فنقسم عليه البسط والمقام وينتج ¾.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أجمع كسرين مقاماهما مختلفان؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">وحّد المقامين باستعمال المضاعف المشترك الأصغر، ثم اجمع البسطين وأبقِ المقام الموحد. مثال: ½ + ⅓ = 3/6 + 2/6 = 5/6.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">وحّد المقامين باستعمال المضاعف المشترك الأصغر، ثم اجمع البسطين وأبقِ المقام الموحد. مثال: <span dir="ltr">½ + ⅓ = 3/6 + 2/6 = 5/6</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أقسم كسراً على كسر؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب الكسر الأول في مقلوب الكسر الثاني، أي اقلب بسطه ومقامه. مثال: ¾ ÷ ½ = ¾ × 2/1 = 6/4 = 3/2.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب الكسر الأول في مقلوب الكسر الثاني، أي اقلب بسطه ومقامه. مثال: <span dir="ltr">¾ ÷ ½ = ¾ × 2/1 = 6/4 = 3/2</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أحوّل العدد الكسري إلى كسر غير فعلي؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب العدد الصحيح في المقام وأضف البسط، وأبقِ المقام كما هو. مثال: 2 ¾ = (2 × 4 + 3) ÷ 4 = 11/4.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اضرب العدد الصحيح في المقام وأضف البسط، وأبقِ المقام كما هو. مثال: <span dir="ltr">2 ¾ = (2 × 4 + 3) ÷ 4 = 11/4</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">هل تقبل الأداة الأعداد السالبة؟</summary>
-      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">نعم. ضع الإشارة (-) قبل البسط، أو قبل العدد الصحيح إن استعملته. مثال: -2 ¼ تعني سالب اثنين وربع، وتساوي -9/4.</p>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">نعم. ضع الإشارة (-) قبل البسط، أو قبل العدد الصحيح إن استعملته. مثال: <span dir="ltr">-2 ¼</span> تعني سالب اثنين وربع، وتساوي <span dir="ltr">-9/4</span>.</p>
     </details>
     <details style="margin-top:10px;">
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">لماذا لا أستطيع القسمة على كسر بسطه صفر؟</summary>

@@ -43,7 +43,10 @@
   {"@type":"Question","name":"What does RGB stand for?","acceptedAnswer":{"@type":"Answer","text":"RGB stands for Red, Green, Blue — the three color channels that combine (by adding light) to create any color on a screen. Each channel ranges from 0 to 255, so RGB(0,0,0) is black and RGB(255,255,255) is white."}},
   {"@type":"Question","name":"What is HSL and why use it?","acceptedAnswer":{"@type":"Answer","text":"HSL stands for Hue (0-360°, the color itself), Saturation (0-100%, how vivid) and Lightness (0-100%, how light or dark). Unlike RGB, HSL maps closely to how humans intuitively describe color, making it easier to create shades and tints of the same hue by just adjusting the Lightness value."}},
   {"@type":"Question","name":"How do I convert HEX to RGB?","acceptedAnswer":{"@type":"Answer","text":"Split the 6-digit hex code into three 2-digit pairs (RR, GG, BB) and convert each pair from base-16 to base-10. For example #FF5733 splits into FF (255), 57 (87), 33 (51), giving RGB(255, 87, 51)."}},
-  {"@type":"Question","name":"What is a hex color's alpha channel?","acceptedAnswer":{"@type":"Answer","text":"An 8-digit hex code (like #3B82F6CC) adds a 4th pair representing alpha (opacity), from 00 (fully transparent) to FF (fully opaque). This is sometimes called HEX8 or RGBA hex notation."}}
+  {"@type":"Question","name":"What is a hex color's alpha channel?","acceptedAnswer":{"@type":"Answer","text":"An 8-digit hex code (like #3B82F6CC) adds a 4th pair representing alpha (opacity), from 00 (fully transparent) to FF (fully opaque). This is sometimes called HEX8 or RGBA hex notation."}},
+  {"@type":"Question","name":"Can I type a 3-digit hex code like #F80?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each digit is doubled, so #F80 means #FF8800 (RGB 255, 136, 0). The leading # is optional. This converter accepts 3-digit and 6-digit codes; 8-digit codes with an alpha channel are not supported here."}},
+  {"@type":"Question","name":"Why does converting a color back and forth change it slightly?","acceptedAnswer":{"@type":"Answer","text":"HSL values are shown as whole numbers, so a little precision is lost. For example #FF5733 is hsl(11, 100%, 60%), but typing exactly those HSL values back gives #FF5833, one step off in the green channel. When you need the exact color, keep the original HEX or RGB value as your reference."}},
+  {"@type":"Question","name":"How do I make a color lighter or darker?","acceptedAnswer":{"@type":"Answer","text":"Use the HSL boxes: keep Hue and Saturation and raise Lightness for a lighter tint, or lower it for a darker shade. Starting from #3B82F6 (hsl 217, 91%, 60%), a lightness of 80 gives #9EC1FA and a lightness of 40 gives #0950C3."}}
 ]}
 ]}
 </script>
@@ -117,6 +120,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is a hex color's alpha channel?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">An 8-digit hex code (like #3B82F6CC) adds a 4th pair representing alpha (opacity), from 00 (fully transparent) to FF (fully opaque). This is sometimes called HEX8 or RGBA hex notation.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Can I type a 3-digit hex code like #F80?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Yes. Each digit is doubled, so #F80 means #FF8800 (RGB 255, 136, 0). The leading # is optional. This converter accepts 3-digit and 6-digit codes; 8-digit codes with an alpha channel are not supported here.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does converting a color back and forth change it slightly?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">HSL values are shown as whole numbers, so a little precision is lost. For example #FF5733 is hsl(11, 100%, 60%), but typing exactly those HSL values back gives #FF5833, one step off in the green channel. When you need the exact color, keep the original HEX or RGB value as your reference.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">How do I make a color lighter or darker?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Use the HSL boxes: keep Hue and Saturation and raise Lightness for a lighter tint, or lower it for a darker shade. Starting from #3B82F6 (hsl 217, 91%, 60%), a lightness of 80 gives #9EC1FA and a lightness of 40 gives #0950C3.</p>
+    </details>
   </div>
 
   <div style="margin-top:16px;text-align:center;">
@@ -134,6 +149,17 @@
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">HEX, RGB and HSL are three different notations for the exact same underlying color information — a screen pixel's red, green and blue light intensities. HEX packs them into a compact 6-character code that's easy to paste into CSS. RGB spells the same three numbers out in base 10, which is friendlier for reading and generating programmatically. HSL re-parameterizes color around how people actually think about it — "a bright blue" (hue + high saturation) that's "a bit darker" (lower lightness) — which is why design tools often expose HSL sliders even though the color is stored as RGB underneath.</p>
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">A quick worked example</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">#3B82F6 (a common "blue-500" shade) is RGB(59, 130, 246) and HSL(217°, 91%, 60%). Try typing any of these three forms into the boxes above — they'll all update together, live, and the swatch will show the exact color.</p>
+  </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">How the Conversion Works and When to Use It</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Behind the scenes the converter always works from three numbers, red, green and blue from 0 to 255, and re-expresses them in the other notations. For HSL it compares the largest and smallest channel: lightness is their average, saturation measures how far apart they are, and hue is an angle on the color wheel (0° is red, 120° green, 240° blue). Results are rounded to whole numbers, so HSL is a close description of the color rather than an exact copy.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Typical uses</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:2;padding-inline-start:18px;margin-bottom:0;">
+      <li><strong>Building a palette:</strong> keep one hue and change only the lightness. From #3B82F6 (hsl 217°, 91%, 60%), lightness 80% gives #9EC1FA and 40% gives #0950C3.</li>
+      <li><strong>Short codes:</strong> a 3-digit code such as #F80 expands to #FF8800, which is rgb(255, 136, 0).</li>
+      <li><strong>Moving between tools:</strong> design apps usually show HEX, while CSS also accepts <code>rgb()</code> and <code>hsl()</code>. Type the value you have and copy the one you need.</li>
+      <li><strong>Starting point:</strong> click any of the common color swatches above to load a known color, then adjust it.</li>
+    </ul>
   </div>
 </div></main>
 <footer class="footer">

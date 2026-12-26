@@ -45,7 +45,10 @@
   {"@type":"Question","name":"Why does hexadecimal use letters A–F?","acceptedAnswer":{"@type":"Answer","text":"Hex is base-16, so it needs 16 distinct digits. After 0-9 run out, the letters A through F are used to represent the values 10 through 15 in a single character."}},
   {"@type":"Question","name":"What is octal used for?","acceptedAnswer":{"@type":"Answer","text":"Octal (base-8) was common in early computing because 3 bits map to exactly one octal digit (8 = 2^3), making it a compact way to write binary. It's less common today than hex, but still appears in Unix file permission notation (e.g. chmod 755)."}},
   {"@type":"Question","name":"How many values can 8 bits (1 byte) represent?","acceptedAnswer":{"@type":"Answer","text":"8 bits can represent 2^8 = 256 distinct values, typically counted from 0 to 255 (unsigned) or -128 to 127 (signed, using two's complement)."}},
-  {"@type":"Question","name":"What is two's complement?","acceptedAnswer":{"@type":"Answer","text":"Two's complement is how computers represent negative numbers in binary. To negate a number, you flip every bit and add 1. It lets addition and subtraction use the same circuitry, and only 1 value (all zeros) represents zero, unlike sign-magnitude representation."}}
+  {"@type":"Question","name":"What is two's complement?","acceptedAnswer":{"@type":"Answer","text":"Two's complement is how computers represent negative numbers in binary. To negate a number, you flip every bit and add 1. It lets addition and subtraction use the same circuitry, and only 1 value (all zeros) represents zero, unlike sign-magnitude representation."}},
+  {"@type":"Question","name":"What is the largest number this converter accepts?","acceptedAnswer":{"@type":"Answer","text":"Whole, non-negative numbers up to 9,007,199,254,740,991 (2^53 - 1, which is 53 ones in binary). Larger values would lose precision in the browser, so the tool shows a warning instead. Negative numbers and fractions are not accepted."}},
+  {"@type":"Question","name":"Why do leading zeros disappear?","acceptedAnswer":{"@type":"Answer","text":"Leading zeros do not change a number's value, so the converter shows the shortest form. Typing 00001010 in the binary box gives 1010 in the other fields. If you need a fixed width such as 8 bits, add zeros on the left yourself."}},
+  {"@type":"Question","name":"Can I type a prefix like 0x or 0b?","acceptedAnswer":{"@type":"Answer","text":"No. Enter only the digits of the base you are typing in: 0 and 1 for binary, 0 to 9 for decimal, 0 to 9 and A to F for hex, 0 to 7 for octal. A value written as 0xFF in code should be entered here as FF."}}
 ]}
 ]}
 </script>
@@ -127,6 +130,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is two's complement?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Two's complement is how computers represent negative numbers in binary. To negate a number, you flip every bit and add 1. It lets addition and subtraction use the same circuitry, and only 1 value (all zeros) represents zero, unlike sign-magnitude representation.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is the largest number this converter accepts?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Whole, non-negative numbers up to 9,007,199,254,740,991 (2^53 - 1, which is 53 ones in binary). Larger values would lose precision in the browser, so the tool shows a warning instead. Negative numbers and fractions are not accepted.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why do leading zeros disappear?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Leading zeros do not change a number's value, so the converter shows the shortest form. Typing 00001010 in the binary box gives 1010 in the other fields. If you need a fixed width such as 8 bits, add zeros on the left yourself.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Can I type a prefix like 0x or 0b?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">No. Enter only the digits of the base you are typing in: 0 and 1 for binary, 0 to 9 for decimal, 0 to 9 and A to F for hex, 0 to 7 for octal. A value written as 0xFF in code should be entered here as FF.</p>
+    </details>
   </div>
 
   <div style="margin-top:16px;text-align:center;">
@@ -151,6 +166,14 @@
     </ul>
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Worked example: converting 156</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">Decimal 156 breaks down as 128+16+8+4 = 156, using powers of 2 (128, 64, 32, 16, 8, 4, 2, 1) — so in binary that's <strong>10011100</strong>. In hex, 156 = 9×16 + 12, so it's <strong>9C</strong> (where C = 12). In octal, 156 = 2×64 + 3×8 + 4, so it's <strong>234</strong>. Type 156 into the decimal field above to see this confirmed instantly.</p>
+  </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">Reading Number Bases by Hand</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Converting binary to decimal means adding the powers of 2 where a 1 appears. Hex and octal are even easier, because each hex digit is exactly 4 bits and each octal digit is exactly 3 bits. Split the binary number into groups from the right and convert each group on its own. For example, <strong>10110111</strong> splits into 1011 and 0111, which are B and 7, so it is <strong>B7</strong> in hex and 183 in decimal.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Octal and Unix permissions</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">A permission such as <strong>755</strong> is three octal digits, one each for owner, group and others. Each digit is 3 bits: 7 is 111 (read, write, execute) and 5 is 101 (read and execute). So 755 means rwxr-xr-x. In decimal that same number is 493, but the octal form is the one that matters for chmod.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Useful reference points</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">A byte is 8 bits and holds 0 to 255 (FF in hex). Powers of two worth memorizing: 2^8 = 256, 2^10 = 1,024 and 2^16 = 65,536.</p>
   </div>
 </div></main>
 <footer class="footer">

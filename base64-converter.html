@@ -44,7 +44,10 @@
   {"@type":"Question","name":"Is Base64 encryption?","acceptedAnswer":{"@type":"Answer","text":"No. Base64 is an encoding, not encryption — it provides zero security or confidentiality. Anyone can decode Base64 back to the original text instantly, with no key required. Never use it to protect sensitive data like passwords."}},
   {"@type":"Question","name":"Why does Base64 text end with = signs sometimes?","acceptedAnswer":{"@type":"Answer","text":"The = characters are padding. Base64 processes input in groups of 3 bytes at a time, encoding each group as 4 characters. When the final group has only 1 or 2 bytes left over, = signs pad the output to keep it a multiple of 4 characters long."}},
   {"@type":"Question","name":"Why does Base64 make data about 33% larger?","acceptedAnswer":{"@type":"Answer","text":"Base64 encodes every 3 bytes of input as 4 output characters (3 bytes = 24 bits = exactly four 6-bit Base64 characters). That 3-to-4 ratio means the encoded output is always about 4/3, or roughly 33%, larger than the original data."}},
-  {"@type":"Question","name":"Does this tool support non-English text and emoji?","acceptedAnswer":{"@type":"Answer","text":"Yes. The encoder first converts text to UTF-8 bytes before Base64-encoding, so Arabic, Chinese, emoji, and any other Unicode text round-trips correctly through encode and decode."}}
+  {"@type":"Question","name":"Does this tool support non-English text and emoji?","acceptedAnswer":{"@type":"Answer","text":"Yes. The encoder first converts text to UTF-8 bytes before Base64-encoding, so Arabic, Chinese, emoji, and any other Unicode text round-trips correctly through encode and decode."}},
+  {"@type":"Question","name":"Can I encode an image or a file here?","acceptedAnswer":{"@type":"Answer","text":"No. This tool encodes and decodes text. Binary data such as an image is not valid UTF-8 text, so decoding it here shows an error instead of a picture. To embed an image you would encode its raw bytes with a file-based tool or a script and use the result in a data URI."}},
+  {"@type":"Question","name":"What is URL-safe Base64, and can this tool decode it?","acceptedAnswer":{"@type":"Answer","text":"URL-safe Base64 replaces + with - and / with _, and often drops the = padding. It is common in web tokens. This tool expects the standard alphabet with padding, so first swap - for + and _ for /, then add = signs until the length is a multiple of 4."}},
+  {"@type":"Question","name":"Why does it say \"Not valid Base64\"?","acceptedAnswer":{"@type":"Answer","text":"The usual causes are a length that is not a multiple of 4, missing = padding at the end, line breaks or spaces inside the text, or characters outside A-Z, a-z, 0-9, + and /. Remove stray whitespace and check that nothing was cut off when you copied the string."}}
 ]}
 ]}
 </script>
@@ -100,6 +103,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">Does this tool support non-English text and emoji?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Yes. The encoder first converts text to UTF-8 bytes before Base64-encoding, so Arabic, Chinese, emoji, and any other Unicode text round-trips correctly through encode and decode.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Can I encode an image or a file here?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">No. This tool encodes and decodes text. Binary data such as an image is not valid UTF-8 text, so decoding it here shows an error instead of a picture. To embed an image you would encode its raw bytes with a file-based tool or a script and use the result in a data URI.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is URL-safe Base64, and can this tool decode it?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">URL-safe Base64 replaces + with - and / with _, and often drops the = padding. It is common in web tokens. This tool expects the standard alphabet with padding, so first swap - for + and _ for /, then add = signs until the length is a multiple of 4.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does it say "Not valid Base64"?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The usual causes are a length that is not a multiple of 4, missing = padding at the end, line breaks or spaces inside the text, or characters outside A-Z, a-z, 0-9, + and /. Remove stray whitespace and check that nothing was cut off when you copied the string.</p>
+    </details>
   </div>
 
   <div style="margin-top:16px;text-align:center;">
@@ -123,6 +138,13 @@
     </ul>
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Worked example</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">The text <strong>"Hi!"</strong> encodes to <strong>SGkh</strong> in Base64. Type "Hi!" into the Plain Text box above to see it confirmed instantly, or paste "SGkh" into the Base64 box to decode it back.</p>
+  </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">Step by Step: How the Encoding Works</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Base64 reads your data three bytes (24 bits) at a time and cuts those 24 bits into four groups of 6 bits. Each 6-bit value, from 0 to 63, is looked up in a table of 64 characters: A to Z, a to z, 0 to 9, + and /. The three letters <strong>Man</strong> are the bytes 77, 97 and 110. In binary that is 01001101 01100001 01101110, which regroups as 010011 010110 000101 101110, or 19, 22, 5 and 46, and those four values map to <strong>TWFu</strong>.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">If the input is not a multiple of three bytes, the last group is padded with = signs: <strong>Ma</strong> becomes <strong>TWE=</strong> and <strong>M</strong> becomes <strong>TQ==</strong>. The counter under the boxes shows the same arithmetic live: bytes in, Base64 characters out.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">What this tool does and does not handle</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">It converts text, including Arabic and emoji, using UTF-8. It decodes the standard alphabet with correct padding. Files, images and URL-safe Base64 are not handled directly; see the questions above.</p>
   </div>
 </div></main>
 <footer class="footer">

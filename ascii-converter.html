@@ -43,7 +43,10 @@
   {"@type":"Question","name":"What is the ASCII code for the letter A?","acceptedAnswer":{"@type":"Answer","text":"Uppercase A is ASCII 65. Lowercase a is 97 (uppercase and lowercase letters are always 32 apart in ASCII). The digit character '0' is 48, and a space is 32."}},
   {"@type":"Question","name":"What is the difference between ASCII and Unicode?","acceptedAnswer":{"@type":"Answer","text":"ASCII only covers 128 characters — enough for basic unaccented English text. Unicode is a much larger standard covering virtually every writing system in the world (Arabic, Chinese, emoji, etc.), and its first 128 code points are identical to ASCII for backward compatibility. UTF-8, the most common Unicode encoding on the web, encodes those first 128 characters as a single byte, exactly like ASCII."}},
   {"@type":"Question","name":"How do I convert text to binary?","acceptedAnswer":{"@type":"Answer","text":"Each character is first converted to its ASCII/Unicode decimal code, then that number is converted to binary, usually padded to 8 bits (1 byte). For example 'A' = 65 = binary 01000001."}},
-  {"@type":"Question","name":"Why do some ASCII codes not print anything?","acceptedAnswer":{"@type":"Answer","text":"Codes 0-31 (and 127) are control characters, not visible symbols — they include things like Tab (9), Line Feed (10), and Carriage Return (13), originally designed to control teletype/printer behavior rather than to be displayed."}}
+  {"@type":"Question","name":"Why do some ASCII codes not print anything?","acceptedAnswer":{"@type":"Answer","text":"Codes 0-31 (and 127) are control characters, not visible symbols — they include things like Tab (9), Line Feed (10), and Carriage Return (13), originally designed to control teletype/printer behavior rather than to be displayed."}},
+  {"@type":"Question","name":"What happens with Arabic letters or emoji?","acceptedAnswer":{"@type":"Answer","text":"The tool shows each character's Unicode code value, not its UTF-8 bytes. The Arabic letter alef is 1575 (hex 627, 11 bits in binary), so it does not fit the 8-bit pattern. An emoji such as the grinning face is stored as two values (55357 and 56832). For plain English text the values match ASCII exactly."}},
+  {"@type":"Question","name":"How do I decode codes back into text?","acceptedAnswer":{"@type":"Answer","text":"Switch to Codes to Text, choose Decimal, Hex or Binary to match your codes, and paste them separated by spaces. Each code must be a whole number valid in that format; if one is not, the message names the code that failed."}},
+  {"@type":"Question","name":"What is extended ASCII?","acceptedAnswer":{"@type":"Answer","text":"Standard ASCII ends at 127. Codes 128 to 255 are sometimes called extended ASCII, but there is no single standard: ISO 8859-1 and Windows-1252 assign different characters to many of those values. For text outside basic English, Unicode (usually stored as UTF-8) is the reliable choice."}}
 ]}
 ]}
 </script>
@@ -143,6 +146,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why do some ASCII codes not print anything?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Codes 0-31 (and 127) are control characters, not visible symbols — they include things like Tab (9), Line Feed (10), and Carriage Return (13), originally designed to control teletype/printer behavior rather than to be displayed.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What happens with Arabic letters or emoji?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The tool shows each character's Unicode code value, not its UTF-8 bytes. The Arabic letter alef is 1575 (hex 627, 11 bits in binary), so it does not fit the 8-bit pattern. An emoji such as the grinning face is stored as two values (55357 and 56832). For plain English text the values match ASCII exactly.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">How do I decode codes back into text?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Switch to Codes to Text, choose Decimal, Hex or Binary to match your codes, and paste them separated by spaces. Each code must be a whole number valid in that format; if one is not, the message names the code that failed.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is extended ASCII?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Standard ASCII ends at 127. Codes 128 to 255 are sometimes called extended ASCII, but there is no single standard: ISO 8859-1 and Windows-1252 assign different characters to many of those values. For text outside basic English, Unicode (usually stored as UTF-8) is the reliable choice.</p>
+    </details>
   </div>
 
   <div style="margin-top:16px;text-align:center;">
@@ -159,6 +174,17 @@
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Computers only store numbers — every character of text is really just a number that a program agrees to interpret as a letter, digit or symbol. ASCII was the original standard for this mapping (published 1963), covering the 128 characters common in American English typewriters and teleprinters of the era. Because 128 = 2⁷, a full ASCII character fits in 7 bits, though it's almost always stored in a full 8-bit byte in practice, with the extra bit historically used for parity-checking or extended character sets.</p>
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">A quick worked example</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">The word "Hi" is stored as two bytes: 'H' is ASCII 72 (hex 48, binary 01001000) and 'i' is ASCII 105 (hex 69, binary 01101001). Type "Hi" into the box above to see this generated live — this is exactly what happens, byte by byte, whenever text is saved to a file or sent over a network.</p>
+  </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">Patterns Worth Knowing When Reading ASCII Codes</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">The table is not random. Digits start at 48, so the character '7' is code 55 and a digit's value is its code minus 48. Capital letters run from 65 to 90 and lowercase from 97 to 122, which is why a letter and its other case always differ by exactly 32 (A is 65, a is 97). In binary that difference is a single bit, the one worth 32.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Try these in the decoder</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:2;padding-inline-start:18px;margin-bottom:12px;">
+      <li>Decimal <strong>72 101 108 108 111</strong> decodes to <strong>Hello</strong>.</li>
+      <li>Hex <strong>48 65 6C 6C 6F</strong> decodes to the same word.</li>
+      <li>Binary <strong>01001000 01101001</strong> decodes to <strong>Hi</strong>.</li>
+    </ul>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">Typical uses are learning how text is stored, solving puzzles and capture-the-flag challenges, checking an unexpected character in a data file, and spotting control codes such as 10 (line feed) and 13 (carriage return) that explain odd line breaks. Separate codes with spaces or new lines.</p>
   </div>
 </div></main>
 <footer class="footer">

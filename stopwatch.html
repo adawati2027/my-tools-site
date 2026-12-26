@@ -37,7 +37,7 @@
 <meta name="twitter:description" content="Professional stopwatch with lap recording and countdown timer. For workouts, study sessions and work. Free.">
 <meta name="twitter:image" content="https://adawati.space/og/stopwatch.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Stopwatch & Timer","item":"https://adawati.space/stopwatch.html"}]},{"@type":"WebApplication","name":"Stopwatch & Countdown Timer — Free Online","url":"https://adawati.space/stopwatch.html","description":"ساعة إيقاف دقيقة مع تسجيل الجولات ومؤقت عد تنازلي. مناسبة للتمارين الرياضية وإدارة الوقت والدراسة.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Stopwatch & Timer","item":"https://adawati.space/stopwatch.html"}]},{"@type":"WebApplication","name":"Stopwatch & Countdown Timer — Free Online","url":"https://adawati.space/stopwatch.html","description":"ساعة إيقاف دقيقة مع تسجيل الجولات ومؤقت عد تنازلي. مناسبة للتمارين الرياضية وإدارة الوقت والدراسة.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the stopwatch accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes — the stopwatch uses Date.now() with updates every 10 milliseconds, providing centisecond accuracy suitable for everyday and sports use."}},{"@type":"Question","name":"Can I record lap times?","acceptedAnswer":{"@type":"Answer","text":"Yes — in stopwatch mode, press \"Lap\" while running to record the current lap time while the main clock keeps going. Multiple consecutive laps can be recorded."}},{"@type":"Question","name":"How does the countdown timer work?","acceptedAnswer":{"@type":"Answer","text":"Set the number of minutes and seconds then press \"Start\". The timer counts down to zero and plays an alert sound when it finishes."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes — the stopwatch and timer run entirely in the browser and need no internet connection."}},{"@type":"Question","name":"Does the stopwatch work in the background?","acceptedAnswer":{"@type":"Answer","text":"The timer runs as long as the browser tab is open. Background tab throttling by the browser may cause slight delays on long-running timers."}},{"@type":"Question","name":"Is a lap time the lap itself or the total time?","acceptedAnswer":{"@type":"Answer","text":"It is the total elapsed time at the moment you press Lap. Subtract the previous lap from the current one to get the split for that lap. For example, 01:05.40 minus 00:32.10 is a 33.30 second lap."}},{"@type":"Question","name":"Will the countdown stay exact if I switch to another tab?","acceptedAnswer":{"@type":"Answer","text":"Keep the tab visible for exact timing. The countdown reduces by one for each one-second tick, and browsers may slow timers in background tabs, so it can run behind. The stopwatch compares against the clock, so its reading is correct again when you return, though the display may update less often while hidden."}},{"@type":"Question","name":"Why did I not hear the alarm when the timer finished?","acceptedAnswer":{"@type":"Answer","text":"The timer plays a short beep through your browser, so a muted tab, a silent phone or low volume will hide it. The green Time's up message still appears on screen when the countdown reaches zero."}}]}]}
 </script>
 <link rel="stylesheet" href="style.css?v=5">
 </head>
@@ -121,6 +121,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">Does the stopwatch work in the background?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The timer runs as long as the browser tab is open. Background tab throttling by the browser may cause slight delays on long-running timers.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Is a lap time the lap itself or the total time?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">It is the total elapsed time at the moment you press Lap. Subtract the previous lap from the current one to get the split for that lap. For example, 01:05.40 minus 00:32.10 is a 33.30 second lap.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Will the countdown stay exact if I switch to another tab?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Keep the tab visible for exact timing. The countdown reduces by one for each one-second tick, and browsers may slow timers in background tabs, so it can run behind. The stopwatch compares against the clock, so its reading is correct again when you return, though the display may update less often while hidden.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why did I not hear the alarm when the timer finished?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The timer plays a short beep through your browser, so a muted tab, a silent phone or low volume will hide it. The green Time's up message still appears on screen when the countdown reaches zero.</p>
+    </details>
   </div>
 
   <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
@@ -130,6 +142,19 @@
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Set the timer to 25 minutes and work on a single task without interruption. When it rings, take a 5-minute break. After 4 cycles, take a longer 15-30 minute break. This rhythm reduces mental fatigue and improves sustained focus — popular among students and remote workers worldwide.</p>
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Using lap times for interval training</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">The lap button records split times without stopping the main clock. Use it to track individual lap times while monitoring total elapsed time — ideal for running intervals, swimming laps or any repeated-effort training protocol.</p>
+  </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">Getting Accurate Timings from the Stopwatch and Timer</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">The stopwatch stores the moment you press Start and recomputes the elapsed time from the clock every 10 milliseconds, showing minutes, seconds and hundredths (mm:ss.cc). Pausing keeps the elapsed time, and Start resumes from it. The countdown timer takes minutes (0-99) and seconds (0-59), counts down once per second, shows a Time's up message at zero and plays a short beep.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Reading lap times</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Each lap row shows the total time on the clock when you pressed Lap, not the length of that lap. To get a split, subtract the previous row. Example: laps at 00:32.10, 01:05.40 and 01:39.00 are splits of 32.10, 33.30 and 33.60 seconds, so the third lap was the slowest.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Good uses</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:2;padding-inline-start:18px;margin-bottom:0;">
+      <li><strong>Study and exams:</strong> time each practice question and compare your pace.</li>
+      <li><strong>Presentations:</strong> set a countdown to your slot and glance at it while rehearsing.</li>
+      <li><strong>Cooking:</strong> start a timer per step instead of watching the clock.</li>
+      <li><strong>Workouts:</strong> use laps for repeated efforts, or restart the timer for each work or rest interval.</li>
+    </ul>
   </div>
   <div class="card" style="margin-top:16px;">
     <div class="card-title" style="font-size:15px;">🎮 More Games</div>

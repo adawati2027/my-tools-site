@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}.switch input:focus-visible + .slider{outline:2px solid var(--primary);outline-offset:2px}
+</style>
 <link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-arabic.woff2" crossorigin>
 <base href="https://adawati.space/">
@@ -150,10 +151,10 @@
 <div class="section" id="secAdd"><div class="row"><div><label for="fS">تاريخ البداية</label><input type="date" id="fS" dir="ltr" style="text-align:center;"></div><div><label for="fN">عدد أيام العمل</label><input type="text" data-num inputmode="numeric" id="fN" placeholder="مثال: 10"></div></div>
 <label for="fDir">الاتجاه</label><select id="fDir"><option value="fwd">بعد تاريخ البداية</option><option value="back">قبل تاريخ البداية</option></select></div>
 <label for="fWk">عطلة نهاية الأسبوع</label><select id="fWk"><option value="fs">الجمعة والسبت</option><option value="ss">السبت والأحد</option><option value="f">الجمعة فقط</option><option value="none">لا توجد (7 أيام عمل)</option></select><label for="fHol">العطل الرسمية أو الإجازات التي تريد خصمها (اختياري)</label><textarea id="fHol" dir="ltr" rows="3" placeholder="2027-01-14&#10;2027-02-03" style="text-align:left;"></textarea><div style="margin-top:6px;font-size:12px;color:var(--text-muted);line-height:1.7;">اكتب تاريخاً في كل سطر بصيغة 2027-01-14 أو 14/1/2027. العطلة التي تصادف عطلة الأسبوع لا تُخصم مرتين. تجد قائمة العطل في صفحة <a href="jo/holidays/">العطل الرسمية</a>، وتحقق منها من جهة عملك أو من الجهة الرسمية.</div>
-    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rErr" role="alert" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
     <div id="rBox" style="display:none;margin-top:20px;">
       <div class="result-box show" style="margin-top:0;">
-        <div class="result-value" id="rMain" style="font-size:clamp(24px,7vw,40px);"></div>
+        <div class="result-value" id="rMain" aria-live="polite" style="font-size:clamp(24px,7vw,40px);"></div>
         <div class="result-label" id="rLbl">النتيجة</div>
       </div>
       <div id="rExtra" style="margin-top:12px;"></div>
@@ -178,10 +179,10 @@
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎯 أمثلة محسوبة</h2>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>شهر كامل:</strong> من 1 إلى 31 كانون الثاني 2027 فيه 31 يوماً، منها 10 أيام عطلة (الجمعة والسبت) فيبقى 21 يوم عمل.</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مع عطلة إضافية:</strong> إذا أضفت 14 كانون الثاني 2027 (يوم خميس) كعطلة افتراضية يصبح الناتج 20 يوم عمل.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مع عطلة إضافية:</strong> إذا أضفت 14 كانون الثاني 2027 (يوم خميس) كعطلة مفترضة يصبح الناتج 20 يوم عمل.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>اختيار عطلة الأسبوع:</strong> من الأحد 3 إلى الخميس 7 كانون الثاني 2027 يوجد 5 أيام عمل إذا كانت العطلة الجمعة والسبت، و4 أيام فقط إذا كانت العطلة السبت والأحد لأن الأحد 3 كانون الثاني يصبح عطلة.</p>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>بدون يوم البداية:</strong> في الفترة نفسها (من الأحد 3 إلى الخميس 7 كانون الثاني) ينزل الناتج من 5 إلى 4 إذا أطفأت مفتاح «احتسب يوم البداية».</p>
-    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>بعد 10 أيام عمل:</strong> من الأحد 3 كانون الثاني 2027 نصل إلى الأحد 17 كانون الثاني 2027 بعد تجاوز 4 من أيام الجمعة والسبت. وإذا كان 5 كانون الثاني 2027 عطلة افتراضية فنصل إلى الاثنين 18 كانون الثاني 2027.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>بعد 10 أيام عمل:</strong> من الأحد 3 كانون الثاني 2027 نصل إلى الأحد 17 كانون الثاني 2027 بعد تجاوز 4 من أيام الجمعة والسبت. وإذا كان 5 كانون الثاني 2027 عطلة مفترضة فنصل إلى الاثنين 18 كانون الثاني 2027.</p>
   </div>
   <div class="card" style="margin-top:16px;">
     <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">✅ نصائح للاستفادة</h2>
@@ -217,7 +218,7 @@
     </details>
   </div>
 
-  <div data-install-cta="حمّل تطبيق Adawati مجانًا واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
+  <div data-install-cta="حمّل تطبيق Adawati مجاناً واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
 
 <!--related--><div class="card" style="margin-top:16px;"><h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🔗 أدوات ذات صلة</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;"><a href="jo/tools/add-days/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>➕</span><span>إضافة أيام إلى تاريخ</span></a><a href="date-diff.html" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>📆</span><span>الفرق بين تاريخين</span></a><a href="jo/holidays/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🏖️</span><span>العطل الرسمية</span></a><a href="jo/tools/week-number/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🗓️</span><span>رقم الأسبوع في السنة</span></a><a href="jo/tools/hourly-wage/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>⏱️</span><span>كم قيمة ساعة عملك؟</span></a></div></div><!--/related-->
 <!--hr--><p lang="ar" dir="rtl" style="margin:16px 0 0;font-size:14px;color:var(--text-muted);line-height:1.9;text-align:right;">🔗 أدوات ذات صلة: <a href="jo/tools/time-calculator/" style="color:inherit;font-weight:700;text-decoration:underline;">حاسبة الوقت</a></p><!--/hr-->
