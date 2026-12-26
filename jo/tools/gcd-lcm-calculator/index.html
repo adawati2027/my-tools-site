@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-arabic.woff2" crossorigin>
+<base href="https://adawati.space/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>القاسم المشترك الأكبر والمضاعف المشترك الأصغر (ق.م.أ و م.م.أ) بالخطوات | أدواتي</title>
+<meta name="description" content="احسب القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعددين أو أكثر، مع التحليل إلى العوامل الأولية وخوارزمية إقليدس وقائمة القواسم المشتركة وخطوات الحل.">
+<meta name="keywords" content="القاسم المشترك الأكبر, المضاعف المشترك الأصغر, ق.م.أ, م.م.أ, التحليل إلى العوامل الأولية, خوارزمية إقليدس, أعداد أولية, حاسبة gcd lcm">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/jo/tools/gcd-lcm-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/">
+<link rel="alternate" hreflang="ar" href="https://adawati.space/jo/tools/gcd-lcm-calculator/">
+<link rel="alternate" hreflang="ar-JO" href="https://adawati.space/jo/tools/gcd-lcm-calculator/">
+<meta property="og:title" content="حاسبة ق.م.أ و م.م.أ">
+<meta property="og:description" content="احسب القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعددين أو أكثر، مع التحليل إلى العوامل الأولية وخوارزمية إقليدس وقائمة القواسم المشتركة وخطوات الحل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/jo/tools/gcd-lcm-calculator/">
+<meta property="og:image" content="https://adawati.space/og/jo_tools_gcd-lcm-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adawati.space/og/jo_tools_gcd-lcm-calculator.png">
+<meta name="twitter:title" content="حاسبة ق.م.أ و م.م.أ">
+<meta name="twitter:description" content="احسب القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعددين أو أكثر، مع التحليل إلى العوامل الأولية وخوارزمية إقليدس وقائمة القواسم المشتركة وخطوات الحل.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Adawati",
+     "item": "https://adawati.space/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "أدوات الأردن",
+     "item": "https://adawati.space/jo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "حاسبة ق.م.أ و م.م.أ",
+     "item": "https://adawati.space/jo/tools/gcd-lcm-calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "حاسبة ق.م.أ و م.م.أ",
+   "url": "https://adawati.space/jo/tools/gcd-lcm-calculator/",
+   "description": "احسب القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعددين أو أكثر، مع التحليل إلى العوامل الأولية وخوارزمية إقليدس وقائمة القواسم المشتركة وخطوات الحل.",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "ar",
+   "dateModified": "2026-12-26",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JOD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ما الفرق بين القاسم المشترك الأكبر والمضاعف المشترك الأصغر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "القاسم المشترك الأكبر هو أكبر عدد يقسم الأعداد جميعاً، فهو أصغر من الأعداد أو يساويها. أما المضاعف المشترك الأصغر فهو أصغر عدد تقبله هذه الأعداد جميعاً قسمة، فهو أكبر منها أو يساويها. مثال: للعددين 12 و18 الأول 6 والثاني 36."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "كيف أحسب القاسم المشترك الأكبر بخوارزمية إقليدس؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "اقسم العدد الأكبر على الأصغر وخذ الباقي، ثم اقسم الأصغر على الباقي، وكرر حتى يصبح الباقي صفراً. آخر باقٍ غير صفري هو القاسم المشترك الأكبر. مثال: 84 = 1 × 48 + 36، ثم 48 = 1 × 36 + 12، ثم 36 = 3 × 12 + 0، فالناتج 12."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "متى يكون القاسم المشترك الأكبر يساوي 1؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "حين لا يشترك العددان في أي عامل أولي، ويسمّيان عندها أوليين فيما بينهما، مثل 8 و15. وليس شرطاً أن يكون كل منهما عدداً أولياً."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "كيف أجد المضاعف المشترك الأصغر من القاسم المشترك الأكبر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لعددين فقط: م.م.أ = (حاصل ضرب العددين) ÷ ق.م.أ. مثال: للعددين 12 و18 نحسب 216 ÷ 6 = 36."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ما أكبر عدد تقبله الأداة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تقبل الأداة أعداداً صحيحة موجبة حتى 1,000,000,000,000 (تريليون) لكل عدد، وتحسب المضاعف المشترك الأصغر بدقة كاملة حتى لو كان ناتجه كبيراً جداً."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل يمكن حساب الصفر أو الأعداد العشرية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا، فالقاسم المشترك الأكبر والمضاعف المشترك الأصغر معرّفان هنا للأعداد الصحيحة الموجبة فقط. للأعداد العشرية حوّلها إلى كسور أو استعمل حاسبة النسبة لتبسيطها."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../../../style.css?v=5">
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="jo/" class="nav-brand">Adawati 🇯🇴</a>
+  <div class="nav-links">
+    <a href="jo/">أدوات الأردن</a>
+    <a href="/">عالمي</a>
+  </div>
+</div></nav>
+
+<main><div class="tool-page">
+  <div class="page-header"><a href="jo/">→ العودة لأدوات الأردن</a></div>
+
+  <div class="card">
+    <div class="card-icon" style="background:#dcfce7;">🔢</div>
+    <h1 class="card-title">حاسبة ق.م.أ و م.م.أ 🔢</h1>
+    <div class="card-subtitle">اكتب عددين أو أكثر، واحصل على القاسم المشترك الأكبر والمضاعف المشترك الأصغر مع التحليل إلى العوامل الأولية</div>
+    <div class="divider"></div>
+    <div style="font-size:14px;font-weight:800;margin-top:4px;">الأعداد (صحيحة موجبة)</div>
+    <div id="nvRows"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;"><button type="button" class="btn btn-secondary" id="nvAdd" style="margin-top:0;">➕ أضف عدداً</button><button type="button" class="btn btn-secondary" id="nvReset" style="margin-top:0;">↺ مسح الكل</button></div>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-muted);line-height:1.7;">اكتب عددين على الأقل، ويمكنك إضافة حتى ثمانية أعداد. أكبر عدد مسموح به هو تريليون.</div>
+
+    <div id="rErr" style="display:none;margin-top:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);font-size:13px;color:#991b1b;line-height:1.7;"></div>
+    <div id="rResult" style="display:none;margin-top:20px;">
+      <div class="result-box show" style="margin-top:0;">
+        <div class="result-value" id="rMain" dir="ltr" style="font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere;"></div>
+        <div class="result-label" id="rLbl"></div>
+      </div>
+      <div class="stat-grid" id="rStats"></div>
+      <div style="margin-top:12px;padding:12px;background:var(--surface-2);border-radius:var(--radius-sm);font-size:13px;line-height:1.9;">
+        <strong>خطوات الحل</strong>
+        <div id="rSteps" style="margin-top:6px;"></div>
+      </div>
+      <button type="button" id="rExp" data-i18n="export_img_btn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:13px;background:linear-gradient(135deg,#2563eb,#7c3aed);border:none;border-radius:12px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,0.28);">📸 صدّر النتيجة كصورة</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">💡 كيف تعمل الأداة؟</h2>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;">
+      <li>اكتب عددين صحيحين موجبين على الأقل، وأضف خانات جديدة بزر «أضف عدداً» حتى ثمانية أعداد.</li>
+      <li>القاسم المشترك الأكبر (ق.م.أ) هو أكبر عدد يقسم جميع الأعداد المعطاة دون باقٍ.</li>
+      <li>المضاعف المشترك الأصغر (م.م.أ) هو أصغر عدد موجب يقبل القسمة على جميع الأعداد المعطاة.</li>
+      <li>تعرض الأداة تحليل كل عدد إلى عوامله الأولية، وخطوات خوارزمية إقليدس، وقائمة القواسم المشتركة كلها.</li>
+      <li>لعددين a و b تصح العلاقة: ق.م.أ × م.م.أ = a × b، وتعرض الأداة هذا التحقق بنفسها.</li>
+      <li>من العوامل الأولية: ق.م.أ يأخذ العوامل المشتركة بأصغر أس، وم.م.أ يأخذ كل العوامل بأكبر أس.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎯 أمثلة محسوبة</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 1:</strong> العددان 12 و18: 12 = 2² × 3 و18 = 2 × 3². ق.م.أ = 2 × 3 = 6، وم.م.أ = 2² × 3² = 36. التحقق: 6 × 36 = 216 = 12 × 18.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 2:</strong> العددان 48 و84: 48 = 2⁴ × 3 و84 = 2² × 3 × 7. ق.م.أ = 2² × 3 = 12، وم.م.أ = 2⁴ × 3 × 7 = 336. بخوارزمية إقليدس: 84 = 1 × 48 + 36، ثم 48 = 1 × 36 + 12، ثم 36 = 3 × 12 + 0، فآخر باقٍ غير صفري هو 12.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 3:</strong> ثلاثة أعداد 24 و36 و60: ق.م.أ(24، 36) = 12، ثم ق.م.أ(12، 60) = 12، فالقاسم المشترك الأكبر 12 والمضاعف المشترك الأصغر 360.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 4:</strong> العددان 8 و15: ق.م.أ = 1، فهما أوليان فيما بينهما، وم.م.أ = 8 × 15 = 120.</p>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px;"><strong>مثال 5:</strong> تبسيط كسر: 48/84 نقسم البسط والمقام على ق.م.أ = 12 فنحصل على 4/7. وجمع كسرين: 1/12 + 1/18 نستعمل م.م.أ = 36 فيكون 3/36 + 2/36 = 5/36.</p>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">✅ نصائح للطلاب</h2>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;">
+      <li>استعمل ق.م.أ لتبسيط الكسور وتقسيم أشياء إلى مجموعات متساوية، واستعمل م.م.أ لتوحيد المقامات ولمعرفة متى يلتقي حدثان متكرران.</li>
+      <li>إن كان أحد العددين مضاعفاً للآخر فالقاسم المشترك الأكبر هو العدد الأصغر، والمضاعف المشترك الأصغر هو العدد الأكبر.</li>
+      <li>العدد الأولي لا يقبل القسمة إلا على 1 ونفسه؛ وتكتب الأداة (عدد أولي) بجانبه حين تحلله.</li>
+      <li>بعد معرفة المضاعف المشترك الأصغر يمكنك جمع الكسور بسهولة بواسطة <a href="jo/tools/fraction-calculator/">حاسبة الكسور</a>.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">❓ أسئلة شائعة</div>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">ما الفرق بين القاسم المشترك الأكبر والمضاعف المشترك الأصغر؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">القاسم المشترك الأكبر هو أكبر عدد يقسم الأعداد جميعاً، فهو أصغر من الأعداد أو يساويها. أما المضاعف المشترك الأصغر فهو أصغر عدد تقبله هذه الأعداد جميعاً قسمة، فهو أكبر منها أو يساويها. مثال: للعددين 12 و18 الأول 6 والثاني 36.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أحسب القاسم المشترك الأكبر بخوارزمية إقليدس؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">اقسم العدد الأكبر على الأصغر وخذ الباقي، ثم اقسم الأصغر على الباقي، وكرر حتى يصبح الباقي صفراً. آخر باقٍ غير صفري هو القاسم المشترك الأكبر. مثال: 84 = 1 × 48 + 36، ثم 48 = 1 × 36 + 12، ثم 36 = 3 × 12 + 0، فالناتج 12.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">متى يكون القاسم المشترك الأكبر يساوي 1؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">حين لا يشترك العددان في أي عامل أولي، ويسمّيان عندها أوليين فيما بينهما، مثل 8 و15. وليس شرطاً أن يكون كل منهما عدداً أولياً.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف أجد المضاعف المشترك الأصغر من القاسم المشترك الأكبر؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">لعددين فقط: م.م.أ = (حاصل ضرب العددين) ÷ ق.م.أ. مثال: للعددين 12 و18 نحسب 216 ÷ 6 = 36.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">ما أكبر عدد تقبله الأداة؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">تقبل الأداة أعداداً صحيحة موجبة حتى 1,000,000,000,000 (تريليون) لكل عدد، وتحسب المضاعف المشترك الأصغر بدقة كاملة حتى لو كان ناتجه كبيراً جداً.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">هل يمكن حساب الصفر أو الأعداد العشرية؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">لا، فالقاسم المشترك الأكبر والمضاعف المشترك الأصغر معرّفان هنا للأعداد الصحيحة الموجبة فقط. للأعداد العشرية حوّلها إلى كسور أو استعمل حاسبة النسبة لتبسيطها.</p>
+    </details>
+  </div>
+
+  <div data-install-cta="حمّل تطبيق Adawati مجاناً واحتفظ بأدواتك المفضلة في جيبك" data-install-placement="newtool"></div>
+
+<!--related--><div class="card" style="margin-top:16px;"><h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🔗 أدوات ذات صلة</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;"><a href="jo/tools/fraction-calculator/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>➗</span><span>حاسبة الكسور وتبسيطها</span></a><a href="jo/tools/ratio-calculator/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>⚖️</span><span>حاسبة النسبة والتناسب</span></a><a href="jo/tools/quadratic-equation-solver/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>📐</span><span>حل المعادلة التربيعية</span></a><a href="jo/games/math-quiz/" style="display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;"><span>🧮</span><span>كويز الرياضيات</span></a></div></div><!--/related-->
+</div></main>
+
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="jo/">أدوات الأردن</a></div>
+    <div class="footer-copy-simple">© 2026 أدواتي</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+function gB(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function gFactor(n){
+  var f=[],e;
+  if(n<2)return f;
+  e=0;while(n%2===0){n/=2;e++;}if(e)f.push([2,e]);
+  for(var i=3;i*i<=n;i+=2){e=0;while(n%i===0){n/=i;e++;}if(e)f.push([i,e]);}
+  if(n>1)f.push([n,1]);
+  return f;
+}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function gSup(e){return String(e).split('').map(function(c){return SUP[+c];}).join('');}
+function gFmt(f,n){
+  if(n===1)return '1';
+  return f.map(function(x){return x[0]+(x[1]>1?gSup(x[1]):'');}).join(' × ');
+}
+function gDivisors(f){
+  var d=[1];
+  f.forEach(function(x){var cur=d.slice(),p=1;for(var k=1;k<=x[1];k++){p*=x[0];cur.forEach(function(v){d.push(v*p);});}});
+  return d.sort(function(a,b){return a-b;});
+}
+function gCalc(nums){
+  if(nums.length<2)return {err:'اكتب عددين على الأقل.'};
+  for(var i=0;i<nums.length;i++){
+    var v=nums[i];
+    if(typeof v!=='number'||!isFinite(v)||Math.floor(v)!==v)return {err:'استعمل أعداداً صحيحة موجبة فقط.'};
+    if(v<1)return {err:'استعمل أعداداً صحيحة أكبر من صفر.'};
+    if(v>1e12)return {err:'الحد الأقصى لكل عدد هو تريليون (1000000000000).'};
+  }
+  var out=[],g=BigInt(nums[0]),l=BigInt(nums[0]),chain=[];
+  nums.forEach(function(v){
+    var f=gFactor(v);
+    out.push(v+' = '+gFmt(f,v)+(f.length===1&&f[0][1]===1?'  (عدد أولي)':''));
+  });
+  for(var j=1;j<nums.length;j++){
+    var b=BigInt(nums[j]),pg=g;
+    g=gB(g,b);
+    l=l/gB(l,b)*b;
+    chain.push('ق.م.أ('+pg+'، '+b+') = '+g);
+  }
+  var big=Math.max(nums[0],nums[1]),small=Math.min(nums[0],nums[1]);
+  out.push('خوارزمية إقليدس للعددين '+big+' و'+small+':');
+  while(small){var q=Math.floor(big/small),r=big%small;out.push(big+' = '+q+' × '+small+' + '+r);big=small;small=r;}
+  out.push('آخر باقٍ لا يساوي صفراً هو '+big+'، وهو ق.م.أ للعددين.');
+  if(nums.length>2){out.push('نكمل بقية الأعداد واحداً بعد الآخر:');out=out.concat(chain);}
+  var G=Number(g),divs=gDivisors(gFactor(G));
+  out.push('القواسم المشتركة: '+(divs.length>40?divs.slice(0,40).join('، ')+'، ...':divs.join('، '))+'.');
+  if(nums.length===2)out.push('تحقق: ق.م.أ × م.م.أ = '+(g*l)+' = حاصل ضرب العددين '+(BigInt(nums[0])*BigInt(nums[1]))+'.');
+  return {gcd:String(g),lcm:String(l),ndiv:divs.length,coprime:g===1n,steps:out};
+}
+
+
+var $=function(i){return document.getElementById(i);};
+function num(id){var el=$(id);if(!el)return null;var t=el.value.trim();if(t===''||t==='-'||t==='.')return null;var v=Number(t);return isNaN(v)?null:v;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var LAST=null;
+function stat(v,l){return '<div class="stat-box"><div class="stat-val" dir="ltr">'+esc(v)+'</div><div class="stat-lbl">'+esc(l)+'</div></div>';}
+function render(o){
+  var box=$('rResult'),er=$('rErr');
+  if(!o){box.style.display='none';er.style.display='none';LAST=null;return;}
+  if(o.err){er.textContent=o.err;er.style.display='block';box.style.display='none';LAST=null;return;}
+  er.style.display='none';
+  $('rMain').textContent=o.main;
+  $('rLbl').textContent=o.label;
+  $('rStats').innerHTML=o.stats.map(function(s){return stat(s[0],s[1]);}).join('');
+  $('rSteps').innerHTML=o.steps.map(function(s){return '<div dir="auto">'+esc(s)+'</div>';}).join('');
+  box.style.display='block';
+  LAST={title:o.title,rows:o.rows};
+}
+function bindCommon(run){
+  document.addEventListener('input',run);
+  document.addEventListener('change',run);
+  $('rExp').addEventListener('click',function(){if(LAST&&typeof exportResultImage==='function')exportResultImage(LAST.title,LAST.rows);});
+}
+
+
+var MAXR=8;
+function addRow(){
+  var rows=$('nvRows');
+  if(rows.children.length>=MAXR)return;
+  var d=document.createElement('div');
+  d.className='nvrow';
+  d.style.cssText='display:flex;gap:8px;align-items:center;margin-top:8px;';
+  d.innerHTML='<input type="text" data-num inputmode="numeric" class="nv" aria-label="العدد" placeholder="مثال: 48" autocomplete="off" style="flex:1;min-width:0;"><button type="button" class="nvdel" aria-label="حذف العدد" style="width:40px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-muted);font-size:16px;cursor:pointer;">✕</button>';
+  rows.appendChild(d);
+  $('nvAdd').disabled=rows.children.length>=MAXR;
+}
+function run(){
+  var vals=[],bad=false;
+  Array.prototype.forEach.call(document.querySelectorAll('#nvRows .nv'),function(e){
+    if(e.value.trim()==='')return;
+    var v=Number(e.value);
+    if(isNaN(v))bad=true;else vals.push(v);
+  });
+  if(bad){render({err:'اكتب أعداداً صحيحة موجبة فقط.'});return;}
+  if(vals.length<2){render(null);return;}
+  var r=gCalc(vals);
+  if(r.err){render({err:r.err});return;}
+  var stats=[[r.lcm,'م.م.أ (المضاعف المشترك الأصغر)'],[String(r.ndiv),'عدد القواسم المشتركة']];
+  if(r.coprime&&vals.length===2)stats.push(['نعم','أوليان فيما بينهما']);
+  var rows=[{label:'الأعداد',value:vals.join('، ')},{label:'م.م.أ',value:r.lcm},{label:'ق.م.أ',value:r.gcd,highlight:true}];
+  render({main:r.gcd,label:'ق.م.أ (القاسم المشترك الأكبر)',stats:stats,steps:r.steps,title:'القاسم المشترك الأكبر والمضاعف المشترك الأصغر',rows:rows});
+}
+function reset(){$('nvRows').innerHTML='';addRow();addRow();run();}
+document.addEventListener('DOMContentLoaded',function(){
+  addRow();addRow();
+  $('nvAdd').addEventListener('click',function(){addRow();});
+  $('nvReset').addEventListener('click',reset);
+  $('nvRows').addEventListener('click',function(e){
+    var b=e.target.closest('.nvdel');
+    if(!b)return;
+    b.parentNode.remove();
+    if($('nvRows').children.length<2)addRow();
+    $('nvAdd').disabled=false;
+    run();
+  });
+  bindCommon(run);
+});
+
+})();
+</script>
+<script src="i18n-lang-ar.js?v=4" defer></script>
+<script src="i18n.js?v=82" defer></script>
+<script src="jo-share.js?v=5" defer></script>
+<script>
+(function () {
+  function fix(s) {
+    s = s.replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+         .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; })
+         .replace(/[٫،]/g, '.')
+         .replace(/,(?=\d{1,2}$)/, '.').replace(/,/g, '');
+    return s.replace(/[^0-9.\-]/g, '');
+  }
+  function h(e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'INPUT' || !t.hasAttribute('data-num')) return;
+    var v = fix(t.value);
+    if (v !== t.value) t.value = v;
+  }
+  document.addEventListener('input', h, true);
+  document.addEventListener('change', h, true);
+})();
+</script>
+</body></html>
