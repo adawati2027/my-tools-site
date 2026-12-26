@@ -159,6 +159,7 @@ const countryTools = [
   `${BASE}/quran/tajweed/`,
   `${BASE}/quran/tajweed/test/`,
   `${BASE}/jo/students/best-tools/`,
+  `${BASE}/jo/students/tools/`,
   `${BASE}/om/gold-price/`,
   `${BASE}/om/weather/`,
   `${BASE}/om/prayer-times/`,
