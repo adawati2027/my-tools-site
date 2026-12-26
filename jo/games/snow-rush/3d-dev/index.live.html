@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-arabic.woff2" crossorigin>
+<base href="https://adawati.space/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>لعبة انزلاق الثلج — سباق البطريق على التلّ الثلجي | Adawati</title>
+<meta name="description" content="لعبة جري لا نهائية مجانية: انزلق مع البطريق على تلّ ثلجي، تفادَ الأشجار والصخور والدببة، واجمع العملات والقوى الخاصة واكسر رقمك القياسي.">
+<meta name="keywords" content="لعبة انزلاق الثلج, لعبة البطريق, لعبة جري, لعبة جوال مجانية, لعبة تزلج">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/jo/games/snow-rush/">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/">
+<link rel="alternate" hreflang="ar" href="https://adawati.space/jo/games/snow-rush/">
+<link rel="alternate" hreflang="ar-JO" href="https://adawati.space/jo/games/snow-rush/">
+<meta property="og:title" content="لعبة انزلاق الثلج | Adawati">
+<meta property="og:description" content="انزلق مع البطريق، تفادَ العقبات واجمع العملات. لعبة جري مجانية للجوال.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/jo/games/snow-rush/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لعبة انزلاق الثلج | Adawati">
+<meta property="og:image" content="https://adawati.space/og/jo_games_snow-rush.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://adawati.space/og/jo_games_snow-rush.jpg">
+<link rel="stylesheet" href="../../../style.css?v=5">
+<style>.sr-page{max-width:520px;margin:0 auto;}
+#srStage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:9/15;border-radius:20px;overflow:hidden;background:#9fd6ff;box-shadow:0 10px 34px rgba(30,60,140,.35);touch-action:none;user-select:none;-webkit-user-select:none;direction:rtl;font-family:inherit;color:#fff;}
+#srCanvas{position:absolute;inset:0;display:block;touch-action:none;}
+#srStage button{font-family:inherit;}
+.sr-ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;z-index:5;}
+.sr-ov.on{display:flex;}
+.sr-ttl{margin:0;padding-top:max(5.5%,env(safe-area-inset-top));text-align:center;font-weight:900;font-size:clamp(40px,12.5vw,70px);line-height:1.05;color:#fff;letter-spacing:0;text-shadow:0 3px 0 #2a6fd1,0 6px 0 #1f4fa8,0 10px 18px rgba(20,40,110,.45);animation:srFloat 3.2s ease-in-out infinite;}
+.sr-ttl small{display:block;font-size:.34em;font-weight:700;margin-top:10px;text-shadow:0 2px 6px rgba(20,40,110,.7);color:#eaf6ff;line-height:1.5;padding:0 18px;}
+@keyframes srFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.sr-bot{margin-top:auto;width:100%;padding:0 20px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box;}
+.sr-btn{border:0;cursor:pointer;font-weight:900;color:#fff;font-size:20px;line-height:1.2;padding:14px 22px;border-radius:18px;background:linear-gradient(#5ab3ff,#2f7de0);box-shadow:0 5px 0 #1d56ad,0 9px 16px rgba(20,40,110,.35);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;min-width:120px;}
+.sr-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1d56ad,0 3px 8px rgba(20,40,110,.35);}
+.sr-btn.go{font-size:28px;padding:16px 34px;width:100%;max-width:300px;background:linear-gradient(#ffd54a,#ff9f1c);box-shadow:0 6px 0 #c76a00,0 11px 18px rgba(120,60,0,.4);color:#5a2d00;animation:srPulse 1.6s ease-in-out infinite;}
+.sr-btn.go:active{transform:translateY(5px);box-shadow:0 1px 0 #c76a00,0 3px 8px rgba(120,60,0,.4);animation:none;}
+@keyframes srPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.sr-btn.gold{background:linear-gradient(#ffd54a,#ff9f1c);box-shadow:0 5px 0 #c76a00,0 9px 14px rgba(120,60,0,.35);color:#5a2d00;}
+.sr-btn.ghost{background:linear-gradient(#7d8fb5,#566a96);box-shadow:0 5px 0 #38476b,0 9px 14px rgba(20,30,70,.3);}
+.sr-btn.dis{background:linear-gradient(#a0aac0,#7e8aa4);box-shadow:0 5px 0 #5b6580;opacity:.9;}
+.sr-btn.sm{font-size:15px;padding:9px 12px;min-width:0;width:100%;border-radius:13px;}
+.sr-row{display:flex;gap:10px;width:100%;max-width:300px;justify-content:center;}
+.sr-row .sr-btn{flex:1;font-size:17px;padding:11px 8px;min-width:0;}
+.sr-stats{display:flex;gap:10px;justify-content:center;width:100%;max-width:320px;}
+.sr-stat{flex:1;background:rgba(20,40,100,.38);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:7px 8px;text-align:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.sr-stat b{display:block;font-size:20px;font-weight:900;line-height:1.2;direction:ltr;}
+.sr-stat span{font-size:12px;opacity:.9;font-weight:700;}
+.sr-hint{font-size:12.5px;font-weight:700;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(20,40,110,.8);line-height:1.6;padding:0 6px;}
+.sr-mute{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:8;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,100,.5);color:#fff;font-size:20px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;}
+#srHud{position:absolute;inset:0;pointer-events:none;display:none;z-index:4;}
+#srHud.on{display:block;}
+.sr-top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:flex-start;justify-content:space-between;direction:ltr;}
+.sr-score{font-weight:900;font-size:clamp(38px,11.5vw,58px);line-height:1;color:#fff;background:rgba(14,32,92,.4);border-radius:18px;padding:2px 14px;-webkit-text-stroke:1.5px #12306e;paint-order:stroke fill;text-shadow:0 3px 0 #12306e,0 5px 12px rgba(10,20,70,.6);font-variant-numeric:tabular-nums;}
+.sr-coinbox{display:flex;align-items:center;gap:6px;font-weight:900;font-size:28px;background:rgba(14,32,92,.55);-webkit-text-stroke:1px #12306e;paint-order:stroke fill;text-shadow:0 2px 0 #12306e;border-radius:20px;padding:4px 12px 4px 8px;direction:ltr;margin-right:52px;}
+.sr-coinbox i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc61a 55%,#d98a00);box-shadow:0 0 8px #ffd23f;display:inline-block;}
+#srCombo{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 58px);left:0;right:0;text-align:center;font-weight:900;font-size:30px;-webkit-text-stroke:1.5px #7a3b00;paint-order:stroke fill;color:#ffe066;text-shadow:0 2px 0 #b35c00,0 3px 8px rgba(0,0,0,.4);opacity:0;transform:scale(.7);transition:opacity .15s,transform .15s;}
+#srCombo.on{opacity:1;transform:scale(1);}
+#srPw{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:12px;display:flex;flex-direction:column;gap:6px;direction:ltr;align-items:flex-start;}
+.sr-chip{display:inline-flex;align-items:center;gap:5px;font-weight:900;font-size:21px;background:rgba(14,32,92,.62);border-radius:16px;padding:4px 10px;border:1.5px solid rgba(255,255,255,.35);animation:srPop .25s;}
+.sr-chip i{font-style:normal;font-size:15px;opacity:.95;}
+.sr-chip.r{border-color:#ffb05a}.sr-chip.s{border-color:#7fd6ff}.sr-chip.m{border-color:#ff8a8a}.sr-chip.d{border-color:#ffe066}
+@keyframes srPop{from{transform:scale(.4)}to{transform:scale(1)}}
+#srPauseBtn{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,100,.5);color:#fff;font-size:16px;cursor:pointer;pointer-events:auto;padding:0;-webkit-tap-highlight-color:transparent;}
+.sr-panel{margin:auto;width:calc(100% - 44px);max-width:340px;border:1.5px solid rgba(255,255,255,.4);border-radius:26px;padding:20px 18px 18px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(10,20,70,.5);background:linear-gradient(rgba(60,110,200,.62),rgba(26,60,140,.7));box-sizing:border-box;}
+.sr-panel h2{margin:0 0 12px;font-size:28px;font-weight:900;text-shadow:0 3px 0 #1f4fa8,0 5px 12px rgba(0,0,0,.35);color:#fff;}
+.sr-panel .sr-btn{width:100%;margin-top:9px;}
+.sr-panel .sr-row .sr-btn{margin-top:0;}
+#srPausePanel,#srOver,#srShop{background:rgba(10,24,70,.45);}
+#srOver .sr-panel{animation:srIn .45s cubic-bezier(.2,1.4,.4,1);}
+@keyframes srIn{from{transform:translateY(40px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.sr-big{font-size:clamp(46px,14vw,66px);font-weight:900;line-height:1;direction:ltr;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 #b35c00,0 6px 14px rgba(0,0,0,.35);color:#ffe066;margin:2px 0 4px;}
+.sr-new{display:inline-block;background:linear-gradient(#ff7a7a,#e53935);border-radius:14px;padding:4px 14px;font-weight:900;font-size:16px;margin-bottom:6px;animation:srPulse 1s infinite;box-shadow:0 3px 0 #9a1d1a;}
+.sr-new[hidden]{display:none;}
+.sr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;}
+.sr-grid div{background:rgba(10,24,70,.35);border-radius:12px;padding:7px 4px;}
+.sr-grid b{display:block;font-size:19px;font-weight:900;direction:ltr;}
+.sr-grid span{font-size:12px;opacity:.9;font-weight:700;}
+#srShop{overflow:auto;}
+#srShop .sr-panel{margin:max(14px,env(safe-area-inset-top)) auto 14px;}
+.sr-tabs{display:flex;gap:8px;margin-bottom:10px;}
+.sr-tab{flex:1;border:0;border-radius:12px;padding:9px;font-weight:900;font-size:16px;color:#fff;background:rgba(10,24,70,.4);cursor:pointer;}
+.sr-tab.on{background:linear-gradient(#ffd54a,#ff9f1c);color:#5a2d00;}
+.sr-shopcoins{font-weight:900;font-size:20px;margin-bottom:8px;direction:ltr;}
+#srShopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sr-item{background:rgba(10,24,70,.38);border-radius:16px;padding:6px 6px 8px;border:2px solid transparent;}
+.sr-item.eq{border-color:#ffd54a;}
+.sr-item canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.55),rgba(255,255,255,.08) 70%);border-radius:12px;}
+.sr-item .nm{font-weight:800;font-size:15px;margin:4px 0 6px;}
+#srToast{position:absolute;left:50%;bottom:16%;transform:translate(-50%,20px);background:rgba(10,24,70,.85);color:#fff;padding:9px 18px;border-radius:20px;font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:20;white-space:nowrap;}
+#srToast.on{opacity:1;transform:translate(-50%,0);}
+#srFs{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;z-index:30;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,100,.55);color:#fff;font-size:20px;line-height:44px;cursor:pointer;padding:0;display:none;}
+body.sr-full #srFs{display:block;}
+body.sr-full #srStage[data-ui=run] #srFs{display:none;}
+.sr-fsout{display:block;margin:0 auto 10px;padding:9px 18px;border:0;border-radius:12px;background:var(--primary,#2563eb);color:#fff;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer;}
+body.sr-full .sr-fsout{display:none;}
+body.sr-full{overflow:hidden;}
+body.sr-full #srStage{position:fixed;inset:0;z-index:9999;max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0;}
+@media (prefers-reduced-motion:reduce){.sr-ttl,.sr-btn.go,.sr-new{animation:none}}
+.sr-cd{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc61a 55%,#d98a00);box-shadow:0 0 6px rgba(255,210,63,.8);margin:0 0 -.08em 5px;vertical-align:baseline}
+.sr-stats{margin-top:14px}
+.sr-shopcoins{display:flex;align-items:center;justify-content:center;gap:2px}
+.sr-mute{display:flex;align-items:center;justify-content:center}
+.sr-nm{margin:8px 0 0;background:rgba(10,24,70,.38);border-radius:14px;padding:8px 10px;}
+.sr-nm[hidden],#srOvLb[hidden]{display:none;}
+.sr-nmt{font-size:14px;font-weight:800;margin-bottom:6px;}
+.sr-nmf{display:flex;gap:8px;align-items:stretch;margin-top:8px;}
+.sr-nm .sr-nmf{margin-top:0;}
+.sr-nmf input{flex:1;min-width:0;box-sizing:border-box;border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:9px 10px;font:inherit;font-size:16px;font-weight:800;text-align:center;color:#17306b;background:#fff;direction:rtl;}
+.sr-nmf .sr-btn{width:auto;margin-top:0;font-size:16px;padding:9px 16px;flex:0 0 auto;}
+.sr-panel .sr-nmf .sr-btn{width:auto;margin-top:0;}
+#srBoard{background:rgba(10,24,70,.86);overflow:auto;}
+#srBoard .sr-panel{margin:max(12px,env(safe-area-inset-top)) auto 12px;}
+#srBoard h2{margin-bottom:4px;}
+#srLbList{list-style:none;margin:8px 0 4px;padding:0;max-height:min(46vh,330px);overflow:auto;text-align:right;-webkit-overflow-scrolling:touch;}
+#srLbList li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;font-weight:800;font-size:15px;background:rgba(10,24,70,.28);margin-bottom:4px;}
+#srLbList li:nth-child(-n+3){background:rgba(255,213,74,.22);}
+#srLbList li.me{outline:2px solid #ffd54a;background:rgba(255,213,74,.3);}
+#srLbList li.msg{justify-content:center;background:none;font-size:14px;}
+.sr-lbr{width:30px;text-align:center;flex:0 0 auto;font-size:16px;}
+.sr-lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sr-lbs{direction:ltr;font-variant-numeric:tabular-nums;color:#ffe066;flex:0 0 auto;}
+#srBoard .sr-hint{min-height:1.2em;}
+.sr-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;scroll-snap-type:x proximity;}
+.sr-tabs::-webkit-scrollbar{display:none;}
+.sr-tab{flex:0 0 auto;padding:9px 14px;font-size:15px;white-space:nowrap;scroll-snap-align:center;font-family:inherit;}
+.sr-gift{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-start:10px;z-index:8;width:48px;height:48px;border:0;border-radius:50%;background:linear-gradient(#ffd54a,#ff9f1c);font-size:25px;cursor:pointer;padding:0;line-height:48px;box-shadow:0 3px 0 #b35c00,0 6px 14px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;animation:srWob 2.2s infinite;}
+.sr-gift[hidden]{display:none;}
+.sr-gift.done{background:rgba(20,40,100,.5);box-shadow:none;animation:none;opacity:.85;}
+.sr-gift .sr-dot{position:absolute;top:-2px;inset-inline-end:-2px;width:16px;height:16px;border-radius:50%;background:#ff3d3d;border:2px solid #fff;box-shadow:0 0 8px #ff3d3d;animation:srPulse 1s infinite;}
+.sr-gift.done .sr-dot{display:none;}
+@keyframes srWob{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-12deg)}72%{transform:rotate(11deg)}78%{transform:rotate(-8deg)}84%{transform:rotate(6deg)}}
+.sr-shieldrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:320px;margin:10px auto 0;background:rgba(20,40,100,.42);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:7px 10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-sizing:border-box;}
+.sr-shl{display:flex;align-items:center;gap:8px;text-align:right;min-width:0;}
+.sr-shl .ic{font-size:26px;filter:drop-shadow(0 0 6px #7fd6ff);}
+.sr-shl b{display:block;font-size:15px;font-weight:900;line-height:1.2;}
+.sr-shl small{font-size:12.5px;font-weight:800;opacity:.95;}
+.sr-shieldrow .sr-btn{width:auto;flex:0 0 auto;margin:0;padding:8px 12px;font-size:16px;}
+.sr-shieldrow .sr-btn span{direction:ltr;display:inline-block;}
+.sr-chip.k{border-color:#ffd54a;font-size:18px;}
+#srTier{position:absolute;top:30%;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(34px,10vw,54px);color:#fff;-webkit-text-stroke:2px #5a1010;paint-order:stroke fill;text-shadow:0 4px 0 #8e1414,0 8px 20px rgba(0,0,0,.45);opacity:0;pointer-events:none;letter-spacing:1px;}
+#srTier small{display:block;font-size:.4em;color:#ffe066;-webkit-text-stroke:1px #5a3000;margin-top:2px;}
+#srTier.on{animation:srTierA 2.4s ease-out forwards;}
+@keyframes srTierA{0%{opacity:0;transform:scale(1.7)}12%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-24px) scale(.95)}}
+#srDaily{background:rgba(10,24,70,.6);overflow:auto;}
+#srDaily .sr-panel{animation:srIn .45s cubic-bezier(.2,1.4,.4,1);position:relative;overflow:hidden;}
+.sr-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px;direction:rtl;}
+.sr-day{background:rgba(10,24,70,.38);border:2px solid transparent;border-radius:12px;padding:5px 2px 6px;font-weight:900;position:relative;}
+.sr-day small{display:block;font-size:11.5px;opacity:.9;font-weight:800;}
+.sr-day b{display:block;font-size:16px;direction:ltr;}
+.sr-day .ck{position:absolute;top:2px;inset-inline-start:3px;font-size:13px;color:#7dff9a;}
+.sr-day.past{opacity:.6}
+.sr-day.cur{border-color:#ffd54a;background:linear-gradient(rgba(255,213,74,.35),rgba(255,159,28,.3));box-shadow:0 0 14px rgba(255,213,74,.7);animation:srPulse 1.2s infinite;}
+.sr-day.d7{grid-column:span 2;background:linear-gradient(rgba(255,213,74,.22),rgba(255,120,60,.22));}
+.sr-day.d7 b{font-size:20px;}
+.sr-dlead{font-size:14px;font-weight:800;margin:0 0 4px;line-height:1.6;}
+.sr-bc{position:absolute;left:50%;top:60%;width:22px !important;height:22px !important;margin:-11px 0 0 -11px !important;pointer-events:none;animation:srBc 1.1s cubic-bezier(.2,.8,.4,1) forwards;z-index:3;}
+@keyframes srBc{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(300deg);opacity:0}}
+.sr-up{grid-column:span 2;display:flex;align-items:center;gap:10px;text-align:right;}
+.sr-up .ic{font-size:34px;flex:0 0 auto;width:50px;text-align:center;}
+.sr-up .tx{flex:1;min-width:0;}
+.sr-up .nm{margin:0;font-size:15px}
+.sr-up small{display:block;font-size:12px;font-weight:700;opacity:.92;}
+.sr-up .sr-btn{width:auto;flex:0 0 auto;margin:0;padding:8px 12px;font-size:15px;}
+.sr-pips{display:flex;gap:4px;margin:3px 0;}
+.sr-pips i{width:16px;height:7px;border-radius:4px;background:rgba(255,255,255,.28);}
+.sr-pips i.on{background:#ffd54a;box-shadow:0 0 6px #ffd54a;}
+.sr-item.lux{border-color:rgba(255,213,74,.55);box-shadow:0 0 14px rgba(255,213,74,.35);}
+.sr-item.eq.lux{border-color:#ffd54a;}
+.sr-item .pr{font-size:12px;font-weight:800;opacity:.9;margin:-2px 0 4px;}
+@media (prefers-reduced-motion:reduce){.sr-gift,.sr-day.cur,.sr-gift .sr-dot{animation:none}}
+
+.sr-lbme{display:flex;align-items:center;gap:8px;margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(255,224,102,.16);border:1px solid rgba(255,224,102,.5);font-weight:700;}
+.sr-lbme[hidden]{display:none;}
+.sr-up .ic{direction:ltr;unicode-bidi:isolate;}
+</style>
+</head>
+<body class="sr-full">
+<nav class="navbar"><div class="nav-container">
+  <a href="jo/" class="nav-brand">Adawati 🇯🇴</a>
+  <div class="nav-links">
+    <a href="jo/">أدوات الأردن</a>
+    <a href="/">عالمي</a>
+  </div>
+</div></nav>
+<main><div class="tool-page sr-page">
+  <div class="page-header"><a href="jo/games/">← العودة للألعاب</a></div>
+  <h1 style="text-align:center;font-size:24px;margin:6px 0 10px;">🐧 لعبة انزلاق الثلج</h1>
+  <button class="sr-fsout" id="srFsOpen" type="button">⛶ ملء الشاشة</button>
+  <div id="srStage" data-ui="menu">
+    <canvas id="srCanvas" aria-label="لعبة انزلاق الثلج"></canvas>
+    <div id="srHud">
+      <div class="sr-top"><div class="sr-score" id="srScore">0</div><div class="sr-coinbox" id="srCoinBox"><i></i><span id="srCoinN">0</span></div></div>
+      <div id="srCombo"></div><div id="srPw"></div><div id="srTier"></div>
+      <button id="srPauseBtn" type="button" aria-label="إيقاف مؤقت">❚❚</button>
+    </div>
+    <div class="sr-ov on" id="srMenu">
+      <button class="sr-mute" type="button" aria-label="كتم الصوت"></button>
+      <button class="sr-gift" id="srGiftBtn" type="button" aria-label="المكافأة اليومية">🎁<i class="sr-dot"></i></button>
+      <h2 class="sr-ttl">انزلاق الثلج<small>انزل التلّ مع البطريق الصغير، تفادَ العقبات واجمع العملات</small></h2>
+      <div class="sr-stats"><div class="sr-stat"><b id="srBest">0</b><span>أفضل نتيجة</span></div><div class="sr-stat"><b id="srTotal">0</b><span><i class="sr-cd"></i>عملاتك</span></div></div>
+      <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button></div>
+      <div class="sr-bot">
+        <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
+        <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
+        <div class="sr-hint" id="srMenuHint"></div>
+      </div>
+    </div>
+    <div class="sr-ov" id="srPausePanel"><div class="sr-panel"><h2>متوقفة مؤقتاً</h2>
+      <button class="sr-btn go" id="srResume" type="button" style="font-size:22px;animation:none">استمر</button>
+      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn ghost" id="srRestart" type="button">↻ إعادة</button><button class="sr-btn ghost" id="srHome" type="button">القائمة</button><button class="sr-btn ghost sr-mute" type="button" style="position:static;width:auto;height:auto;border-radius:18px;font-size:20px;flex:0 0 auto;min-width:60px"></button></div>
+    </div></div>
+    <div class="sr-ov" id="srOver"><div class="sr-panel">
+      <h2>انتهت الرحلة!</h2>
+      <div class="sr-new" id="srOvBest" hidden>🏆 رقم قياسي جديد!</div>
+      <div class="sr-big" id="srOvScore">0</div>
+      <div class="sr-grid">
+        <div><b id="srOvDist">0</b><span>المسافة</span></div><div><b id="srOvCoins">0</b><span><i class="sr-cd"></i>العملات</span></div>
+        <div><b id="srOvNear">0</b><span>نجاة بالقوة</span></div><div><b id="srOvCombo">0</b><span>أطول كومبو</span></div>
+      </div>
+      <div class="sr-hint" style="margin-top:6px">أفضل نتيجة: <b id="srOvRecord">0</b></div>
+      <div class="sr-nm" id="srNameRow" hidden><div class="sr-nmt">🏆 اكتب اسمك لتدخل لوحة الشرف</div><div class="sr-nmf"><input id="srNameIn" maxlength="16" placeholder="اسمك" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srNameSave" type="button">حفظ</button></div></div>
+      <div class="sr-hint" id="srOvLb" hidden></div>
+      <button class="sr-btn go" id="srAgain" type="button" style="font-size:24px;padding:13px 20px">العب مرة أخرى</button>
+      <div class="sr-row" style="max-width:none;margin-top:9px"><button class="sr-btn gold" id="srShare" type="button">📤 شارك</button><button class="sr-btn ghost" id="srShopBtn2" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srHome2" type="button">القائمة</button></div>
+      <button class="sr-btn ghost" id="srBoardBtn2" type="button" style="font-size:17px;padding:10px">🏆 لوحة الشرف</button>
+    </div></div>
+    <div class="sr-ov" id="srShop"><div class="sr-panel">
+      <h2>المتجر</h2><div class="sr-shopcoins"><i class="sr-cd"></i><span id="srShopCoins">0</span></div>
+      <div class="sr-tabs" id="srTabs"><button class="sr-tab on" data-tab="sled" type="button">الزلاجات</button><button class="sr-tab" data-tab="hat" type="button">القبعات</button><button class="sr-tab" data-tab="out" type="button">الأزياء</button><button class="sr-tab" data-tab="pen" type="button">البطاريق</button><button class="sr-tab" data-tab="trl" type="button">الآثار</button><button class="sr-tab" data-tab="upg" type="button">الترقيات</button></div>
+      <div id="srShopGrid"></div>
+      <button class="sr-btn ghost" id="srShopClose" type="button">رجوع</button>
+    </div></div>
+    <div class="sr-ov" id="srDaily"><div class="sr-panel">
+      <h2>🎁 المكافأة اليومية</h2><p class="sr-dlead" id="srDLead"></p>
+      <div class="sr-days" id="srDays"></div>
+      <button class="sr-btn go" id="srClaim" type="button" style="font-size:26px;padding:13px 20px">استلم</button>
+      <button class="sr-btn ghost" id="srDailyClose" type="button" style="font-size:17px;padding:10px">رجوع</button>
+    </div></div>
+    <div class="sr-ov" id="srBoard"><div class="sr-panel">
+      <h2>🏆 لوحة الشرف</h2><div class="sr-hint">أفضل ٢٠ لاعباً</div>
+      <ol id="srLbList"></ol><div class="sr-lbme" id="srLbMe" hidden></div><div class="sr-hint" id="srLbMsg"></div>
+      <div class="sr-nmf"><input id="srLbName" maxlength="16" placeholder="اسمك في اللوحة" autocomplete="nickname" enterkeyhint="done"><button class="sr-btn gold" id="srLbSave" type="button">حفظ</button></div>
+      <button class="sr-btn ghost" id="srBoardClose" type="button">رجوع</button>
+    </div></div>
+    <button id="srFs" type="button" aria-label="إغلاق ملء الشاشة">✕</button>
+    <div id="srToast" role="status"></div>
+  </div>
+
+<!--seo-about-->
+  <div class="card" style="margin-top:20px;">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">🎮 كيف تلعب</h2>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-right:18px;">
+      <li>تنزلق مع البطريق الصغير على تلّ ثلجي من ثلاثة مسارات، وتزداد سرعتك كلما قطعت مسافة أطول.</li>
+      <li>غيّر المسار بالسحب يميناً أو يساراً (أو بالأسهم)، واقفز بالسحب للأعلى أو بالضغط على الشاشة، وانزلق تحت الحواجز بالسحب للأسفل.</li>
+      <li>اجمع العملات لتشتري زلاجات وقبعات جديدة من المتجر.</li>
+      <li>التقط الكرات المضيئة: <b>الدرع</b> يحميك من اصطدام واحد، و<b>المغناطيس</b> يجذب العملات، و<b>العملات المضاعفة</b> تضاعف ما تجمعه، و<b>الصاروخ</b> يطيّر البطريق بسرعة كبيرة وهو محمي من كل شيء.</li>
+      <li>مرّ بالقرب من العقبات بدون أن تلمسها لتحصل على كومبو ونقاط إضافية.</li>
+    </ul>
+    <h3 style="font-size:15px;margin-top:12px;">💡 نصائح</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-right:18px;">
+      <li>اقفز فوق الصخور، وانزلق تحت الحواجز المنخفضة، وانتبه للدببة واليتي فهي تتحرك بين المسارات.</li>
+      <li>المنحدرات الصغيرة ترفعك في الهواء فتجمع العملات التي تحلّق فوقها.</li>
+      <li>يمكنك الضغط على القفز أو الانزلاق قبل لحظة من الحاجة إليه، فاللعبة تحفظ حركتك.</li>
+    </ul>
+    <h3 style="font-size:15px;margin-top:12px;">❓ أسئلة شائعة</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;"><b>هل اللعبة مجانية؟</b> نعم، مجانية بالكامل وتعمل في المتصفح بدون تحميل.<br><b>هل تُحفظ نتيجتي وعملاتي؟</b> نعم، تُحفظ على جهازك.<br><b>هل تعمل على الجوال؟</b> نعم، صُمّمت للجوال أولاً وتعمل أيضاً بلوحة المفاتيح على الحاسوب.</p>
+  </div>
+<!--/seo-about-->
+</div></main>
+
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="jo/">أدوات الأردن</a></div>
+    <div class="footer-copy-simple">© 2026 أدواتي</div>
+  </div>
+</footer>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://adawati.space/jo/"},{"@type":"ListItem","position":2,"name":"الألعاب","item":"https://adawati.space/jo/games/"},{"@type":"ListItem","position":3,"name":"لعبة انزلاق الثلج","item":"https://adawati.space/jo/games/snow-rush/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل لعبة انزلاق الثلج مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مجانية بالكامل وتعمل في المتصفح بدون تحميل."}},{"@type":"Question","name":"هل تُحفظ نتيجتي وعملاتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تُحفظ أفضل نتيجة وعملاتك ومشترياتك على جهازك."}},{"@type":"Question","name":"هل تعمل اللعبة على الجوال؟","acceptedAnswer":{"@type":"Answer","text":"نعم، صُمّمت للجوال أولاً بالسحب واللمس، وتعمل أيضاً بلوحة المفاتيح على الحاسوب."}}]},{"@type":"VideoGame","name":"لعبة انزلاق الثلج","inLanguage":"ar","genre":"Endless runner","url":"https://adawati.space/jo/games/snow-rush/","isAccessibleForFree":true,"gamePlatform":"Web browser"}]}</script>
+<script src="jo/games/snow-rush/sr-audio.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-real.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-fx.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=5"></script>
+<script src="jo/games/snow-rush/sr-board.js?v=2"></script>
+<script src="i18n-lang-ar.js?v=4" defer></script>
+<script src="i18n.js?v=82" defer></script>
+</body>
+</html>
