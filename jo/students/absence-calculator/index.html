@@ -102,7 +102,7 @@
     <ul style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;margin-top:10px;">
       <li>بعض الجامعات تحسب الغياب بالساعات لا بالمحاضرات، فتأكّد من طريقة جامعتك.</li>
       <li>قد تكون أسابيع الفصل الفعلية أقل من 16 بسبب العطل والامتحانات، فاحسب بعدد المحاضرات الفعلي إن كنت تعرفه.</li>
-      <li>اترك لنفسك هامشًا: لا تستهلك آخر غيابة مسموحة، خاصة في نهاية الفصل.</li>
+      <li>اترك لنفسك هامشًا: لا تستهلك آخر غياب مسموح، خاصة في نهاية الفصل.</li>
     </ul>
   </div>
 
@@ -200,7 +200,7 @@ function calc() {
     lbl.textContent = 'من أصل ' + allowed + ' مسموحة';
   } else if (left === 1) {
     status = 'last';
-    main.textContent = 'تبقّت لك غيابة واحدة فقط';
+    main.textContent = 'تبقّى لك غياب واحد فقط';
     lbl.textContent = 'انتبه، بعدها تبلغ الحد';
   } else if (left === 0) {
     status = 'limit';
@@ -215,7 +215,7 @@ function calc() {
   document.getElementById('abTotal').textContent = total;
   document.getElementById('abAllowed').textContent = allowed;
   document.getElementById('abLeft').textContent = Math.max(0, left);
-  document.getElementById('abExplain').textContent = perWeek + ' محاضرات × ' + weeks + ' أسبوعًا = ' + total + ' محاضرة. ' + total + ' × ' + pct + '% = ' + (Math.round(total * pct) / 100) + '، بعد التقريب إلى الأدنى = ' + allowed + ' غيابة مسموحة. ' + allowed + ' − ' + used + ' (غيابك) = ' + left + '.';
+  document.getElementById('abExplain').textContent = perWeek + ' محاضرات × ' + weeks + ' أسبوعًا = ' + total + ' محاضرة. ' + total + ' × ' + pct + '% = ' + (Math.round(total * pct) / 100) + '، بعد التقريب إلى الأدنى = ' + allowed + ' غيابًا مسموحًا. ' + allowed + ' − ' + used + ' (غيابك) = ' + left + '.';
   abLast = { perWeek: perWeek, weeks: weeks, pct: pct, used: used, allowed: allowed, left: left };
   box.style.display = 'block';
 }
