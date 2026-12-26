@@ -11,7 +11,7 @@
 
   var base = (document.currentScript && document.currentScript.src || '').replace(/sr-i18n\.js.*$/, '');
   var ver = (document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src) || [0, 1])[1];
-  document.write('<script src="' + base + 'sr-i18n-' + L + '.js?v=' + ver + '"><\/script><script>SRI.start()<\/script>');
+  document.write('<script src="' + base + 'sr-i18n-' + L + '.js?v=' + ver + '"><\/script><script src="' + base + 'sr-i18n-go.js?v=' + ver + '"><\/script>');
 
   var AR = '\\u0600-\\u06FF\\u0750-\\u077F\\u200c\\u200d';
   var RE = new RegExp('[' + AR + ']+(?:[ \\u00a0،؛؟!.:\\-—«»"()/+·%0-9٠-٩]+[' + AR + ']+)*', 'g');

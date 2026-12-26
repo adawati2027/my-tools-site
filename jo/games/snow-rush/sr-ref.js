@@ -85,7 +85,7 @@ function render() {
   var st = S.stats, n = st ? st.claimed : 0, left = Math.max(0, MAXN - n);
   var h = back + head +
     '<div class="sr-hint">' + T('لكل صديق جديد يلعب بدعوتك:') + '</div>' +
-    '<div class="sr-invrw"><span>🪙 ١٠٠٠</span><span>🛡️ ×١</span><span>♥ ×١</span></div>' +
+    '<div class="sr-invrw"><span>💰 ١٠٠٠</span><span>🛡️ ×١</span><span>♥ ×١</span></div>' +
     '<div class="sr-hint">' + T('وصديقك يحصل على ٥٠٠ عملة هدية') + '</div>' +
     '<div class="sr-invcode" id="srInvCode">' + (S.code ? esc(S.code) : '······') + '</div>' +
     '<button class="sr-btn go" data-a="share" type="button" style="font-size:22px;padding:13px;animation:none"' + (S.code ? '' : ' disabled') + '>' + T('📤 شارك دعوتك') + '</button>' +
