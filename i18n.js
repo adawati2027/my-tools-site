@@ -13,7 +13,7 @@ window.__UI = {
   app_get_on: { ar: 'حمّل التطبيق مجاناً من', en: 'Get the free app on', fr: "Téléchargez l'appli gratuite sur", es: 'Descarga la app gratis en', de: 'Gratis-App herunterladen bei', ru: 'Скачайте бесплатное приложение в' },
   app_play: { ar: 'جوجل بلاي', en: 'Google Play', fr: 'Google Play', es: 'Google Play', de: 'Google Play', ru: 'Google Play' },
   app_get: { ar: 'حمّل التطبيق', en: 'Get the app', fr: "Obtenir l'appli", es: 'Obtener la app', de: 'App holen', ru: 'Скачать приложение' },
-  app_notice: { ar: '📲 أدواتي صار تطبيقاً على أندرويد', en: '📲 Adawati is now an Android app', fr: '📲 Adawati est maintenant une appli Android', es: '📲 Adawati ya es una app para Android', de: '📲 Adawati gibt es jetzt als Android-App', ru: '📲 Adawati теперь — приложение для Android' },
+  app_notice: { ar: '📲 تطبيق Adawati متوفر مجاناً على أندرويد وآيفون', en: '📲 The Adawati app is free on Android and iPhone', fr: '📲 Application Adawati est gratuite sur Android et iPhone', es: '📲 La app Adawati es gratis en Android y iPhone', de: '📲 Die Adawati-App ist kostenlos für Android und iPhone', ru: '📲 Приложение Adawati бесплатно для Android и iPhone' },
   dark: { ar: 'الوضع الداكن', en: 'Dark mode', fr: 'Mode sombre', es: 'Modo oscuro', de: 'Dunkler Modus', ru: 'Тёмная тема' },
   light: { ar: 'الوضع الفاتح', en: 'Light mode', fr: 'Mode clair', es: 'Modo claro', de: 'Heller Modus', ru: 'Светлая тема' },
   loading: { ar: '⏳ جاري التحميل…', en: '⏳ Loading…', fr: '⏳ Chargement…', es: '⏳ Cargando…', de: '⏳ Lädt…', ru: '⏳ Загрузка…' },
@@ -2829,15 +2829,75 @@ window.addEventListener('online', initOfflineBanner);
 window.addEventListener('offline', initOfflineBanner);
 
 (function() {
-  var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app&utm_source=site&utm_medium=';
-  var APPLE = 'https://apps.apple.com/app/id6824287485';
+  var PLAY_BASE = 'https://play.google.com/store/apps/details?id=space.adawati.app';
+  var APPLE_BASE = 'https://apps.apple.com/app/id6824287485';
+  var APPLE_PT = '';            /* OWNER: App Store Connect > Analytics > Campaign Links gives a numeric provider token (pt). Paste it here to enable iOS campaign attribution. */
+  var PLATFORM_AWARE = false;   /* OWNER-DECISION: true = iPhone sees only App Store badge, Android only Play, desktop both */
+  var UTM_KEY = 'adw_utm', UTM_DAYS = 30;
+
   function isNative() {
     return window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function qp(n) {
+    var m = new RegExp('[?&]' + n + '=([^&#]*)').exec(location.search);
+    try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
+  }
+  function clean(s, n) { return String(s || '').replace(/[^\w.\-~]/g, '_').slice(0, n || 40); }
+  function attrib() {
+    var s = qp('utm_source'), m = qp('utm_medium'), c = qp('utm_campaign'), o;
+    if (s || c) {
+      o = { s: clean(s), m: clean(m), c: clean(c), t: Date.now() };
+      lsSet(UTM_KEY, JSON.stringify(o));
+      return o;
+    }
+    try {
+      o = JSON.parse(lsGet(UTM_KEY));
+      if (o && Date.now() - o.t < UTM_DAYS * 864e5) return o;
+    } catch (e) {}
+    return null;
+  }
+  attrib();
+
+  function storeOf(href) {
+    if (/apps\.apple\.com\/app\/id6824287485/.test(href)) return 'apple';
+    if (/play\.google\.com\/store\/apps\/details\?id=space\.adawati\.app/.test(href)) return 'play';
+    return '';
+  }
+  function url(store, placement) {
+    var a = attrib();
+    if (store === 'apple') {
+      if (!APPLE_PT) return APPLE_BASE;
+      return APPLE_BASE + '?pt=' + APPLE_PT + '&ct=' + clean((a && a.c) || placement, 40) + '&mt=8';
+    }
+    var ref = 'utm_source=' + ((a && a.s) || 'site') +
+      '&utm_medium=' + ((a && a.m) || 'organic') +
+      '&utm_campaign=' + ((a && a.c) || clean(placement, 40)) +
+      '&utm_content=' + clean(placement, 40);
+    return PLAY_BASE + '&referrer=' + encodeURIComponent(ref.slice(0, 200));
+  }
+  function track(name, store, placement) {
+    try {
+      if (!window.gtag) return;
+      var a = attrib() || {};
+      gtag('event', name, {
+        store: store === 'google' ? 'play' : store,
+        placement: placement,
+        src_page: location.pathname,
+        from_source: a.s || '',
+        from_medium: a.m || '',
+        from_campaign: a.c || '',
+        transport_type: 'beacon'
+      });
+    } catch (e) {}
+  }
+  window.adwInstall = { url: url, track: track };
+
   function badgeHTML(where, store) {
     var apple = store === 'apple';
-    if (where === 'top') return apple ? '<span style="font-size:15px"></span><span>App Store</span>' : '<span style="font-size:15px">▶</span><span>' + __ui('app_get') + '</span>';
-    if (apple) return '<span style="font-size:22px"></span><span><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + __ui('app_get_on') + '</small>App Store</span>';
+    if (where === 'top') return apple ? '<span style="font-size:15px">\uD83C\uDF4E</span><span>App Store</span>' : '<span style="font-size:15px">▶</span><span>' + __ui('app_get') + '</span>';
+    if (apple) return '<span style="font-size:22px">\uD83C\uDF4E</span><span><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + __ui('app_get_on') + '</small>App Store</span>';
     return '<span style="font-size:22px">▶</span><span><small style="display:block;font-weight:400;font-size:11px;opacity:.8">' + __ui('app_get_on') + '</small>' + __ui('app_play') + '</span>';
   }
   window.addEventListener('adawati-lang', function() {
@@ -2846,7 +2906,7 @@ window.addEventListener('offline', initOfflineBanner);
   });
   function build(where, store) {
     var a = document.createElement('a');
-    a.href = store === 'apple' ? APPLE : PLAY + where;
+    a.href = url(store === 'apple' ? 'apple' : 'play', where);
     a.setAttribute('data-store', store === 'apple' ? 'apple' : 'play');
     a.target = '_blank';
     a.rel = 'noopener';
@@ -2859,9 +2919,63 @@ window.addEventListener('offline', initOfflineBanner);
     }
     return a;
   }
-  document.addEventListener('click', function(e) {
-    var a = e.target.closest && e.target.closest('[data-app-badge]');
-    if (a && window.gtag) gtag('event', 'install_click', { store: a.getAttribute('data-store'), placement: a.getAttribute('data-app-badge'), page: location.pathname });
+
+  function onStoreClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var l = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!l) return;
+    var href = l.getAttribute('href') || '';
+    var store = storeOf(href) || ((l.hasAttribute('data-app-badge') && l.getAttribute('data-store')) || '');
+    if (store === 'google') store = 'play';
+    if (store !== 'play' && store !== 'apple') return;
+    var placement = l.getAttribute('data-app-badge') || l.getAttribute('data-placement') || 'link';
+    if (storeOf(href) && (href.indexOf('referrer=') < 0 || href.indexOf('utm_source%3Dsite') > -1) && store === 'play') l.href = url('play', placement);
+    else if (storeOf(href) && store === 'apple' && APPLE_PT && href.indexOf('ct=') < 0) l.href = url('apple', placement);
+    track('install_click', store, placement);
+  }
+  document.addEventListener('click', onStoreClick, true);
+  document.addEventListener('DOMContentLoaded', function() {
+    if (isNative()) document.querySelectorAll('[data-hide-native]').forEach(function(el) { el.style.display = 'none'; });
+  });
+  document.addEventListener('auxclick', onStoreClick, true);
+
+  /* Contextual CTA card: a page adds ONE line  <div data-install-cta="نص الدعوة" data-install-placement="absence"></div>
+     and this renders a text + both badges (placement reported as "cta_<placement>"). Hidden in the native app. */
+  document.addEventListener('DOMContentLoaded', function() {
+    if (isNative()) return;
+    document.querySelectorAll('[data-install-cta]').forEach(function(el) {
+      var p = 'cta_' + clean(el.getAttribute('data-install-placement') || 'x', 30);
+      el.style.cssText = 'margin:18px auto;max-width:560px;padding:14px 16px;border:1px solid var(--border,#ddd);border-radius:14px;text-align:center';
+      var t = document.createElement('div');
+      t.style.cssText = 'font-weight:700;margin-bottom:6px;line-height:1.7';
+      t.textContent = el.getAttribute('data-install-cta');
+      el.appendChild(t);
+      el.appendChild(build(p, 'play'));
+      el.appendChild(build(p, 'apple'));
+    });
+  });
+
+  window.addEventListener('load', function() {
+    if (isNative()) return;
+    if (PLATFORM_AWARE) {
+      var ua = navigator.userAgent || '', os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
+      var st = document.createElement('style');
+      st.textContent = '[data-app-badge][data-store=apple]{display:' + (os === 'android' ? 'none' : 'inline-flex') + '!important}[data-app-badge][data-store=play]{display:' + (os === 'ios' ? 'none' : 'inline-flex') + '!important}';
+      document.head.appendChild(st);
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var seen = {};
+    var io = new IntersectionObserver(function(es) {
+      es.forEach(function(en) {
+        if (!en.isIntersecting) return;
+        var l = en.target, p = l.getAttribute('data-app-badge');
+        io.unobserve(l);
+        if (seen[p]) return;
+        seen[p] = 1;
+        track('install_view', 'play', p);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-app-badge][data-store=play],[data-app-badge][data-store=google]').forEach(function(l) { io.observe(l); });
   });
   document.addEventListener('DOMContentLoaded', function() {
     if (isNative()) return;

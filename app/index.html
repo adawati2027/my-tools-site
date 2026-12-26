@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحميل تطبيق أدواتي — ألعاب وأدوات مجانية</title>
-<meta name="description" content="حمّل تطبيق أدواتي مجاناً من Google Play أو App Store: ألعاب وحاسبات وأدوات يومية في مكان واحد.">
+<meta name="description" content="حمّل تطبيق Adawati مجاناً من Google Play أو App Store: ألعاب وحاسبات وأدوات يومية في مكان واحد.">
 <link rel="canonical" href="https://adawati.space/app/">
 <link rel="icon" href="/icon-192.png">
+<meta name="apple-itunes-app" content="app-id=6824287485, app-argument=https://adawati.space/app/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#dff1ff,#fff1f8 60%,#fff6cf);color:#1f2d5c;text-align:center}
 .c{max-width:380px;width:100%;background:#fff;border-radius:26px;padding:28px 22px;box-shadow:0 14px 40px rgba(40,70,140,.2)}
@@ -15,16 +18,42 @@ h1{font-size:22px;margin:14px 0 6px}p{font-size:15px;line-height:1.8;color:#5566
 a.b{display:block;padding:15px;border-radius:15px;color:#fff;font-weight:800;text-decoration:none;font-size:17px;margin:10px 0}
 .g{background:linear-gradient(#34d27b,#12b45d);box-shadow:0 4px 0 #0b8a44}.a{background:linear-gradient(#444,#111);box-shadow:0 4px 0 #000}
 ol{text-align:right;font-size:14px;line-height:1.9;color:#55668f;padding-right:20px;margin:18px 0 0}
+#st{display:flex;flex-direction:column}
 </style>
 </head>
 <body>
 <div class="c">
-<img src="/icon-192.png" alt="أدواتي">
-<h1>تطبيق أدواتي</h1>
+<img src="/icon-192.png" alt="Adawati">
+<h1>تطبيق Adawati</h1>
 <p>ألعاب وحاسبات وأدوات يومية مجانية في تطبيق واحد.</p>
-<a class="b g" href="https://play.google.com/store/apps/details?id=space.adawati.app">تحميل من Google Play</a>
-<a class="b a" href="https://apps.apple.com/app/id6824287485">تحميل من App Store</a>
+<div id="st">
+<a class="b g" id="bp" data-app-badge="app_page" data-store="play" href="https://play.google.com/store/apps/details?id=space.adawati.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dorganic%26utm_campaign%3Dapp_page">تحميل من Google Play</a>
+<a class="b a" id="ba" data-app-badge="app_page" data-store="apple" href="https://apps.apple.com/app/id6824287485">تحميل من App Store</a>
+</div>
 <ol><li>افتح التطبيق وادخل قسم الألعاب.</li><li>اختر لعبة مثل «الملك والجواهر» أو «فرز السوائل».</li><li>اضغط «ابدأ» والعب.</li></ol>
 </div>
+<script>
+(function () {
+  var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app';
+  var APPLE_PT = '';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function qp(n) { var m = new RegExp('[?&]' + n + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; } }
+  function clean(s, n) { return String(s || '').replace(/[^\w.\-~]/g, '_').slice(0, n || 40); }
+  var a = null, s = qp('utm_source'), c = qp('utm_campaign');
+  if (s || c) { a = { s: clean(s), m: clean(qp('utm_medium')), c: clean(c), t: Date.now() }; ls('adw_utm', JSON.stringify(a)); }
+  else { try { var o = JSON.parse(ls('adw_utm')); if (o && Date.now() - o.t < 30 * 864e5) a = o; } catch (e) {} }
+  var ref = 'utm_source=' + ((a && a.s) || 'site') + '&utm_medium=' + ((a && a.m) || 'organic') + '&utm_campaign=' + ((a && a.c) || 'app_page') + '&utm_content=app_page';
+  var bp = document.getElementById('bp'), ba = document.getElementById('ba');
+  bp.href = PLAY + '&referrer=' + encodeURIComponent(ref.slice(0, 200));
+  if (APPLE_PT) ba.href = 'https://apps.apple.com/app/id6824287485?pt=' + APPLE_PT + '&ct=' + clean((a && a.c) || 'app_page', 40) + '&mt=8';
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if (ios) document.getElementById('st').insertBefore(ba, bp);
+  function ev(name, st) {
+    try { gtag('event', name, { store: st, placement: 'app_page', src_page: location.pathname, from_source: (a && a.s) || '', from_medium: (a && a.m) || '', from_campaign: (a && a.c) || '', transport_type: 'beacon' }); } catch (e) {}
+  }
+  ev('install_view', ios ? 'apple' : 'play');
+  [bp, ba].forEach(function (el) { el.addEventListener('click', function () { ev('install_click', el.getAttribute('data-store')); }); });
+})();
+</script>
 </body>
 </html>
