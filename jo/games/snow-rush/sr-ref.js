@@ -39,6 +39,13 @@ function ensureCode(db) {
   return tryN(0);
 }
 
+function warm() {
+  var u = uid();
+  if (!u || S.busy || (ls('sr_mycode') || '').indexOf(u + ':') === 0) return;
+  S.busy = true;
+  SR.sync.db().then(function (db) { return ensureCode(db); }).then(function (c) { S.code = c; ls('sr_mycode', u + ':' + c); }).catch(function () {}).then(function () { S.busy = false; if (panel.classList.contains('on') && !S.stats) open(); });
+}
+
 function loadStats(db) {
   return db.collection(INV).where('inviter', '==', uid()).get().then(function (qs) {
     var o = { total: 0, played: 0, claimed: 0, ready: [] };
@@ -57,6 +64,7 @@ function doShare() {
   if (!S.code) return;
   var t = shareText(S.code);
   ga('sr_invite_share', { code: S.code });
+  if (SR.beat && SR.beat.send) { SR.beat.send(t, 'sr_invite', S.code); return; }
   if (navigator.share) { navigator.share({ text: t }).catch(function () {}); return; }
   copy(t, 'تم نسخ رسالة الدعوة ✓');
 }
@@ -95,7 +103,7 @@ function open() {
   if (!uid() || S.busy) return;
   S.busy = true; ga('sr_invite_open');
   SR.sync.db().then(function (db) {
-    return ensureCode(db).then(function (c) { S.code = c; return loadStats(db); }).then(function (st) { S.stats = st; });
+    return ensureCode(db).then(function (c) { S.code = c; ls('sr_mycode', uid() + ':' + c); return loadStats(db); }).then(function (st) { S.stats = st; });
   }).catch(function (e) { S.msg = e && e.code === 'permission-denied' ? 'الدعوات غير مفعّلة على الخادم بعد، حاول لاحقاً' : 'تعذّر الاتصال، حاول مرة أخرى'; }).then(function () { S.busy = false; if (panel.classList.contains('on')) render(); });
 }
 
@@ -180,5 +188,5 @@ var btn2 = $('srInvBtn2'); if (btn2) btn2.addEventListener('click', function (e)
 var m = /[?&]inv=([A-Za-z0-9]{6})/.exec(location.search);
 if (m && !ls('sr_inv_done')) { ls('sr_inv', m[1].toUpperCase()); setTimeout(function () { toast('🎁 دعوة من صديق! سجّل الدخول والعب جولة لتحصل على ٥٠٠ عملة'); }, 2500); ga('sr_invite_landing', { code: m[1].toUpperCase() }); }
 
-if (SR.sync) { SR.sync.onChange(function () { setTimeout(tick, 400); if (panel.classList.contains('on') && !S.code) open(); }); }
+if (SR.sync) { SR.sync.onChange(function () { setTimeout(tick, 400); if (panel.classList.contains('on') && !S.code) open(); else warm(); }); }
 })(window.SR = window.SR || {});

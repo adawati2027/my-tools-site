@@ -38,10 +38,11 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-sync.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=41"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=42"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-ref.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-ref.js?v=2"></script>
+<script src="jo/games/snow-rush/sr-beat.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
 </body>

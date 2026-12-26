@@ -560,6 +560,7 @@ function gameOver() {
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
   if (SR.board) SR.board.onOver(nb, score);
   lastShare = score;
+  if (SR.beat) SR.beat.onOver(score);
 }
 var lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
 function countUp(el, to, ms) { var t0 = performance.now(); (function f(now) { var k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
@@ -1386,6 +1387,7 @@ function closeShop() { shopStop(); AU.ui(); setUI(shopFrom === 'over' ? 'over' :
 
 /* ---------- share ---------- */
 function shareScore() {
+  if (SR.beat) { SR.beat.share(lastShare); return; }
   var url = 'https://adawati.space/jo/games/snow-rush/', txt = SRI.t('🐧 في لعبة «انزلاق الثلج» وصلت إلى ') + fmt(lastShare) + SRI.t(' نقطة! هل تستطيع تجاوزي؟');
   if (navigator.share) { navigator.share({ title: SRI.t('انزلاق الثلج'), text: txt, url: url }).catch(function () {}); return; }
   var full = txt + ' ' + url;
