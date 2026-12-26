@@ -42,11 +42,12 @@
 .wordle-cell.correct{background:#16a34a;border-color:#16a34a;color:#fff;}
 .wordle-cell.present{background:#ca8a04;border-color:#ca8a04;color:#fff;}
 .wordle-cell.absent{background:#6b7280;border-color:#6b7280;color:#fff;}
-.wordle-key{padding:10px 6px;min-width:30px;border:none;border-radius:6px;background:var(--surface-2);font-size:14px;font-weight:700;cursor:pointer;}
+.wordle-key{flex:1 1 0;min-width:0;padding:13px 0;border:none;border-radius:6px;background:var(--surface-2);font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.wordle-key.wide{flex:2 1 0;padding:13px 4px;}
 .wordle-key.correct{background:#16a34a;color:#fff;}
 .wordle-key.present{background:#ca8a04;color:#fff;}
 .wordle-key.absent{background:#9ca3af;color:#fff;}
-.wordle-keyboard-row{display:flex;gap:5px;justify-content:center;margin-bottom:6px;direction:rtl;flex-wrap:wrap;}
+.wordle-keyboard-row{display:flex;gap:4px;justify-content:center;margin-bottom:6px;direction:rtl;flex-wrap:nowrap;}
 </style>
 </head>
 <body>
@@ -89,7 +90,7 @@
     <strong>أدوات الأردن الأخرى:</strong>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
       <a href="jo/games/jordan-quiz/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🇯🇴 كويز ماذا تعرف عن الأردن؟</a>
-      <a href="jo/gold-price/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🪙 سعر الذهب اليوم</a>
+      <a href="jo/gold-price/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">💰 سعر الذهب اليوم</a>
       <a href="jo/students/scholarships-loans/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎓 منح وقروض الجامعة</a>
       <a href="jo/" style="font-size:13px;padding:8px 14px;background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;">🇯🇴 كل أدوات الأردن</a>
     </div>
@@ -173,10 +174,13 @@ let gameOver = false;
 let keyStates = {};
 
 const KEY_ROWS = [
-  ['ذ','ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د'],
-  ['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],
-  ['ئ','ء','ؤ','ر','ى','ة','و','ز','ظ']
+  ['ذ','ض','ص','ث','ق','ف','غ','ع','ه','خ','ح'],
+  ['ج','د','ش','س','ي','ب','ل','ا','ت','ن','م'],
+  ['ك','ط','ئ','ء','ؤ','ر','ى','ة','و','ز','ظ']
 ];
+const PHYS_KEYS = {};
+KEY_ROWS.forEach(function(r) { r.forEach(function(k) { PHYS_KEYS[k] = k; }); });
+PHYS_KEYS['أ'] = 'ا'; PHYS_KEYS['إ'] = 'ا'; PHYS_KEYS['آ'] = 'ا';
 
 function buildGrid() {
   const grid = document.getElementById('grid');
@@ -214,11 +218,11 @@ function buildKeyboard() {
   const controlsRow = document.createElement('div');
   controlsRow.className = 'wordle-keyboard-row';
   const delBtn = document.createElement('button');
-  delBtn.className = 'wordle-key';
+  delBtn.className = 'wordle-key wide';
   delBtn.textContent = '⌫ حذف';
   delBtn.onclick = deleteLetter;
   const enterBtn = document.createElement('button');
-  enterBtn.className = 'wordle-key';
+  enterBtn.className = 'wordle-key wide';
   enterBtn.textContent = '✔ إدخال';
   enterBtn.onclick = submitGuess;
   controlsRow.appendChild(delBtn);
@@ -329,8 +333,21 @@ function shareResult() {
 }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') submitGuess();
-  else if (e.key === 'Backspace') deleteLetter();
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+  if (e.key === 'Enter') {
+    if (tag === 'A' || (tag === 'BUTTON' && !t.classList.contains('wordle-key'))) return;
+    e.preventDefault();
+    submitGuess();
+  } else if (e.key === 'Backspace') {
+    e.preventDefault();
+    deleteLetter();
+  } else if (e.key === 'لا' || e.key === 'ﻻ') {
+    pressLetter('ل'); pressLetter('ا');
+  } else if (e.key && e.key.length === 1 && PHYS_KEYS[e.key]) {
+    pressLetter(PHYS_KEYS[e.key]);
+  }
 });
 
 buildGrid();
