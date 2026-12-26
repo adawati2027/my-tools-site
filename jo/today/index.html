@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-arabic.woff2" crossorigin>
+<base href="https://adawati.space/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>أدواتي اليوم — رقم اليوم وتحدّي اليوم وسلسلتك | Adawati</title>
+<meta name="description" content="دقيقة واحدة كل يوم: رقم اليوم، تحدّي اليوم، عدّادات التاريخ الهجري والجمعة ورمضان، وأداة جديدة. حافظ على سلسلتك وشاركها مع أصدقائك. مجانية وبدون تسجيل.">
+<meta name="keywords" content="أدواتي اليوم, تحدي اليوم, التاريخ الهجري اليوم, كم باقي على رمضان, سلسلة يومية">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/jo/today/">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/">
+<link rel="alternate" hreflang="ar" href="https://adawati.space/jo/today/">
+<link rel="alternate" hreflang="ar-JO" href="https://adawati.space/jo/today/">
+<meta property="og:title" content="أدواتي اليوم — دقيقة واحدة كل يوم">
+<meta property="og:description" content="رقم اليوم وتحدّي اليوم وسلسلتك اليومية. شاركها مع أصدقائك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/jo/today/">
+<meta property="og:image" content="https://adawati.space/og/jo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أدواتي اليوم — دقيقة واحدة كل يوم">
+<meta name="twitter:description" content="رقم اليوم وتحدّي اليوم وسلسلتك اليومية.">
+<meta name="twitter:image" content="https://adawati.space/og/jo.jpg">
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+.t-wrap{max-width:580px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:14px}
+.t-hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#7c3aed);color:#fff;border-radius:var(--radius-xl);padding:24px 22px;text-align:center;box-shadow:var(--shadow-md)}
+.t-hero h1{font-size:26px;font-weight:900;margin:0 0 6px}
+.t-hero p{margin:2px 0;opacity:.92;font-size:15px}
+.t-hero .t-h2{opacity:.8;font-size:13px}
+.t-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.t-card h2{font-size:16px;font-weight:800;margin:0 0 10px}
+.t-streak{display:flex;align-items:center;gap:16px}
+.t-streak .t-flame{font-size:46px;line-height:1}
+.t-streak b{font-size:54px;line-height:1;font-weight:900;color:var(--amber)}
+.t-streak small{color:var(--text-muted);display:block;font-size:13px}
+.t-week{display:flex;gap:6px;margin-top:14px}
+.t-week i{flex:1;height:9px;border-radius:5px;background:var(--border)}
+.t-week i.on{background:#f97316}
+.t-week i.now{outline:2px solid #f97316;outline-offset:2px}
+.t-prog{margin-top:14px;font-size:12.5px;color:var(--text-muted)}
+.t-prog div.t-track{height:8px;border-radius:5px;background:var(--border);margin-top:5px;overflow:hidden}
+.t-prog div.t-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f97316,#fbbf24);border-radius:5px;transition:width .5s}
+.t-loss{margin:12px 0 0;font-size:13.5px;color:var(--text-muted)}
+.t-num{font-size:60px;font-weight:900;text-align:center;line-height:1.1;color:var(--primary);unicode-bidi:isolate}
+.t-numlabel{text-align:center;color:var(--text-muted);font-size:15px;margin-top:4px}
+.t-q{font-size:18px;font-weight:700;line-height:1.8;margin:0 0 12px}
+.t-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.t-opts button{padding:14px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.t-opts button:hover:not(:disabled){border-color:var(--primary)}
+.t-opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.t-opts button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.t-opts button:disabled{cursor:default}
+.t-hint{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--text-muted)}
+.t-cds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.t-cd{background:var(--surface-2);border-radius:var(--radius);padding:14px 10px;text-align:center}
+.t-cd b{display:block;font-size:30px;font-weight:900;color:var(--text);unicode-bidi:isolate}
+.t-cd span{font-size:13px;color:var(--text-muted)}
+.t-note{font-size:12.5px;color:var(--text-muted);margin:12px 0 0;line-height:1.8}
+.t-row{display:flex;gap:10px;flex-wrap:wrap}
+.t-btn{flex:1;min-width:140px;padding:12px 14px;border-radius:var(--radius-sm);border:none;background:var(--primary);color:#fff;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;display:inline-block}
+.t-btn.alt{background:var(--surface-2);color:var(--text);border:1.5px solid var(--border)}
+.t-tool a.t-big{display:block;font-size:17px;font-weight:800;color:var(--primary);text-decoration:none;line-height:1.7;margin-bottom:12px}
+.t-rem label{font-size:14px;color:var(--text-muted)}
+.t-rem select{font:inherit;padding:8px 10px;border-radius:var(--radius-xs);border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);margin:0 6px}
+.t-faq details{border-top:1px solid var(--border);padding:10px 0}
+.t-faq summary{font-weight:800;cursor:pointer}
+.t-faq p{margin:8px 0 0;line-height:1.9;color:var(--text-muted);font-size:14px}
+@media (max-width:420px){.t-opts{grid-template-columns:1fr}.t-num{font-size:50px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"أدوات الأردن","item":"https://adawati.space/jo/"},{"@type":"ListItem","position":3,"name":"أدواتي اليوم","item":"https://adawati.space/jo/today/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما هي صفحة أدواتي اليوم؟","acceptedAnswer":{"@type":"Answer","text":"صفحة تأخذ دقيقة واحدة كل يوم: رقم اليوم، وتحدٍّ حسابي جديد، وعدّادات للجمعة ونهاية السنة ورمضان، وأداة مقترحة من أدواتي. كل ما فيها يُحسب على جهازك."}},{"@type":"Question","name":"كيف تعمل السلسلة اليومية؟","acceptedAnswer":{"@type":"Answer","text":"يُحتسب اليوم عندما تجيب عن تحدّي اليوم، صحيحاً كان الجواب أو خاطئاً. إذا فاتك يوم واحد وكان معك رمز حماية 🧊 فتبقى سلسلتك. تكسب رمز حماية عند كل سبعة أيام متتالية، وبحدٍّ أقصى رمزان."}},{"@type":"Question","name":"هل التاريخ الهجري دقيق؟","acceptedAnswer":{"@type":"Answer","text":"هو تقديري، ويُحسب على جهازك بتقويم أم القرى، وقد يختلف يوماً واحداً عن الإعلان الرسمي في بلدك. وموعد رمضان الرسمي يُعلن برؤية الهلال، فالعدّاد في الصفحة تقريبي فقط."}},{"@type":"Question","name":"هل يتغير التحدّي من شخص لآخر؟","acceptedAnswer":{"@type":"Answer","text":"لا. التحدّي نفسه لكل الناس في اليوم نفسه بتوقيت عمّان، ويتغير عند منتصف الليل، فتستطيع مقارنة إجابتك مع أصدقائك."}},{"@type":"Question","name":"أين تُحفظ سلسلتي؟","acceptedAnswer":{"@type":"Answer","text":"تُحفظ على جهازك في هذا المتصفح. إذا مسحت بيانات المتصفح أو انتقلت إلى جهاز آخر فلن تظهر السلسلة هناك."}}]}]}</script>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="jo/" class="nav-brand">Adawati 🇯🇴</a>
+  <div class="nav-links">
+    <a href="jo/">أدوات الأردن</a>
+    <a href="/">عالمي</a>
+  </div>
+</div></nav>
+
+<main class="t-wrap" id="main">
+  <div class="page-header"><a href="jo/">← أدوات الأردن</a></div>
+
+  <section class="t-hero">
+    <h1>أدواتي اليوم</h1>
+    <p id="tGreg">&nbsp;</p>
+    <p class="t-h2" id="tHijri">&nbsp;</p>
+  </section>
+
+  <section class="t-card" aria-label="سلسلتك">
+    <div class="t-streak">
+      <span class="t-flame" aria-hidden="true">🔥</span>
+      <div>
+        <b id="tStreak">0</b>
+        <small>يوماً متتالياً <span id="tFreeze"></span> <span id="tBest"></span></small>
+      </div>
+    </div>
+    <p id="tMsg" style="margin:10px 0 0;font-weight:700"></p>
+    <div class="t-week" id="tWeek" aria-hidden="true"></div>
+    <div class="t-prog"><span id="tBarTxt">0 / 30 يوماً</span><div class="t-track"><span id="tBar"></span></div><span>هدفك: 30 يوماً متتالياً</span></div>
+    <p class="t-loss" id="tLoss" hidden>أهلاً بعودتك! نبدأ سلسلة جديدة اليوم، وأفضل سلسلة لك محفوظة.</p>
+  </section>
+
+  <section class="t-card" aria-label="رقم اليوم">
+    <h2>رقم اليوم</h2>
+    <div class="t-num" id="tNum">-</div>
+    <div class="t-numlabel" id="tNumLabel"></div>
+  </section>
+
+  <section class="t-card" aria-label="تحدّي اليوم">
+    <h2>تحدّي اليوم</h2>
+    <p class="t-q" id="tQ">...</p>
+    <div class="t-opts" id="tOpts"></div>
+    <p class="t-hint" id="tQHint" aria-live="polite"></p>
+    <div class="t-row"><button class="t-btn" id="tShare" type="button" hidden>شارك سلسلتك</button></div>
+  </section>
+
+  <section class="t-card" aria-label="العدّادات">
+    <h2>عدّادات اليوم</h2>
+    <div class="t-cds" id="tCd"></div>
+    <p class="t-note" id="tRamNote" hidden>موعد رمضان في العدّاد تقديري من تقويم أم القرى، والموعد الرسمي يُعلن برؤية الهلال.</p>
+  </section>
+
+  <section class="t-card t-tool" id="tToolCard" aria-label="أداة اليوم" hidden>
+    <h2>أداة اليوم</h2>
+    <a class="t-big" id="tTool" href="jo/">...</a>
+    <div class="t-row"><a class="t-btn alt" id="tSr" href="jo/games/snow-rush/?from=today&amp;utm_source=today&amp;utm_medium=card&amp;utm_campaign=sr">⛷️ العب Snow Rush</a></div>
+  </section>
+
+  <section class="t-card t-rem" id="tRemind" hidden>
+    <h2>تذكير يومي لطيف</h2>
+    <p class="t-note" style="margin-top:0">أضف حدثاً متكرراً إلى تقويم هاتفك. لا يحتاج صلاحيات، وتحذفه متى شئت.</p>
+    <label>الوقت <select id="tHour"><option value="8">8 صباحاً</option><option value="13">1 ظهراً</option><option value="19" selected>7 مساءً</option><option value="21">9 مساءً</option></select></label>
+    <div class="t-row" style="margin-top:12px"><button class="t-btn" id="tIcs" type="button">أضف التذكير إلى التقويم</button></div>
+  </section>
+
+  <div data-install-cta="حمّل تطبيق Adawati وخذ سلسلتك اليومية معك أينما ذهبت" data-install-placement="today"></div>
+
+  <section class="t-card t-faq" aria-label="أسئلة شائعة">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ما هي صفحة أدواتي اليوم؟</summary><p>صفحة تأخذ دقيقة واحدة كل يوم: رقم اليوم، وتحدٍّ حسابي جديد، وعدّادات للجمعة ونهاية السنة ورمضان، وأداة مقترحة من أدواتي. كل ما فيها يُحسب على جهازك.</p></details>
+    <details><summary>كيف تعمل السلسلة اليومية؟</summary><p>يُحتسب اليوم عندما تجيب عن تحدّي اليوم، صحيحاً كان الجواب أو خاطئاً. إذا فاتك يوم واحد وكان معك رمز حماية 🧊 فتبقى سلسلتك. تكسب رمز حماية عند كل سبعة أيام متتالية، وبحدٍّ أقصى رمزان.</p></details>
+    <details><summary>هل التاريخ الهجري دقيق؟</summary><p>هو تقديري، ويُحسب على جهازك بتقويم أم القرى، وقد يختلف يوماً واحداً عن الإعلان الرسمي في بلدك. وموعد رمضان الرسمي يُعلن برؤية الهلال، فالعدّاد في الصفحة تقريبي فقط.</p></details>
+    <details><summary>هل يتغير التحدّي من شخص لآخر؟</summary><p>لا. التحدّي نفسه لكل الناس في اليوم نفسه بتوقيت عمّان، ويتغير عند منتصف الليل، فتستطيع مقارنة إجابتك مع أصدقائك.</p></details>
+    <details><summary>أين تُحفظ سلسلتي؟</summary><p>تُحفظ على جهازك في هذا المتصفح. إذا مسحت بيانات المتصفح أو انتقلت إلى جهاز آخر فلن تظهر السلسلة هناك.</p></details>
+  </section>
+</main>
+
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="jo/">أدوات الأردن</a></div>
+    <div class="footer-copy-simple">© 2026 أدواتي</div>
+  </div>
+</footer>
+
+<script src="jo/today/today-engine.js?v=1"></script>
+<script src="jo/today/today-ui.js?v=1"></script>
+<script src="tool-sync.js?v=3"></script>
+<script src="i18n-lang-ar.js?v=4" defer></script>
+<script src="i18n.js?v=82" defer></script>
+</body>
+</html>

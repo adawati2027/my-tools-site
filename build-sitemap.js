@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = 'https://adawati.space';
-const TODAY = new Date().toISOString().slice(0, 10);
+const { lastmodFor, save } = require('./tools/lastmod');
 
 const TOOLS = [
   'age-calculator','bmi-calculator','compound-interest','currency-converter',
@@ -26,7 +26,7 @@ const EXTRA = {
 };
 
 function urlEntry(loc, priority, changefreq) {
-  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmodFor(loc)}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 }
 
 const entries = [];
@@ -129,6 +129,10 @@ const countryTools = [
   `${BASE}/jo/games/culture-quiz/`,
   `${BASE}/jo/games/logo-quiz/`,
   `${BASE}/jo/games/wordle/`,
+  `${BASE}/jo/today/`,
+  `${BASE}/jo/tools/weighted-average/`,
+  `${BASE}/jo/tools/time-calculator/`,
+  `${BASE}/jo/tools/roman-numerals/`,
   `${BASE}/jo/games/marble-sort/`,
   `${BASE}/jo/games/snow-rush/`,
   `${BASE}/jo/games/water-sort/`,
@@ -222,7 +226,7 @@ for (const lang of LANGS) {
 // fell through the cracks of the TOOLS list.
 const KIDS_ROOT_ONLY = [
   'kids-alphabet','kids-colors-shapes','kids-first-words','kids-clock','kids-flags','kids-math','kids-money',
-  'kids-science','kids-spelling','kids-times-tables','kids-typing',
+  'wifi-qr-generator','kids-science','kids-spelling','kids-times-tables','kids-typing',
 ];
 for (const tool of KIDS_ROOT_ONLY) {
   entries.push(urlEntry(`${BASE}/${tool}.html`, '0.7', 'monthly'));
@@ -271,4 +275,5 @@ ${entries.join('\n')}
 `;
 
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf8');
+save();
 console.log(`Sitemap written: ${entries.length} URL entries`);
