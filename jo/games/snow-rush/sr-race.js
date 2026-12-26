@@ -231,7 +231,7 @@ var rb = $('srRaceBtn'); if (rb) rb.addEventListener('click', function (e) { e.s
 if (SR.sync && SR.sync.onChange) SR.sync.onChange(function () { if (S.mode === 'entry') entry(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('on') && S.mode === 'entry') { S.mode = ''; show(false); } });
 
-var rm = /[?&]room=(d{4})/.exec(location.search);
+var rm = /[?&]room=(\d{4})/.exec(location.search);
 if (rm) { S.pre = rm[1]; setTimeout(function () { if (!S.ref && S.mode !== 'run') entry(); }, 1800); }
 
 SR.race = {
