@@ -461,7 +461,14 @@ function _ddSlug() {
 }
 function _ddFetch(u) { return fetch(u).then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; }); }
 function _ddLoad(lang) {
-  if (!_dd.loading[lang]) _dd.loading[lang] = Promise.all([_ddFetch(I18N_BASE + 'i18n-dict/' + lang + '/_common.json'), _ddFetch(I18N_BASE + 'i18n-dict/' + lang + '/' + _ddSlug() + '.json')]);
+  if (!_dd.loading[lang]) {
+    var slug = _ddSlug();
+    _dd.loading[lang] = _ddFetch(I18N_BASE + 'i18n-dict/' + lang + '/_common.json').then(function(C) {
+      var have = C && C.__have__;
+      if (Array.isArray(have) && have.indexOf(slug) === -1) return [C, {}];
+      return _ddFetch(I18N_BASE + 'i18n-dict/' + lang + '/' + slug + '.json').then(function(P) { return [C, P]; });
+    });
+  }
   return _dd.loading[lang];
 }
 function _ddNorm(s) { return s.replace(/\s+/g, ' ').trim(); }
