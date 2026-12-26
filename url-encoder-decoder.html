@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>URL Encoder and Decoder: Percent-Encode Text Online | Adawati</title>
+<meta name="description" content="Encode or decode URLs and query strings online. See which characters become %XX, with component and full-URL modes. Free and private: runs in your browser.">
+<meta name="keywords" content="URL encoder, URL decoder, percent encoding, encodeURIComponent online, encode URL online, decode URL, urlencode">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/url-encoder-decoder.html">
+<link rel="alternate" hreflang="en" href="https://adawati.space/url-encoder-decoder.html">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/url-encoder-decoder.html">
+<meta property="og:title" content="URL Encoder and Decoder: Percent-Encode Text Online">
+<meta property="og:description" content="Encode or decode URLs and query strings, with component and full-URL modes. Free and private: it runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/url-encoder-decoder.html">
+<meta property="og:image" content="https://adawati.space/og/url-encoder-decoder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URL Encoder and Decoder: Percent-Encode Text Online">
+<meta name="twitter:description" content="Encode or decode URLs and query strings, with component and full-URL modes. Free and private: it runs in your browser.">
+<meta name="twitter:image" content="https://adawati.space/og/url-encoder-decoder.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Adawati",
+     "item": "https://adawati.space/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "URL Encoder and Decoder",
+     "item": "https://adawati.space/url-encoder-decoder.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "URL Encoder and Decoder",
+   "url": "https://adawati.space/url-encoder-decoder.html",
+   "description": "Encode and decode URLs and query strings with percent-encoding in your browser. Nothing is uploaded.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "en",
+   "dateModified": "2026-12-26",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is URL encoding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "URL encoding, also called percent-encoding, replaces characters that are not safe in a URL with a percent sign and two hex digits. A space becomes %20, and letters outside basic English are first turned into UTF-8 bytes, so each byte becomes its own %XX."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between encodeURIComponent and encodeURI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Component mode encodes almost everything, including slash, question mark, ampersand and equals, so it is right for a single value such as a search term. Full URL mode keeps those separators, so the address still works as an address."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should a space be %20 or a plus sign?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Percent-encoding uses %20 everywhere. A plus sign for a space is only understood inside form-style query strings, so use the Spaces as + option only when the receiving system expects it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do I see %2520 in my link?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is double encoding. A percent sign was encoded a second time, turning %20 into %2520. Decode once and check whether the value was already encoded before you encoded it again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does decoding say the text is not valid?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A percent sign must be followed by two hex digits, and the decoded bytes must form valid UTF-8. A cut-off sequence such as %E0%A4%A fails for that reason."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my text sent to a server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Encoding and decoding use functions built into your browser, and nothing leaves your device."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+.dt-ta{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);resize:vertical;direction:ltr;text-align:left;box-sizing:border-box}
+.dt-in{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;box-sizing:border-box}
+.dt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dt-btn{padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;font-size:14px;cursor:pointer}
+.dt-btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.dt-chk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;cursor:pointer;margin:0}
+.dt-chk input{width:auto;margin:0}
+.dt-msg{margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;line-height:1.7;color:var(--text);word-break:break-word}
+.dt-ok{border-left:4px solid #16a34a;background:rgba(22,163,74,.12)}
+.dt-err{border-left:4px solid #dc2626;background:rgba(220,38,38,.12)}
+.dt-p{font-size:14px;color:var(--text-muted);line-height:1.8;margin:0 0 10px}
+.dt-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.dt-tbl th,.dt-tbl td{padding:8px 10px;border:1px solid var(--border);text-align:left;vertical-align:top}
+.dt-tbl th{background:var(--surface-2)}
+.dt-tbl code,.dt-tbl pre{direction:ltr;unicode-bidi:embed;word-break:break-all;white-space:pre-wrap;margin:0;font-size:12.5px}
+.dt-pre{white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;margin:0}
+.dt-m{background:rgba(250,204,21,.55);color:inherit;border-radius:3px;padding:0 1px}
+.dt-h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.dt-ul{font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;margin:0}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="/" class="nav-brand">Adawati</a>
+  <div class="nav-links">
+    <a href="/" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
+      <div class="lang-menu" id="langMenu">
+        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
+        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
+        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+      </div>
+    </div>
+  </div>
+</div></nav>
+<main><div class="tool-page">
+  <div class="page-header"><a href="/" data-i18n="back">← Back to Home</a></div>
+  <div class="card">
+    <div class="card-icon" style="background:#eff6ff;">🔗</div>
+    <h1 class="card-title">URL Encoder and Decoder</h1>
+    <div class="card-subtitle">Percent-encode text for a link, or decode a %XX string back to readable text</div>
+    <div class="divider"></div>
+    <p class="dt-p">Type or paste text to encode it for use in a link, or switch to Decode to turn a string full of <code>%20</code> and <code>%3D</code> back into readable text. It uses the encoding functions built into your browser, handles Arabic and emoji as UTF-8, and sends nothing to a server.</p>
+
+    <label for="ueIn">Text or URL</label>
+    <textarea id="ueIn" class="dt-ta" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="hello world &amp; more"></textarea>
+    <div class="dt-row">
+      <label class="dt-chk"><input type="radio" name="ueMode" value="enc" checked> Encode</label>
+      <label class="dt-chk"><input type="radio" name="ueMode" value="dec"> Decode</label>
+      <label for="ueScope" style="margin:0 0 0 8px;font-size:13px;">Encode as</label>
+      <select id="ueScope" style="width:auto;"><option value="component" selected>Component (encodeURIComponent)</option><option value="uri">Full URL (encodeURI)</option></select>
+      <label class="dt-chk"><input type="checkbox" id="uePlus"> Spaces as +</label>
+    </div>
+    <label for="ueOut" style="margin-top:12px;display:block;">Result</label>
+    <textarea id="ueOut" class="dt-ta" rows="5" readonly spellcheck="false"></textarea>
+    <div class="dt-row">
+      <button type="button" class="dt-btn p" id="ueCopy">📋 Copy result</button>
+      <button type="button" class="dt-btn" id="ueSwap">⇅ Use result as input</button>
+      <button type="button" class="dt-btn" id="ueClear">Clear</button>
+    </div>
+    <div id="ueMsg" class="dt-msg dt-err" style="display:none;" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">How percent-encoding works</h2>
+    <p class="dt-p">A URL may only contain a limited set of characters. Anything else is converted to bytes (UTF-8) and each byte is written as a percent sign followed by two hex digits. So the letter é is two bytes and becomes <code>%C3%A9</code>, and a space is one byte and becomes <code>%20</code>.</p>    <p class="dt-p">Two modes cover almost every case. <strong>Component</strong> mode is for a single piece such as a query value. <strong>Full URL</strong> mode is for a whole address, and it leaves the characters that give a URL its structure alone.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Examples, checked by running them</h2>
+    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Input</th><th>Mode</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>hello world &amp; more</code></td><td>Component</td><td><code>hello%20world%20%26%20more</code></td></tr>
+<tr><td><code>name=Ann Lee&amp;city=Amman</code></td><td>Component</td><td><code>name%3DAnn%20Lee%26city%3DAmman</code></td></tr>
+<tr><td><code>https://example.com/my file.pdf?q=café</code></td><td>Full URL</td><td><code>https://example.com/my%20file.pdf?q=caf%C3%A9</code></td></tr>
+<tr><td><code>سلام</code></td><td>Component</td><td><code>%D8%B3%D9%84%D8%A7%D9%85</code></td></tr>
+<tr><td><code>😀</code></td><td>Component</td><td><code>%F0%9F%98%80</code></td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Which characters change in each mode</h2>
+    <p class="dt-p">This table was produced by running both functions on each character.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Character</th><th>Component</th><th>Full URL</th><th>In full URL mode</th></tr></thead><tbody>
+<tr><td><code>space</code></td><td><code>%20</code></td><td><code>%20</code></td><td>encoded</td></tr>
+<tr><td><code>!</code></td><td><code>!</code></td><td><code>!</code></td><td>left as is</td></tr>
+<tr><td><code>&quot;</code></td><td><code>%22</code></td><td><code>%22</code></td><td>encoded</td></tr>
+<tr><td><code>#</code></td><td><code>%23</code></td><td><code>#</code></td><td>left as is</td></tr>
+<tr><td><code>$</code></td><td><code>%24</code></td><td><code>$</code></td><td>left as is</td></tr>
+<tr><td><code>%</code></td><td><code>%25</code></td><td><code>%25</code></td><td>encoded</td></tr>
+<tr><td><code>&amp;</code></td><td><code>%26</code></td><td><code>&amp;</code></td><td>left as is</td></tr>
+<tr><td><code>'</code></td><td><code>'</code></td><td><code>'</code></td><td>left as is</td></tr>
+<tr><td><code>(</code></td><td><code>(</code></td><td><code>(</code></td><td>left as is</td></tr>
+<tr><td><code>)</code></td><td><code>)</code></td><td><code>)</code></td><td>left as is</td></tr>
+<tr><td><code>*</code></td><td><code>*</code></td><td><code>*</code></td><td>left as is</td></tr>
+<tr><td><code>+</code></td><td><code>%2B</code></td><td><code>+</code></td><td>left as is</td></tr>
+<tr><td><code>,</code></td><td><code>%2C</code></td><td><code>,</code></td><td>left as is</td></tr>
+<tr><td><code>/</code></td><td><code>%2F</code></td><td><code>/</code></td><td>left as is</td></tr>
+<tr><td><code>:</code></td><td><code>%3A</code></td><td><code>:</code></td><td>left as is</td></tr>
+<tr><td><code>;</code></td><td><code>%3B</code></td><td><code>;</code></td><td>left as is</td></tr>
+<tr><td><code>=</code></td><td><code>%3D</code></td><td><code>=</code></td><td>left as is</td></tr>
+<tr><td><code>?</code></td><td><code>%3F</code></td><td><code>?</code></td><td>left as is</td></tr>
+<tr><td><code>@</code></td><td><code>%40</code></td><td><code>@</code></td><td>left as is</td></tr>
+<tr><td><code>[</code></td><td><code>%5B</code></td><td><code>%5B</code></td><td>encoded</td></tr>
+<tr><td><code>]</code></td><td><code>%5D</code></td><td><code>%5D</code></td><td>encoded</td></tr>
+</tbody></table></div>    <p class="dt-p"><br>Letters, digits and the characters <code>- _ . ~</code> are never changed in either mode.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Mistakes to avoid</h2>
+    <ul class="dt-ul">
+      <li>Encode each value on its own and then join with <code>&amp;</code> and <code>=</code>. If you encode the whole query in Component mode the separators are encoded too and the link breaks.</li>
+      <li>Do not encode twice. Encoding <code>a b</code> twice gives <code>a%2520b</code>, because the percent sign itself is encoded.</li>
+      <li>With Spaces as + ticked, decoding <code>a+b%2Bc</code> gives <code>a b+c</code>: the plus sign becomes a space and %2B stays a real plus.</li>
+      <li>Broken input such as <code>%E0%A4%A</code> cannot be decoded; the tool tells you instead of guessing.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">❓ Frequently Asked Questions</div>
+    <details style="margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is URL encoding?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">URL encoding, also called percent-encoding, replaces characters that are not safe in a URL with a percent sign and two hex digits. A space becomes %20, and letters outside basic English are first turned into UTF-8 bytes, so each byte becomes its own %XX.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is the difference between encodeURIComponent and encodeURI?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Component mode encodes almost everything, including slash, question mark, ampersand and equals, so it is right for a single value such as a search term. Full URL mode keeps those separators, so the address still works as an address.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Should a space be %20 or a plus sign?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Percent-encoding uses %20 everywhere. A plus sign for a space is only understood inside form-style query strings, so use the Spaces as + option only when the receiving system expects it.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why do I see %2520 in my link?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">That is double encoding. A percent sign was encoded a second time, turning %20 into %2520. Decode once and check whether the value was already encoded before you encoded it again.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does decoding say the text is not valid?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">A percent sign must be followed by two hex digits, and the decoded bytes must form valid UTF-8. A cut-off sequence such as %E0%A4%A fails for that reason.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Is my text sent to a server?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">No. Encoding and decoding use functions built into your browser, and nothing leaves your device.</p>
+    </details>
+  </div>
+
+  <div data-install-cta="Get the free Adawati app and keep your favourite tools in your pocket" data-install-placement="newtool"></div>
+
+  <div style="display:flex;gap:8px;margin-top:16px;">
+    <button type="button" class="dt-btn" id="shCopy" style="flex:1;">📋 Copy page link</button>
+    <button type="button" class="dt-btn" id="shShare" style="flex:1;">🔗 Share this tool</button>
+  </div>
+
+  <div style="margin-top:16px;text-align:center;">
+    <strong>Related tools:</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      <a href="base64-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔐 Base64 Encoder</a>
+      <a href="json-formatter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">{ } JSON Formatter</a>
+      <a href="qr-generator.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📱 QR Code Generator</a>
+      <a href="regex-tester.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧪 Regex Tester</a>
+      <a href="ascii-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔡 ASCII Converter</a>
+    </div>
+  </div>
+</div></main>
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html" data-i18n="footer_about">About</a><a href="contact.html" data-i18n="footer_contact">Contact</a></div>
+    <div class="footer-copy-simple" data-i18n="footer_copy">© 2026 Adawati</div>
+  </div>
+</footer>
+<script>
+/*PURE*/
+
+function ueEncode(s,mode,plus){try{var o=mode==='uri'?encodeURI(s):encodeURIComponent(s);if(plus)o=o.replace(/%20/g,'+');return {ok:true,text:o};}catch(e){return {ok:false,msg:'This text has a broken character (a lone surrogate) that cannot be encoded.'};}}
+function ueDecode(s,plus){try{if(plus)s=s.replace(/\+/g,' ');return {ok:true,text:decodeURIComponent(s)};}catch(e){return {ok:false,msg:'This text is not valid percent-encoding. A percent sign must be followed by two hex digits, and the bytes must form valid UTF-8.'};}}
+
+/*ENDPURE*/
+function $(id){return document.getElementById(id);}
+document.addEventListener('DOMContentLoaded', function () {
+
+  function mode(){ return document.querySelector('input[name=ueMode]:checked').value; }
+  function go(){
+    var s = $('ueIn').value, plus = $('uePlus').checked, m = $('ueMsg');
+    var r = mode() === 'enc' ? ueEncode(s, $('ueScope').value, plus) : ueDecode(s, plus);
+    $('ueScope').disabled = mode() === 'dec';
+    if (r.ok) { $('ueOut').value = r.text; m.style.display = 'none'; }
+    else { $('ueOut').value = ''; m.textContent = r.msg; m.style.display = 'block'; }
+  }
+  ['ueIn'].forEach(function (id) { $(id).addEventListener('input', go); });
+  ['ueScope', 'uePlus'].forEach(function (id) { $(id).addEventListener('change', go); });
+  document.querySelectorAll('input[name=ueMode]').forEach(function (r) { r.addEventListener('change', go); });
+  $('ueSwap').addEventListener('click', function () {
+    var v = $('ueOut').value; if (!v) return;
+    $('ueIn').value = v;
+    document.querySelector('input[name=ueMode][value=' + (mode() === 'enc' ? 'dec' : 'enc') + ']').checked = true;
+    go();
+  });
+  $('ueClear').addEventListener('click', function () { $('ueIn').value = ''; go(); $('ueIn').focus(); });
+  $('ueCopy').addEventListener('click', function () {
+    var b = this, v = $('ueOut').value; if (!v) return;
+    navigator.clipboard.writeText(v).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '📋 Copy result'; }, 1600); }).catch(function () {});
+  });
+  go();
+  var shareText = "Free URL encoder and decoder, runs in your browser:" + '\n' + location.origin + location.pathname;
+  function track(n){ try { if (typeof gtag === 'function') gtag('event', n, { page_path: location.pathname }); } catch (e) {} }
+  $('shCopy').addEventListener('click', function () {
+    var b = this; track('copy_page');
+    navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '📋 Copy page link'; }, 1600); }).catch(function () {});
+  });
+  $('shShare').addEventListener('click', function () {
+    var b = this; track('share_page');
+    if (navigator.share) { navigator.share({ text: shareText }).catch(function () {}); }
+    else { navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '🔗 Share this tool'; }, 1600); }).catch(function () {}); }
+  });
+  var lt = $('langToggleBtn'); if (lt && typeof toggleLangMenu === 'function') lt.addEventListener('click', toggleLangMenu);
+  document.querySelectorAll('#langMenu a[data-lang]').forEach(function (a) { a.addEventListener('click', function () { if (typeof setLang === 'function') setLang(a.dataset.lang); }); });
+});
+</script>
+<script src="i18n-lang-en.js?v=3" defer></script>
+<script src="i18n.js?v=83" defer></script>
+</body></html>

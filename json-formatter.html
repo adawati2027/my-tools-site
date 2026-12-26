@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>JSON Formatter and Validator: Beautify and Minify | Adawati</title>
+<meta name="description" content="Paste JSON to format it with 2 or 4 spaces, minify it, sort the keys or find the line of a syntax error. Free and private: it runs in your browser.">
+<meta name="keywords" content="JSON formatter, JSON validator, JSON beautifier, minify JSON, format JSON online, JSON pretty print, JSON syntax checker">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/json-formatter.html">
+<link rel="alternate" hreflang="en" href="https://adawati.space/json-formatter.html">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/json-formatter.html">
+<meta property="og:title" content="JSON Formatter and Validator: Beautify and Minify">
+<meta property="og:description" content="Format, minify and validate JSON, with the line and column of any error. Free and private: it runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/json-formatter.html">
+<meta property="og:image" content="https://adawati.space/og/json-formatter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Formatter and Validator: Beautify and Minify">
+<meta name="twitter:description" content="Format, minify and validate JSON, with the line and column of any error. Free and private: it runs in your browser.">
+<meta name="twitter:image" content="https://adawati.space/og/json-formatter.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Adawati",
+     "item": "https://adawati.space/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "JSON Formatter and Validator",
+     "item": "https://adawati.space/json-formatter.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "JSON Formatter and Validator",
+   "url": "https://adawati.space/json-formatter.html",
+   "description": "Format, minify, sort and validate JSON text in your browser. Nothing is uploaded.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "en",
+   "dateModified": "2026-12-26",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a JSON formatter?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A JSON formatter takes JSON text and rewrites it with line breaks and indentation so people can read it. It also checks the syntax, so a missing comma or bracket is reported instead of being silently accepted."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my JSON uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The text is parsed with your own browser, and nothing is sent to a server, so you can paste configuration files or API responses without sharing them. Avoid pasting real passwords or keys into any web page on a shared computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does it say my JSON is invalid?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The usual causes are a trailing comma, single quotes, keys without quotes, comments, or a missing bracket. The message comes from your browser and the tool adds the line and column when the browser gives a position."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does formatting change my data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only whitespace changes, unless you tick Sort keys. Numbers are read as JavaScript numbers, so very large integers lose precision, and if a key appears twice only the last value is kept."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between Format and Minify?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Format adds indentation and line breaks for reading. Minify removes all optional spaces and line breaks to make the text as short as possible, which is useful before you store or send it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I format a very large file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It works in your browser memory, so files of a few megabytes are fine on most devices. Files of tens of megabytes may be slow or may stall a phone browser."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+.dt-ta{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);resize:vertical;direction:ltr;text-align:left;box-sizing:border-box}
+.dt-in{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;box-sizing:border-box}
+.dt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dt-btn{padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;font-size:14px;cursor:pointer}
+.dt-btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.dt-chk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;cursor:pointer;margin:0}
+.dt-chk input{width:auto;margin:0}
+.dt-msg{margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;line-height:1.7;color:var(--text);word-break:break-word}
+.dt-ok{border-left:4px solid #16a34a;background:rgba(22,163,74,.12)}
+.dt-err{border-left:4px solid #dc2626;background:rgba(220,38,38,.12)}
+.dt-p{font-size:14px;color:var(--text-muted);line-height:1.8;margin:0 0 10px}
+.dt-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.dt-tbl th,.dt-tbl td{padding:8px 10px;border:1px solid var(--border);text-align:left;vertical-align:top}
+.dt-tbl th{background:var(--surface-2)}
+.dt-tbl code,.dt-tbl pre{direction:ltr;unicode-bidi:embed;word-break:break-all;white-space:pre-wrap;margin:0;font-size:12.5px}
+.dt-pre{white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;margin:0}
+.dt-m{background:rgba(250,204,21,.55);color:inherit;border-radius:3px;padding:0 1px}
+.dt-h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.dt-ul{font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;margin:0}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="/" class="nav-brand">Adawati</a>
+  <div class="nav-links">
+    <a href="/" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
+      <div class="lang-menu" id="langMenu">
+        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
+        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
+        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+      </div>
+    </div>
+  </div>
+</div></nav>
+<main><div class="tool-page">
+  <div class="page-header"><a href="/" data-i18n="back">← Back to Home</a></div>
+  <div class="card">
+    <div class="card-icon" style="background:#ecfdf5;">{ }</div>
+    <h1 class="card-title">JSON Formatter and Validator</h1>
+    <div class="card-subtitle">Beautify, minify and check JSON, with the line and column of any error</div>
+    <div class="divider"></div>
+    <p class="dt-p">Paste JSON below to make it readable, shrink it, or find out why it will not parse. The tool uses your browser's own JSON parser, so what it accepts is exactly what <code>JSON.parse</code> accepts. Your text stays on your device and is never sent to a server.</p>
+
+    <label for="jfIn">Paste your JSON</label>
+    <textarea id="jfIn" class="dt-ta" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='{"name":"Adawati","tools":[1,2,3],"free":true}'></textarea>
+    <div class="dt-row">
+      <label for="jfIndent" style="margin:0;font-size:13px;">Indent</label>
+      <select id="jfIndent" style="width:auto;"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+      <label class="dt-chk"><input type="checkbox" id="jfSort"> Sort keys A to Z</label>
+    </div>
+    <div class="dt-row">
+      <button type="button" class="dt-btn p" id="jfFmt">Format</button>
+      <button type="button" class="dt-btn" id="jfMin">Minify</button>
+      <button type="button" class="dt-btn" id="jfCopy">📋 Copy</button>
+      <button type="button" class="dt-btn" id="jfEx">Load example</button>
+      <button type="button" class="dt-btn" id="jfClear">Clear</button>
+    </div>
+    <div id="jfMsg" class="dt-msg" style="display:none;" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">What each button does</h2>
+    <ul class="dt-ul">
+      <li><strong>Format</strong> rewrites the text with line breaks and the indent you choose (2 spaces, 4 spaces or a tab).</li>
+      <li><strong>Minify</strong> removes every optional space and line break, which gives the shortest valid text.</li>
+      <li><strong>Sort keys A to Z</strong> orders the keys of every object alphabetically, at all depths. The order of items inside an array is never changed.</li>
+      <li><strong>Validation</strong> runs while you type. A green box means the text parses; a red box shows the reason and, when the browser reports a position, the line and column.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Examples, checked by running them</h2>
+    <p class="dt-p">Each result below was produced by running the same code this page uses.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Input</th><th>Format (2 spaces)</th><th>Minify</th></tr></thead><tbody>
+<tr><td><code>{&quot;a&quot;:1,&quot;b&quot;:[1,2]}</code></td><td><pre>{
+  &quot;a&quot;: 1,
+  &quot;b&quot;: [
+    1,
+    2
+  ]
+}</pre></td><td><code>{&quot;a&quot;:1,&quot;b&quot;:[1,2]}</code></td></tr>
+<tr><td><code>{ &quot;id&quot;: 7, &quot;tags&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;ok&quot;: null }</code></td><td><pre>{
+  &quot;id&quot;: 7,
+  &quot;tags&quot;: [
+    &quot;x&quot;,
+    &quot;y&quot;
+  ],
+  &quot;ok&quot;: null
+}</pre></td><td><code>{&quot;id&quot;:7,&quot;tags&quot;:[&quot;x&quot;,&quot;y&quot;],&quot;ok&quot;:null}</code></td></tr>
+</tbody></table></div>    <p class="dt-p"><br>The second example is 43 bytes as typed and 35 bytes after minifying. Sorting keys turns <code>{&quot;b&quot;:1,&quot;a&quot;:{&quot;d&quot;:4,&quot;c&quot;:3},&quot;list&quot;:[{&quot;z&quot;:1,&quot;y&quot;:2}]}</code> into:</p>    <pre>{
+  &quot;a&quot;: {
+    &quot;c&quot;: 3,
+    &quot;d&quot;: 4
+  },
+  &quot;b&quot;: 1,
+  &quot;list&quot;: [
+    {
+      &quot;y&quot;: 2,
+      &quot;z&quot;: 1
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Common reasons JSON is invalid</h2>
+    <p class="dt-p">JSON looks like a JavaScript object but is stricter. These inputs were each tested and all fail to parse.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Text</th><th>What is wrong</th></tr></thead><tbody>
+<tr><td><code>{&quot;a&quot;:1,}</code></td><td>Trailing comma after the last item</td></tr>
+<tr><td><code>{'a':1}</code></td><td>Single quotes instead of double quotes</td></tr>
+<tr><td><code>{a:1}</code></td><td>Key without quotes</td></tr>
+<tr><td><code>{&quot;a&quot;:1 // note
+}</code></td><td>Comments are not allowed</td></tr>
+<tr><td><code>{&quot;a&quot;:undefined}</code></td><td>undefined is not a JSON value (use null)</td></tr>
+<tr><td><code>{&quot;a&quot;:NaN}</code></td><td>NaN and Infinity are not allowed</td></tr>
+<tr><td><code>[1,2</code></td><td>Missing closing bracket</td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Numbers, duplicate keys and precision</h2>
+    <p class="dt-p">Formatting does not touch strings, but numbers pass through the JavaScript number type, which can surprise you.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>You paste</th><th>Comes out as</th></tr></thead><tbody>
+<tr><td><code>1.0</code></td><td><code>1</code></td></tr>
+<tr><td><code>1e3</code></td><td><code>1000</code></td></tr>
+<tr><td><code>12345678901234567890</code></td><td><code>12345678901234567000</code></td></tr>
+<tr><td><code>{&quot;a&quot;:1,&quot;a&quot;:2}</code></td><td><code>{&quot;a&quot;:2}</code></td></tr>
+</tbody></table></div>    <p class="dt-p"><br>The last row shows that a repeated key keeps only its last value. If an ID has more than about 15 digits, store it as a string in your JSON so no digit is lost.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Tips for working with JSON</h2>
+    <ul class="dt-ul">
+      <li>Fix the first error reported, then check again: later errors are often caused by the first one.</li>
+      <li>Use double quotes for keys and strings, and write <code>null</code>, <code>true</code> and <code>false</code> in lower case.</li>
+      <li>Minify before you embed JSON in a URL, a cookie or a small config field; format it before you read it or review it.</li>
+      <li>To send JSON through systems that only allow plain text, encode it with the <a href="base64-converter.html">Base64 encoder</a>.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">❓ Frequently Asked Questions</div>
+    <details style="margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is a JSON formatter?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">A JSON formatter takes JSON text and rewrites it with line breaks and indentation so people can read it. It also checks the syntax, so a missing comma or bracket is reported instead of being silently accepted.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Is my JSON uploaded anywhere?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">No. The text is parsed with your own browser, and nothing is sent to a server, so you can paste configuration files or API responses without sharing them. Avoid pasting real passwords or keys into any web page on a shared computer.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does it say my JSON is invalid?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The usual causes are a trailing comma, single quotes, keys without quotes, comments, or a missing bracket. The message comes from your browser and the tool adds the line and column when the browser gives a position.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Does formatting change my data?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Only whitespace changes, unless you tick Sort keys. Numbers are read as JavaScript numbers, so very large integers lose precision, and if a key appears twice only the last value is kept.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is the difference between Format and Minify?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Format adds indentation and line breaks for reading. Minify removes all optional spaces and line breaks to make the text as short as possible, which is useful before you store or send it.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Can I format a very large file?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">It works in your browser memory, so files of a few megabytes are fine on most devices. Files of tens of megabytes may be slow or may stall a phone browser.</p>
+    </details>
+  </div>
+
+  <div data-install-cta="Get the free Adawati app and keep your favourite tools in your pocket" data-install-placement="newtool"></div>
+
+  <div style="display:flex;gap:8px;margin-top:16px;">
+    <button type="button" class="dt-btn" id="shCopy" style="flex:1;">📋 Copy page link</button>
+    <button type="button" class="dt-btn" id="shShare" style="flex:1;">🔗 Share this tool</button>
+  </div>
+
+  <div style="margin-top:16px;text-align:center;">
+    <strong>Related tools:</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      <a href="base64-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔐 Base64 Encoder</a>
+      <a href="url-encoder-decoder.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔗 URL Encoder</a>
+      <a href="regex-tester.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧪 Regex Tester</a>
+      <a href="uuid-generator.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🆔 UUID Generator</a>
+      <a href="word-counter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔤 Word Counter</a>
+    </div>
+  </div>
+</div></main>
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html" data-i18n="footer_about">About</a><a href="contact.html" data-i18n="footer_contact">Contact</a></div>
+    <div class="footer-copy-simple" data-i18n="footer_copy">© 2026 Adawati</div>
+  </div>
+</footer>
+<script>
+/*PURE*/
+
+function jfParse(s){try{return {ok:true,v:JSON.parse(s)};}catch(e){var m=/position (\d+)/.exec(e.message);var pos=m?+m[1]:-1;var lc=null;if(pos>=0){var b=s.slice(0,pos).split('\n');lc={line:b.length,col:b[b.length-1].length+1};}return {ok:false,msg:e.message,lc:lc};}}
+function jfSortKeys(v){if(Array.isArray(v))return v.map(jfSortKeys);if(v&&typeof v==='object'){var o=Object.create(null);Object.keys(v).sort().forEach(function(k){o[k]=jfSortKeys(v[k]);});return o;}return v;}
+function jfFormat(s,indent,sort){var r=jfParse(s);if(!r.ok)return r;return {ok:true,text:JSON.stringify(sort?jfSortKeys(r.v):r.v,null,indent)};}
+function jfMinify(s,sort){var r=jfParse(s);if(!r.ok)return r;return {ok:true,text:JSON.stringify(sort?jfSortKeys(r.v):r.v)};}
+function jfBytes(s){return new TextEncoder().encode(s).length;}
+function jfDescribe(v){if(Array.isArray(v))return 'array with '+v.length+(v.length===1?' item':' items');if(v===null)return 'null';if(typeof v==='object'){var n=Object.keys(v).length;return 'object with '+n+(n===1?' key':' keys');}return typeof v;}
+
+/*ENDPURE*/
+function $(id){return document.getElementById(id);}
+document.addEventListener('DOMContentLoaded', function () {
+
+  var t = null;
+  function indentVal(){ var v = $('jfIndent').value; return v === 'tab' ? '\t' : +v; }
+  function show(ok, html){ var m = $('jfMsg'); m.className = 'dt-msg ' + (ok ? 'dt-ok' : 'dt-err'); m.style.display = 'block'; m.textContent = html; }
+  function check(){
+    var s = $('jfIn').value, m = $('jfMsg');
+    if (!s.trim()) { m.style.display = 'none'; return; }
+    var r = jfParse(s);
+    if (r.ok) show(true, 'Valid JSON: ' + jfDescribe(r.v) + ', ' + jfBytes(s) + ' bytes.');
+    else show(false, 'Invalid JSON. ' + r.msg + (r.lc && !/line/.test(r.msg) ? ' (line ' + r.lc.line + ', column ' + r.lc.col + ')' : ''));
+  }
+  function apply(minify){
+    var s = $('jfIn').value; if (!s.trim()) return;
+    var r = minify ? jfMinify(s, $('jfSort').checked) : jfFormat(s, indentVal(), $('jfSort').checked);
+    if (!r.ok) { check(); return; }
+    var before = jfBytes(s), after = jfBytes(r.text);
+    $('jfIn').value = r.text;
+    show(true, (minify ? 'Minified' : 'Formatted') + ': ' + before + ' bytes before, ' + after + ' bytes after.');
+  }
+  $('jfIn').addEventListener('input', function () { clearTimeout(t); t = setTimeout(check, 250); });
+  $('jfFmt').addEventListener('click', function () { apply(false); });
+  $('jfMin').addEventListener('click', function () { apply(true); });
+  $('jfEx').addEventListener('click', function () { $('jfIn').value = '{"name":"Adawati","tools":[1,2,3],"free":true,"owner":null}'; check(); });
+  $('jfClear').addEventListener('click', function () { $('jfIn').value = ''; check(); $('jfIn').focus(); });
+  $('jfCopy').addEventListener('click', function () {
+    var b = this, v = $('jfIn').value; if (!v) return;
+    navigator.clipboard.writeText(v).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '📋 Copy'; }, 1600); }).catch(function () {});
+  });
+  var shareText = "Free JSON formatter and validator, runs in your browser:" + '\n' + location.origin + location.pathname;
+  function track(n){ try { if (typeof gtag === 'function') gtag('event', n, { page_path: location.pathname }); } catch (e) {} }
+  $('shCopy').addEventListener('click', function () {
+    var b = this; track('copy_page');
+    navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '📋 Copy page link'; }, 1600); }).catch(function () {});
+  });
+  $('shShare').addEventListener('click', function () {
+    var b = this; track('share_page');
+    if (navigator.share) { navigator.share({ text: shareText }).catch(function () {}); }
+    else { navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '🔗 Share this tool'; }, 1600); }).catch(function () {}); }
+  });
+  var lt = $('langToggleBtn'); if (lt && typeof toggleLangMenu === 'function') lt.addEventListener('click', toggleLangMenu);
+  document.querySelectorAll('#langMenu a[data-lang]').forEach(function (a) { a.addEventListener('click', function () { if (typeof setLang === 'function') setLang(a.dataset.lang); }); });
+});
+</script>
+<script src="i18n-lang-en.js?v=3" defer></script>
+<script src="i18n.js?v=83" defer></script>
+</body></html>

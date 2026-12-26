@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Regex Tester: Test JavaScript Regular Expressions | Adawati</title>
+<meta name="description" content="Test a regular expression against sample text, see every match and capture group highlighted, and preview a replacement. Free; runs in your browser.">
+<meta name="keywords" content="regex tester, regex online, test regular expression, regex match highlighter, JavaScript regex tester, regex replace, regular expression tester">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/regex-tester.html">
+<link rel="alternate" hreflang="en" href="https://adawati.space/regex-tester.html">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/regex-tester.html">
+<meta property="og:title" content="Regex Tester: Test JavaScript Regular Expressions">
+<meta property="og:description" content="Test a regular expression, see matches and groups highlighted, and preview a replacement. Free and private: it runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/regex-tester.html">
+<meta property="og:image" content="https://adawati.space/og/regex-tester.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex Tester: Test JavaScript Regular Expressions">
+<meta name="twitter:description" content="Test a regular expression, see matches and groups highlighted, and preview a replacement. Free and private: it runs in your browser.">
+<meta name="twitter:image" content="https://adawati.space/og/regex-tester.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Adawati",
+     "item": "https://adawati.space/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Regex Tester",
+     "item": "https://adawati.space/regex-tester.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Regex Tester",
+   "url": "https://adawati.space/regex-tester.html",
+   "description": "Test JavaScript regular expressions against sample text with highlighted matches, capture groups and replacement preview, in your browser.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "en",
+   "dateModified": "2026-12-26",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a regex tester?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A regex tester lets you type a regular expression and some sample text, then shows which parts of the text match. It is the quickest way to debug a pattern before you put it in code, a form validation rule or a search-and-replace."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which regex flavor does this tester use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It uses the JavaScript engine of your own browser, so it matches how the pattern behaves in JavaScript and TypeScript. Other languages differ in places: Python writes named groups as (?P<name>...), and some engines support extras such as possessive quantifiers that JavaScript does not."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my pattern only find one match?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Without the g flag a pattern stops after the first match. Tick g global to list every match in the text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between greedy and lazy matching?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A greedy quantifier such as .+ takes as much text as it can, while a lazy one such as .+? takes as little as it can. On <b>bold</b>, the greedy pattern <.+> matches the whole string and the lazy pattern <.+?> matches the two tags separately."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the page freeze on some patterns?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Patterns with nested repeats such as (a+)+ can take an enormous number of steps on text that almost matches, which is called catastrophic backtracking. Simplify the pattern or shorten the text. The tester refuses text over 50,000 characters."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my text uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The pattern and the text are evaluated in your browser and are never sent anywhere."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+.dt-ta{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);resize:vertical;direction:ltr;text-align:left;box-sizing:border-box}
+.dt-in{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;box-sizing:border-box}
+.dt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dt-btn{padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;font-size:14px;cursor:pointer}
+.dt-btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.dt-chk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;cursor:pointer;margin:0}
+.dt-chk input{width:auto;margin:0}
+.dt-msg{margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;line-height:1.7;color:var(--text);word-break:break-word}
+.dt-ok{border-left:4px solid #16a34a;background:rgba(22,163,74,.12)}
+.dt-err{border-left:4px solid #dc2626;background:rgba(220,38,38,.12)}
+.dt-p{font-size:14px;color:var(--text-muted);line-height:1.8;margin:0 0 10px}
+.dt-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.dt-tbl th,.dt-tbl td{padding:8px 10px;border:1px solid var(--border);text-align:left;vertical-align:top}
+.dt-tbl th{background:var(--surface-2)}
+.dt-tbl code,.dt-tbl pre{direction:ltr;unicode-bidi:embed;word-break:break-all;white-space:pre-wrap;margin:0;font-size:12.5px}
+.dt-pre{white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);direction:ltr;text-align:left;margin:0}
+.dt-m{background:rgba(250,204,21,.55);color:inherit;border-radius:3px;padding:0 1px}
+.dt-h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.dt-ul{font-size:14px;color:var(--text-muted);line-height:1.9;padding-inline-start:20px;margin:0}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="/" class="nav-brand">Adawati</a>
+  <div class="nav-links">
+    <a href="/" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
+      <div class="lang-menu" id="langMenu">
+        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
+        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
+        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+      </div>
+    </div>
+  </div>
+</div></nav>
+<main><div class="tool-page">
+  <div class="page-header"><a href="/" data-i18n="back">← Back to Home</a></div>
+  <div class="card">
+    <div class="card-icon" style="background:#fff7ed;">🧪</div>
+    <h1 class="card-title">Regex Tester</h1>
+    <div class="card-subtitle">Test a JavaScript regular expression and see every match and group</div>
+    <div class="divider"></div>
+    <p class="dt-p">Type a pattern, pick the flags and paste some text. Matches are highlighted as you type, each capture group is listed, and you can preview a replacement. It runs your browser's JavaScript regular expression engine, and nothing you type is sent to a server.</p>
+
+    <label for="rxPat">Pattern (no slashes)</label>
+    <input type="text" id="rxPat" class="dt-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="(\w+)@(\w+)\.com" value="\d+">
+    <div class="dt-row">
+      <span style="font-size:13px;font-weight:600;">Flags</span>
+      <label class="dt-chk"><input type="checkbox" class="rxF" value="g" checked> g global</label>
+      <label class="dt-chk"><input type="checkbox" class="rxF" value="i"> i ignore case</label>
+      <label class="dt-chk"><input type="checkbox" class="rxF" value="m"> m multiline</label>
+      <label class="dt-chk"><input type="checkbox" class="rxF" value="s"> s dotAll</label>
+      <label class="dt-chk"><input type="checkbox" class="rxF" value="u"> u unicode</label>
+    </div>
+    <label for="rxText" style="margin-top:12px;display:block;">Test text</label>
+    <textarea id="rxText" class="dt-ta" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off">Order 66 shipped 3 items on 2026-12-26</textarea>
+    <label for="rxRep" style="margin-top:12px;display:block;">Replace with (optional, supports $1 and $&lt;name&gt;)</label>
+    <input type="text" id="rxRep" class="dt-in" spellcheck="false" autocomplete="off" placeholder="leave empty to only test">
+    <div id="rxMsg" class="dt-msg" style="display:none;" role="status" aria-live="polite"></div>
+    <div id="rxOutWrap" style="display:none;">
+      <div style="margin-top:14px;font-size:13px;font-weight:700;">Matches highlighted</div>
+      <pre id="rxHi" class="dt-pre" style="margin-top:6px;"></pre>
+      <div style="margin-top:14px;font-size:13px;font-weight:700;">Match list</div>
+      <div style="overflow-x:auto;margin-top:6px;"><table class="dt-tbl" id="rxTbl"><thead><tr><th>#</th><th>Index</th><th>Match</th><th>Groups</th></tr></thead><tbody></tbody></table></div>
+      <div id="rxRepWrap" style="display:none;"><div style="margin-top:14px;font-size:13px;font-weight:700;">Replace result</div><pre id="rxRepOut" class="dt-pre" style="margin-top:6px;"></pre></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Examples, checked by running them</h2>
+    <p class="dt-p">Each result was produced by running the same matching code this page uses.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Pattern</th><th>Flags</th><th>Text</th><th>Matches found</th></tr></thead><tbody>
+<tr><td><code>\d+</code></td><td>g</td><td><code>Order 66 shipped 3 items on 2026-12-26</code></td><td>&quot;66&quot;, &quot;3&quot;, &quot;2026&quot;, &quot;12&quot;, &quot;26&quot;</td></tr>
+<tr><td><code>(\w+)@(\w+)\.com</code></td><td>g</td><td><code>mail ann@example.com or bob@test.com</code></td><td>&quot;ann@example.com&quot;, &quot;bob@test.com&quot;<br>groups of the first: [&quot;ann&quot;,&quot;example&quot;]</td></tr>
+<tr><td><code>colou?r</code></td><td>gi</td><td><code>Color colour COLOR</code></td><td>&quot;Color&quot;, &quot;colour&quot;, &quot;COLOR&quot;</td></tr>
+<tr><td><code>&lt;.+&gt;</code></td><td>(none)</td><td><code>&lt;b&gt;bold&lt;/b&gt;</code></td><td>&quot;&lt;b&gt;bold&lt;/b&gt;&quot; (greedy: one long match)</td></tr>
+<tr><td><code>&lt;.+?&gt;</code></td><td>g</td><td><code>&lt;b&gt;bold&lt;/b&gt;</code></td><td>&quot;&lt;b&gt;&quot;, &quot;&lt;/b&gt;&quot; (lazy: two short matches)</td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Replacing with groups</h2>
+    <p class="dt-p">Use <code>$1</code>, <code>$2</code> for numbered groups and <code>$&lt;name&gt;</code> for named groups in the replacement box.</p>    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Pattern</th><th>Replace with</th><th>Text</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>(?&lt;y&gt;\d{4})-(?&lt;m&gt;\d{2})-(?&lt;d&gt;\d{2})</code></td><td><code>$&lt;d&gt;/$&lt;m&gt;/$&lt;y&gt;</code></td><td><code>2026-12-26</code></td><td><code>26/12/2026</code></td></tr>
+<tr><td><code>^\s+|\s+$</code></td><td><code>(empty)</code></td><td><code>  hello  </code></td><td><code>hello</code> (spaces trimmed)</td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Quick syntax reference</h2>
+    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Token</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>\d  \w  \s</code></td><td>A digit, a word character (letter, digit or underscore), a whitespace character</td></tr>
+<tr><td><code>\D  \W  \S</code></td><td>The opposite of each of the above</td></tr>
+<tr><td><code>.</code></td><td>Any character except a line break (any character with the s flag)</td></tr>
+<tr><td><code>^  $</code></td><td>Start and end of the text (of each line with the m flag)</td></tr>
+<tr><td><code>\b</code></td><td>A boundary between a word character and a non-word character</td></tr>
+<tr><td><code>*  +  ?</code></td><td>Zero or more, one or more, zero or one</td></tr>
+<tr><td><code>{3}  {2,5}</code></td><td>Exactly 3, between 2 and 5</td></tr>
+<tr><td><code>[abc]  [^abc]  [a-z]</code></td><td>One of a, b or c; anything except those; a range</td></tr>
+<tr><td><code>(...)  (?:...)  (?&lt;name&gt;...)</code></td><td>A capture group, a group that does not capture, a named group</td></tr>
+<tr><td><code>a|b</code></td><td>a or b</td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">What the flags do</h2>
+    <div style="overflow-x:auto;"><table class="dt-tbl"><thead><tr><th>Flag</th><th>Name</th><th>Effect</th></tr></thead><tbody>
+<tr><td>g</td><td>global</td><td>Find all matches instead of stopping at the first</td></tr>
+<tr><td>i</td><td>ignore case</td><td>Treat upper and lower case letters as equal</td></tr>
+<tr><td>m</td><td>multiline</td><td>^ and $ match at each line, not only at the ends of the text</td></tr>
+<tr><td>s</td><td>dotAll</td><td>The dot also matches line breaks</td></tr>
+<tr><td>u</td><td>unicode</td><td>Read the pattern and text as full Unicode code points, so emoji count as one character</td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2 class="dt-h2">Tips for patterns that behave</h2>
+    <ul class="dt-ul">
+      <li>Build the pattern in small steps and watch the highlight after each change, rather than typing a long pattern at once.</li>
+      <li>Escape characters that have a meaning, such as a dot or a bracket, with a backslash when you want the literal character.</li>
+      <li>Prefer a specific class like <code>[0-9]</code> or <code>\d</code> over a dot, since a dot matches almost anything and can cause surprise matches.</li>
+      <li>Use the <a href="word-counter.html">word counter</a> when you only need to count words, and keep regular expressions for real pattern work.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">❓ Frequently Asked Questions</div>
+    <details style="margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is a regex tester?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">A regex tester lets you type a regular expression and some sample text, then shows which parts of the text match. It is the quickest way to debug a pattern before you put it in code, a form validation rule or a search-and-replace.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Which regex flavor does this tester use?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">It uses the JavaScript engine of your own browser, so it matches how the pattern behaves in JavaScript and TypeScript. Other languages differ in places: Python writes named groups as (?P&lt;name&gt;...), and some engines support extras such as possessive quantifiers that JavaScript does not.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does my pattern only find one match?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Without the g flag a pattern stops after the first match. Tick g global to list every match in the text.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">What is the difference between greedy and lazy matching?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">A greedy quantifier such as .+ takes as much text as it can, while a lazy one such as .+? takes as little as it can. On &lt;b&gt;bold&lt;/b&gt;, the greedy pattern &lt;.+&gt; matches the whole string and the lazy pattern &lt;.+?&gt; matches the two tags separately.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why does the page freeze on some patterns?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Patterns with nested repeats such as (a+)+ can take an enormous number of steps on text that almost matches, which is called catastrophic backtracking. Simplify the pattern or shorten the text. The tester refuses text over 50,000 characters.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Is my text uploaded?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">No. The pattern and the text are evaluated in your browser and are never sent anywhere.</p>
+    </details>
+  </div>
+
+  <div data-install-cta="Get the free Adawati app and keep your favourite tools in your pocket" data-install-placement="newtool"></div>
+
+  <div style="display:flex;gap:8px;margin-top:16px;">
+    <button type="button" class="dt-btn" id="shCopy" style="flex:1;">📋 Copy page link</button>
+    <button type="button" class="dt-btn" id="shShare" style="flex:1;">🔗 Share this tool</button>
+  </div>
+
+  <div style="margin-top:16px;text-align:center;">
+    <strong>Related tools:</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      <a href="json-formatter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">{ } JSON Formatter</a>
+      <a href="url-encoder-decoder.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔗 URL Encoder</a>
+      <a href="word-counter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔤 Word Counter</a>
+      <a href="base64-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔐 Base64 Encoder</a>
+      <a href="uuid-generator.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🆔 UUID Generator</a>
+    </div>
+  </div>
+</div></main>
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html" data-i18n="footer_about">About</a><a href="contact.html" data-i18n="footer_contact">Contact</a></div>
+    <div class="footer-copy-simple" data-i18n="footer_copy">© 2026 Adawati</div>
+  </div>
+</footer>
+<script>
+/*PURE*/
+
+function rxRun(pat,flags,text,repl){var re;try{re=new RegExp(pat,flags);}catch(e){return {ok:false,msg:e.message};}if(text.length>50000)return {ok:false,msg:'The test text is longer than 50,000 characters. Use a shorter sample.'};var g=flags.indexOf('g')>=0,u=flags.indexOf('u')>=0,LIM=1000,ms=[],m,capped=false;if(g){var rg=new RegExp(pat,flags);while((m=rg.exec(text))!==null){if(ms.length>=LIM){capped=true;break;}ms.push({i:m.index,t:m[0],groups:m.slice(1),named:m.groups||null});if(m[0]===''){var cp=u?text.codePointAt(rg.lastIndex):0;rg.lastIndex+=(cp>65535?2:1);}}}else{m=re.exec(text);if(m)ms.push({i:m.index,t:m[0],groups:m.slice(1),named:m.groups||null});}var replaced=null;try{replaced=text.replace(re,repl);}catch(e){replaced=null;}return {ok:true,matches:ms,capped:capped,replaced:replaced};}
+
+/*ENDPURE*/
+function $(id){return document.getElementById(id);}
+document.addEventListener('DOMContentLoaded', function () {
+
+  var t = null;
+  function flags(){ var f = ''; document.querySelectorAll('.rxF').forEach(function (c) { if (c.checked) f += c.value; }); return f; }
+  function run(){
+    var pat = $('rxPat').value, text = $('rxText').value, repl = $('rxRep').value, m = $('rxMsg'), wrap = $('rxOutWrap');
+    if (!pat) { m.style.display = 'none'; wrap.style.display = 'none'; return; }
+    var r = rxRun(pat, flags(), text, repl);
+    if (!r.ok) { m.className = 'dt-msg dt-err'; m.textContent = r.msg; m.style.display = 'block'; wrap.style.display = 'none'; return; }
+    var n = r.matches.length;
+    m.className = 'dt-msg ' + (n ? 'dt-ok' : 'dt-err');
+    m.textContent = n ? (n + (n === 1 ? ' match' : ' matches') + (r.capped ? ' (stopped at 1,000)' : '') + '.') : 'No matches.';
+    m.style.display = 'block'; wrap.style.display = 'block';
+    var hi = $('rxHi'); hi.textContent = '';
+    var pos = 0;
+    r.matches.forEach(function (x) {
+      if (x.t === '' || x.i < pos) return;
+      if (x.i > pos) hi.appendChild(document.createTextNode(text.slice(pos, x.i)));
+      var mk = document.createElement('mark'); mk.className = 'dt-m'; mk.textContent = x.t; hi.appendChild(mk);
+      pos = x.i + x.t.length;
+    });
+    hi.appendChild(document.createTextNode(text.slice(pos)));
+    var tb = $('rxTbl').tBodies[0]; tb.textContent = '';
+    r.matches.forEach(function (x, i) {
+      var tr = tb.insertRow();
+      var gs = x.groups.map(function (g, k) { return (k + 1) + ': ' + (g === undefined ? '(none)' : JSON.stringify(g)); });
+      if (x.named) Object.keys(x.named).forEach(function (k) { gs.push(k + ': ' + JSON.stringify(x.named[k])); });
+      [i + 1, x.i, JSON.stringify(x.t), gs.join(', ')].forEach(function (v) { tr.insertCell().textContent = v; });
+    });
+    var rw = $('rxRepWrap');
+    if (repl !== '' && r.replaced !== null) { $('rxRepOut').textContent = r.replaced; rw.style.display = 'block'; } else rw.style.display = 'none';
+  }
+  function soon(){ clearTimeout(t); t = setTimeout(run, 200); }
+  ['rxPat', 'rxText', 'rxRep'].forEach(function (id) { $(id).addEventListener('input', soon); });
+  document.querySelectorAll('.rxF').forEach(function (c) { c.addEventListener('change', run); });
+  run();
+  var shareText = "Free regex tester, runs in your browser:" + '\n' + location.origin + location.pathname;
+  function track(n){ try { if (typeof gtag === 'function') gtag('event', n, { page_path: location.pathname }); } catch (e) {} }
+  $('shCopy').addEventListener('click', function () {
+    var b = this; track('copy_page');
+    navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '📋 Copy page link'; }, 1600); }).catch(function () {});
+  });
+  $('shShare').addEventListener('click', function () {
+    var b = this; track('share_page');
+    if (navigator.share) { navigator.share({ text: shareText }).catch(function () {}); }
+    else { navigator.clipboard.writeText(shareText).then(function () { b.textContent = '✅ Copied'; setTimeout(function () { b.textContent = '🔗 Share this tool'; }, 1600); }).catch(function () {}); }
+  });
+  var lt = $('langToggleBtn'); if (lt && typeof toggleLangMenu === 'function') lt.addEventListener('click', toggleLangMenu);
+  document.querySelectorAll('#langMenu a[data-lang]').forEach(function (a) { a.addEventListener('click', function () { if (typeof setLang === 'function') setLang(a.dataset.lang); }); });
+});
+</script>
+<script src="i18n-lang-en.js?v=3" defer></script>
+<script src="i18n.js?v=83" defer></script>
+</body></html>
