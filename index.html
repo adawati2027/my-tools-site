@@ -1013,6 +1013,7 @@ function toggleCtyMenu(){var m=document.getElementById('ctyMenu');m.style.displa
 document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('ctyToggleBtn')?.addEventListener('click', toggleCtyMenu);
   document.getElementById('toolSearch')?.addEventListener('input', filterTools);
+  (function(){var q=new URLSearchParams(location.search).get('q'),el=document.getElementById('toolSearch');if(q&&el){el.value=q;filterTools();}})();
   document.getElementById('langToggleBtn')?.addEventListener('click', toggleLangMenu);
   document.querySelectorAll('#langMenu a[data-lang]').forEach(function(a){
     a.addEventListener('click', function(){ setLang(a.dataset.lang); });
