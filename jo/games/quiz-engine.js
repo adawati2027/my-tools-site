@@ -1107,10 +1107,15 @@ function showResult() {
 
 let soloMode = false;
 const SOLO_T = {
-  ar: { title: '🎮 العب الآن', sub: 'بدون تسجيل — ابدأ مباشرة', btn: 'ابدأ الاختبار ▶', or: 'أو تحدَّ أصحابك على الأسئلة نفسها 👇', again: '🔄 العب مرة ثانية', chal: '🏆 تحدَّ أصحابك', more: '🎯 اختبارات أخرى', app: '📲 حمّل تطبيق Adawati مجاناً', play: 'Google Play', ios: 'App Store' },
-  en: { title: '🎮 Play now', sub: 'No sign-up — start right away', btn: 'Start the quiz ▶', or: 'Or challenge your friends on the same questions 👇', again: '🔄 Play again', chal: '🏆 Challenge friends', more: '🎯 More quizzes', app: '📲 Get the Adawati app free', play: 'Google Play', ios: 'App Store' }
+  ar: { title: '🎮 العب الآن', sub: 'بدون تسجيل — ابدأ مباشرة', btn: 'ابدأ الاختبار ▶', or: 'أو تحدَّ أصحابك على الأسئلة نفسها 👇', next: 'اختبار آخر ▶', again: '🔄 العب مرة ثانية', chal: '🏆 تحدَّ أصحابك', more: '🎯 اختبارات أخرى', app: '📲 حمّل تطبيق Adawati مجاناً', play: 'Google Play', ios: 'App Store' },
+  en: { title: '🎮 Play now', sub: 'No sign-up — start right away', btn: 'Start the quiz ▶', or: 'Or challenge your friends on the same questions 👇', next: 'Next quiz ▶', again: '🔄 Play again', chal: '🏆 Challenge friends', more: '🎯 More quizzes', app: '📲 Get the Adawati app free', play: 'Google Play', ios: 'App Store' }
 };
 function st(k) { return SOLO_T[quizLang][k]; }
+const QUIZ_ORDER = ['science-quiz','english-quiz','inventions-quiz','culture-quiz','geography-quiz','jordan-quiz','general-quiz','arabic-language-quiz','animals-quiz','cooking-quiz','islamic-history-quiz','math-quiz','world-football-quiz','world-sports-quiz','songs-quiz','arabic-proverbs-quiz','logo-quiz','makeup-quiz'];
+function nextQuizHref() {
+  const m = location.pathname.match(/\/games\/([a-z-]+)\//); if (!m) return '/jo/games/';
+  const i = QUIZ_ORDER.indexOf(m[1]); return '/jo/games/' + QUIZ_ORDER[(i + 1) % QUIZ_ORDER.length] + '/';
+}
 
 function initSoloMode() {
   const area = document.getElementById('challengeStartArea');
@@ -1163,7 +1168,7 @@ function showSoloExtras() {
     const row = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;';
     const b = 'padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;';
     ex.innerHTML =
-      '<div style="' + row + '"><button id="soloAgainBtn" style="' + b + 'background:var(--primary);color:#fff;border:none;">' + st('again') + '</button>' +
+      '<div style="' + row + '"><a id="soloNextBtn" href="' + nextQuizHref() + '" style="' + b + 'background:var(--primary);color:#fff;">' + st('next') + '</a><button id="soloAgainBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('again') + '</button>' +
       '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
       '<a href="/jo/games/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>' +
       '<div style="font-size:14px;font-weight:700;margin-top:6px;">' + st('app') + '</div>' +
