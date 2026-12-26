@@ -1,6 +1,8 @@
 const fs = require('fs');
 const src = fs.readFileSync('../marble-sort/index.html', 'utf8').split('\n');
-const head = src.slice(0, 16).join('\n');
+const head = src.slice(0, 16).join('\n').replace(',2500)', ',800)').replace('html.i18n-wait body{visibility:hidden}', 'html.i18n-wait body{opacity:0}body{transition:opacity .15s}');
+const glFiles = (fs.readFileSync('sr-gl-load.js', 'utf8').match(/'[\w-]+\.js\?v=\d+'/g) || []).map(x => x.slice(1, -1));
+const preload = glFiles.map(f => '<link rel="preload" as="script" href="jo/games/snow-rush/' + f + '">').join('\n') + '\n';
 const nav = src.slice(71, 78).join('\n');
 const foot = src.slice(132, 138).join('\n');
 const css = fs.readFileSync('sr.css', 'utf8');
@@ -22,7 +24,7 @@ const meta = `
 <meta property="og:url" content="https://adawati.space/jo/games/snow-rush/">
 <meta name="twitter:card" content="${og ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="لعبة انزلاق الثلج | Adawati">
-${og}<link rel="stylesheet" href="../../../style.css?v=5">
+${og}${preload}<link rel="stylesheet" href="../../../style.css?v=5">
 <style>${css}</style>
 </head>
 <body class="sr-full">`;
@@ -43,6 +45,7 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-beat.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-menu.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
 </body>
