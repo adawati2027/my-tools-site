@@ -27,7 +27,7 @@ var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled:
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
 try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
 save.trad = 0; save.tradOwn = {};
-try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && save.tradOwn[SR.trad.list[te].id]) save.trad = te; } catch (e) {}
+try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && (save.tradOwn[SR.trad.list[te].id] || (SR.comm && SR.comm.has(SR.trad.list[te].id)))) save.trad = te; } catch (e) {}
 save.usdOwn = {}; save.usdEq = {};
 try { var uo = JSON.parse(ld('sr_usdown', '{}')), ue = JSON.parse(ld('sr_usdeq', '{}')); if (uo && typeof uo === 'object') for (var uk in uo) if (/^[shopt]d{1,2}$/.test(uk)) save.usdOwn[uk] = 1; if (ue && typeof ue === 'object') ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { var v = ue[k] | 0; if (v > 0 && save.usdOwn[{ sled: 's', hat: 'h', out: 'o', pen: 'p', trl: 't' }[k] + v]) { save.usdEq[k] = v; save[k] = v; } }); } catch (e) {}
 save.cities = {};
@@ -1330,7 +1330,7 @@ function redeemTrad(it, idx, key, btn) {
 function renderTrad(host) {
   iapLoad();
   SR.trad.list.forEach(function (it, idx) {
-    var owned = idx === 0 || !!save.tradOwn[it.id], eq = save.trad === idx;
+    var owned = idx === 0 || !!save.tradOwn[it.id] || !!(SR.comm && SR.comm.has(it.id)), eq = save.trad === idx;
     if (it.royal && !SR.trad.list[idx - 1].royal) { var hd = document.createElement('div'); hd.className = 'sr-sec'; hd.textContent = '✦ الأطقم الملكية — ذهب وجواهر وعباءة ✦'; host.appendChild(hd); }
     var d = document.createElement('div'); d.className = 'sr-item t' + shopTier('trad', idx) + (eq ? ' eq' : '') + (idx ? ' lux' : '') + (it.royal ? ' royal' : '');
     var cvs = document.createElement('canvas'); cvs.width = 220; cvs.height = 220; d.appendChild(cvs);
@@ -1342,6 +1342,7 @@ function renderTrad(host) {
       var ub = document.createElement('button'); ub.type = 'button'; ub.className = 'sr-btn sm' + (eq ? ' ghost' : ''); ub.textContent = eq ? 'مُفعَّل ✓' : 'استخدم';
       ub.addEventListener('click', function () { if (eq) return; AU.ui(); save.trad = idx; persist(); renderShop(); });
       b.appendChild(ub);
+      if (idx > 0 && !save.tradOwn[it.id] && SR.comm) d.appendChild(SR.comm.badge());
     } else {
       var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'sr-btn sm ' + (save.coins >= cp ? 'gold' : 'dis'); cb.innerHTML = (save.coins >= cp ? '' : '🔒 ') + '<i class="sr-cd"></i>' + fmt(cp);
       cb.addEventListener('click', function () { buyTradCoins(it, idx); }); b.appendChild(cb);
