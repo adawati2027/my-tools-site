@@ -100,7 +100,7 @@ function lobby() {
   view('<button class="sr-topback" data-a="leave" type="button">خروج ›</button><h2>🏁 غرفة السباق</h2>' +
     '<div class="sr-hint">رمز الغرفة: شاركه مع أصدقائك</div><div class="sr-big" style="letter-spacing:8px">' + esc(S.code) + '</div>' +
     '<div class="sr-shr"><button type="button" data-a="shWa" class="wa">WhatsApp</button><button type="button" data-a="shIg" class="ig">Instagram</button><button type="button" data-a="shCp">📋 نسخ الرابط</button></div>' +
-    '<ol id="srRaceList">' + h + '</ol><div class="sr-hint">' + ps.length + ' / ' + MAXP + ' لاعبين</div>' +
+    '<ol id="srRaceList">' + h + '</ol><div class="sr-hint"><span dir="ltr">' + ps.length + ' / ' + MAXP + '</span> لاعبين</div>' +
     (isHost ? '<button class="sr-btn go ' + (ps.length < 2 ? 'dis' : '') + '" data-a="start" type="button" style="font-size:24px;padding:13px;animation:none">ابدأ السباق</button><div class="sr-hint" id="srRaceMsg" style="margin-top:6px">' + (ps.length < 2 ? 'بانتظار صديق واحد على الأقل' : '') + '</div>'
       : '<div class="sr-hint" id="srRaceMsg" style="margin-top:10px">بانتظار المضيف ليبدأ السباق…</div>'));
 }
