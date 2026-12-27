@@ -1530,6 +1530,7 @@ function selectAnswer(i, btn) {
 }
 
 function showResult() {
+  document.dispatchEvent(new Event("adw:engaged"));
   document.getElementById('quizArea').style.display = 'none';
   document.getElementById('challengeActiveLink').style.display = 'none';
   document.getElementById('resultArea').style.display = 'block';
