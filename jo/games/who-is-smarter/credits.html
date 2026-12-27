@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>حقوق الصور — مين الأذكى؟</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 48px;background:#f4f6fb;color:#1e1b4b;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:860px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 8px;color:#1d4ed8}
+p{margin:0 0 10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;overflow-wrap:anywhere}
+li b{color:#1d4ed8}
+a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<main>
+<h1>حقوق الصور</h1>
+<p>صور الفئات المصوّرة في لعبة <a href="/jo/games/who-is-smarter/">مين الأذكى؟</a> مأخوذة من ويكيميديا كومنز برخص حرة. لكل صورة اسم ملفها ومصوّرها ورخصتها ورابط صفحتها الأصلية.</p>
+<div id="out">جارٍ التحميل…</div>
+</main>
+<script>
+(function(){
+var S=[['photo-landmarks','معالم بالصور'],['photo-arab-places','أماكن عربية بالصور'],['photo-animals','حيوانات بالصور'],['photo-portraits','من صاحب الصورة؟'],['photo-space','فضاء وطبيعة بالصور'],['photo-food','طعام وفواكه بالصور']];
+var out=document.getElementById('out');out.textContent='';
+S.forEach(function(s){
+  fetch('/jo/games/who-is-smarter/img/'+s[0]+'/credits.json').then(function(r){return r.ok?r.json():[]}).then(function(a){
+    if(!a.length)return;
+    var h=document.createElement('h2');h.textContent=s[1];var u=document.createElement('ul');
+    a.forEach(function(c){
+      var li=document.createElement('li'),b=document.createElement('b'),l=document.createElement('a');
+      b.textContent=c.f+' ';l.textContent=String(c.title||'').replace(/^File:/,'');l.href=/^https:\/\/commons\.wikimedia\.org\//.test(c.src)?c.src:'#';l.rel='noopener';l.target='_blank';
+      li.appendChild(b);li.appendChild(l);li.appendChild(document.createTextNode(' — '+(c.author||'')+' — '+(c.lic||'')));u.appendChild(li);
+    });
+    out.appendChild(h);out.appendChild(u);
+  }).catch(function(){});
+});
+})();
+</script>
+</body>
+</html>
