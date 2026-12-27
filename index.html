@@ -1058,7 +1058,7 @@ function filterTools() {
     recent.style.display = isAll && hasRecent ? '' : 'none';
   }
   const favSec = document.getElementById('favSection');
-  if (favSec && !isAll) favSec.style.display = 'none';
+  if (favSec) favSec.style.display = !q && document.querySelectorAll('#favGrid .tool-card').length > 0 ? '' : 'none';
 }
 
 // Country/Lang menu toggles
