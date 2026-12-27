@@ -1563,14 +1563,14 @@ function showResult() {
 // Not shown inside the Capacitor app. Click is tracked by i18n.js's global listener
 // (install_click, placement=quiz_end); we only fall back to our own gtag if it isn't loaded.
 const ENDCTA_T = {
-  ar: { h: 'أكمل اللعب في تطبيق Adawati', p: 'اختباراتك وألعابك المفضلة وأكثر من 300 أداة في مكان واحد — مجاني.', get: 'حمّل من', play: 'Google Play', ios: 'App Store' },
-  en: { h: 'Keep playing in the Adawati app', p: 'Your favourite quizzes, games and 300+ tools in one place — free.', get: 'Get it on', play: 'Google Play', ios: 'App Store' }
+  ar: { h: 'أكمل اللعب في تطبيق Adawati', p: 'اختباراتك وألعابك المفضلة وأكثر من 200 أداة في مكان واحد — مجاني.', get: 'حمّل من', play: 'Google Play', ios: 'App Store' },
+  en: { h: 'Keep playing in the Adawati app', p: 'Your favourite quizzes, games and 200+ tools in one place — free.', get: 'Get it on', play: 'Google Play', ios: 'App Store' }
 };
 
-ENDCTA_T.fr = { h: "Continuez à jouer dans l'app Adawati", p: 'Vos quiz et jeux préférés et plus de 300 outils au même endroit — gratuit.', get: 'Disponible sur', play: 'Google Play', ios: 'App Store' };
-ENDCTA_T.es = { h: 'Sigue jugando en la app de Adawati', p: 'Tus quizzes y juegos favoritos y más de 300 herramientas en un solo lugar — gratis.', get: 'Disponible en', play: 'Google Play', ios: 'App Store' };
-ENDCTA_T.de = { h: 'Spiel weiter in der Adawati-App', p: 'Deine Lieblingsquizze, Spiele und über 300 Tools an einem Ort — kostenlos.', get: 'Jetzt bei', play: 'Google Play', ios: 'App Store' };
-ENDCTA_T.ru = { h: 'Продолжайте играть в приложении Adawati', p: 'Любимые викторины, игры и более 300 инструментов в одном месте — бесплатно.', get: 'Загрузите в', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.fr = { h: "Continuez à jouer dans l'app Adawati", p: 'Vos quiz et jeux préférés et plus de 200 outils au même endroit — gratuit.', get: 'Disponible sur', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.es = { h: 'Sigue jugando en la app de Adawati', p: 'Tus quizzes y juegos favoritos y más de 200 herramientas en un solo lugar — gratis.', get: 'Disponible en', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.de = { h: 'Spiel weiter in der Adawati-App', p: 'Deine Lieblingsquizze, Spiele und über 200 Tools an einem Ort — kostenlos.', get: 'Jetzt bei', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.ru = { h: 'Продолжайте играть в приложении Adawati', p: 'Любимые викторины, игры и более 200 инструментов в одном месте — бесплатно.', get: 'Загрузите в', play: 'Google Play', ios: 'App Store' };
 function endCtaIsNative() {
   return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 }

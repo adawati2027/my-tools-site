@@ -161,7 +161,7 @@
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:أدواتي اليوم', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
   }
 
-  var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app', IOS = 'https://apps.apple.com/app/id6824287485';
+  var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=utm_source%3Dshare%26utm_medium%3Dstreak%26utm_campaign%3Dtoday', IOS = 'https://apps.apple.com/app/id6824287485';
   function shareText(streak, ok) {
     return 'سلسلتي في «أدواتي اليوم»: ' + streak + (streak > 10 ? ' يوماً' : ' أيام') + ' 🔥' + (ok ? ' وحللت تحدّي اليوم ✅' : '') +
       '\nجرّب أنت: https://adawati.space/jo/today/?utm_source=share&utm_medium=streak&utm_campaign=today' +
