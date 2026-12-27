@@ -1,0 +1,642 @@
+[
+ {
+  "f": "01.jpg",
+  "title": "File:Angkor Wat.jpg",
+  "author": "Bjørn Christian Tørrissen",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+  "subject": "angkor"
+ },
+ {
+  "f": "02.jpg",
+  "title": "File:Brandenburger Tor abends.jpg",
+  "author": "Thomas Wolf, www.foto-tw.de",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
+  "subject": "brandenburg"
+ },
+ {
+  "f": "03.jpg",
+  "title": "File:Christ the Redeemer - Cristo Redentor.jpg",
+  "author": "Arne Müseler",
+  "lic": "CC BY-SA 3.0 de",
+  "src": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+  "subject": "christ"
+ },
+ {
+  "f": "04.jpg",
+  "title": "File:Tour Eiffel Wikimedia Commons (cropped).jpg",
+  "author": "Benh LIEU SONG",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+  "subject": "eiffel"
+ },
+ {
+  "f": "05.jpg",
+  "title": "File:Al-Khazneh (The Treasury) 2, Petra, Jordan.jpg",
+  "author": "Vyacheslav Argenberg",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+  "subject": "treasury"
+ },
+ {
+  "f": "06.jpg",
+  "title": "File:Machu Picchu, 2023 (012).jpg",
+  "author": "Draceane",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg",
+  "subject": "machu"
+ },
+ {
+  "f": "07.jpg",
+  "title": "File:Tower Bridge at Dawn.jpg",
+  "author": "Fuzzypiggy",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
+  "subject": "towerbridge"
+ },
+ {
+  "f": "08.jpg",
+  "title": "File:Taj Mahal (Edited).jpeg",
+  "author": "Yann; edited by Jim Carter",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+  "subject": "taj"
+ },
+ {
+  "f": "09.jpg",
+  "title": "File:Great Pyramid of Giza - Pyramid of Khufu.jpg",
+  "author": "Douwe C. van der Zee",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+  "subject": "pyramids"
+ },
+ {
+  "f": "10.jpg",
+  "title": "File:Sphinx with the third pyramid.jpg",
+  "author": "Hesham Ebaid",
+  "lic": "CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+  "subject": "sphinx"
+ },
+ {
+  "f": "11.jpg",
+  "title": "File:Burj Khalifa (16260269606).jpg",
+  "author": "Laika ac",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(16260269606).jpg",
+  "subject": "burjkhalifa"
+ },
+ {
+  "f": "12.jpg",
+  "title": "File:Hagia Sophia (228968325).jpeg",
+  "author": "Adli Wahid",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
+  "subject": "hagia"
+ },
+ {
+  "f": "13.jpg",
+  "title": "File:Saint Basil's Cathedral in Moscow.jpg",
+  "author": "Tsy1980",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg",
+  "subject": "basil"
+ },
+ {
+  "f": "14.jpg",
+  "title": "File:Golden Gate Bridge as seen from Battery East.jpg",
+  "author": "Frank Schulenburg",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+  "subject": "goldengate"
+ },
+ {
+  "f": "15.jpg",
+  "title": "File:The Great Wall of China at Jinshanling-edit.jpg",
+  "author": "Severin.stalder",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+  "subject": "greatwall"
+ },
+ {
+  "f": "16.jpg",
+  "title": "File:The Parthenon in Athens.jpg",
+  "author": "Steve Swayne",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+  "subject": "parthenon"
+ },
+ {
+  "f": "17.jpg",
+  "title": "File:Italy - Pisa - Leaning Tower.jpg",
+  "author": "Arne Müseler",
+  "lic": "CC BY-SA 3.0 de",
+  "src": "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg",
+  "subject": "pisa"
+ },
+ {
+  "f": "18.jpg",
+  "title": "File:Arc de Triomphe - Août 2026.jpg",
+  "author": "ZeusUpsistos",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg",
+  "subject": "arc"
+ },
+ {
+  "f": "19.jpg",
+  "title": "File:Mount Rushmore detail view (100MP).jpg",
+  "author": "Thomas Wolf, www.foto-tw.de",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg",
+  "subject": "rushmore"
+ },
+ {
+  "f": "20.jpg",
+  "title": "File:Buckingham Palace London Morning 2020 01 (cropped).jpg",
+  "author": "Julian Herzog (Website)",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace_London_Morning_2020_01_(cropped).jpg",
+  "subject": "buckingham"
+ },
+ {
+  "f": "21.jpg",
+  "title": "File:Colosseo 2020.jpg",
+  "author": "FeaturedPics",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+  "subject": "colosseum"
+ },
+ {
+  "f": "22.jpg",
+  "title": "File:Elizabeth Tower and the north front of the Palace of Westminster, London.jpg",
+  "author": "Christian David",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+  "subject": "bigben"
+ },
+ {
+  "f": "23.jpg",
+  "title": "File:Sydney opera house side view.jpg",
+  "author": "Mfield, Matthew Field, http://www.photography.mattfield.com",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
+  "subject": "sydney"
+ },
+ {
+  "f": "24.jpg",
+  "title": "File:Front view of Statue of Liberty (cropped).jpg",
+  "author": "AskALotl",
+  "lic": "CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+  "subject": "liberty"
+ },
+ {
+  "f": "25.jpg",
+  "title": "File:Empire State Building (aerial view).jpg",
+  "author": "Sam Valadi",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg",
+  "subject": "empire"
+ },
+ {
+  "f": "26.jpg",
+  "title": "File:Burj Al Arab during sunset.jpg",
+  "author": "Nicolascornet",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_during_sunset.jpg",
+  "subject": "burjarab"
+ },
+ {
+  "f": "27.jpg",
+  "title": "File:Stonehenge2007 07 30.jpg",
+  "author": "garethwiscombe",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+  "subject": "stonehenge"
+ },
+ {
+  "f": "28.jpg",
+  "title": "File:The Atomium during civil twilight (DSCF1135).jpg",
+  "author": "Trougnouf (Benoit Brummer)",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:The_Atomium_during_civil_twilight_(DSCF1135).jpg",
+  "subject": "atomium"
+ },
+ {
+  "f": "29.jpg",
+  "title": "File:Hall of Supreme Harmony.JPG",
+  "author": "Gisling",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony.JPG",
+  "subject": "forbidden"
+ },
+ {
+  "f": "30.jpg",
+  "title": "File:Trevi Fountain - Roma cropped.jpg",
+  "author": "NikonZ7II",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg",
+  "subject": "trevi"
+ },
+ {
+  "f": "31.jpg",
+  "title": "File:Fachada de la Sagrada Familia - 2026 - a.jpg",
+  "author": "ProtoplasmaKid",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg",
+  "subject": "sagrada"
+ },
+ {
+  "f": "32.jpg",
+  "title": "File:Ramsis, Aswan Governorate, Egypt - panoramio.jpg",
+  "author": "youssef_alam",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg",
+  "subject": "abusimbel"
+ },
+ {
+  "f": "33.jpg",
+  "title": "File:Versailles Palace (FRA) – Equestrian Olympic Venue.jpg",
+  "author": "ToucanWings",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg",
+  "subject": "versailles"
+ },
+ {
+  "f": "34.jpg",
+  "title": "File:Space Needle 2011-07-04.jpg",
+  "author": "Jordon Kalilich",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg",
+  "subject": "spaceneedle"
+ },
+ {
+  "f": "35.jpg",
+  "title": "File:Roman theater of Amman 01.jpg",
+  "author": "Bernard Gagnon",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Roman_theater_of_Amman_01.jpg",
+  "subject": "amman"
+ },
+ {
+  "f": "36.jpg",
+  "title": "File:Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+  "author": "Alvesgaspar",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+  "subject": "stpeter"
+ },
+ {
+  "f": "37.jpg",
+  "title": "File:Toronto - ON - Toronto Harbourfront7.jpg",
+  "author": "Wladyslaw",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Toronto_Harbourfront7.jpg",
+  "subject": "cntower"
+ },
+ {
+  "f": "38.jpg",
+  "title": "File:Petronas Panorama II.jpg",
+  "author": "Someformofhuman",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg",
+  "subject": "petronas"
+ },
+ {
+  "f": "39.jpg",
+  "title": "File:Granada - View from Mirador de San Nicolás - 02.jpg",
+  "author": "Diego Delso",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "subject": "alhambra"
+ },
+ {
+  "f": "40.jpg",
+  "title": "File:Tokyo Tower 2023.jpg",
+  "author": "Akonnchiroll",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+  "subject": "tokyotower"
+ },
+ {
+  "f": "41.jpg",
+  "title": "File:Flickr - HuTect ShOts - Citadel of Salah El.Din and Masjid Muhammad Ali قلعة صلاح الدين الأيوبي ومسجد محمد علي - Cairo - Egypt - 17 04 2010 (4).jpg",
+  "author": "Ahmed Al.Badawy from Cairo, Egypt",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Citadel_of_Salah_El.Din_and_Masjid_Muhammad_Ali_%D9%82%D9%84%D8%B9%D8%A9_%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A_%D9%88%D9%85%D8%B3%D8%AC%D8%AF_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A_-_Cairo_-_Egypt_-_17_04_2010_(4).jpg",
+  "subject": "cairocitadel"
+ },
+ {
+  "f": "42.jpg",
+  "title": "File:Schloss Neuschwanstein (45 mm).jpg",
+  "author": "AuHaidhausen",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg",
+  "subject": "neuschwanstein"
+ },
+ {
+  "f": "43.jpg",
+  "title": "File:Istanbul (34223582516) (cropped).jpg",
+  "author": "Pedro Szekely from Los Angeles, USA",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg",
+  "subject": "bluemosque"
+ },
+ {
+  "f": "44.jpg",
+  "title": "File:Pantheon (Rome) - Right side and front.jpg",
+  "author": "NikonZ7II",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+  "subject": "pantheon"
+ },
+ {
+  "f": "45.jpg",
+  "title": "File:Potala.jpg",
+  "author": "Ondřej Žváček",
+  "lic": "CC BY 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Potala.jpg",
+  "subject": "potala"
+ },
+ {
+  "f": "46.jpg",
+  "title": "File:Marina Bay Sands (I).jpg",
+  "author": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a messa",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg",
+  "subject": "marina"
+ },
+ {
+  "f": "47.jpg",
+  "title": "File:Notre-Dame de Paris, 4 October 2017.jpg",
+  "author": "Ali Sabbagh",
+  "lic": "CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg",
+  "subject": "notredame"
+ },
+ {
+  "f": "48.jpg",
+  "title": "File:Chichen Itza 3.jpg",
+  "author": "Daniel Schwen",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+  "subject": "chichen"
+ },
+ {
+  "f": "49.jpg",
+  "title": "File:Mont-Saint-Michel vu du ciel.jpg",
+  "author": "Amaustan",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg",
+  "subject": "montsaint"
+ },
+ {
+  "f": "50.jpg",
+  "title": "File:Ali Mujtaba WLM2017 FAISAL MOSQUE 019.jpg",
+  "author": "Ali Mujtaba",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Ali_Mujtaba_WLM2017_FAISAL_MOSQUE_019.jpg",
+  "subject": "faisal"
+ },
+ {
+  "f": "51.jpg",
+  "title": "File:Al Deir Petra.JPG",
+  "author": "Azurfrog",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
+  "subject": "deir"
+ },
+ {
+  "f": "52.jpg",
+  "title": "File:Moscow Kremlin (8281675670).jpg",
+  "author": "Pavel Kazachkov from Moscow, Russia",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg",
+  "subject": "kremlin"
+ },
+ {
+  "f": "53.jpg",
+  "title": "File:Aqueduct of Segovia 08.jpg",
+  "author": "Bernard Gagnon",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg",
+  "subject": "segovia"
+ },
+ {
+  "f": "54.jpg",
+  "title": "File:Ksar Aït Benhaddou, Marocco (أيت بن حدو، المغرب, ⴰⵢⵜ ⵃⴰⴷⴷⵓ).jpg",
+  "author": "Petar Milošević",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93).jpg",
+  "subject": "benhaddou"
+ },
+ {
+  "f": "55.jpg",
+  "title": "File:Himeji castle in may 2015.jpg",
+  "author": "Nikos Kitsakis",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg",
+  "subject": "himeji"
+ },
+ {
+  "f": "56.jpg",
+  "title": "File:Djenne great mud mosque.jpg",
+  "author": "Ruud Zwart",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Djenne_great_mud_mosque.jpg",
+  "subject": "djenne"
+ },
+ {
+  "f": "57.jpg",
+  "title": "File:Hallgrimskirkja mai 2026.jpg",
+  "author": "Steinninn",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hallgrimskirkja_mai_2026.jpg",
+  "subject": "hallgrim"
+ },
+ {
+  "f": "58.jpg",
+  "title": "File:Gateway Of India.jpg",
+  "author": "Joe Ravi",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Gateway_Of_India.jpg",
+  "subject": "gateway"
+ },
+ {
+  "f": "59.jpg",
+  "title": "File:Abraj Al Bait Tower 2017.jpg",
+  "author": "King Eliot",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Abraj_Al_Bait_Tower_2017.jpg",
+  "subject": "abraj"
+ },
+ {
+  "f": "60.jpg",
+  "title": "File:Castelul Bran2.jpg",
+  "author": "Dobre Cezar",
+  "lic": "CC BY-SA 3.0 ro",
+  "src": "https://commons.wikimedia.org/wiki/File:Castelul_Bran2.jpg",
+  "subject": "bran"
+ },
+ {
+  "f": "61.jpg",
+  "title": "File:Shwedagon Pagoda 2017.jpg",
+  "author": "Bjørn Christian Tørrissen",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_2017.jpg",
+  "subject": "shwedagon"
+ },
+ {
+  "f": "62.jpg",
+  "title": "File:Meteora's monastery 2.jpg",
+  "author": "Stathis floros",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Meteora%27s_monastery_2.jpg",
+  "subject": "meteora"
+ },
+ {
+  "f": "63.jpg",
+  "title": "File:Ajloun Castle.jpg",
+  "author": "Hiking in Jordan website and guidebook",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Ajloun_Castle.jpg",
+  "subject": "ajloun"
+ },
+ {
+  "f": "64.jpg",
+  "title": "File:East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+  "author": "Chainwit.",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+  "subject": "hawamahal"
+ },
+ {
+  "f": "65.jpg",
+  "title": "File:Kerak BW 1.JPG",
+  "author": "Berthold Werner",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Kerak_BW_1.JPG",
+  "subject": "kerak"
+ },
+ {
+  "f": "66.jpg",
+  "title": "File:Astronomical Clock (8341899828).jpg",
+  "author": "Steve Collis from Melbourne, Australia",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Astronomical_Clock_(8341899828).jpg",
+  "subject": "prague"
+ },
+ {
+  "f": "67.jpg",
+  "title": "File:เจดีย์ประธานทรงปรางค์วัดอรุณ2.jpg",
+  "author": "Mastertongapollo",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+  "subject": "watarun"
+ },
+ {
+  "f": "68.jpg",
+  "title": "File:Hadrian Arc Pan.jpg",
+  "author": "Askii",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hadrian_Arc_Pan.jpg",
+  "subject": "hadrian"
+ },
+ {
+  "f": "69.jpg",
+  "title": "File:RegistanSquare Samarkand.jpg",
+  "author": "Registan_-_Gusjer.jpg: Gustavo Jeronimo from Aranjuez, Spain derivative work: MrPanyGoff",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg",
+  "subject": "registan"
+ },
+ {
+  "f": "70.jpg",
+  "title": "File:Lalibela, san giorgio, esterno 24.jpg",
+  "author": "Sailko",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg",
+  "subject": "lalibela"
+ },
+ {
+  "f": "71.jpg",
+  "title": "File:LotusDelhi.jpg",
+  "author": "Vandelizer",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:LotusDelhi.jpg",
+  "subject": "lotus"
+ },
+ {
+  "f": "72.jpg",
+  "title": "File:Oriental Pearl Tower 20251126.jpg",
+  "author": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a messa",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg",
+  "subject": "pearl"
+ },
+ {
+  "f": "73.jpg",
+  "title": "File:Mostar Old Town Panorama 2007.jpg",
+  "author": "Ramirez",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg",
+  "subject": "mostar"
+ },
+ {
+  "f": "74.jpg",
+  "title": "File:Delhi fort.jpg",
+  "author": "PerSona77",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg",
+  "subject": "redfort"
+ },
+ {
+  "f": "75.jpg",
+  "title": "File:Golden Pavilion Kinkaku-ji water mirror 2024.jpg",
+  "author": "Nacaru",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg",
+  "subject": "kinkaku"
+ },
+ {
+  "f": "76.jpg",
+  "title": "File:Sigiriya (141688197).jpeg",
+  "author": "Wrobell",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg",
+  "subject": "sigiriya"
+ },
+ {
+  "f": "77.jpg",
+  "title": "File:Pont du Gard BLS.jpg",
+  "author": "Benh LIEU SONG (Flickr)",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg",
+  "subject": "pontgard"
+ },
+ {
+  "f": "78.jpg",
+  "title": "File:قلعة قايتباي من الجو.jpg",
+  "author": "Hmkree",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:%D9%82%D9%84%D8%B9%D8%A9_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A_%D9%85%D9%86_%D8%A7%D9%84%D8%AC%D9%88.jpg",
+  "subject": "qaitbay"
+ },
+ {
+  "f": "79.jpg",
+  "title": "File:Cairo Tower (14795997855).jpg",
+  "author": "Jorge Láscar from Melbourne, Australia",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Cairo_Tower_(14795997855).jpg",
+  "subject": "cairotower"
+ },
+ {
+  "f": "80.jpg",
+  "title": "File:Pradaksina.jpg",
+  "author": "Heri nugroho",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pradaksina.jpg",
+  "subject": "borobudur"
+ }
+]
