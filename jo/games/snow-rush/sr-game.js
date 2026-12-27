@@ -21,6 +21,7 @@ function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 /* ---------- storage ---------- */
 function ld(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
 function sv(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+function ga(n, p) { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} }
 var MS = SR.MS || [], MSN = MS.length;
 var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0, ms: Math.max(0, Math.min(MSN, +ld('sr_ms', 0) || 0)),
   shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), xs: Math.max(0, Math.min(99, +ld('sr_xs', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
@@ -1070,6 +1071,7 @@ var SHIELD_PACKS = [
   { n: 5, usd: '$3', iap: 'sr_shield5', tier: 'sh5', link: 'https://alamawi7.gumroad.com/l/snowrush-shield5' },
   { n: 10, usd: '$5', iap: 'sr_shield10', tier: 'sh10', link: 'https://alamawi7.gumroad.com/l/snowrush-shield10' }
 ], shPick = null;
+(function () { var t = ld('sr_shpick', ''); SHIELD_PACKS.forEach(function (p) { if (p.tier === t) shPick = p; }); })();
 function shUsdOk() { var nat = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); return nat ? !!iapP() : SHIELD_PACKS.every(function (p) { return !!p.link; }); }
 function updateShieldUsd() { var b = $('srShieldUsd'); if (b) b.hidden = !shUsdOk(); }
 function updateShieldsOv() {
@@ -1077,11 +1079,12 @@ function updateShieldsOv() {
   SHIELD_PACKS.forEach(function (p, i) { var b = $('srShPack' + i); if (b) b.textContent = (p.n === 1 ? 'درع واحد' : p.n + ' دروع') + ' — ' + ((ip && iapPrice[p.iap]) || p.usd); });
   $('srShKeyT').hidden = ip; $('srShN').textContent = fmt(shN());
 }
-function openShields() { AU.ui(); updateShieldsOv(); $('srShKey').hidden = true; $('srShieldsOv').classList.add('on'); }
+function openShields() { AU.ui(); updateShieldsOv(); $('srShKey').hidden = !(shPick && !iapP()); ga('sr_shop_open', { place: 'shields' }); $('srShieldsOv').classList.add('on'); }
 function closeShields() { AU.ui(); $('srShieldsOv').classList.remove('on'); }
 function grantShields(n) { save.xs = Math.min(XS_MAX, save.xs + n); persist(); AU.buy(); updateShieldRow(); updateShieldsOv(); toast('تمت إضافة ' + n + ' ' + (n === 1 ? 'درع' : 'دروع') + ' 🛡️'); }
 function buyShieldPack(i) {
-  var p = SHIELD_PACKS[i]; shPick = p;
+  var p = SHIELD_PACKS[i]; shPick = p; if (!iapP()) sv('sr_shpick', p.tier);
+  ga('sr_buy_click', { item: p.tier, via: iapP() ? 'iap' : 'web' });
   if (iapP()) { iapBuy(p.iap, function () { grantShields(p.n); }); return; }
   try { window.open(p.link, '_blank', 'noopener'); } catch (e) {} $('srShKey').hidden = false;
 }
@@ -1089,16 +1092,17 @@ function redeemShields() {
   var inp = $('srShIn'), btn = $('srShRedeem'), key = inp.value.trim();
   if (!key) { toast('الصق المفتاح أولًا'); return; }
   if (!shPick) { toast('اختر الباقة التي اشتريتها أولًا'); return; }
-  btn.disabled = true;
+  btn.disabled = true; ga('sr_key_submit', { item: shPick.tier });
   fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: shPick.tier }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
     .then(function (d) {
       btn.disabled = false;
-      if (d && d.ok) { inp.value = ''; grantShields(shPick.n); return; }
+      if (d && d.ok) { ga('sr_key_success', { item: shPick.tier }); sv('sr_shpick', ''); inp.value = ''; grantShields(shPick.n); return; }
+      ga('sr_key_fail', { item: shPick.tier, err: String(d && d.err || 'unknown').slice(0, 20) });
       var m = { invalid: 'المفتاح غير صحيح لهذه الباقة', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
       toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
     })
-    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
+    .catch(function () { btn.disabled = false; ga('sr_key_fail', { item: shPick.tier, err: 'net' }); toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
 
 /* ---------- extra lives (paid) ---------- */
@@ -1143,20 +1147,21 @@ function updateLivesRow() {
 }
 function openLives() { AU.ui(); updateLivesRow(); $('srLivesKey').hidden = true; $('srLives').classList.add('on'); }
 function closeLives() { AU.ui(); $('srLives').classList.remove('on'); }
-function buyLives() { if (iapP()) { iapBuy(IAP_IDS.lives, function () { grantLives(LIVES_PACK); }); return; } try { window.open(LIVES_LINK, '_blank', 'noopener'); } catch (e) {} $('srLivesKey').hidden = false; }
+function buyLives() { ga('sr_buy_click', { item: 'lives', via: iapP() ? 'iap' : 'web' }); if (iapP()) { iapBuy(IAP_IDS.lives, function () { grantLives(LIVES_PACK); }); return; } try { window.open(LIVES_LINK, '_blank', 'noopener'); } catch (e) {} $('srLivesKey').hidden = false; }
 function redeemLives() {
   var inp = $('srLivesIn'), btn = $('srLivesRedeem'), key = inp.value.trim();
   if (!key) { toast('الصق المفتاح أولًا'); return; }
-  btn.disabled = true;
+  btn.disabled = true; ga('sr_key_submit', { item: 'lives' });
   fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: 'lives' }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
     .then(function (d) {
       btn.disabled = false;
-      if (d && d.ok) { inp.value = ''; grantLives(Math.max(1, Math.min(50, +d.lives || LIVES_PACK))); return; }
+      if (d && d.ok) { ga('sr_key_success', { item: 'lives' }); inp.value = ''; grantLives(Math.max(1, Math.min(50, +d.lives || LIVES_PACK))); return; }
+      ga('sr_key_fail', { item: 'lives', err: String(d && d.err || 'unknown').slice(0, 20) });
       var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
       toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
     })
-    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
+    .catch(function () { btn.disabled = false; ga('sr_key_fail', { item: 'lives', err: 'net' }); toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
 function offerRevive() { reviveOffer = true; reviveT = 6; $('srReviveGo').hidden = save.lives < 1; $('srReviveShield').hidden = shN() < 1; $('srReviveS').textContent = fmt(shN()); $('srReviveN').textContent = fmt(save.lives); $('srReviveT').textContent = '6'; setUI('revive'); }
 function declineRevive() { if (!reviveOffer) return; reviveOffer = false; gameOver(); }
@@ -1298,7 +1303,7 @@ function renderShop() {
     d.appendChild(b);
     if (!owned && iapP()) {
       var tr = it.cost >= 50000 ? 'royal' : 'std', ub = document.createElement('button'); ub.type = 'button'; ub.className = 'sr-btn sm usd'; ub.textContent = iapPrice[IAP_IDS[tr]] || (tr === 'royal' ? '$5' : '$2');
-      ub.addEventListener('click', function () { iapBuy(IAP_IDS[tr], function () { save.usdOwn[key] = 1; save.usdEq[shopTab] = idx; save[shopTab] = idx; persist(); AU.buy(); toast('تم فتح ' + it.name); renderShop(); }); });
+      ub.addEventListener('click', function () { ga('sr_buy_click', { item: tr, via: 'iap' }); iapBuy(IAP_IDS[tr], function () { save.usdOwn[key] = 1; save.usdEq[shopTab] = idx; save[shopTab] = idx; persist(); AU.buy(); toast('تم فتح ' + it.name); renderShop(); }); });
       d.appendChild(ub);
     }
     host.appendChild(d); shopPreview(cvs, shopTab, idx);
@@ -1309,27 +1314,31 @@ function renderShop() {
 var TRAD_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 function buyTradCoins(it, idx) { var tier = it.royal ? 'royal' : 'std'; spendCoins('x_' + tier, COIN_PRICE[tier], function () { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.buy(); toast('تم فتح زي ' + it.name); renderShop(); }); }
 function buyTrad(it, idx) {
+  ga('sr_buy_click', { item: it && it.royal ? 'royal' : 'std', via: iapP() ? 'iap' : 'web' });
   if (iapP()) { iapBuy(it && it.royal ? IAP_IDS.royal : IAP_IDS.std, function () { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.buy(); toast('تم فتح زي ' + it.name); renderShop(); }); return; }
   var P = { link: it && it.royal ? SR.trad.pay.linkRoyal : SR.trad.pay.link };
   if (!P.link) { toast('الشراء غير مفعّل بعد — قريبًا'); AU.tick(false); return; }
   try { window.open(P.link, '_blank', 'noopener'); } catch (e) {}
+  return true;
 }
 function redeemTrad(it, idx, key, btn) {
   if (!key) { toast('الصق المفتاح أولًا'); return; }
-  btn.disabled = true;
+  btn.disabled = true; ga('sr_key_submit', { item: it.royal ? 'royal' : 'std' });
   fetch('/api/sr-license', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key, tier: it.royal ? 'royal' : 'std' }) })
     .then(function (r) { return r.json().catch(function () { return { ok: false, err: 'net' }; }); })
     .then(function (d) {
       btn.disabled = false;
-      if (d && d.ok) { save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.ui(); toast('تم فتح زي ' + it.name); renderShop(); return; }
+      if (d && !d.ok) ga('sr_key_fail', { item: it.royal ? 'royal' : 'std', err: String(d.err || 'unknown').slice(0, 20) });
+      if (d && d.ok) { ga('sr_key_success', { item: it.royal ? 'royal' : 'std' }); save.tradOwn[it.id] = 1; save.trad = idx; persist(); AU.ui(); toast('تم فتح زي ' + it.name); renderShop(); return; }
       var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
       toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
     })
-    .catch(function () { btn.disabled = false; toast('تعذّر الاتصال، حاول لاحقًا'); });
+    .catch(function () { btn.disabled = false; ga('sr_key_fail', { item: it.royal ? 'royal' : 'std', err: 'net' }); toast('تعذّر الاتصال، حاول لاحقًا'); });
 }
 function renderTrad(host) {
   iapLoad();
   SR.trad.list.forEach(function (it, idx) {
+    var row = null;
     var owned = idx === 0 || !!save.tradOwn[it.id] || !!(SR.comm && SR.comm.has(it.id)), eq = save.trad === idx;
     if (it.royal && !SR.trad.list[idx - 1].royal) { var hd = document.createElement('div'); hd.className = 'sr-sec'; hd.textContent = '✦ الأطقم الملكية — ذهب وجواهر وعباءة ✦'; host.appendChild(hd); }
     var d = document.createElement('div'); d.className = 'sr-item t' + shopTier('trad', idx) + (eq ? ' eq' : '') + (idx ? ' lux' : '') + (it.royal ? ' royal' : '');
@@ -1348,12 +1357,12 @@ function renderTrad(host) {
       cb.addEventListener('click', function () { buyTradCoins(it, idx); }); b.appendChild(cb);
       if (usdOk) {
         var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || '$' + it.usd;
-        db.addEventListener('click', function () { buyTrad(it, idx); }); b.appendChild(db);
+        db.addEventListener('click', function () { if (buyTrad(it, idx) && row) { row.hidden = false; var ki = row.querySelector('input'); if (ki) ki.focus(); } }); b.appendChild(db);
       }
     }
     d.appendChild(b);
     if (!owned && !TRAD_NATIVE && usdOk) {
-      var row = document.createElement('div'); row.className = 'sr-key'; row.hidden = true;
+      row = document.createElement('div'); row.className = 'sr-key'; row.hidden = true;
       var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'الصق المفتاح هنا'; inp.setAttribute('dir', 'ltr'); inp.autocomplete = 'off'; inp.maxLength = 64;
       var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'sr-btn sm'; ok.textContent = 'تفعيل';
       ok.addEventListener('click', function () { redeemTrad(it, idx, inp.value.trim(), ok); });
@@ -1383,7 +1392,7 @@ function renderUpg(host) {
     d.appendChild(b); host.appendChild(d);
   });
 }
-function openShop(from) { shopFrom = from; AU.ensure(); AU.ui(); renderShop(); setUI('shop'); }
+function openShop(from) { ga('sr_shop_open', { place: from || 'menu' }); shopFrom = from; AU.ensure(); AU.ui(); renderShop(); setUI('shop'); }
 function closeShop() { shopStop(); AU.ui(); setUI(shopFrom === 'over' ? 'over' : 'menu'); updateMenuStats(); }
 
 /* ---------- share ---------- */
