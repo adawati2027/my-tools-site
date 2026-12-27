@@ -2331,9 +2331,16 @@ function buildMiniCard(id, t, base) {
   a.href = favMeta.url;
   a.className = 'tool-card';
   a.style.position = 'relative';
+  var ft = String(favMeta.title || ''), fi = '🔧';
+  try {
+    var BS = String.fromCharCode(92), P = BS + 'p{Extended_Pictographic}' + BS + 'uFE0F?', S = BS + 's*';
+    var em = ft.match(new RegExp('^' + S + '(' + P + ')' + S, 'u')) || ft.match(new RegExp(S + '(' + P + ')' + S + '$', 'u'));
+    if (em) { fi = em[1]; ft = ft.replace(em[0], ' ').trim(); }
+  } catch (e) {}
+  ft = ft.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   a.innerHTML =
-    '<div class="tool-icon-wrap" style="background:#f0f9ff;">🔧</div>' +
-    '<div class="tool-card-title">' + favMeta.title + '</div>' +
+    '<div class="tool-icon-wrap" style="background:rgba(99,102,241,.16);">' + fi + '</div>' +
+    '<div class="tool-card-title" dir="auto">' + ft + '</div>' +
     '<div class="tool-card-desc"></div>' +
     '<div class="tool-card-arrow">' + (t.start || '→') + '</div>';
   return a;
