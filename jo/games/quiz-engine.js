@@ -142,6 +142,7 @@ function qt(key) { return QT[quizLang][key]; }
 
 function qGetHomeHref() {
   try {
+    if (window.bcCountry && window.bcCountry()) return window.bcCountry() + '/';
     var country = sessionStorage.getItem('adawati_country');
     var countryHubMap = { OM: 'om/', SA: 'sa/', JO: 'jo/', AE: 'ae/', US: 'us/', GB: 'uk/', EG: 'eg/', IN: 'in/', PK: 'pk/', BD: 'bd/', PH: 'ph/' };
     if (country && countryHubMap[country]) return countryHubMap[country];
@@ -1249,7 +1250,7 @@ function showSoloExtras() {
     ex.innerHTML =
       '<div style="' + row + '"><a id="soloNextBtn" href="' + nextQuizHref() + '" style="' + b + 'background:var(--primary);color:#fff;">' + st('next') + '</a><button id="soloAgainBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('again') + '</button>' +
       '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
-      '<a href="/jo/games/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
+      '<a href="' + (window.bcCountry && window.bcCountry() ? '/' + window.bcCountry() + '/' : '/jo/games/') + '" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
     document.getElementById('resultArea').appendChild(ex);
     document.getElementById('soloAgainBtn').onclick = restart;
     document.getElementById('soloChalBtn').onclick = function() {
