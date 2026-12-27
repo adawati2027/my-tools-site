@@ -130,6 +130,7 @@ const countryTools = [
   `${BASE}/jo/games/logo-quiz/`,
   `${BASE}/jo/games/wordle/`,
   `${BASE}/jo/games/who-is-smarter/`,
+  `${BASE}/jo/games/daily-challenge/`,
   `${BASE}/jo/today/`,
   `${BASE}/jo/tools/weighted-average/`,
   `${BASE}/jo/tools/time-calculator/`,
