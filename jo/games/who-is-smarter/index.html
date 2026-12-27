@@ -223,6 +223,10 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 .tc-row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tc)}
 .tc-row .sc{direction:ltr;unicode-bidi:isolate;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
 .tc-btns{display:grid;gap:10px;max-width:640px;margin:0 auto}
+.tc-wa{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 8px 24px rgba(5,150,105,.35)}
+.tc-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tc-row2 .tc-ghost{padding:6px 10px;line-height:1.25;text-align:center}
+.tc-msg{text-align:center;font-weight:800;font-size:14px;color:var(--text-muted);min-height:20px;margin:0}
+.tc-prev{text-align:center}.tc-prev canvas{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 12px;border-radius:18px;box-shadow:var(--shadow-xl)}
 .tc-cta{margin:16px auto 0;max-width:640px;padding:18px 16px;border-radius:var(--radius-lg);background:linear-gradient(150deg,#eef2ff,#fff7e6);border:1.5px solid #f7b08c;text-align:center}
 .tc-cta b{display:block;font-size:17px;font-weight:900;margin-bottom:4px;color:#222}
 .tc-cta p{font-size:13px;color:#555;margin-bottom:12px}
@@ -309,8 +313,14 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
     <div class="tc-win"><div class="tr">🏆</div><h2 id="tcWinT"></h2><p id="tcWinS"></p></div>
     <div class="tc-rank" id="tcRank"></div>
     <div class="tc-btns">
+      <button type="button" class="tc-go tc-wa" id="tcShare">شارك النتيجة 📤</button>
+      <div class="tc-row2">
+        <button type="button" class="tc-ghost" id="tcWa">إرسال عبر واتساب</button>
+        <button type="button" class="tc-ghost" id="tcCopy">نسخ الرابط</button>
+      </div>
+      <p class="tc-msg" id="tcShareMsg" role="status" aria-live="polite"></p>
+      <div class="tc-prev" id="tcPrev" hidden><div id="tcPrevBox"></div><button type="button" class="tc-ghost" id="tcSave">حفظ الصورة</button></div>
       <button type="button" class="tc-go" id="tcAgain">لعبة جديدة 🔄</button>
-      <button type="button" class="tc-ghost" id="tcShare">مشاركة النتيجة 📤</button>
     </div>
     <div class="tc-cta" id="tcCta">
       <b>العبوا أكثر مع تطبيق Adawati</b>
@@ -737,14 +747,53 @@ function armBtn(id,label,fn){
 }
 armBtn('tcFinish','إنهاء اللعبة',finish);
 armBtn('tcExit','خروج',function(){G=null;try{localStorage.removeItem(KEY)}catch(e){}show('sSetup');renderNames();renderCats()});
-$('tcAgain').onclick=function(){G=null;show('sSetup');renderNames();renderCats();stopFx()};
+$('tcAgain').onclick=function(){G=null;$('tcPrev').hidden=true;$('tcPrevBox').textContent='';shareBlob=null;shareMsg('');show('sSetup');renderNames();renderCats();stopFx()};
+var SHARE_URL='https://adawati.space/jo/games/who-is-smarter/?utm_source=share';
+var shareBlob=null,shareMsgT=0,AR_LBL={};
+function CT(){return window.TCCard?window.TCCard.tx():null}
+function shareMsg(m){var e=$('tcShareMsg');e.textContent=m||'';clearTimeout(shareMsgT);if(m)shareMsgT=setTimeout(function(){e.textContent=''},4000)}
+function shareLabels(){
+  var t=CT(),ar=!t||window.TCCard.lang()==='ar';
+  [['tcShare','btnShare'],['tcWa','btnWa'],['tcCopy','btnCopy'],['tcSave','btnSave']].forEach(function(p){
+    var b=$(p[0]);if(!(p[0] in AR_LBL))AR_LBL[p[0]]=b.textContent;
+    b.textContent=ar?AR_LBL[p[0]]:t[p[1]];
+  });
+}
+shareLabels();window.addEventListener('load',shareLabels);window.addEventListener('adawati-lang',function(){shareLabels();$('tcPrev').hidden=true;$('tcPrevBox').textContent='';shareBlob=null});
+function rankedNow(){return G?ranking():null}
+function copyText(s){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s);
+  return new Promise(function(res,rej){try{var a=el('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');document.body.removeChild(a);ok?res():rej()}catch(e){rej(e)}});
+}
+function saveBlob(b){
+  var u=URL.createObjectURL(b),a=el('a');a.href=u;a.download='who-is-smarter.png';a.rel='noopener';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
 $('tcShare').onclick=function(){
-  var url='https://adawati.space/jo/games/who-is-smarter/?utm_source=share';
-  var txt='لعبنا «مين الأذكى؟» على Adawati — '+((G&&G.result&&G.result.title)||'')+' بـ '+((G&&G.result&&G.result.top)||0)+' نقطة! جرّبوا اللعبة:';
-  var b=$('tcShare');
-  if(navigator.share){navigator.share({title:'مين الأذكى؟',text:txt,url:url}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+url).then(function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='مشاركة النتيجة 📤'},2000)}).catch(function(){})}
-  ga('share',{method:navigator.share?'native':'copy',content_type:'who_is_smarter'});
+  var r=rankedNow(),C=window.TCCard;if(!r||!C)return;
+  var t=C.tx(),b=$('tcShare');b.disabled=true;shareMsg(t.busy);
+  C.make(r,tcol).then(function(cv){
+    var box=$('tcPrevBox');box.textContent='';cv.setAttribute('role','img');cv.setAttribute('aria-label',C.summary(r).title);box.appendChild(cv);$('tcPrev').hidden=false;
+    return C.toBlob(cv);
+  }).then(function(blob){
+    shareBlob=blob;
+    var file=new File([blob],'who-is-smarter.png',{type:'image/png'}),text=C.shareText(r)+' '+SHARE_URL;
+    var canFile=navigator.share&&navigator.canShare&&navigator.canShare({files:[file]});
+    ga('share',{method:canFile?'native_file':'download',content_type:'who_is_smarter_card'});
+    if(canFile)return navigator.share({files:[file],text:text,title:t.brand}).then(function(){shareMsg('')}).catch(function(e){if(e&&e.name==='AbortError')return;saveBlob(blob);shareMsg(t.saved)});
+    saveBlob(blob);shareMsg(t.saved);
+  }).catch(function(){shareMsg(t.err)}).then(function(){b.disabled=false});
+};
+$('tcSave').onclick=function(){if(shareBlob){saveBlob(shareBlob);shareMsg(CT().saved)}};
+$('tcWa').onclick=function(){
+  var r=rankedNow(),C=window.TCCard;if(!r||!C)return;
+  ga('share',{method:'whatsapp_text',content_type:'who_is_smarter_card'});
+  window.open('https://wa.me/?text='+encodeURIComponent(C.shareText(r)+' '+SHARE_URL),'_blank','noopener');
+};
+$('tcCopy').onclick=function(){
+  var t=CT();
+  ga('share',{method:'copy',content_type:'who_is_smarter_card'});
+  copyText(SHARE_URL).then(function(){shareMsg(t.copied)}).catch(function(){shareMsg(SHARE_URL)});
 };
 ['tcPlay','tcIos'].forEach(function(id){$(id).addEventListener('click',function(){ga('install_click',{source:'team_end',store:id==='tcPlay'?'play':'ios'})})});
 
@@ -778,6 +827,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="jo/games/who-is-smarter/icons.js?v=3" defer></script>
+<script src="jo/games/who-is-smarter/share-card.js?v=1" defer></script>
 <script src="/game-fs.js?v=3" defer></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="back-country.js?v=2"></script>
