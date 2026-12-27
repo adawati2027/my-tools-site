@@ -1,5 +1,5 @@
 (function () {
-  var CC = ['om', 'sa', 'ae', 'eg', 'in', 'pk', 'bd', 'ph'];
+  var CC = ['om', 'sa', 'ae', 'eg', 'in', 'pk', 'bd', 'ph', 'us', 'uk'];
   var KEY = 'srFrom';
   function detect() {
     var cc = '';
