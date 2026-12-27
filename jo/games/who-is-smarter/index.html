@@ -98,6 +98,19 @@
 .tc-resume button{min-height:44px;padding:0 14px;border-radius:var(--radius-sm);border:none;background:#c81e1e;color:#fff;font:800 13px inherit;font-family:inherit;cursor:pointer}
 .tc-resume button+button{background:transparent;color:inherit;border:1.5px solid currentColor}
 
+
+/* video-fidelity pass */
+.tc-hero{background:linear-gradient(135deg,#e5322d,#f7941d);border-radius:18px;padding:22px 56px 20px;color:#fff;box-shadow:0 8px 24px rgba(229,50,45,.22)}
+.tc-hero h1{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:34px}
+.tc-hero p{color:rgba(255,255,255,.92)}
+.tc-hero .mb{background:rgba(255,255,255,.22);color:#fff;border:none;box-shadow:none;top:10px;inset-inline-end:10px}
+.tc-hero .mb+.mb{inset-inline-end:62px}
+.tc-cat:disabled{opacity:.72;cursor:not-allowed;filter:saturate(.7)}
+.tc-cat .n{font-size:13px;min-height:36px}
+@media (min-width:760px){.tc-sec.tc-catsec{max-width:980px}.tc-cats{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.tc-cat .n{font-size:14px}}
+body.tc-wide .tool-page.tc{max-width:min(1500px,100%)}
+@media (min-width:900px){body.tc-wide .gm-board{gap:16px 26px;padding:18px 22px}body.tc-wide .pl{min-height:52px;font-size:24px}body.tc-wide .bc .i{min-height:120px}body.tc-wide .bc .l{font-size:16px;min-height:40px}body.tc-wide .bc .i svg{max-height:190px}body.tc-wide .lfi .ic{width:30px;height:30px;padding:3px}body.tc-wide .lfi{gap:6px}body.tc-wide .tb .nm{font-size:16px}body.tc-wide .gm-bar .tb .sc b{font-size:30px}body.tc-wide .gm-top{padding:8px 18px}body.tc-wide .gm-top b{font-size:20px}}
+
 /* board */
 .gm{--r1:#e5322d;--r2:#f7941d;--pill:#d9d9de;--pillt:#8a0f0f;--card:#dbe8f6;--lab:#ff7b47;border-radius:16px;background:#f3f3f5;border:1.5px solid #e1e1e6}
 .gm-top{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;padding:6px 10px;background:linear-gradient(90deg,var(--r1),var(--r2));color:#fff;font-weight:800;font-size:13px;border-radius:14px 14px 0 0}
@@ -253,7 +266,7 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
       </div>
       <div class="tc-names" id="tcNames"></div>
     </div>
-    <div class="tc-sec">
+    <div class="tc-sec tc-catsec">
       <h2>اختاروا 6 فئات <small><span><span id="tcCatN">0</span> / 6</span> <button type="button" class="tc-link" id="tcRand">اختيار عشوائي 🎲</button></small></h2>
       <div class="tc-cats" id="tcCats"></div>
     </div>
@@ -407,7 +420,7 @@ $('qPause').innerHTML=svg('ui_pause');
 $('qCallI').innerHTML=svg('lf_call');
 
 /* ---------- setup ---------- */
-function show(id){['sSetup','sBoard','sEnd'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+function show(id){document.body.classList.toggle('tc-wide',id==='sBoard');['sSetup','sBoard','sEnd'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
 function renderNames(){
   var box=$('tcNames');box.textContent='';
   for(var i=0;i<pref.n;i++){
