@@ -393,7 +393,7 @@ const SHARED_HEAD = (p) => {
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
 </script>
-<link rel="stylesheet" href="../../../style.css?v=5">
+<link rel="stylesheet" href="../../../style.css?v=6">
 </head>`;
 };
 
