@@ -23,12 +23,12 @@ I['charades']=c(
  '<path d="M44 33q6-3 10 0M66 33q6-3 10 0" stroke="#3b2f2f" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
  '<rect x="56.5" y="42" width="7" height="26" rx="3.5" fill="#f2c49b" stroke="#c98f5e" stroke-width="1.6"/>'+
  '<rect x="50" y="62" width="20" height="14" rx="6" fill="#f2c49b" stroke="#c98f5e" stroke-width="1.6"/>'+
- '<path d="M88 22q6 6 0 12M95 18q9 10 0 20" fill="none" stroke="#ff7b47" stroke-width="3" stroke-linecap="round"/>');
+ '<path d="M88 22q6 6 0 12M95 18q9 10 0 20" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>');
 
 I['logo-quiz']=c(
  '<rect x="26" y="10" width="68" height="68" rx="14" fill="#fff" stroke="#2b3a55" stroke-width="4"/>'+
  '<polygon points="60,23 66,38 82,38.5 69.5,48.5 73.5,64 60,55 46.5,64 50.5,48.5 38,38.5 54,38" fill="#f7b731"/>'+
- '<circle cx="90" cy="76" r="11" fill="#ff7b47" stroke="#fff" stroke-width="3"/>'+
+ '<circle cx="90" cy="76" r="11" fill="#6366f1" stroke="#fff" stroke-width="3"/>'+
  '<path d="M85.5 76.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
 
 I['world-flags']=c(
@@ -63,7 +63,7 @@ I['uae-quiz']=c(
  '<path d="M0 84H120V90H0Z" fill="#e9c58a"/>');
 
 I['egypt-quiz']=c(
- '<circle cx="98" cy="20" r="10" fill="#ff7b47"/>'+
+ '<circle cx="98" cy="20" r="10" fill="#6366f1"/>'+
  '<polygon points="76,78 98,48 118,78" fill="#e8b445"/>'+
  '<polygon points="98,48 118,78 98,78" fill="#c9962a"/>'+
  '<polygon points="12,78 54,16 96,78" fill="#f7c548"/>'+
@@ -92,7 +92,7 @@ I['songs-quiz']=c(
  '<ellipse cx="80" cy="60" rx="11" ry="8" transform="rotate(-20 80 60)" fill="#2b3a55"/>'+
  '<rect x="45" y="22" width="5" height="46" rx="2" fill="#2b3a55"/>'+
  '<rect x="87" y="14" width="5" height="46" rx="2" fill="#2b3a55"/>'+
- '<polygon points="45,22 92,12 92,24 45,34" fill="#ff7b47"/>'+
+ '<polygon points="45,22 92,12 92,24 45,34" fill="#6366f1"/>'+
  '<circle cx="20" cy="30" r="4" fill="#f7b731"/><circle cx="104" cy="40" r="3" fill="#f7b731"/>');
 
 I['world-football-quiz']=c(
@@ -114,14 +114,14 @@ I['science-quiz']=c(
  '<path d="M40.5 54H79.5L88 68Q92 78 82 78H38Q28 78 32 68Z" fill="#3fae62"/>'+
  '<path d="M52 10H68V34L88 68Q92 78 82 78H38Q28 78 32 68L52 34Z" fill="none" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/>'+
  '<rect x="48" y="6" width="24" height="6" rx="3" fill="#2b3a55"/>'+
- '<circle cx="54" cy="66" r="3.5" fill="#fff"/><circle cx="68" cy="62" r="2.5" fill="#fff"/><circle cx="62" cy="22" r="3" fill="#ff7b47"/><circle cx="66" cy="46" r="3.5" fill="#ff7b47"/>');
+ '<circle cx="54" cy="66" r="3.5" fill="#fff"/><circle cx="68" cy="62" r="2.5" fill="#fff"/><circle cx="62" cy="22" r="3" fill="#6366f1"/><circle cx="66" cy="46" r="3.5" fill="#6366f1"/>');
 
 I['geography-quiz']=c(
  '<circle cx="60" cy="42" r="31" fill="#4aa3df"/>'+
  '<path d="M42 28Q50 18 62 22Q70 28 60 36Q54 42 56 50Q46 54 42 46Q36 38 42 28Z" fill="#3fae62"/>'+
  '<path d="M70 50Q80 44 84 52Q86 62 76 66Q66 64 70 50Z" fill="#3fae62"/>'+
  '<circle cx="60" cy="42" r="31" fill="none" stroke="#2b3a55" stroke-width="3.5"/>'+
- '<path d="M34 82Q60 70 86 82" fill="none" stroke="#ff7b47" stroke-width="5" stroke-linecap="round"/>'+
+ '<path d="M34 82Q60 70 86 82" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round"/>'+
  '<path d="M60 73V80" stroke="#2b3a55" stroke-width="4"/>');
 
 I['islamic-history-quiz']=c(
@@ -136,7 +136,7 @@ I['islamic-history-quiz']=c(
  '<path d="M54 84V76a6 6 0 0 1 12 0V84Z" fill="#2b3a55"/>');
 
 I['inventions-quiz']=c(
- '<g stroke="#ff7b47" stroke-width="4" stroke-linecap="round"><path d="M60 3V9M32 12L37 17M88 12L83 17M18 38H25M95 38H102"/></g>'+
+ '<g stroke="#6366f1" stroke-width="4" stroke-linecap="round"><path d="M60 3V9M32 12L37 17M88 12L83 17M18 38H25M95 38H102"/></g>'+
  '<circle cx="60" cy="38" r="23" fill="#f7d154"/>'+
  '<path d="M45 58Q60 70 75 58L72 53H48Z" fill="#f7d154"/>'+
  '<rect x="49" y="58" width="22" height="10" rx="3" fill="#cfd6e0"/>'+
@@ -157,19 +157,19 @@ I['animals-quiz']=c(
 I['arabic-language-quiz']=c(
  '<path d="M20 64L58 70V84L20 78Z" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>'+
  '<path d="M100 64L62 70V84L100 78Z" fill="#fff" stroke="#2b3a55" stroke-width="3" stroke-linejoin="round"/>'+
- '<circle cx="60" cy="36" r="30" fill="#ff7b47"/>'+
+ '<circle cx="60" cy="36" r="30" fill="#6366f1"/>'+
  '<text x="60" y="52" text-anchor="middle" font-family="Cairo,Tahoma,Arial,sans-serif" font-weight="900" font-size="46" fill="#fff">ض</text>');
 
 I['arabic-proverbs-quiz']=c(
  '<rect x="16" y="12" width="88" height="54" rx="16" fill="#fff" stroke="#2b3a55" stroke-width="3.5"/>'+
  '<path d="M38 66L30 84L56 66Z" fill="#fff" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/>'+
  '<path d="M37 64.5H55" stroke="#fff" stroke-width="5"/>'+
- '<circle cx="45" cy="34" r="8" fill="#ff7b47"/><circle cx="73" cy="34" r="8" fill="#ff7b47"/>'+
- '<path d="M52 35Q52 48 41 52M80 35Q80 48 69 52" fill="none" stroke="#ff7b47" stroke-width="6" stroke-linecap="round"/>');
+ '<circle cx="45" cy="34" r="8" fill="#6366f1"/><circle cx="73" cy="34" r="8" fill="#6366f1"/>'+
+ '<path d="M52 35Q52 48 41 52M80 35Q80 48 69 52" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>');
 
 I['cooking-quiz']=c(
  '<path d="M38 72V54C24 52 22 28 40 26C42 10 70 8 76 26C94 28 92 52 80 54V72Z" fill="#fff" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/>'+
- '<rect x="38" y="60" width="42" height="14" rx="2" fill="#ff7b47" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/>'+
+ '<rect x="38" y="60" width="42" height="14" rx="2" fill="#6366f1" stroke="#2b3a55" stroke-width="3.5" stroke-linejoin="round"/>'+
  '<path d="M52 36V52M64 34V52M76 38V52" stroke="#cfd6e0" stroke-width="3" stroke-linecap="round"/>'+
  '<path d="M96 40Q104 52 96 70" fill="none" stroke="#f7b731" stroke-width="4" stroke-linecap="round"/>');
 
@@ -184,9 +184,9 @@ I['math-quiz']=c(
  '<rect x="34" y="6" width="52" height="78" rx="8" fill="#2b3a55"/>'+
  '<rect x="40" y="12" width="40" height="17" rx="3" fill="#b7e4c7"/>'+
  '<g fill="#fff"><rect x="40" y="35" width="11" height="11" rx="3"/><rect x="54.5" y="35" width="11" height="11" rx="3"/><rect x="40" y="50" width="11" height="11" rx="3"/><rect x="54.5" y="50" width="11" height="11" rx="3"/><rect x="40" y="65" width="11" height="11" rx="3"/><rect x="54.5" y="65" width="11" height="11" rx="3"/></g>'+
- '<g fill="#ff7b47"><rect x="69" y="35" width="11" height="26" rx="3"/><rect x="69" y="65" width="11" height="11" rx="3"/></g>'+
+ '<g fill="#6366f1"><rect x="69" y="35" width="11" height="26" rx="3"/><rect x="69" y="65" width="11" height="11" rx="3"/></g>'+
  '<path d="M14 30H28M21 23V37" stroke="#f7b731" stroke-width="4.5" stroke-linecap="round"/>'+
- '<path d="M95 55L107 67M107 55L95 67" stroke="#ff7b47" stroke-width="4.5" stroke-linecap="round"/>');
+ '<path d="M95 55L107 67M107 55L95 67" stroke="#6366f1" stroke-width="4.5" stroke-linecap="round"/>');
 
 /* lifelines — 64x64 */
 I.lf_two=l(
