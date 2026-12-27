@@ -423,8 +423,96 @@ QT.en.close_btn = '✕ Close';
 QT.en.app_line = '📱 Get the Adawati app: ';
 function qt(key) { return QT[quizLang][key]; }
 
+// Localized quiz content for fr/es/de/ru (question text stays Arabic). Names are keyed by gameId.
+const QL = {
+  names: {
+    'uae-quiz': ['Émirats arabes unis', 'Emiratos Árabes Unidos', 'Vereinigte Arabische Emirate', 'Объединённые Арабские Эмираты', '🇦🇪'],
+    'egypt-quiz': ['Égypte', 'Egipto', 'Ägypten', 'Египет', '🇪🇬'],
+    'oman-quiz': ['Oman', 'Omán', 'Oman', 'Оман', '🇴🇲'],
+    'saudi-quiz': ['Arabie saoudite', 'Arabia Saudí', 'Saudi-Arabien', 'Саудовская Аравия', '🇸🇦'],
+    'jordan-quiz': ['Jordanie', 'Jordania', 'Jordanien', 'Иордания', '🇯🇴'],
+    'animals-quiz': ['Animaux et nature', 'Animales y naturaleza', 'Tiere und Natur', 'Животные и природа', '🦁'],
+    'arabic-language-quiz': ['Langue arabe', 'Lengua árabe', 'Arabische Sprache', 'Арабский язык', '📖'],
+    'arabic-proverbs-quiz': ['Proverbes arabes', 'Proverbios árabes', 'Arabische Sprichwörter', 'Арабские пословицы', '💬'],
+    'cooking-quiz': ['Cuisine : faits et anecdotes', 'Cocina: datos y curiosidades', 'Kochen: Wissen und Kurioses', 'Кулинария: факты и интересное', '🍳'],
+    'culture-quiz': ['Culture', 'Cultura', 'Kultur', 'Культура', '🎭'],
+    'english-quiz': ['Anglais', 'Inglés', 'Englisch', 'Английский язык', '🔤'],
+    'general-quiz': ['Culture générale', 'Cultura general', 'Allgemeinwissen', 'Общие знания', '🌐'],
+    'geography-quiz': ['Géographie du monde', 'Geografía mundial', 'Weltgeografie', 'География мира', '🌍'],
+    'inventions-quiz': ['Inventions et découvertes', 'Inventos y descubrimientos', 'Erfindungen und Entdeckungen', 'Изобретения и открытия', '💡'],
+    'islamic-history-quiz': ['Histoire islamique', 'Historia islámica', 'Islamische Geschichte', 'История ислама', '☪️'],
+    'logo-quiz': ['Devine le logo', 'Adivina el logotipo', 'Errate das Logo', 'Угадай логотип', '🏢'],
+    'makeup-quiz': ['Maquillage : faits et anecdotes', 'Maquillaje: datos y curiosidades', 'Make-up: Wissen und Kurioses', 'Макияж: факты и интересное', '💄'],
+    'math-quiz': ['Maths : faits et histoire', 'Matemáticas: datos e historia', 'Mathe: Fakten und Geschichte', 'Математика: факты и история', '🧮'],
+    'science-quiz': ['Sciences et technologies', 'Ciencia y tecnología', 'Wissenschaft und Technik', 'Наука и технологии', '🔬'],
+    'songs-quiz': ['Devine le chanteur', 'Adivina el cantante', 'Errate den Sänger', 'Угадай исполнителя', '🎵'],
+    'world-football-quiz': ['Football mondial', 'Fútbol mundial', 'Weltfußball', 'Мировой футбол', '⚽'],
+    'world-sports-quiz': ['Sports du monde', 'Deportes del mundo', 'Weltsport', 'Мировой спорт', '🏆']
+  },
+  idx: { fr: 0, es: 1, de: 2, ru: 3 },
+  title: {
+    fr: function(n, e) { return 'Quiz : ' + n + ' ' + e; },
+    es: function(n, e) { return 'Quiz: ' + n + ' ' + e; },
+    de: function(n, e) { return 'Quiz: ' + n + ' ' + e; },
+    ru: function(n, e) { return 'Викторина: ' + n + ' ' + e; }
+  },
+  chal: {
+    fr: function(n) { return 'Je te défie au quiz « ' + n + ' » — prêt à jouer ?'; },
+    es: function(n) { return 'Te reto al quiz «' + n + '» — ¿listo para competir?'; },
+    de: function(n) { return 'Ich fordere dich beim Quiz „' + n + '“ heraus — bist du bereit?'; },
+    ru: function(n) { return 'Бросаю тебе вызов в викторине «' + n + '» — готов сразиться?'; }
+  },
+  res: {
+    fr: function(s, t, p, n, e) { return "J'ai obtenu " + s + '/' + t + ' (' + p + '%) au quiz « ' + n + ' » ' + e + " Essaie de me battre !"; },
+    es: function(s, t, p, n, e) { return 'Saqué ' + s + '/' + t + ' (' + p + '%) en el quiz «' + n + '» ' + e + ' ¡A ver si me superas!'; },
+    de: function(s, t, p, n, e) { return 'Ich habe ' + s + '/' + t + ' (' + p + '%) beim Quiz „' + n + '“ erreicht ' + e + ' Schlag mich, wenn du kannst!'; },
+    ru: function(s, t, p, n, e) { return 'Мой результат: ' + s + '/' + t + ' (' + p + '%) в викторине «' + n + '» ' + e + ' Попробуй меня обойти!'; }
+  },
+  msgs: {
+    fr: ['Expert ! Des connaissances impressionnantes.', 'Excellent niveau, bravo !', 'Pas mal, mais tu peux encore progresser.', "C'est le moment d'en apprendre davantage !"],
+    es: ['¡Experto! Conocimientos impresionantes.', '¡Excelente nivel, bravo!', 'Nada mal, pero aún puedes mejorar.', '¡Es hora de aprender un poco más!'],
+    de: ['Experte! Beeindruckendes Wissen.', 'Sehr starkes Ergebnis, bravo!', 'Nicht schlecht, aber da geht noch mehr.', 'Zeit, noch ein bisschen mehr zu lernen!'],
+    ru: ['Эксперт! Впечатляющие знания.', 'Отличный результат, браво!', 'Неплохо, но есть куда расти.', 'Самое время узнать побольше!']
+  },
+  labels: {
+    Mixed: ['Mixte', 'Mixto', 'Gemischt', 'Смешанный'],
+    Medium: ['Moyen', 'Medio', 'Mittel', 'Средний'],
+    Hard: ['Difficile', 'Difícil', 'Schwer', 'Сложный'],
+    Mix: ['Mix', 'Mix', 'Mix', 'Микс'],
+    Arabic: ['Arabe', 'Árabe', 'Arabisch', 'Арабские'],
+    Foreign: ['Étranger', 'Extranjero', 'Ausländisch', 'Зарубежные']
+  }
+};
+function qlOn() { return !!QL.idx.hasOwnProperty(quizLang); }
+function qlName() {
+  var n = QL.names[QUIZ_CONFIG.gameId];
+  return n ? { name: n[QL.idx[quizLang]], emoji: n[4] } : null;
+}
+function qLabel(o) {
+  var en = o.labelEn;
+  if (!en) return o.label;
+  if (quizLang === 'ar') return o.label;
+  if (qlOn()) {
+    var i = en.indexOf(' ');
+    var key = i > -1 ? en.slice(i + 1) : en;
+    var tr = QL.labels[key];
+    if (tr) return (i > -1 ? en.slice(0, i + 1) : '') + tr[QL.idx[quizLang]];
+  }
+  return en;
+}
+function qCountryCode() {
+  try {
+    var seg = location.pathname.split('/')[1];
+    if (['om', 'sa', 'ae', 'eg', 'in', 'pk', 'bd', 'ph'].indexOf(seg) > -1) return seg;
+    if (window.bcCountry && window.bcCountry()) return window.bcCountry();
+  } catch (e) {}
+  return '';
+}
+
 function qGetHomeHref() {
   try {
+    var pc = qCountryCode();
+    if (pc) return pc + '/';
     if (window.bcCountry && window.bcCountry()) return window.bcCountry() + '/';
     var country = sessionStorage.getItem('adawati_country');
     var countryHubMap = { OM: 'om/', SA: 'sa/', JO: 'jo/', AE: 'ae/', US: 'us/', GB: 'uk/', EG: 'eg/', IN: 'in/', PK: 'pk/', BD: 'bd/', PH: 'ph/' };
@@ -491,7 +579,7 @@ function initCategorySelector() {
   if (!area || !QUIZ_CONFIG.categories) return;
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.categories.map(function(c) {
-    var label = (quizLang !== 'ar' && c.labelEn) ? c.labelEn : c.label;
+    var label = qLabel(c);
     return '<button type="button" class="cat-select-btn" data-cat="' + c.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (c.key === selectedCategory ? 'var(--primary)' : 'var(--surface)') + ';color:' + (c.key === selectedCategory ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.cat-select-btn').forEach(function(btn) {
@@ -511,7 +599,7 @@ function initDifficultySelector() {
   if (!area || !QUIZ_CONFIG.difficulties) return;
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.difficulties.map(function(d) {
-    var label = (quizLang !== 'ar' && d.labelEn) ? d.labelEn : d.label;
+    var label = qLabel(d);
     return '<button type="button" class="diff-select-btn" data-diff="' + d.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (d.key === selectedDifficulty ? 'var(--primary)' : 'var(--surface)') + ';color:' + (d.key === selectedDifficulty ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.diff-select-btn').forEach(function(btn) {
@@ -898,16 +986,22 @@ function buildLeaderboardShareText() {
 }
 
 function qShareTitle() {
+  if (qlOn() && qlName()) { var nn = qlName(); return QL.title[quizLang](nn.name, nn.emoji); }
   return (quizLang !== 'ar' && QUIZ_CONFIG.shareTitleEn) ? QUIZ_CONFIG.shareTitleEn : QUIZ_CONFIG.shareTitle;
 }
 function qChallengeText() {
+  if (qlOn() && qlName()) return QL.chal[quizLang](qlName().name);
   return (quizLang !== 'ar' && QUIZ_CONFIG.challengeTextEn) ? QUIZ_CONFIG.challengeTextEn : QUIZ_CONFIG.challengeText;
 }
 function qResultText(score, total, pct) {
+  if (qlOn() && qlName()) { var rn = qlName(); return QL.res[quizLang](score, total, pct, rn.name, rn.emoji); }
   const fn = (quizLang !== 'ar' && QUIZ_CONFIG.resultTextEn) ? QUIZ_CONFIG.resultTextEn : QUIZ_CONFIG.resultText;
   return fn(score, total, pct);
 }
 function qResultMessages() {
+  if (qlOn() && QUIZ_CONFIG.resultMessagesEn) {
+    return QUIZ_CONFIG.resultMessagesEn.map(function(r, i) { return { min: r.min, emoji: r.emoji, msg: QL.msgs[quizLang][Math.min(i, 3)] }; });
+  }
   return (quizLang !== 'ar' && QUIZ_CONFIG.resultMessagesEn) ? QUIZ_CONFIG.resultMessagesEn : QUIZ_CONFIG.resultMessages;
 }
 
@@ -1584,7 +1678,7 @@ function showSoloExtras() {
     ex.innerHTML =
       '<div style="' + row + '"><a id="soloNextBtn" href="' + nextQuizHref() + '" style="' + b + 'background:var(--primary);color:#fff;">' + st('next') + '</a><button id="soloAgainBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('again') + '</button>' +
       '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
-      '<a href="' + (window.bcCountry && window.bcCountry() ? '/' + window.bcCountry() + '/' : '/jo/games/') + '" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
+      '<a href="' + (qCountryCode() ? '/' + qCountryCode() + '/' : '/jo/games/') + '" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
     document.getElementById('resultArea').appendChild(ex);
     document.getElementById('soloAgainBtn').onclick = restart;
     document.getElementById('soloChalBtn').onclick = function() {
