@@ -353,7 +353,7 @@ function loadLangPack(lang) {
   if (_langPackPromises[lang]) return _langPackPromises[lang];
   var p = new Promise(function(resolve, reject) {
     var s = document.createElement('script');
-    s.src = I18N_BASE + 'i18n-lang-' + lang + '.js?v=3';
+    s.src = I18N_BASE + 'i18n-lang-' + lang + '.js?v=4';
     s.onload = function() { resolve(); };
     s.onerror = function() { reject(new Error('lang pack failed: ' + lang)); };
     document.head.appendChild(s);
@@ -384,6 +384,7 @@ function _langVariantUrl(lang) {
   return target + location.search + location.hash;
 }
 
+var _ttl = { base: null, cur: null };
 function setLang(lang) {
   localStorage.setItem('lang', lang);
   var variantUrl = _langVariantUrl(lang);
@@ -428,6 +429,21 @@ function setLang(lang) {
   if (cc && typeof COUNTRY_DATA !== 'undefined' && COUNTRY_DATA[cc] && document.getElementById('countrySection')) {
     renderCountrySection(cc);
   }
+  // Re-render Favorites/Recent, PWA + offline banners in the new language
+  if (document.getElementById('toolsGrid')) { renderFavSection(); renderRecentSection(); injectStarBtns(); }
+  const pwaB = document.getElementById('pwaBanner');
+  if (pwaB) {
+    const pbSet = function(sel, txt) { const e = pwaB.querySelector(sel); if (e) e.textContent = txt; };
+    pbSet('.pwa-banner-title', '⚡ ' + (t.pwa_title || 'Install App'));
+    pbSet('.pwa-banner-sub', t.pwa_sub || 'Add to your home screen');
+    pbSet('.pwa-install-btn', t.pwa_install || 'Install');
+    pbSet('.pwa-dismiss-btn', t.pwa_later || 'Later');
+  }
+  if (document.getElementById('offlineBanner')) initOfflineBanner();
+  // Undo the previous language's dictionary-translated <title> before re-translating
+  if (_ttl.base === null) _ttl.base = document.title;
+  else if (document.title === _ttl.cur) document.title = _ttl.base;
+  _ttl.cur = null;
   // Update <title> and meta description per page
   const page = _getPageSlug();
   if (PAGE_META[page]) {
@@ -530,7 +546,7 @@ function _ddApply(lang) {
     _dd.busy = true;
     _ddWalk(document.body);
     var tk = _dd.look(_ddNorm(document.title || ''));
-    if (tk !== undefined) document.title = tk;
+    if (tk !== undefined) { document.title = tk; _ttl.cur = tk; }
     var md = document.querySelector('meta[name="description"]');
     if (md) { var mv = _dd.look(_ddNorm(md.getAttribute('content') || '')); if (mv !== undefined) md.setAttribute('content', mv); }
     if (_dd.obs) _dd.obs.takeRecords();
@@ -2299,11 +2315,47 @@ function captureFavMeta(id) {
   // itself so any page can be favorited, not just the ones in the registry.
   try {
     var meta = JSON.parse(localStorage.getItem('adawati_fav_meta') || '{}');
+    var cur = meta[id] || {};
     var h1 = document.querySelector('h1');
-    var title = (h1 && h1.textContent.trim()) || document.title.split('|')[0].split('—')[0].trim() || id;
-    meta[id] = { title: title, url: location.pathname };
+    var title = _favClean(h1 && h1.textContent) || _favClean(document.title.split('|')[0].split('—')[0]) || id;
+    var ul = localStorage.getItem('lang') || 'en';
+    var key = _favHasArabic(title) ? 'ar' : (ul === 'ar' ? 'en' : ul);
+    var titles = cur.titles || {};
+    titles[key] = title;
+    meta[id] = { title: title, titles: titles, icon: _favSplitEmoji(title).icon || cur.icon || '', url: location.pathname };
     localStorage.setItem('adawati_fav_meta', JSON.stringify(meta));
   } catch (e) {}
+}
+function _favClean(s) {
+  var out = '', sp = false;
+  s = String(s || '');
+  for (var i = 0; i < s.length; i++) {
+    if (s.charCodeAt(i) <= 32) { sp = out.length > 0; continue; }
+    out += (sp ? ' ' : '') + s.charAt(i); sp = false;
+  }
+  return out;
+}
+function _favHasArabic(s) {
+  for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c >= 1536 && c <= 1791) return true; }
+  return false;
+}
+function _favSplitEmoji(ft) {
+  var fi = '';
+  try {
+    var BS = String.fromCharCode(92), P = BS + 'p{Extended_Pictographic}' + BS + 'uFE0F?', S = BS + 's*';
+    var em = ft.match(new RegExp('^' + S + '(' + P + ')' + S, 'u')) || ft.match(new RegExp(S + '(' + P + ')' + S + '$', 'u'));
+    if (em) { fi = em[1]; ft = ft.replace(em[0], ' ').trim(); }
+  } catch (e) {}
+  return { icon: fi, text: ft };
+}
+function _makeFavStar(id, t) {
+  var star = document.createElement('button');
+  star.className = 'fav-star' + (isFav(id) ? ' fav-active' : '');
+  star.setAttribute('data-id', id);
+  star.textContent = isFav(id) ? '⭐' : '☆';
+  star.title = isFav(id) ? (t.remove_fav || 'Remove from Favorites') : (t.add_fav || 'Add to Favorites');
+  star.onclick = function(e) { e.preventDefault(); e.stopPropagation(); toggleFav(id); };
+  return star;
 }
 
 function buildMiniCard(id, t, base) {
@@ -2331,18 +2383,19 @@ function buildMiniCard(id, t, base) {
   a.href = favMeta.url;
   a.className = 'tool-card';
   a.style.position = 'relative';
-  var ft = String(favMeta.title || ''), fi = '🔧';
-  try {
-    var BS = String.fromCharCode(92), P = BS + 'p{Extended_Pictographic}' + BS + 'uFE0F?', S = BS + 's*';
-    var em = ft.match(new RegExp('^' + S + '(' + P + ')' + S, 'u')) || ft.match(new RegExp(S + '(' + P + ')' + S + '$', 'u'));
-    if (em) { fi = em[1]; ft = ft.replace(em[0], ' ').trim(); }
-  } catch (e) {}
-  ft = ft.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  var ul = localStorage.getItem('lang') || 'en', fts = favMeta.titles || {};
+  var ft = _favClean(fts[ul] || (ul !== 'ar' && fts.en) || fts.ar || fts[Object.keys(fts)[0]] || favMeta.title || id);
+  var sp = _favSplitEmoji(ft);
+  ft = sp.text || ft;
+  var fi = sp.icon || favMeta.icon || '🔧';
   a.innerHTML =
-    '<div class="tool-icon-wrap" style="background:rgba(99,102,241,.16);">' + fi + '</div>' +
-    '<div class="tool-card-title" dir="auto">' + ft + '</div>' +
-    '<div class="tool-card-desc"></div>' +
-    '<div class="tool-card-arrow">' + (t.start || '→') + '</div>';
+    '<div class="tool-icon-wrap" style="background:rgba(99,102,241,.16);"></div>' +
+    '<div class="tool-card-title" dir="auto"></div>' +
+    '<div class="tool-card-arrow" data-i18n="start"></div>';
+  a.children[0].textContent = fi;
+  a.children[1].textContent = ft;
+  a.children[2].textContent = t.start || '→';
+  a.appendChild(_makeFavStar(id, t));
   return a;
 }
 
@@ -2545,7 +2598,10 @@ function renderCountrySection(countryCode) {
 
   const heading = document.createElement('div');
   heading.style.cssText = 'font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;';
-  const countryName = lang === 'ar' ? cd.name : cd.nameEn;
+  let countryName = lang === 'ar' ? cd.name : cd.nameEn;
+  if (lang !== 'ar' && lang !== 'en') {
+    try { countryName = new Intl.DisplayNames([lang], { type: 'region' }).of(countryCode) || countryName; } catch (e) {}
+  }
   heading.textContent = '📍 ' + (t.country_recommended || 'Recommended for') + ' ' + countryName;
 
   const grid = document.createElement('div');
@@ -2711,7 +2767,8 @@ function showHomePrompt() {
   var prompt = document.createElement('div');
   prompt.className = 'hp-prompt';
   prompt.innerHTML = '<a href="' + homeHref + '">' + msg + '</a>' +
-    '<button class="hp-dismiss" onclick="this.parentNode.remove()" title="Dismiss">✕</button>';
+    '<button class="hp-dismiss" onclick="this.parentNode.remove()" title="' +
+    ({ ar: 'إغلاق', en: 'Dismiss', fr: 'Fermer', es: 'Cerrar', de: 'Schließen', ru: 'Закрыть' }[lang] || 'Dismiss') + '">✕</button>';
   document.body.appendChild(prompt);
 
   // Auto-dismiss after 10 seconds
@@ -2743,7 +2800,12 @@ function injectPageFavStar() {
   // captureFavMeta / buildMiniCard) — capture on every visit, not just when
   // the star is actually clicked, so cross-page favoriting from the hub
   // grid still resolves once the user has viewed the page at least once.
-  if (!TOOL_META[page]) captureFavMeta(page);
+  if (!TOOL_META[page]) {
+    captureFavMeta(page);
+    // the DOM dictionary translates the h1 asynchronously — re-capture once it has settled
+    setTimeout(function() { captureFavMeta(page); }, 1500);
+    window.addEventListener('adawati-lang', function() { setTimeout(function() { captureFavMeta(page); }, 1500); });
+  }
   var lang = localStorage.getItem('lang') || 'en';
   var t = T[lang] || T.en;
   var star = document.createElement('button');
@@ -2794,9 +2856,14 @@ function initBottomNav() {
 /* ── Offline banner ── */
 function initOfflineBanner() {
   var lang = localStorage.getItem('lang') || 'en';
-  var msg = lang === 'ar'
-    ? '📡 أنت غير متصل بالإنترنت — بعض المزايا الحية قد لا تعمل، لكن الحاسبات الأساسية تعمل بدون نت.'
-    : '📡 You\'re offline — live features may be unavailable, but core calculators still work without internet.';
+  var msg = {
+    ar: '📡 أنت غير متصل بالإنترنت — بعض المزايا الحية قد لا تعمل، لكن الحاسبات الأساسية تعمل بدون نت.',
+    en: '📡 You\'re offline — live features may be unavailable, but core calculators still work without internet.',
+    fr: '📡 Vous êtes hors ligne — certaines fonctions en direct peuvent être indisponibles, mais les calculatrices de base fonctionnent sans internet.',
+    es: '📡 Estás sin conexión — algunas funciones en vivo pueden no estar disponibles, pero las calculadoras básicas funcionan sin internet.',
+    de: '📡 Du bist offline — Live-Funktionen sind eventuell nicht verfügbar, aber die grundlegenden Rechner funktionieren auch ohne Internet.',
+    ru: '📡 Вы не в сети — онлайн-функции могут быть недоступны, но основные калькуляторы работают без интернета.'
+  }[lang] || '📡 You\'re offline — live features may be unavailable, but core calculators still work without internet.';
   var banner = document.getElementById('offlineBanner');
   if (!banner) {
     banner = document.createElement('div');
