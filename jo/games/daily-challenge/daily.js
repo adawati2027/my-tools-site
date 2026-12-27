@@ -473,7 +473,7 @@ function renderResult() {
   acts.appendChild(wa); acts.appendChild(cd); acts.appendChild(ch);
   w.appendChild(acts);
   var lk = el('div', 'dc-link'); var li = el('input'); li.readOnly = true; li.setAttribute('aria-label', 'link');
-  var cp = el('button', 'dc-btn sec', t('copy')); cp.type = 'button'; cp.style.width = 'auto'; cp.style.minHeight = '42px'; cp.style.fontSize = '14px';
+  var cp = el('button', 'dc-btn sec', t('copy')); cp.type = 'button'; cp.style.width = 'auto'; cp.style.minHeight = '44px'; cp.style.fontSize = '14px';
   lk.appendChild(li); lk.appendChild(cp); w.appendChild(lk);
 
   function refreshLinks() {

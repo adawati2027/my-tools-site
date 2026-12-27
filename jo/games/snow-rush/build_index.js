@@ -24,7 +24,7 @@ const meta = `
 <meta property="og:url" content="https://adawati.space/jo/games/snow-rush/">
 <meta name="twitter:card" content="${og ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="لعبة انزلاق الثلج | Adawati">
-${og}${preload}<link rel="stylesheet" href="../../../style.css?v=5">
+${og}${preload}<link rel="stylesheet" href="../../../style.css?v=6">
 <style>${css}</style>
 </head>
 <body class="sr-full">`;
@@ -41,7 +41,7 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=44"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=45"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>

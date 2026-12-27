@@ -580,7 +580,7 @@ function initCategorySelector() {
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.categories.map(function(c) {
     var label = qLabel(c);
-    return '<button type="button" class="cat-select-btn" data-cat="' + c.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (c.key === selectedCategory ? 'var(--primary)' : 'var(--surface)') + ';color:' + (c.key === selectedCategory ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
+    return '<button type="button" class="cat-select-btn" data-cat="' + c.key + '" style="padding:8px 14px;min-height:44px;border-radius:8px;border:2px solid var(--border);background:' + (c.key === selectedCategory ? 'var(--primary)' : 'var(--surface)') + ';color:' + (c.key === selectedCategory ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.cat-select-btn').forEach(function(btn) {
     btn.onclick = function() {
@@ -600,7 +600,7 @@ function initDifficultySelector() {
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.difficulties.map(function(d) {
     var label = qLabel(d);
-    return '<button type="button" class="diff-select-btn" data-diff="' + d.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (d.key === selectedDifficulty ? 'var(--primary)' : 'var(--surface)') + ';color:' + (d.key === selectedDifficulty ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
+    return '<button type="button" class="diff-select-btn" data-diff="' + d.key + '" style="padding:8px 14px;min-height:44px;border-radius:8px;border:2px solid var(--border);background:' + (d.key === selectedDifficulty ? 'var(--primary)' : 'var(--surface)') + ';color:' + (d.key === selectedDifficulty ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.diff-select-btn').forEach(function(btn) {
     btn.onclick = function() {

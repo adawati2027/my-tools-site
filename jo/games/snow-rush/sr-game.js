@@ -517,10 +517,16 @@ function resetPlayer() {
   P.lane = 0; P.x = 0; P.y = 0; P.vy = 0; P.grounded = true; P.slideT = 0; P.sqY = 1; P.sqV = 0; P.tilt = 0; P.jumpBuf = P.slideBuf = P.coyote = 0; P.fast = false;
   P.shield = false; P.ramp = false; P.magnet = P.rocket = P.dbl = P.invuln = 0; P.combo = P.chain = 0; P.comboT = P.chainT = 0; P.lastChange = -9; P.prevX = 0;
 }
+function appNudge() {
+  var fire = function () { document.dispatchEvent(new CustomEvent('adw:engaged', { detail: 'sr_run_end' })); setTimeout(function () { var c = document.querySelector('[role=complementary]'); if (c && c.querySelector('a[href^="/app/"]')) c.remove(); }, 10000); };
+  if (nudgeLoaded) return fire();
+  nudgeLoaded = true; var s = document.createElement('script'); s.src = '/app-nudge.js?v=2'; s.onload = fire; document.head.appendChild(s);
+}
 function toMenu() {
   if (glRetry) { try { var rk = +sessionStorage.getItem('sr_glr') || 0; if (Date.now() - rk > 120000) { sessionStorage.setItem('sr_glr', String(Date.now())); location.reload(); return; } } catch (e) {} }
   raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; evReset(); runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
+  if (ranOnce) { ranOnce = false; appNudge(); }
 }
 function startRun() { raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); beginRun(); }
 function freshRun() { snapBank(); startRun(); }
@@ -562,8 +568,9 @@ function gameOver() {
   if (SR.board) SR.board.onOver(nb, score);
   lastShare = score;
   if (SR.beat) SR.beat.onOver(score);
+  if (run.dist > 150) ranOnce = true;
 }
-var lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
+var ranOnce = false, nudgeLoaded = false, lastShare = 0, reviveOffer = false, reviveT = 0, crashSpeed = 8;
 function countUp(el, to, ms) { var t0 = performance.now(); (function f(now) { var k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
 function confettiBurst() { var cols = ['#ffd23f', '#ff5a8a', '#58b2ff', '#4ddc8c', '#fff']; for (var i = 0; i < 70; i++) emit(1, cam.W / 2, cam.H * 0.3, (rnd() - 0.5) * 700, -(100 + rnd() * 500), 1.3 + rnd(), 4 + rnd() * 5, cols[(rnd() * 5) | 0], 4); }
 function pause(on) {

@@ -174,7 +174,7 @@ function build(ranked,colorOf){
   var pw=840,ph=72,py=1214;
   c.save();rr(c,cx-pw/2,py,pw,ph,36);c.fillStyle='rgba(255,255,255,.16)';c.fill();c.lineWidth=2;c.strokeStyle='rgba(255,255,255,.55)';c.stroke();c.restore();
   text(c,URL_SHORT,cx,py+ph/2+1,{size:36,wt:800,fit:pw-60,rtl:false});
-  text(c,'Adawati  |  أدواتي',cx,1322,{size:28,wt:700,color:'rgba(255,255,255,.75)',rtl:false});
+  text(c,'Adawati · أدواتي',cx,1322,{size:28,wt:700,color:'rgba(255,255,255,.75)',rtl:false});
   return c0;
 }
 
