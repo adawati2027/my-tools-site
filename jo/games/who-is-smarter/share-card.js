@@ -3,8 +3,8 @@
 var W=1080,H=1350,FONT="Cairo,'Segoe UI',Tahoma,Arial,sans-serif";
 var URL_SHORT='adawati.space/jo/games/who-is-smarter/';
 var T={
-ar:{brand:'مين الأذكى؟',sub:'لعبة أسئلة الفرق على Adawati (أدواتي)',invite:'بتقدر تتفوّق علينا؟',pts:'نقطة',win:'الأذكى اليوم: {n}',winL:'الأذكى اليوم',tieH:'تعادل مثير!',tieAmong:'تعادل بين {n}',and:' و',tieZero:'تعادل بلا نقاط!',closeK:'فوز بشقّ الأنفس',bigK:'فوز كاسح',winK:'فوز مستحق',margin:'بفارق {d} نقطة عن «{n}»',
- share:'لعبنا «مين الأذكى؟» على Adawati — {title} بـ {top} نقطة. بتقدر تتفوّق علينا؟ جرّب اللعبة:',shareZero:'لعبنا «مين الأذكى؟» على Adawati — {title}. بتقدر تتفوّق علينا؟ جرّب اللعبة:',
+ar:{brand:'مين الأذكى؟',sub:'لعبة أسئلة الفرق على Adawati (أدواتي)',invite:'هل تستطيع التفوق علينا؟',pts:'نقطة',win:'الأذكى اليوم: {n}',winL:'الأذكى اليوم',tieH:'تعادل مثير!',tieAmong:'تعادل بين {n}',and:' و',tieZero:'تعادل بلا نقاط!',closeK:'فوز بشقّ الأنفس',bigK:'فوز كاسح',winK:'فوز مستحق',margin:'بفارق {d} نقطة عن «{n}»',
+ share:'لعبنا «مين الأذكى؟» على Adawati — {title} بـ {top} نقطة. هل تستطيع التفوق علينا؟ جرّب اللعبة:',shareZero:'لعبنا «مين الأذكى؟» على Adawati — {title} هل تستطيع التفوق علينا؟ جرّب اللعبة:',
  btnShare:'شارك النتيجة 📤',btnWa:'إرسال عبر واتساب',btnCopy:'نسخ الرابط',btnSave:'حفظ الصورة',busy:'جارٍ تجهيز البطاقة…',copied:'تم نسخ الرابط ✓',saved:'تم حفظ الصورة ✓',err:'تعذّر إنشاء البطاقة'},
 en:{brand:'Who Is Smarter?',sub:'Team quiz game on Adawati',invite:'Think you can beat us?',pts:'pts',win:'Smartest today: {n}',winL:'Smartest today',tieH:'A thrilling tie!',tieAmong:'A tie between {n}',and:' and ',tieZero:'A tie with no points!',closeK:'Won by a whisker',bigK:'A landslide win',winK:'A well-earned win',margin:'Ahead of {n} by {d} pts',
  share:'We played "Who Is Smarter?" on Adawati — {title} with {top} points. Think you can beat us? Try the game:',shareZero:'We played "Who Is Smarter?" on Adawati — {title} Think you can beat us? Try the game:',

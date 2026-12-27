@@ -236,7 +236,7 @@ var DATE = TODAY, EXPIRED = false, FRIEND = null;
       if (ps && ps.length === 1 && ps >= '0' && ps <= '5') {
         var nn = (qs.get('n') || '').slice(0, 16);
         var clean = '';
-        for (var i = 0; i < nn.length; i++) { var c = nn.charCodeAt(i); if (c >= 32 && BADCH.indexOf(nn.charAt(i)) < 0) clean += nn.charAt(i); }
+        for (var i = 0; i < nn.length; i++) { var c = nn.charCodeAt(i); if (c >= 32 && c !== 65533 && BADCH.indexOf(nn.charAt(i)) < 0) clean += nn.charAt(i); }
         FRIEND = { s: +ps, n: clean.trim() };
       }
     } else { EXPIRED = true; }
@@ -273,7 +273,7 @@ function liveStreak() {
 function hero() {
   var box = el('div', 'dc-hero');
   box.appendChild(el('div', 'dc-emoji', '🧠'));
-  var h1 = el('h1', '', t('title')); box.appendChild(h1);
+  var h1 = el('div', 'dc-h1', t('title')); h1.setAttribute('role', 'heading'); h1.setAttribute('aria-level', '2'); box.appendChild(h1);
   box.appendChild(el('p', 'dc-sub', t('sub')));
   if (!IS_AR) box.appendChild(el('div', 'dc-note', t('note')));
   var chips = el('div', 'dc-chips');
@@ -661,6 +661,7 @@ function applyChrome() {
   document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t(n.getAttribute('data-t')); });
   var root = document.getElementById('dc');
   if (root && !IS_AR) { root.setAttribute('dir', 'ltr'); }
+  var ab = document.querySelector('.dc-about'); if (ab && !IS_AR) ab.style.display = 'none';
 }
 
 function init() {

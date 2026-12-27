@@ -5,7 +5,7 @@ html.dark .dc{--ok-bg:rgba(35,134,54,.25);--ok-bd:#2ea043;--ok-tx:#7ee787;--no-b
 .dc button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dc-hero{text-align:center;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border-radius:18px;padding:22px 14px 18px;margin:-6px -4px 16px}
 .dc-emoji{font-size:54px;line-height:1;margin-bottom:8px;display:inline-block;animation:dcFloat 3.2s ease-in-out infinite}
-.dc h1{font-size:25px;font-weight:800;margin:0 0 6px;line-height:1.35}
+.dc h1,.dc .dc-h1{font-size:25px;font-weight:800;margin:0 0 6px;line-height:1.35}
 .dc-sub{font-size:14px;color:var(--text-muted);line-height:1.8;margin:0}
 .dc-note{font-size:12px;color:var(--text-muted);margin-top:4px}
 .dc-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
@@ -82,5 +82,5 @@ html.dark .dc{--ok-bg:rgba(35,134,54,.25);--ok-bd:#2ea043;--ok-tx:#7ee787;--no-b
 @keyframes dcPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 @keyframes dcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes dcSpin{to{transform:rotate(360deg)}}
-@media (max-width:420px){.dc .card{padding:22px 14px}.dc h1{font-size:22px}.dc-q{font-size:18px}.dc-big{font-size:58px}.dc-pip{width:34px;height:34px}}
+@media (max-width:420px){.dc .card{padding:22px 14px}.dc h1,.dc .dc-h1{font-size:22px}.dc-q{font-size:18px}.dc-big{font-size:58px}.dc-pip{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.dc *{animation:none!important;transition:none!important}}
