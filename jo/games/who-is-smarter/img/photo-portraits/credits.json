@@ -1,0 +1,562 @@
+[
+ {
+  "f": "01.jpg",
+  "title": "File:Einstein 1921 by F Schmutzer - restoration.jpg",
+  "author": "Ferdinand Schmutzer / Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
+ },
+ {
+  "f": "02.jpg",
+  "title": "File:GodfreyKneller-IsaacNewton-1689.jpg",
+  "author": "Godfrey Kneller",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg"
+ },
+ {
+  "f": "03.jpg",
+  "title": "File:Marie Curie (1900) (cropped).jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg"
+ },
+ {
+  "f": "04.jpg",
+  "title": "File:Tesla circa 1890.jpeg",
+  "author": "Napoleon Sarony",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+ },
+ {
+  "f": "05.jpg",
+  "title": "File:Thomas Edison2-crop.jpg",
+  "author": "Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2-crop.jpg"
+ },
+ {
+  "f": "06.jpg",
+  "title": "File:Charles Darwin portrait.jpg",
+  "author": "Herbert Rose Barraud",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_portrait.jpg"
+ },
+ {
+  "f": "07.jpg",
+  "title": "File:Francesco Melzi - Portrait of Leonardo.png",
+  "author": "Attributed to Francesco Melzi",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png"
+ },
+ {
+  "f": "08.jpg",
+  "title": "File:Galileo.arp.300pix.jpg",
+  "author": "Justus Sustermans",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Galileo.arp.300pix.jpg"
+ },
+ {
+  "f": "09.jpg",
+  "title": "File:Wolfgang-amadeus-mozart 1.jpg",
+  "author": "Barbara Krafft",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg"
+ },
+ {
+  "f": "10.jpg",
+  "title": "File:Beethoven.jpg",
+  "author": "Joseph Karl Stieler",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg"
+ },
+ {
+  "f": "11.jpg",
+  "title": "File:Johann Sebastian Bach.png",
+  "author": "Elias Gottlob Haussmann",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.png"
+ },
+ {
+  "f": "12.jpg",
+  "title": "File:Shakespeare.jpg",
+  "author": "Attributed to John Taylor",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg"
+ },
+ {
+  "f": "13.jpg",
+  "title": "File:Abraham Lincoln O-77 matte collodion print.jpg",
+  "author": "Alexander Gardner",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"
+ },
+ {
+  "f": "14.jpg",
+  "title": "File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg",
+  "author": "Jacques-Louis David",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+ },
+ {
+  "f": "15.jpg",
+  "title": "File:Gilbert Stuart Williamstown Portrait of George Washington.jpg",
+  "author": "Gilbert Stuart",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"
+ },
+ {
+  "f": "16.jpg",
+  "title": "File:Mahatma-Gandhi, studio, 1931.jpg",
+  "author": "Elliott &amp; Fry",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg"
+ },
+ {
+  "f": "17.jpg",
+  "title": "File:Self-portrait - Vincent van Gogh.jpg",
+  "author": "Vincent van Gogh",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg"
+ },
+ {
+  "f": "18.jpg",
+  "title": "File:Alexander Graham Bell by Harris & Ewing.jpg",
+  "author": "Harris &amp; Ewing",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Alexander_Graham_Bell_by_Harris_%26_Ewing.jpg"
+ },
+ {
+  "f": "19.jpg",
+  "title": "File:Louis Pasteur (1822 - 1895), microbiologist and chemist Wellcome V0026980.jpg",
+  "author": "Paul Nadar",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Louis_Pasteur_(1822_-_1895),_microbiologist_and_chemist_Wellcome_V0026980.jpg"
+ },
+ {
+  "f": "20.jpg",
+  "title": "File:Sigmund Freud, by Max Halberstadt (cropped).jpg",
+  "author": "Max Halberstadt",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
+ },
+ {
+  "f": "21.jpg",
+  "title": "File:Michelangelo Daniele da Volterra (dettaglio).jpg",
+  "author": "Attributed to Daniele da Volterra",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg"
+ },
+ {
+  "f": "22.jpg",
+  "title": "File:Chopin, by Wodzinska.JPG",
+  "author": "Maria Wodzińska",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Chopin,_by_Wodzinska.JPG"
+ },
+ {
+  "f": "23.jpg",
+  "title": "File:MarkTwain.LOC.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:MarkTwain.LOC.jpg"
+ },
+ {
+  "f": "24.jpg",
+  "title": "File:Porträt des Komponisten Pjotr I. Tschaikowski (1840-1893).jpg",
+  "author": "Nikolai Kuznetsov",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_des_Komponisten_Pjotr_I._Tschaikowski_(1840-1893).jpg"
+ },
+ {
+  "f": "25.jpg",
+  "title": "File:Nikolaus Kopernikus MOT.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg"
+ },
+ {
+  "f": "26.jpg",
+  "title": "File:Guglielmo Marconi.jpg",
+  "author": "Pach Brothers",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Guglielmo_Marconi.jpg"
+ },
+ {
+  "f": "27.jpg",
+  "title": "File:AlfredNobel2.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:AlfredNobel2.jpg"
+ },
+ {
+  "f": "28.jpg",
+  "title": "File:Alan Turing (1951) (crop).jpg",
+  "author": "Elliott &amp; Fry",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951)_(crop).jpg"
+ },
+ {
+  "f": "29.jpg",
+  "title": "File:Gregor Mendel with cross.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel_with_cross.jpg"
+ },
+ {
+  "f": "30.jpg",
+  "title": "File:M Faraday Th Phillips oil 1842.jpg",
+  "author": "Thomas Phillips",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:M_Faraday_Th_Phillips_oil_1842.jpg"
+ },
+ {
+  "f": "31.jpg",
+  "title": "File:Max Planck.png",
+  "author": "Courtesy of the Clendening History of Medicine Library, University of Kansas Medical Center.",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Max_Planck.png"
+ },
+ {
+  "f": "32.jpg",
+  "title": "File:Niels Bohr.jpg",
+  "author": "The American Institute of Physics credits the photo [1] to AB Lagrelius &amp; Westphal, which is the Swedish company use",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Niels_Bohr.jpg"
+ },
+ {
+  "f": "33.jpg",
+  "title": "File:Félix Nadar 1820-1910 portraits Jules Verne.jpg",
+  "author": "Nadar",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Nadar_1820-1910_portraits_Jules_Verne.jpg"
+ },
+ {
+  "f": "34.jpg",
+  "title": "File:Dickens Gurney head.jpg",
+  "author": "Jeremiah Gurney",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg"
+ },
+ {
+  "f": "35.jpg",
+  "title": "File:L.N.Tolstoy Prokudin-Gorsky.jpg",
+  "author": "Sergei Prokudin-Gorskii",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg"
+ },
+ {
+  "f": "36.jpg",
+  "title": "File:Victor Hugo by Étienne Carjat 1876 - full.jpg",
+  "author": "Étienne Carjat",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg"
+ },
+ {
+  "f": "37.jpg",
+  "title": "File:Edgar Allan Poe, circa 1849, restored, squared off.jpg",
+  "author": "Unknown authorUnknown author; Restored by Yann Forget and Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg"
+ },
+ {
+  "f": "38.jpg",
+  "title": "File:Hans Christian Andersen by Thora Hallager 1869.jpg",
+  "author": "Thora Hallager",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg"
+ },
+ {
+  "f": "39.jpg",
+  "title": "File:Goethe (Stieler 1828).jpg",
+  "author": "Joseph Karl Stieler",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg"
+ },
+ {
+  "f": "40.jpg",
+  "title": "File:Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg",
+  "author": "Rembrandt",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
+ },
+ {
+  "f": "41.jpg",
+  "title": "File:Claude Monet 1899 Nadar crop.jpg",
+  "author": "Nadar",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg"
+ },
+ {
+  "f": "42.jpg",
+  "title": "File:Oscar Wilde by Napoleon Sarony. Three-quarter-length photograph, seated.jpg",
+  "author": "Napoleon Sarony / Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated.jpg"
+ },
+ {
+  "f": "43.jpg",
+  "title": "File:Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project.jpg",
+  "author": "Joseph-Siffred Duplessis",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg"
+ },
+ {
+  "f": "44.jpg",
+  "title": "File:Theodore Roosevelt by the Pach Bros.jpg",
+  "author": "Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros.jpg"
+ },
+ {
+  "f": "45.jpg",
+  "title": "File:Queen Victoria by Bassano.jpg",
+  "author": "Alexander Bassano",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Queen_Victoria_by_Bassano.jpg"
+ },
+ {
+  "f": "46.jpg",
+  "title": "File:Helen Keller circa 1920 - restored.jpg",
+  "author": "Los Angeles Times; restored by User:Rhododendrites",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Helen_Keller_circa_1920_-_restored.jpg"
+ },
+ {
+  "f": "47.jpg",
+  "title": "File:Florence Nightingale (H Hering NPG x82368).jpg",
+  "author": "Henry Hering (1814-1893)",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg"
+ },
+ {
+  "f": "48.jpg",
+  "title": "File:Amelia Earhart 1928 (cropped).jpg",
+  "author": "Wide World Photos",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Amelia_Earhart_1928_(cropped).jpg"
+ },
+ {
+  "f": "49.jpg",
+  "title": "File:Onbekend - Antonio Vivaldi - Bologna Museo Internationale e biblioteca della musica di bologna 28-04-2012 9-21-050.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Onbekend_-_Antonio_Vivaldi_-_Bologna_Museo_Internationale_e_biblioteca_della_musica_di_bologna_28-04-2012_9-21-050.jpg"
+ },
+ {
+  "f": "50.jpg",
+  "title": "File:Franz Schubert by Wilhelm August Rieder 1875 larger version.png",
+  "author": "Wilhelm August Rieder",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875_larger_version.png"
+ },
+ {
+  "f": "51.jpg",
+  "title": "File:RichardWagner.jpg",
+  "author": "Franz Hanfstaengl",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:RichardWagner.jpg"
+ },
+ {
+  "f": "52.jpg",
+  "title": "File:Official Presidential portrait of Thomas Jefferson (by Rembrandt Peale, 1800)(cropped).jpg",
+  "author": "Rembrandt Peale",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800)(cropped).jpg"
+ },
+ {
+  "f": "53.jpg",
+  "title": "File:Volta A.jpg",
+  "author": "Garavaglia Giovita (1790-1835) - Gaetano Bonatti (inc.)",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Volta_A.jpg"
+ },
+ {
+  "f": "54.jpg",
+  "title": "File:James Watt by Henry Howard.jpg",
+  "author": "Henry Howard",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:James_Watt_by_Henry_Howard.jpg"
+ },
+ {
+  "f": "55.jpg",
+  "title": "File:Samuel Morse portrait.jpg",
+  "author": "Mathew Benjamin Brady",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Samuel_Morse_portrait.jpg"
+ },
+ {
+  "f": "56.jpg",
+  "title": "File:Carl von Linné.jpg",
+  "author": "Alexander Roslin",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Carl_von_Linn%C3%A9.jpg"
+ },
+ {
+  "f": "57.jpg",
+  "title": "File:David - Portrait of Monsieur Lavoisier (cropped).jpg",
+  "author": "Jacques-Louis David",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_(cropped).jpg"
+ },
+ {
+  "f": "58.jpg",
+  "title": "File:Robert Koch.jpg",
+  "author": "Wilhelm Fechner",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Robert_Koch.jpg"
+ },
+ {
+  "f": "59.jpg",
+  "title": "File:Joseph Lister, 1st Baron Lister (1827 – 1912) surgeon Wellcome M0002551.jpg",
+  "author": "Unknown",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Joseph_Lister,_1st_Baron_Lister_(1827_%E2%80%93_1912)_surgeon_Wellcome_M0002551.jpg"
+ },
+ {
+  "f": "60.jpg",
+  "title": "File:Ernest Rutherford LOC.jpg",
+  "author": "George Grantham Bain Collection (Library of Congress)",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_LOC.jpg"
+ },
+ {
+  "f": "61.jpg",
+  "title": "File:Erwin Schrödinger - Narodowe Archiwum Cyfrowe (1-E-939).jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_-_Narodowe_Archiwum_Cyfrowe_(1-E-939).jpg"
+ },
+ {
+  "f": "62.jpg",
+  "title": "File:Enrico Fermi 1943-49.jpg",
+  "author": "Department of Energy-Office of Public Affairs, restored by Yann",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Enrico_Fermi_1943-49.jpg"
+ },
+ {
+  "f": "63.jpg",
+  "title": "File:HEINRICH HERTZ.JPG",
+  "author": "Robert Krewaldt, Kaiserplatz 16, Bonn",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:HEINRICH_HERTZ.JPG"
+ },
+ {
+  "f": "64.jpg",
+  "title": "File:Sir William Thomson, Baron Kelvin by T. & R. Annan & Sons.jpg",
+  "author": "T. &amp; R. Annan &amp; Sons; restored by Adam Cuerden[1]",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Sir_William_Thomson,_Baron_Kelvin_by_T._%26_R._Annan_%26_Sons.jpg"
+ },
+ {
+  "f": "65.jpg",
+  "title": "File:Ada Lovelace.jpg",
+  "author": "Margaret Sarah Carpenter",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace.jpg"
+ },
+ {
+  "f": "66.jpg",
+  "title": "File:Wilhelm Conrad Röntgen (1888-1900), 88374 p.jpg",
+  "author": "Erwin Hanfstaengl",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Wilhelm_Conrad_R%C3%B6ntgen_(1888-1900),_88374_p.jpg"
+ },
+ {
+  "f": "67.jpg",
+  "title": "File:Joseph Haydn, målning av Thomas Hardy från 1792.jpg",
+  "author": "Thomas Hardy",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Joseph_Haydn,_m%C3%A5lning_av_Thomas_Hardy_fr%C3%A5n_1792.jpg"
+ },
+ {
+  "f": "68.jpg",
+  "title": "File:JohannesBrahms.jpg",
+  "author": "C. Brasch, Berlin (biography)",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:JohannesBrahms.jpg"
+ },
+ {
+  "f": "69.jpg",
+  "title": "File:Giuseppe Verdi xilografia.jpg",
+  "author": "Disegnatore: A. Cairoli - Incisore: Ernesto Mancastroppa",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_xilografia.jpg"
+ },
+ {
+  "f": "70.jpg",
+  "title": "File:Claude Debussy by Atelier Nadar.jpg",
+  "author": "Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Claude_Debussy_by_Atelier_Nadar.jpg"
+ },
+ {
+  "f": "71.jpg",
+  "title": "File:Dvorak.jpg",
+  "author": "\nUnknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Dvorak.jpg"
+ },
+ {
+  "f": "72.jpg",
+  "title": "File:Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project.jpg",
+  "author": "Vasily Perov",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg"
+ },
+ {
+  "f": "73.jpg",
+  "title": "File:Kafka1906 cropped.jpg",
+  "author": "Atelier Jacobi: Sigismund Jacobi (1860–1935)",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Kafka1906_cropped.jpg"
+ },
+ {
+  "f": "74.jpg",
+  "title": "File:Paul-Cezanne.jpg",
+  "author": "Unknown; Cézanne was born in 1839 and died in 1906",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Paul-Cezanne.jpg"
+ },
+ {
+  "f": "75.jpg",
+  "title": "File:Auguste Rodin fotografato da Nadar nel 1891.jpg",
+  "author": "Nadar",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_fotografato_da_Nadar_nel_1891.jpg"
+ },
+ {
+  "f": "76.jpg",
+  "title": "File:Captainjamescookportrait.jpg",
+  "author": "Nathaniel Dance-Holland",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Captainjamescookportrait.jpg"
+ },
+ {
+  "f": "77.jpg",
+  "title": "File:David Livingstone by Thomas Annan.jpg",
+  "author": "Thomas Annan / Adam Cuerden",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:David_Livingstone_by_Thomas_Annan.jpg"
+ },
+ {
+  "f": "78.jpg",
+  "title": "File:Amundsen in fur skins.jpg",
+  "author": "AnonymousUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Amundsen_in_fur_skins.jpg"
+ },
+ {
+  "f": "79.jpg",
+  "title": "File:Louis Braille.jpg",
+  "author": "Unknown authorUnknown author",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Louis_Braille.jpg"
+ },
+ {
+  "f": "80.jpg",
+  "title": "File:Inconnu d'après J.-M. Nattier, Portrait de Pierre Ier (musée de l’Ermitage).jpg",
+  "author": "Attributed to Jean-Marc Nattier",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier,_Portrait_de_Pierre_Ier_(mus%C3%A9e_de_l%E2%80%99Ermitage).jpg"
+ }
+]
