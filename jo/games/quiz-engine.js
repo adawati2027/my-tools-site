@@ -24,11 +24,9 @@ const db = firebase.firestore();
 // English country hub (ae/us/uk) sees English chrome. Question/answer content
 // stays Arabic-only regardless — no translated question banks exist yet.
 const quizLang = (function() {
-  try { return localStorage.getItem('lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
+  try { var l = localStorage.getItem('lang'); return !l ? 'ar' : (/^(ar|en|fr|es|de|ru)$/.test(l) ? l : 'en'); } catch (e) { return 'ar'; }
 })();
 
-const quizStored = (function() { try { return localStorage.getItem('lang') || ''; } catch (e) { return ''; } })();
-const QUIZ_NOTE = { fr: '(questions en arabe)', es: '(preguntas en árabe)', de: '(Fragen auf Arabisch)', ru: '(вопросы на арабском)' };
 
 const QT = {
   ar: {
@@ -138,6 +136,291 @@ const QT = {
     all_jordan_tools: '🇯🇴 All Jordan Tools'
   }
 };
+const NL = String.fromCharCode(10);
+QT.fr = {
+  enter_name: "Saisissez d'abord votre pseudo 🙂",
+  invalid_name: "Ce nom n'est pas autorisé, essayez-en un autre 🙂",
+  creating: 'Création...',
+  create_error: 'Une erreur est survenue lors de la création du défi — réessayez.',
+  start_challenge_btn: 'Lancer le défi',
+  of_word: ' sur ',
+  players_joined_suffix: ' joueurs ont rejoint',
+  your_friend: 'votre ami',
+  and_others: function(n) { return ' et ' + n + ' autres'; },
+  joining: 'Connexion...',
+  challenge_full: function(max) { return 'Désolé, ce défi est complet (' + max + ' joueurs maximum).'; },
+  accept_btn: 'Accepter le défi ✅',
+  generic_error: 'Une erreur est survenue — vérifiez votre connexion et réessayez.',
+  not_found: "Ce défi n'existe pas ou a expiré — essayez un nouveau lien.",
+  challenge_full_join: function(max) { return "Ce défi est complet ! Il a atteint le maximum de " + max + " joueurs. Demandez à votre ami d'en créer un nouveau."; },
+  already_playing: function(name) { return '🏆 ' + name + ' et ses amis ont déjà commencé à jouer ! Saisissez votre pseudo et rejoignez-les.'; },
+  challenge_intro: function(name, count, max) { return '🏆 ' + name + ' vous défie ! Prêt à relever le défi ? (' + count + '/' + max + ' ont rejoint)'; },
+  load_error: 'Erreur lors du chargement du défi — vérifiez votre connexion et réessayez.',
+  copied: '✅ Copié',
+  result_copied: 'Votre résultat a été copié ! Collez-le où vous voulez pour le partager.',
+  loading: 'Chargement...',
+  no_one_yet: "Personne n'a encore joué",
+  leaderboard_error: 'Impossible de charger le classement pour le moment',
+  leaderboard_share_header: NL + NL + '🏆 Classement du défi :' + NL,
+  question_progress: function(cur, total) { return 'Question ' + cur + ' sur ' + total; },
+  time_left: function(s) { return '⏱️ ' + s + ' s'; },
+  time_up: '⏱️ Temps écoulé !',
+  score_label: function(score, total, pct) { return score + ' sur ' + total + ' (' + pct + '%)'; },
+  arabic_note: '(questions en arabe)',
+  challenge_start_title: '🏆 Défiez vos amis avec les mêmes questions !',
+  challenge_start_subtitle: 'Il faut au moins un ami pour participer (de 2 à 20 personnes) — saisissez votre pseudo, lancez le défi et partagez le lien.',
+  challenge_start_subtitle_songs: 'Il faut au moins un ami pour participer (de 2 à 20 personnes) — choisissez le type de chansons, saisissez votre pseudo, lancez le défi et partagez le lien.',
+  name_placeholder: 'Pseudo (pas votre vrai nom)',
+  joiner_waiting: "⏳ Vous êtes dans la partie ! En attente que votre ami commence à jouer... vous démarrerez ensemble.",
+  challenge_ready: "⏳ Défi prêt ! Envoyez le lien à votre ami — dès qu'il accepte, vous pourrez commencer à jouer aussi.",
+  share_btn: '📤 Partager',
+  copy_link_btn: 'Copier le lien',
+  start_playing_btn: 'Commencer à jouer 🚀',
+  active_link_label: '🔗 Lien du défi — partagez-le avec votre ami avant ou pendant la partie :',
+  share_result_btn: '📤 Partager mon résultat',
+  try_again_btn: '🔄 Réessayer',
+  share_challenge_title: '📤 Partagez le défi avec vos amis',
+  leaderboard_title: '🏆 Classement',
+  leaderboard_name: 'Nom',
+  leaderboard_score: 'Score',
+  other_games: 'Plus de jeux de culture générale :',
+  nav_jordan: 'Outils Jordanie',
+  nav_global: 'International',
+  nav_about: 'À propos',
+  nav_contact: 'Contact',
+  all_jordan_tools: '🇯🇴 Tous les outils Jordanie',
+  back_home: "← Retour à l'accueil",
+  bn_home: 'Accueil',
+  bn_tools: 'Outils',
+  bn_favs: 'Favoris',
+  hist_title: '📜 Mes résultats précédents',
+  hist_note: 'Scores uniquement, sans chat. Enregistrés sur cet appareil et synchronisés avec votre compte si vous êtes connecté.',
+  canvas_brand: 'Adawati',
+  canvas_score: 'Votre score : ',
+  canvas_lb: '🏆 Classement du défi',
+  shot_hint: "📸 Faites une capture d'écran (volume + marche) pour enregistrer cette image",
+  close_btn: '✕ Fermer',
+  app_line: "📱 Téléchargez l'app Adawati : "
+};
+QT.es = {
+  enter_name: 'Escribe primero tu apodo 🙂',
+  invalid_name: 'Este nombre no está permitido, prueba con otro 🙂',
+  creating: 'Creando...',
+  create_error: 'Algo salió mal al crear el reto — inténtalo de nuevo.',
+  start_challenge_btn: 'Iniciar reto',
+  of_word: ' de ',
+  players_joined_suffix: ' jugadores se han unido',
+  your_friend: 'tu amigo',
+  and_others: function(n) { return ' y ' + n + ' más'; },
+  joining: 'Uniéndose...',
+  challenge_full: function(max) { return 'Lo sentimos, este reto está completo (máximo ' + max + ' jugadores).'; },
+  accept_btn: 'Aceptar reto ✅',
+  generic_error: 'Algo salió mal — comprueba tu conexión e inténtalo de nuevo.',
+  not_found: 'Este reto no existe o ha caducado — prueba con un enlace nuevo.',
+  challenge_full_join: function(max) { return '¡Este reto está completo! Alcanzó el máximo de ' + max + ' jugadores. Pide a tu amigo que cree uno nuevo.'; },
+  already_playing: function(name) { return '🏆 ¡' + name + ' y sus amigos ya empezaron a jugar! Escribe tu apodo y únete ahora.'; },
+  challenge_intro: function(name, count, max) { return '🏆 ¡' + name + ' te ha retado! ¿Listo para competir? (' + count + '/' + max + ' se han unido)'; },
+  load_error: 'Algo salió mal al cargar el reto — comprueba tu conexión e inténtalo de nuevo.',
+  copied: '✅ Copiado',
+  result_copied: '¡Tu resultado se ha copiado! Pégalo donde quieras para compartirlo.',
+  loading: 'Cargando...',
+  no_one_yet: 'Nadie ha jugado todavía',
+  leaderboard_error: 'No se pudo cargar la clasificación en este momento',
+  leaderboard_share_header: NL + NL + '🏆 Clasificación del reto:' + NL,
+  question_progress: function(cur, total) { return 'Pregunta ' + cur + ' de ' + total; },
+  time_left: function(s) { return '⏱️ ' + s + ' s'; },
+  time_up: '⏱️ ¡Se acabó el tiempo!',
+  score_label: function(score, total, pct) { return score + ' de ' + total + ' (' + pct + '%)'; },
+  arabic_note: '(preguntas en árabe)',
+  challenge_start_title: '🏆 ¡Reta a tus amigos con las mismas preguntas!',
+  challenge_start_subtitle: 'Necesitas al menos un amigo para participar (de 2 a 20 personas) — escribe tu apodo, inicia el reto y comparte el enlace.',
+  challenge_start_subtitle_songs: 'Necesitas al menos un amigo para participar (de 2 a 20 personas) — elige el tipo de canciones, escribe tu apodo, inicia el reto y comparte el enlace.',
+  name_placeholder: 'Apodo (no tu nombre real)',
+  joiner_waiting: '⏳ ¡Ya estás dentro! Esperando a que tu amigo empiece a jugar... empezaréis juntos.',
+  challenge_ready: '⏳ ¡Reto listo! Envía el enlace a tu amigo — en cuanto lo acepte, tú también podrás empezar a jugar.',
+  share_btn: '📤 Compartir',
+  copy_link_btn: 'Copiar enlace',
+  start_playing_btn: 'Empezar a jugar 🚀',
+  active_link_label: '🔗 Enlace del reto — compártelo con tu amigo antes o durante la partida:',
+  share_result_btn: '📤 Compartir mi resultado',
+  try_again_btn: '🔄 Intentar de nuevo',
+  share_challenge_title: '📤 Comparte el reto con tus amigos',
+  leaderboard_title: '🏆 Clasificación',
+  leaderboard_name: 'Nombre',
+  leaderboard_score: 'Puntuación',
+  other_games: 'Más juegos de preguntas:',
+  nav_jordan: 'Herramientas de Jordania',
+  nav_global: 'Global',
+  nav_about: 'Acerca de',
+  nav_contact: 'Contacto',
+  all_jordan_tools: '🇯🇴 Todas las herramientas de Jordania',
+  back_home: '← Volver al inicio',
+  bn_home: 'Inicio',
+  bn_tools: 'Herramientas',
+  bn_favs: 'Favoritos',
+  hist_title: '📜 Mis resultados anteriores',
+  hist_note: 'Solo puntuaciones, sin chat. Se guardan en este dispositivo y se sincronizan con tu cuenta si has iniciado sesión.',
+  canvas_brand: 'Adawati',
+  canvas_score: 'Tu puntuación: ',
+  canvas_lb: '🏆 Clasificación del reto',
+  shot_hint: '📸 Haz una captura de pantalla (volumen + encendido) para guardar esta imagen',
+  close_btn: '✕ Cerrar',
+  app_line: '📱 Descarga la app de Adawati: '
+};
+QT.de = {
+  enter_name: 'Gib zuerst deinen Spitznamen ein 🙂',
+  invalid_name: 'Dieser Name ist nicht erlaubt, versuche einen anderen 🙂',
+  creating: 'Wird erstellt...',
+  create_error: 'Beim Erstellen der Challenge ist etwas schiefgelaufen — bitte versuche es erneut.',
+  start_challenge_btn: 'Challenge starten',
+  of_word: ' von ',
+  players_joined_suffix: ' Spielern beigetreten',
+  your_friend: 'dein Freund',
+  and_others: function(n) { return ' und ' + n + ' weitere'; },
+  joining: 'Beitritt läuft...',
+  challenge_full: function(max) { return 'Leider ist diese Challenge voll (maximal ' + max + ' Spieler).'; },
+  accept_btn: 'Challenge annehmen ✅',
+  generic_error: 'Etwas ist schiefgelaufen — prüfe deine Verbindung und versuche es erneut.',
+  not_found: 'Diese Challenge existiert nicht oder ist abgelaufen — probiere einen neuen Link.',
+  challenge_full_join: function(max) { return 'Diese Challenge ist voll! Sie hat das Maximum von ' + max + ' Spielern erreicht. Bitte deinen Freund, eine neue zu erstellen.'; },
+  already_playing: function(name) { return '🏆 ' + name + ' und Freunde spielen schon! Gib deinen Spitznamen ein und steig direkt ein.'; },
+  challenge_intro: function(name, count, max) { return '🏆 ' + name + ' fordert dich heraus! Bereit für den Wettkampf? (' + count + '/' + max + ' beigetreten)'; },
+  load_error: 'Beim Laden der Challenge ist etwas schiefgelaufen — prüfe deine Verbindung und versuche es erneut.',
+  copied: '✅ Kopiert',
+  result_copied: 'Dein Ergebnis wurde kopiert! Füge es überall ein, wo du es teilen möchtest.',
+  loading: 'Wird geladen...',
+  no_one_yet: 'Noch niemand hat gespielt',
+  leaderboard_error: 'Die Rangliste konnte gerade nicht geladen werden',
+  leaderboard_share_header: NL + NL + '🏆 Rangliste der Challenge:' + NL,
+  question_progress: function(cur, total) { return 'Frage ' + cur + ' von ' + total; },
+  time_left: function(s) { return '⏱️ ' + s + ' s'; },
+  time_up: '⏱️ Die Zeit ist um!',
+  score_label: function(score, total, pct) { return score + ' von ' + total + ' (' + pct + '%)'; },
+  arabic_note: '(Fragen auf Arabisch)',
+  challenge_start_title: '🏆 Fordere deine Freunde mit denselben Fragen heraus!',
+  challenge_start_subtitle: 'Du brauchst mindestens einen Freund zum Mitspielen (2 bis 20 Personen) — gib deinen Spitznamen ein, starte die Challenge und teile den Link.',
+  challenge_start_subtitle_songs: 'Du brauchst mindestens einen Freund zum Mitspielen (2 bis 20 Personen) — wähle die Songkategorie, gib deinen Spitznamen ein, starte die Challenge und teile den Link.',
+  name_placeholder: 'Spitzname (nicht dein echter Name)',
+  joiner_waiting: '⏳ Du bist dabei! Warte, bis dein Freund anfängt zu spielen... ihr startet zusammen.',
+  challenge_ready: '⏳ Challenge bereit! Schicke den Link an deinen Freund — sobald er annimmt, kannst auch du loslegen.',
+  share_btn: '📤 Teilen',
+  copy_link_btn: 'Link kopieren',
+  start_playing_btn: 'Jetzt spielen 🚀',
+  active_link_label: '🔗 Challenge-Link — teile ihn mit deinem Freund vor oder während des Spiels:',
+  share_result_btn: '📤 Ergebnis teilen',
+  try_again_btn: '🔄 Nochmal versuchen',
+  share_challenge_title: '📤 Teile die Challenge mit deinen Freunden',
+  leaderboard_title: '🏆 Rangliste',
+  leaderboard_name: 'Name',
+  leaderboard_score: 'Punkte',
+  other_games: 'Weitere Quizspiele:',
+  nav_jordan: 'Jordanien-Tools',
+  nav_global: 'International',
+  nav_about: 'Über uns',
+  nav_contact: 'Kontakt',
+  all_jordan_tools: '🇯🇴 Alle Jordanien-Tools',
+  back_home: '← Zurück zur Startseite',
+  bn_home: 'Start',
+  bn_tools: 'Tools',
+  bn_favs: 'Favoriten',
+  hist_title: '📜 Meine bisherigen Ergebnisse',
+  hist_note: 'Nur Punktestände, kein Chat. Auf diesem Gerät gespeichert und mit deinem Konto synchronisiert, wenn du angemeldet bist.',
+  canvas_brand: 'Adawati',
+  canvas_score: 'Dein Ergebnis: ',
+  canvas_lb: '🏆 Rangliste der Challenge',
+  shot_hint: '📸 Mache einen Screenshot (Lautstärke + Ein/Aus), um dieses Bild zu speichern',
+  close_btn: '✕ Schließen',
+  app_line: '📱 Hol dir die Adawati-App: '
+};
+QT.ru = {
+  enter_name: 'Сначала введите свой никнейм 🙂',
+  invalid_name: 'Это имя недопустимо, попробуйте другое 🙂',
+  creating: 'Создание...',
+  create_error: 'Не удалось создать вызов — попробуйте ещё раз.',
+  start_challenge_btn: 'Начать вызов',
+  of_word: ' из ',
+  players_joined_suffix: ' игроков присоединились',
+  your_friend: 'ваш друг',
+  and_others: function(n) { return ' и ещё ' + n; },
+  joining: 'Подключение...',
+  challenge_full: function(max) { return 'К сожалению, этот вызов заполнен (максимум игроков: ' + max + ').'; },
+  accept_btn: 'Принять вызов ✅',
+  generic_error: 'Что-то пошло не так — проверьте соединение и попробуйте ещё раз.',
+  not_found: 'Этот вызов не существует или уже завершён — попробуйте новую ссылку.',
+  challenge_full_join: function(max) { return 'Этот вызов заполнен! Достигнут максимум игроков: ' + max + '. Попросите друга создать новый.'; },
+  already_playing: function(name) { return '🏆 ' + name + ' и друзья уже начали играть! Введите свой никнейм и присоединяйтесь.'; },
+  challenge_intro: function(name, count, max) { return '🏆 ' + name + ' бросает вам вызов! Готовы соревноваться? (присоединились: ' + count + '/' + max + ')'; },
+  load_error: 'Не удалось загрузить вызов — проверьте соединение и попробуйте ещё раз.',
+  copied: '✅ Скопировано',
+  result_copied: 'Ваш результат скопирован! Вставьте его куда угодно, чтобы поделиться.',
+  loading: 'Загрузка...',
+  no_one_yet: 'Пока никто не играл',
+  leaderboard_error: 'Сейчас не удалось загрузить таблицу лидеров',
+  leaderboard_share_header: NL + NL + '🏆 Таблица лидеров вызова:' + NL,
+  question_progress: function(cur, total) { return 'Вопрос ' + cur + ' из ' + total; },
+  time_left: function(s) { return '⏱️ ' + s + ' с'; },
+  time_up: '⏱️ Время вышло!',
+  score_label: function(score, total, pct) { return score + ' из ' + total + ' (' + pct + '%)'; },
+  arabic_note: '(вопросы на арабском)',
+  challenge_start_title: '🏆 Бросьте друзьям вызов с теми же вопросами!',
+  challenge_start_subtitle: 'Нужен хотя бы один друг для участия (от 2 до 20 человек) — введите никнейм, начните вызов и поделитесь ссылкой.',
+  challenge_start_subtitle_songs: 'Нужен хотя бы один друг для участия (от 2 до 20 человек) — выберите категорию песен, введите никнейм, начните вызов и поделитесь ссылкой.',
+  name_placeholder: 'Никнейм (не настоящее имя)',
+  joiner_waiting: '⏳ Вы в игре! Ждём, пока ваш друг начнёт играть... вы стартуете вместе.',
+  challenge_ready: '⏳ Вызов готов! Отправьте ссылку другу — как только он примет вызов, вы тоже сможете начать играть.',
+  share_btn: '📤 Поделиться',
+  copy_link_btn: 'Копировать ссылку',
+  start_playing_btn: 'Начать игру 🚀',
+  active_link_label: '🔗 Ссылка на вызов — поделитесь ею с другом до или во время игры:',
+  share_result_btn: '📤 Поделиться результатом',
+  try_again_btn: '🔄 Попробовать снова',
+  share_challenge_title: '📤 Поделитесь вызовом с друзьями',
+  leaderboard_title: '🏆 Таблица лидеров',
+  leaderboard_name: 'Имя',
+  leaderboard_score: 'Результат',
+  other_games: 'Ещё игры-викторины:',
+  nav_jordan: 'Инструменты Иордании',
+  nav_global: 'Мир',
+  nav_about: 'О нас',
+  nav_contact: 'Контакты',
+  all_jordan_tools: '🇯🇴 Все инструменты Иордании',
+  back_home: '← На главную',
+  bn_home: 'Главная',
+  bn_tools: 'Инструменты',
+  bn_favs: 'Избранное',
+  hist_title: '📜 Мои прошлые результаты',
+  hist_note: 'Только результаты, без чата. Хранятся на этом устройстве и синхронизируются с вашей учётной записью, если вы вошли.',
+  canvas_brand: 'Adawati',
+  canvas_score: 'Ваш результат: ',
+  canvas_lb: '🏆 Таблица лидеров вызова',
+  shot_hint: '📸 Сделайте скриншот (громкость + питание), чтобы сохранить это изображение',
+  close_btn: '✕ Закрыть',
+  app_line: '📱 Скачайте приложение Adawati: '
+};
+QT.ar.back_home = '← العودة للرئيسية';
+QT.ar.bn_home = 'الرئيسية';
+QT.ar.bn_tools = 'الأدوات';
+QT.ar.bn_favs = 'المفضلة';
+QT.ar.hist_title = '📜 نتائجي السابقة';
+QT.ar.hist_note = 'النتائج فقط من دون الدردشة. تُحفظ على جهازك وتتزامن مع حسابك إن سجّلت دخولك.';
+QT.ar.canvas_brand = 'أدواتي';
+QT.ar.canvas_score = 'نتيجتك: ';
+QT.ar.canvas_lb = '🏆 ترتيب التحدي';
+QT.ar.shot_hint = '📸 خذ لقطة شاشة للصورة (زر الصوت + زر التشغيل) لحفظها';
+QT.ar.close_btn = '✕ إغلاق';
+QT.ar.app_line = '📱 حمّل تطبيق Adawati: ';
+QT.en.back_home = '← Back to Home';
+QT.en.bn_home = 'Home';
+QT.en.bn_tools = 'Tools';
+QT.en.bn_favs = 'Favorites';
+QT.en.hist_title = '📜 My previous results';
+QT.en.hist_note = 'Scores only, no chat. Saved on this device and synced with your account if you are signed in.';
+QT.en.canvas_brand = 'Adawati';
+QT.en.canvas_score = 'Your score: ';
+QT.en.canvas_lb = '🏆 Challenge Leaderboard';
+QT.en.shot_hint = '📸 Take a screenshot (volume + power button) to save this image';
+QT.en.close_btn = '✕ Close';
+QT.en.app_line = '📱 Get the Adawati app: ';
 function qt(key) { return QT[quizLang][key]; }
 
 function qGetHomeHref() {
@@ -156,7 +439,7 @@ function applyQuizTranslations() {
     var val = QT[quizLang][key];
     if (typeof val === 'string') el.textContent = val;
   });
-  if (quizLang === 'en') {
+  if (quizLang !== 'ar') {
     document.querySelectorAll('[data-en]').forEach(function(el) {
       el.textContent = el.getAttribute('data-en');
     });
@@ -169,10 +452,10 @@ function applyQuizTranslations() {
   var backLink = document.querySelector('.page-header a');
   if (backLink) {
     backLink.setAttribute('href', qGetHomeHref());
-    backLink.textContent = quizLang === 'en' ? '← Back to Home' : '← العودة للرئيسية';
+    backLink.textContent = qt('back_home');
   }
   var arNote = document.getElementById('quizArabicNote');
-  if (arNote) arNote.textContent = quizLang === 'en' ? qt('arabic_note') : (QUIZ_NOTE[quizStored] || '');
+  if (arNote) arNote.textContent = quizLang !== 'ar' ? qt('arabic_note') : '';
 }
 
 let currentQ = 0;
@@ -208,7 +491,7 @@ function initCategorySelector() {
   if (!area || !QUIZ_CONFIG.categories) return;
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.categories.map(function(c) {
-    var label = (quizLang === 'en' && c.labelEn) ? c.labelEn : c.label;
+    var label = (quizLang !== 'ar' && c.labelEn) ? c.labelEn : c.label;
     return '<button type="button" class="cat-select-btn" data-cat="' + c.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (c.key === selectedCategory ? 'var(--primary)' : 'var(--surface)') + ';color:' + (c.key === selectedCategory ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.cat-select-btn').forEach(function(btn) {
@@ -228,7 +511,7 @@ function initDifficultySelector() {
   if (!area || !QUIZ_CONFIG.difficulties) return;
   area.style.display = 'flex';
   area.innerHTML = QUIZ_CONFIG.difficulties.map(function(d) {
-    var label = (quizLang === 'en' && d.labelEn) ? d.labelEn : d.label;
+    var label = (quizLang !== 'ar' && d.labelEn) ? d.labelEn : d.label;
     return '<button type="button" class="diff-select-btn" data-diff="' + d.key + '" style="padding:8px 14px;border-radius:8px;border:2px solid var(--border);background:' + (d.key === selectedDifficulty ? 'var(--primary)' : 'var(--surface)') + ';color:' + (d.key === selectedDifficulty ? '#fff' : 'var(--text)') + ';font-size:13px;font-weight:700;cursor:pointer;">' + escapeHtml(label) + '</button>';
   }).join('');
   area.querySelectorAll('.diff-select-btn').forEach(function(btn) {
@@ -304,7 +587,7 @@ function listenForAcceptance() {
       if (!snap.empty) {
         const names = snap.docs.map(function(d) { return d.data().name || qt('your_friend'); });
         const totalPlayers = names.length + 1; // +1 for the creator
-        const shown = names.slice(0, 3).map(escapeHtml).join(quizLang === 'en' ? ', ' : '، ');
+        const shown = names.slice(0, 3).map(escapeHtml).join(quizLang !== 'ar' ? ', ' : '، ');
         const extra = names.length > 3 ? qt('and_others')(names.length - 3) : '';
         document.getElementById('accepterNameSpan').textContent = shown + extra;
         const countLabel = document.getElementById('acceptCountLabel');
@@ -524,18 +807,18 @@ function renderChallengeHistory() {
   var startArea = document.getElementById('challengeStartArea');
   var anchor = (startArea && startArea.style.display !== 'none') ? startArea : document.getElementById('leaderboardArea');
   anchor.parentNode.insertBefore(box, anchor.nextSibling);
-  var en = quizLang === 'en';
-  var o = '<div style="font-weight:700;margin-bottom:8px;">' + (en ? '📜 My previous results' : '📜 نتائجي السابقة') + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><tbody>';
+  var en = quizLang !== 'ar';
+  var o = '<div style="font-weight:700;margin-bottom:8px;">' + qt('hist_title') + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><tbody>';
   list.slice(0, 10).forEach(function(x) {
     o += '<tr class="chalHistRow" data-cid="' + escapeHtml(String(x.id)) + '" style="border-top:1px solid var(--border);cursor:pointer;"><td style="padding:6px;">' + escapeHtml(String(x.d)) + '</td><td style="padding:6px;">' + escapeHtml(String(x.t)) + '</td><td style="padding:6px;white-space:nowrap;">' + escapeHtml(x.s + '/' + x.n) + ' ▾</td></tr><tr class="chalHistLb" data-lb="' + escapeHtml(String(x.id)) + '" style="display:none;"><td colspan="3" style="padding:4px 6px 10px;"></td></tr>';
   });
   box.onclick = function(ev) { var r = ev.target.closest && ev.target.closest('.chalHistRow'); if (r) toggleHistLeaderboard(r.getAttribute('data-cid')); };
-  box.innerHTML = o + '</tbody></table><div style="font-size:12px;color:var(--text-muted);margin-top:6px;">' + (en ? 'Scores only, no chat. Saved on this device and synced with your account if you are signed in.' : 'النتائج فقط من دون الدردشة. تُحفظ على جهازك وتتزامن مع حسابك إن سجّلت دخولك.') + '</div>';
+  box.innerHTML = o + '</tbody></table><div style="font-size:12px;color:var(--text-muted);margin-top:6px;">' + qt('hist_note') + '</div>';
   box.style.display = 'block';
 }
 
 function toggleHistLeaderboard(id) {
-  var en = quizLang === 'en';
+  var en = quizLang !== 'ar';
   var rows = document.querySelectorAll('#chalHistBox .chalHistLb');
   var row = null;
   for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-lb') === id) row = rows[i];
@@ -615,17 +898,17 @@ function buildLeaderboardShareText() {
 }
 
 function qShareTitle() {
-  return (quizLang === 'en' && QUIZ_CONFIG.shareTitleEn) ? QUIZ_CONFIG.shareTitleEn : QUIZ_CONFIG.shareTitle;
+  return (quizLang !== 'ar' && QUIZ_CONFIG.shareTitleEn) ? QUIZ_CONFIG.shareTitleEn : QUIZ_CONFIG.shareTitle;
 }
 function qChallengeText() {
-  return (quizLang === 'en' && QUIZ_CONFIG.challengeTextEn) ? QUIZ_CONFIG.challengeTextEn : QUIZ_CONFIG.challengeText;
+  return (quizLang !== 'ar' && QUIZ_CONFIG.challengeTextEn) ? QUIZ_CONFIG.challengeTextEn : QUIZ_CONFIG.challengeText;
 }
 function qResultText(score, total, pct) {
-  const fn = (quizLang === 'en' && QUIZ_CONFIG.resultTextEn) ? QUIZ_CONFIG.resultTextEn : QUIZ_CONFIG.resultText;
+  const fn = (quizLang !== 'ar' && QUIZ_CONFIG.resultTextEn) ? QUIZ_CONFIG.resultTextEn : QUIZ_CONFIG.resultText;
   return fn(score, total, pct);
 }
 function qResultMessages() {
-  return (quizLang === 'en' && QUIZ_CONFIG.resultMessagesEn) ? QUIZ_CONFIG.resultMessagesEn : QUIZ_CONFIG.resultMessages;
+  return (quizLang !== 'ar' && QUIZ_CONFIG.resultMessagesEn) ? QUIZ_CONFIG.resultMessagesEn : QUIZ_CONFIG.resultMessages;
 }
 
 // Rank/margin-based trash-talk captions for the shared result image — deliberately
@@ -654,6 +937,48 @@ const RESULT_CAPTIONS = {
     lastSoft: 'Next round, you got this 💪',
     middle: "Not first... but not last either! 😄"
   }
+};
+
+
+RESULT_CAPTIONS.fr = {
+  solo: 'Vous êtes encore seul dans ce défi — partagez le lien et laissez vos amis vous affronter 🎮',
+  winBig: 'Vous les avez écrasés, quelle bête de compétition 👹🏆',
+  winMid: "L'écart de niveau est bien réel ici 😎🏆",
+  winClose: "Vous avez gagné... mais de justesse ! 😅🏆",
+  tie: "Égalité au score, mais vous gagnez au temps ! ⏱️🏆",
+  lastBig: "Il va falloir s'entraîner sérieusement 💪😂",
+  lastSoft: 'La prochaine fois sera la bonne 💪',
+  middle: "Pas premier... mais pas dernier non plus ! 😄"
+};
+RESULT_CAPTIONS.es = {
+  solo: 'Sigues solo en el reto — comparte el enlace y deja que tus amigos te desafíen 🎮',
+  winBig: 'Los has aplastado, eres una máquina 👹🏆',
+  winMid: 'Aquí la diferencia de nivel es real 😎🏆',
+  winClose: '¡Ganaste... pero por los pelos! 😅🏆',
+  tie: '¡Empate en puntos, pero ganaste en tiempo! ⏱️🏆',
+  lastBig: 'Necesitas entrenar en serio 💪😂',
+  lastSoft: 'La próxima vez te irá mejor 💪',
+  middle: '¡No eres el primero... pero tampoco el último! 😄'
+};
+RESULT_CAPTIONS.de = {
+  solo: 'Du bist noch allein in der Challenge — teile den Link und lass deine Freunde antreten 🎮',
+  winBig: 'Du hast sie völlig zerlegt, eine echte Maschine 👹🏆',
+  winMid: 'Der Leistungsunterschied ist hier deutlich 😎🏆',
+  winClose: 'Gewonnen... aber nur knapp! 😅🏆',
+  tie: 'Punktgleich, aber du warst schneller! ⏱️🏆',
+  lastBig: 'Du brauchst ernsthaftes Training 💪😂',
+  lastSoft: 'Nächstes Mal klappt es besser 💪',
+  middle: 'Nicht Erster... aber auch nicht Letzter! 😄'
+};
+RESULT_CAPTIONS.ru = {
+  solo: 'Вы пока один в этом вызове — поделитесь ссылкой, и пусть друзья попробуют вас обойти 🎮',
+  winBig: 'Вы разгромили соперников, настоящий монстр 👹🏆',
+  winMid: 'Разница в уровне налицо 😎🏆',
+  winClose: 'Победа... но еле-еле! 😅🏆',
+  tie: 'Ничья по очкам, но вы выиграли по времени! ⏱️🏆',
+  lastBig: 'Нужно серьёзно потренироваться 💪😂',
+  lastSoft: 'В следующий раз получится лучше 💪',
+  middle: 'Не первый... но и не последний! 😄'
 };
 
 function getResultCaption() {
@@ -700,7 +1025,7 @@ function wrapLineCount(ctx, text, maxWidth) {
 }
 
 function buildResultShareCanvas() {
-  const isRtl = quizLang !== 'en';
+  const isRtl = quizLang === 'ar';
   const W = 1080;
   const board = latestLeaderboard.slice(0, 6);
   const caption = getResultCaption();
@@ -751,7 +1076,7 @@ function buildResultShareCanvas() {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fff';
   ctx.font = '700 40px Tahoma, Arial, sans-serif';
-  fillDirText('⚡ ' + (isRtl ? 'أدواتي' : 'Adawati'), W / 2, 90);
+  fillDirText('⚡ ' + qt('canvas_brand'), W / 2, 90);
 
   ctx.font = '700 32px Tahoma, Arial, sans-serif';
   ctx.globalAlpha = 0.92;
@@ -764,12 +1089,12 @@ function buildResultShareCanvas() {
 
   const pct = Math.round((score / activeQuestions.length) * 100);
   ctx.font = '700 38px Tahoma, Arial, sans-serif';
-  fillDirText((isRtl ? 'نتيجتك: ' : 'Your score: ') + score + '/' + activeQuestions.length + ' (' + pct + '%)', W / 2, y);
+  fillDirText(qt('canvas_score') + score + '/' + activeQuestions.length + ' (' + pct + '%)', W / 2, y);
   y += 80;
 
   if (board.length) {
     ctx.font = '700 32px Tahoma, Arial, sans-serif';
-    fillDirText(isRtl ? '🏆 ترتيب التحدي' : '🏆 Challenge Leaderboard', W / 2, y);
+    fillDirText(qt('canvas_lb'), W / 2, y);
     y += 54;
     const medals = ['🥇', '🥈', '🥉'];
     board.forEach(function(p, i) {
@@ -799,17 +1124,17 @@ function dataURLtoBlob(dataUrl) {
 }
 
 function showImagePreviewOverlay(dataUrl) {
-  const isAr = quizLang !== 'en';
+  const isAr = quizLang === 'ar';
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;';
   const img = document.createElement('img');
   img.src = dataUrl;
   img.style.cssText = 'max-width:100%;max-height:70vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
   const hint = document.createElement('div');
-  hint.textContent = isAr ? '📸 خذ لقطة شاشة للصورة (زر الصوت + زر التشغيل) لحفظها' : '📸 Take a screenshot (volume + power button) to save this image';
+  hint.textContent = qt('shot_hint');
   hint.style.cssText = 'color:#fff;margin-top:18px;font-size:15px;text-align:center;max-width:320px;line-height:1.6;';
   const closeBtn = document.createElement('button');
-  closeBtn.textContent = isAr ? '✕ إغلاق' : '✕ Close';
+  closeBtn.textContent = qt('close_btn');
   closeBtn.style.cssText = 'margin-top:22px;padding:10px 28px;background:#fff;color:#111;border:none;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;';
   closeBtn.onclick = function() { overlay.remove(); };
   overlay.appendChild(img);
@@ -852,7 +1177,7 @@ function stripEmoji(t) { return String(t || '').replace(/[\u{1F000}-\u{1FFFF}\u{
 function qCard(rawText) {
   const total = activeQuestions.length, pct = Math.round((score / total) * 100);
   const rml = qResultMessages(), rm = rml.find(function(r) { return pct >= r.min; }) || rml[rml.length - 1];
-  const c = { tool: QUIZ_CONFIG.gameId || 'quiz', theme: 'glass', format: 'story', lang: quizLang === 'en' ? 'en' : 'ar',
+  const c = { tool: QUIZ_CONFIG.gameId || 'quiz', theme: 'glass', format: 'story', lang: quizLang === 'ar' ? 'ar' : 'en',
     title: stripEmoji(qShareTitle()), bigNumber: pct + '%', ring: pct / 100, unit: score + ' / ' + total, subtitle: stripEmoji(rm.msg) };
   if (rawText) c.rawText = rawText;
   return c;
@@ -868,7 +1193,7 @@ function shareResult() {
   const url = (challengeMode && challengeId)
     ? (location.origin + location.pathname + '?challenge=' + challengeId + '&' + utm)
     : (location.origin + location.pathname + '?' + utm);
-  const appLine = (quizLang === 'en' ? '\n📱 Get the Adawati app: ' : '\n📱 حمّل تطبيق Adawati: ') + 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=' + encodeURIComponent(utm) + '\n🍎 App Store: https://apps.apple.com/app/id6824287485';
+  const appLine = NL + qt('app_line') + 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=' + encodeURIComponent(utm) + '\n🍎 App Store: https://apps.apple.com/app/id6824287485';
   text += appLine;
 
   if (viaCard) {
@@ -1146,6 +1471,11 @@ const ENDCTA_T = {
   ar: { h: 'أكمل اللعب في تطبيق Adawati', p: 'اختباراتك وألعابك المفضلة وأكثر من 300 أداة في مكان واحد — مجاني.', get: 'حمّل من', play: 'Google Play', ios: 'App Store' },
   en: { h: 'Keep playing in the Adawati app', p: 'Your favourite quizzes, games and 300+ tools in one place — free.', get: 'Get it on', play: 'Google Play', ios: 'App Store' }
 };
+
+ENDCTA_T.fr = { h: "Continuez à jouer dans l'app Adawati", p: 'Vos quiz et jeux préférés et plus de 300 outils au même endroit — gratuit.', get: 'Disponible sur', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.es = { h: 'Sigue jugando en la app de Adawati', p: 'Tus quizzes y juegos favoritos y más de 300 herramientas en un solo lugar — gratis.', get: 'Disponible en', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.de = { h: 'Spiel weiter in der Adawati-App', p: 'Deine Lieblingsquizze, Spiele und über 300 Tools an einem Ort — kostenlos.', get: 'Jetzt bei', play: 'Google Play', ios: 'App Store' };
+ENDCTA_T.ru = { h: 'Продолжайте играть в приложении Adawati', p: 'Любимые викторины, игры и более 300 инструментов в одном месте — бесплатно.', get: 'Загрузите в', play: 'Google Play', ios: 'App Store' };
 function endCtaIsNative() {
   return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 }
@@ -1190,6 +1520,10 @@ const SOLO_T = {
   ar: { title: '🎮 العب الآن', sub: 'بدون تسجيل — ابدأ مباشرة', btn: 'ابدأ الاختبار ▶', or: 'أو تحدَّ أصحابك على الأسئلة نفسها 👇', next: 'اختبار آخر ▶', again: '🔄 العب مرة ثانية', chal: '🏆 تحدَّ أصحابك', more: '🎯 اختبارات أخرى', app: '📲 حمّل تطبيق Adawati مجاناً', play: 'Google Play', ios: 'App Store' },
   en: { title: '🎮 Play now', sub: 'No sign-up — start right away', btn: 'Start the quiz ▶', or: 'Or challenge your friends on the same questions 👇', next: 'Next quiz ▶', again: '🔄 Play again', chal: '🏆 Challenge friends', more: '🎯 More quizzes', app: '📲 Get the Adawati app free', play: 'Google Play', ios: 'App Store' }
 };
+SOLO_T.fr = { title: '🎮 Jouer maintenant', sub: 'Sans inscription — commencez tout de suite', btn: 'Lancer le quiz ▶', or: 'Ou défiez vos amis sur les mêmes questions 👇', next: 'Quiz suivant ▶', again: '🔄 Rejouer', chal: '🏆 Défier des amis', more: '🎯 Plus de quiz', app: "📲 Téléchargez l'app Adawati gratuitement", play: 'Google Play', ios: 'App Store' };
+SOLO_T.es = { title: '🎮 Jugar ahora', sub: 'Sin registro — empieza al instante', btn: 'Empezar el quiz ▶', or: 'O reta a tus amigos con las mismas preguntas 👇', next: 'Siguiente quiz ▶', again: '🔄 Jugar de nuevo', chal: '🏆 Retar a amigos', more: '🎯 Más quizzes', app: '📲 Descarga gratis la app de Adawati', play: 'Google Play', ios: 'App Store' };
+SOLO_T.de = { title: '🎮 Jetzt spielen', sub: 'Ohne Anmeldung — sofort loslegen', btn: 'Quiz starten ▶', or: 'Oder fordere deine Freunde mit denselben Fragen heraus 👇', next: 'Nächstes Quiz ▶', again: '🔄 Nochmal spielen', chal: '🏆 Freunde herausfordern', more: '🎯 Weitere Quizze', app: '📲 Adawati-App kostenlos holen', play: 'Google Play', ios: 'App Store' };
+SOLO_T.ru = { title: '🎮 Играть сейчас', sub: 'Без регистрации — начните прямо сейчас', btn: 'Начать викторину ▶', or: 'Или бросьте друзьям вызов с теми же вопросами 👇', next: 'Следующая викторина ▶', again: '🔄 Сыграть ещё раз', chal: '🏆 Бросить вызов друзьям', more: '🎯 Другие викторины', app: '📲 Скачайте приложение Adawati бесплатно', play: 'Google Play', ios: 'App Store' };
 function st(k) { return SOLO_T[quizLang][k]; }
 const QUIZ_ORDER = ['science-quiz','english-quiz','inventions-quiz','culture-quiz','geography-quiz','jordan-quiz','general-quiz','arabic-language-quiz','animals-quiz','cooking-quiz','islamic-history-quiz','math-quiz','world-football-quiz','world-sports-quiz','songs-quiz','arabic-proverbs-quiz','logo-quiz','makeup-quiz'];
 function nextQuizHref() {
@@ -1302,9 +1636,9 @@ if ('serviceWorker' in navigator) {
   nav.className = 'bottom-nav';
   nav.innerHTML =
     '<div class="bottom-nav-inner">' +
-      '<a class="bottom-nav-item" href="' + home + '"><span class="bn-icon">🏠</span>' + (quizLang === 'en' ? 'Home' : 'الرئيسية') + '</a>' +
-      '<a class="bottom-nav-item" href="' + home + '#toolsGrid"><span class="bn-icon">🧰</span>' + (quizLang === 'en' ? 'Tools' : 'الأدوات') + '</a>' +
-      '<a class="bottom-nav-item" href="' + home + '#favSection"><span class="bn-icon">⭐</span>' + (quizLang === 'en' ? 'Favorites' : 'المفضلة') + '</a>' +
+      '<a class="bottom-nav-item" href="' + home + '"><span class="bn-icon">🏠</span>' + qt('bn_home') + '</a>' +
+      '<a class="bottom-nav-item" href="' + home + '#toolsGrid"><span class="bn-icon">🧰</span>' + qt('bn_tools') + '</a>' +
+      '<a class="bottom-nav-item" href="' + home + '#favSection"><span class="bn-icon">⭐</span>' + qt('bn_favs') + '</a>' +
     '</div>';
   document.body.appendChild(nav);
   document.body.classList.add('has-bottom-nav');
