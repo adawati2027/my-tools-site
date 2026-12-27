@@ -71,7 +71,7 @@
 .tc-team-set{display:grid;gap:8px}
 .tc-name{display:flex;align-items:center;gap:10px}
 .tc-name i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--surface),0 0 0 4px currentColor}
-.tc-name input{margin:0;min-height:48px;font-weight:700}
+.tc-name input{margin:0;min-height:48px;font-weight:700;font-size:16px}
 .tc-lfp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tc-lfp button{min-height:86px;padding:6px 2px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.2;transition:all .15s}
 .tc-lfp button .ic{width:34px;height:34px;filter:grayscale(1);opacity:.55;transition:all .15s}
@@ -88,7 +88,7 @@
 .tc-cat.on{border-color:#2f7fd6;box-shadow:0 0 0 3px rgba(47,127,214,.25)}
 .tc-cat.on::after{content:"✓";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:#2f7fd6;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
 .tc-cat:disabled{opacity:.4;cursor:not-allowed}
-.tc-find{margin:2px 0 12px}.tc-find input{width:100%;box-sizing:border-box;min-height:48px;border:2px solid var(--border);border-radius:14px;padding:0 16px;font:700 16px inherit;font-family:inherit;background:var(--surface);color:inherit}.tc-find input:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.2)}.tc-grp{margin-bottom:14px}.tc-grp h3{font-size:16px;font-weight:900;margin:6px 2px 8px;color:inherit}.tc-none{text-align:center;color:var(--text-muted);padding:18px 0;font-weight:700}.tc-cat .qn{position:absolute;top:6px;inset-inline-end:6px;background:#1e1b6b;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;line-height:1.5}
+.tc-find{margin:2px 0 12px}.tc-find input{width:100%;box-sizing:border-box;min-height:48px;border:2px solid var(--border);border-radius:14px;padding:0 16px;font-weight:700;font-size:16px;font-family:inherit;background:var(--surface);color:inherit}.tc-find input:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.2)}.tc-grp{margin-bottom:14px}.tc-grp h3{font-size:16px;font-weight:900;margin:6px 2px 8px;color:inherit}.tc-none{text-align:center;color:var(--text-muted);padding:18px 0;font-weight:700}.tc-cat .qn{position:absolute;top:6px;inset-inline-end:6px;background:#1e1b6b;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;line-height:1.5}
 .tc-qr{display:none;flex-direction:column;align-items:center;gap:6px;margin:10px 0;font-size:13px;font-weight:700}.tc-qr img{background:#fff;border-radius:12px;padding:6px;image-rendering:pixelated}@media (min-width:900px) and (hover:hover){.tc-qr{display:flex}}
 .tc-link{background:none;border:none;color:#1d4ed8;font:700 13px inherit;font-family:inherit;cursor:pointer;padding:0 6px;min-height:44px}
 .tc-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:640px;margin:0 auto;min-height:56px;border:none;border-radius:var(--radius);font-family:inherit;font-size:18px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 24px rgba(37,99,235,.35);transition:transform .15s,opacity .15s}
@@ -142,7 +142,7 @@ body.tc-wide .tool-page.tc{max-width:min(1500px,100%)}
 .tb.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 40%,transparent)}
 .tb .nm{font-weight:900;font-size:clamp(12px,3.6vw,14px);color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tb .sc{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.tb .sc b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;color:#222}
+.tb .sc b{direction:ltr;unicode-bidi:isolate;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;color:#222}
 .gm-bar .tb{padding:3px 8px 2px;gap:0;border-top-width:4px}
 .gm-bar .tb .hd{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:24px}
 .gm-bar .tb .nm{font-size:12px;flex:1}
@@ -221,7 +221,7 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 .tc-row.top{border-color:#f59e0b;background:var(--warning-bg)}
 .tc-row .m{width:30px;text-align:center;font-size:20px}
 .tc-row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tc)}
-.tc-row .sc{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.tc-row .sc{direction:ltr;unicode-bidi:isolate;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
 .tc-btns{display:grid;gap:10px;max-width:640px;margin:0 auto}
 .tc-cta{margin:16px auto 0;max-width:640px;padding:18px 16px;border-radius:var(--radius-lg);background:linear-gradient(150deg,#eef2ff,#fff7e6);border:1.5px solid #f7b08c;text-align:center}
 .tc-cta b{display:block;font-size:17px;font-weight:900;margin-bottom:4px;color:#222}
@@ -434,7 +434,7 @@ $('qPause').innerHTML=svg('ui_pause');
 $('qCallI').innerHTML=svg('lf_call');
 
 /* ---------- setup ---------- */
-function show(id){document.body.classList.toggle('tc-wide',id==='sBoard');['sSetup','sBoard','sEnd'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+function show(id){document.body.classList.toggle('tc-wide',id==='sBoard');['sSetup','sBoard','sEnd'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0);var m=document.querySelector('main');if(m)m.scrollTop=0}
 function renderNames(){
   var box=$('tcNames');box.textContent='';
   for(var i=0;i<pref.n;i++){
@@ -473,7 +473,7 @@ function renderCats(){
   var box=$('tcCats');box.textContent='';
   var full=pref.cats.length>=6,q=norm($('tcSearch').value),shown=0;
   GROUPS.forEach(function(gn,gi){
-    var list=CATS.filter(function(c){return c[2]===gi&&(!q||norm(c[1]).indexOf(q)>-1)});
+    var list=CATS.filter(function(c){return c[2]===gi&&(!q||norm(c[1]).indexOf(q)>-1||pref.cats.indexOf(c[0])>-1)});
     if(!list.length)return;
     var sec=el('section','tc-grp');sec.appendChild(el('h3','',gn));
     var grid=el('div','tc-cats');
@@ -601,9 +601,9 @@ function openQ(ci,ti){
   $('qMsg').hidden=true;
   renderQ();clearInterval(tm);tm=setInterval(tick,250);tick();
 }
-var QRL=null;function loadQR(){if(QRL)return QRL;QRL=new Promise(function(ok,no){var s=document.createElement('script');s.src='jo/games/who-is-smarter/qrcode.min.js?v=1';s.onload=function(){ok(window.qrcode)};s.onerror=no;document.head.appendChild(s)});return QRL}
+var QRL=null;function loadQR(){if(QRL)return QRL;QRL=new Promise(function(ok,no){var s=document.createElement('script');s.src='jo/games/who-is-smarter/qrcode.min.js?v=1';s.onload=function(){ok(window.qrcode)};s.onerror=function(){QRL=null;no()};document.head.appendChild(s)});return QRL}
 function b64u(t){var b=new TextEncoder().encode(t),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function paintQR(word){var box=$('qrBox');box.textContent='';loadQR().then(function(q){var m=q(0,'M');m.addData(location.origin+'/jo/games/who-is-smarter/word.html#'+b64u(word));m.make();box.innerHTML=m.createSvgTag({cellSize:4,margin:0,scalable:true})}).catch(function(){})}
+function paintQR(word){var box=$('qrBox');box.textContent='';loadQR().then(function(q){var m=q(0,'M');m.addData(location.origin+'/jo/games/who-is-smarter/word.html#'+b64u(word));m.make();box.innerHTML=m.createSvgTag({cellSize:4,margin:0,scalable:true})}).catch(function(){box.textContent='تعذّر تحميل الرمز، أعيدوا فتح السؤال'})}
 function renderQ(){
   var c=G.cats[cur.ci],q=cur.q,info=catInfo(c.s);
   renderTurn($('qTurn'));
@@ -710,16 +710,16 @@ $('qBack').onclick=function(){closeQ();renderBoard()};
 function ranking(){return G.teams.map(function(t,i){return{n:t.n,s:t.s,i:i}}).sort(function(a,b){return b.s-a.s})}
 function finish(){
   try{localStorage.removeItem(KEY)}catch(e){}
-  var r=ranking(),top=r[0].s,winners=r.filter(function(x){return x.s===top});
-  var title=winners.length>1?(top===0?'تعادل بلا نقاط!':'تعادل بين '+winners.map(function(w){return w.n}).join(' و')):'الفائز: '+winners[0].n;
+  var r=ranking(),top=r[0].s,allZero=r.every(function(x){return x.s===0}),winners=r.filter(function(x){return x.s===top});
+  var title=winners.length>1?(allZero?'تعادل بلا نقاط!':'تعادل بين '+winners.map(function(w){return w.n}).join(' و')):'الفائز: '+winners[0].n;
   $('tcWinT').textContent=title;
   $('tcWinS').textContent=top+' نقطة';
   var box=$('tcRank');box.textContent='';
   var MED=['🥇','🥈','🥉'],rk=0;
   r.forEach(function(x,k){
     if(k>0&&x.s!==r[k-1].s)rk=k;
-    var row=el('div','tc-row'+(rk===0&&top>0?' top':''));row.style.setProperty('--tc',tcol(x.i));
-    row.appendChild(el('span','m',top===0?'🤝':(MED[rk]||'🎖️')));
+    var row=el('div','tc-row'+(rk===0&&!allZero?' top':''));row.style.setProperty('--tc',tcol(x.i));
+    row.appendChild(el('span','m',allZero?'🤝':(MED[rk]||'🎖️')));
     row.appendChild(el('span','nm',x.n));row.appendChild(el('span','sc',x.s));box.appendChild(row);
   });
   var native=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();
@@ -743,7 +743,7 @@ $('tcShare').onclick=function(){
   var txt='لعبنا «مين الأذكى؟» على Adawati — '+((G&&G.result&&G.result.title)||'')+' بـ '+((G&&G.result&&G.result.top)||0)+' نقطة! جرّبوا اللعبة:';
   var b=$('tcShare');
   if(navigator.share){navigator.share({title:'مين الأذكى؟',text:txt,url:url}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+url).then(function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='مشاركة النتيجة 📤'},2000)})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+url).then(function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='مشاركة النتيجة 📤'},2000)}).catch(function(){})}
   ga('share',{method:navigator.share?'native':'copy',content_type:'who_is_smarter'});
 };
 ['tcPlay','tcIos'].forEach(function(id){$(id).addEventListener('click',function(){ga('install_click',{source:'team_end',store:id==='tcPlay'?'play':'ios'})})});
