@@ -30,7 +30,7 @@ ${og}${preload}<link rel="stylesheet" href="../../../style.css?v=5">
 <body class="sr-full">`;
 const scripts = `
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="jo/games/snow-rush/sr-i18n.js?v=5"></script>
+<script src="jo/games/snow-rush/sr-i18n.js?v=6"></script>
 <script src="jo/games/snow-rush/sr-audio.js?v=6"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=4"></script>
@@ -45,7 +45,7 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-beat.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-beat.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-menu.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
 <script src="i18n.js?v=80" defer></script>
