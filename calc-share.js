@@ -6,31 +6,32 @@ if(!CFG||!CFG.results||!CFG.results.length)return;
 
 var W=1080,H=1350,FONT="Cairo,'Segoe UI',Tahoma,Arial,sans-serif";
 var T={
-ar:{btn:'شارك نتيجتك 📤',hint:'أرسل نتيجتك لصديق، وتحدَّه أن يحسب نتيجته ويقارنها بنتيجتك.',nameL:'اسمك (اختياري)',nameP:'مثال: أحمد',nat:'مشاركة',wa:'واتساب',copy:'نسخ الرابط',save:'حفظ الصورة',busy:'جارٍ تجهيز البطاقة…',copied:'تم نسخ الرابط ✓',saved:'تم حفظ الصورة ✓',err:'تعذّر إنشاء البطاقة',alt:'بطاقة نتيجتك',friend:'صديقك',
+ar:{ins:'خذ حاسباتك معك في تطبيق Adawati (أدواتي) المجاني:',btn:'شارك نتيجتك 📤',hint:'أرسل نتيجتك لصديق، وتحدَّه أن يحسب نتيجته ويقارنها بنتيجتك.',nameL:'اسمك (اختياري)',nameP:'مثال: أحمد',nat:'مشاركة',wa:'واتساب',copy:'نسخ الرابط',save:'حفظ الصورة',busy:'جارٍ تجهيز البطاقة…',copied:'تم نسخ الرابط ✓',saved:'تم حفظ الصورة ✓',err:'تعذّر إنشاء البطاقة',alt:'بطاقة نتيجتك',friend:'صديقك',
  bannerA:'عمر صديقك {v} — احسب عمرك وقارن',bannerAN:'عمر {n}: {v} — احسب عمرك وقارن',banner:'صديقك حصل على {v} — احسب نتيجتك وقارن',bannerN:'نتيجة {n}: {v} — احسب نتيجتك وقارن',go:'احسب نتيجتك',
  cmpHi:'مقارنةً بنتيجة {w}، نتيجتك أعلى بمقدار {d} 🎉',cmpLo:'مقارنةً بنتيجة {w}، نتيجتك أقل بمقدار {d}',cmpTie:'تعادلتما! نتيجتكما {v} 🤝',cmpDiff:'الفرق بين نتيجتك ونتيجة {w}: {d}',
  mine:'نتيجتي',mineN:'نتيجة {n}',chal:'احسب نتيجتك وقارنها بنتيجتي',cta:'حمّل تطبيق Adawati (أدواتي)',shareT:'نتيجتي في «{t}»: {v}. احسب نتيجتك وقارنها بنتيجتي على Adawati:'},
-en:{btn:'Share your result 📤',hint:'Send your result to a friend and challenge them to calculate theirs and compare.',nameL:'Your name (optional)',nameP:'e.g. Sam',nat:'Share',wa:'WhatsApp',copy:'Copy link',save:'Save image',busy:'Preparing the card…',copied:'Link copied ✓',saved:'Image saved ✓',err:'Could not create the card',alt:'Your result card',friend:'your friend',
+en:{ins:'Keep your calculators in the free Adawati (أدواتي) app:',btn:'Share your result 📤',hint:'Send your result to a friend and challenge them to calculate theirs and compare.',nameL:'Your name (optional)',nameP:'e.g. Sam',nat:'Share',wa:'WhatsApp',copy:'Copy link',save:'Save image',busy:'Preparing the card…',copied:'Link copied ✓',saved:'Image saved ✓',err:'Could not create the card',alt:'Your result card',friend:'your friend',
  bannerA:'Your friend is {v} — calculate your age and compare',bannerAN:'{n} is {v} — calculate your age and compare',banner:'Your friend got {v} — calculate yours and compare',bannerN:'{n}’s result: {v} — calculate yours and compare',go:'Calculate mine',
  cmpHi:'Compared with {w}’s result, yours is higher by {d} 🎉',cmpLo:'Compared with {w}’s result, yours is lower by {d}',cmpTie:'It’s a tie! You both got {v} 🤝',cmpDiff:'Difference between your result and {w}’s: {d}',
  mine:'My result',mineN:'Result by {n}',chal:'Calculate yours and compare with mine',cta:'Get the Adawati (أدواتي) app',shareT:'My result in “{t}”: {v}. Calculate yours and compare with mine on Adawati:'},
-fr:{btn:'Partager votre résultat 📤',hint:'Envoyez votre résultat à un ami et défiez-le de calculer le sien pour comparer.',nameL:'Votre prénom (facultatif)',nameP:'ex. Sam',nat:'Partager',wa:'WhatsApp',copy:'Copier le lien',save:'Enregistrer l’image',busy:'Préparation de la carte…',copied:'Lien copié ✓',saved:'Image enregistrée ✓',err:'Impossible de créer la carte',alt:'Votre carte de résultat',friend:'votre ami',
+fr:{ins:'Gardez vos calculateurs dans l’appli gratuite Adawati (أدواتي) :',btn:'Partager votre résultat 📤',hint:'Envoyez votre résultat à un ami et défiez-le de calculer le sien pour comparer.',nameL:'Votre prénom (facultatif)',nameP:'ex. Sam',nat:'Partager',wa:'WhatsApp',copy:'Copier le lien',save:'Enregistrer l’image',busy:'Préparation de la carte…',copied:'Lien copié ✓',saved:'Image enregistrée ✓',err:'Impossible de créer la carte',alt:'Votre carte de résultat',friend:'votre ami',
  bannerA:'Votre ami a {v} — calculez votre âge et comparez',bannerAN:'{n} a {v} — calculez votre âge et comparez',banner:'Votre ami a obtenu {v} — calculez le vôtre et comparez',bannerN:'Résultat de {n} : {v} — calculez le vôtre et comparez',go:'Calculer le mien',
  cmpHi:'Par rapport au résultat de {w}, le vôtre est plus élevé de {d} 🎉',cmpLo:'Par rapport au résultat de {w}, le vôtre est plus bas de {d}',cmpTie:'Égalité ! Vous avez tous les deux {v} 🤝',cmpDiff:'Écart entre votre résultat et celui de {w} : {d}',
  mine:'Mon résultat',mineN:'Résultat de {n}',chal:'Calculez le vôtre et comparez avec le mien',cta:'Téléchargez l’appli Adawati (أدواتي)',shareT:'Mon résultat pour « {t} » : {v}. Calculez le vôtre et comparez avec le mien sur Adawati :'},
-es:{btn:'Comparte tu resultado 📤',hint:'Envía tu resultado a un amigo y rétalo a calcular el suyo y comparar.',nameL:'Tu nombre (opcional)',nameP:'p. ej. Sam',nat:'Compartir',wa:'WhatsApp',copy:'Copiar enlace',save:'Guardar imagen',busy:'Preparando la tarjeta…',copied:'Enlace copiado ✓',saved:'Imagen guardada ✓',err:'No se pudo crear la tarjeta',alt:'Tu tarjeta de resultado',friend:'tu amigo',
+es:{ins:'Lleva tus calculadoras en la app gratuita Adawati (أدواتي):',btn:'Comparte tu resultado 📤',hint:'Envía tu resultado a un amigo y rétalo a calcular el suyo y comparar.',nameL:'Tu nombre (opcional)',nameP:'p. ej. Sam',nat:'Compartir',wa:'WhatsApp',copy:'Copiar enlace',save:'Guardar imagen',busy:'Preparando la tarjeta…',copied:'Enlace copiado ✓',saved:'Imagen guardada ✓',err:'No se pudo crear la tarjeta',alt:'Tu tarjeta de resultado',friend:'tu amigo',
  bannerA:'Tu amigo tiene {v} — calcula tu edad y compara',bannerAN:'{n} tiene {v} — calcula tu edad y compara',banner:'Tu amigo obtuvo {v} — calcula el tuyo y compara',bannerN:'Resultado de {n}: {v} — calcula el tuyo y compara',go:'Calcular el mío',
  cmpHi:'Comparado con el resultado de {w}, el tuyo es mayor por {d} 🎉',cmpLo:'Comparado con el resultado de {w}, el tuyo es menor por {d}',cmpTie:'¡Empate! Los dos tienen {v} 🤝',cmpDiff:'Diferencia entre tu resultado y el de {w}: {d}',
  mine:'Mi resultado',mineN:'Resultado de {n}',chal:'Calcula el tuyo y compáralo con el mío',cta:'Descarga la app Adawati (أدواتي)',shareT:'Mi resultado en «{t}»: {v}. Calcula el tuyo y compáralo con el mío en Adawati:'},
-de:{btn:'Ergebnis teilen 📤',hint:'Schick dein Ergebnis einem Freund und fordere ihn heraus, seins zu berechnen und zu vergleichen.',nameL:'Dein Name (optional)',nameP:'z. B. Sam',nat:'Teilen',wa:'WhatsApp',copy:'Link kopieren',save:'Bild speichern',busy:'Karte wird erstellt…',copied:'Link kopiert ✓',saved:'Bild gespeichert ✓',err:'Karte konnte nicht erstellt werden',alt:'Deine Ergebniskarte',friend:'deinem Freund',
+de:{ins:'Deine Rechner in der kostenlosen Adawati-App (أدواتي):',btn:'Ergebnis teilen 📤',hint:'Schick dein Ergebnis einem Freund und fordere ihn heraus, seins zu berechnen und zu vergleichen.',nameL:'Dein Name (optional)',nameP:'z. B. Sam',nat:'Teilen',wa:'WhatsApp',copy:'Link kopieren',save:'Bild speichern',busy:'Karte wird erstellt…',copied:'Link kopiert ✓',saved:'Bild gespeichert ✓',err:'Karte konnte nicht erstellt werden',alt:'Deine Ergebniskarte',friend:'deinem Freund',
  bannerA:'Dein Freund ist {v} alt — berechne dein Alter und vergleiche',bannerAN:'{n} ist {v} alt — berechne dein Alter und vergleiche',banner:'Dein Freund hat {v} — berechne deins und vergleiche',bannerN:'Ergebnis von {n}: {v} — berechne deins und vergleiche',go:'Meins berechnen',
  cmpHi:'Im Vergleich zum Ergebnis von {w} ist deins um {d} höher 🎉',cmpLo:'Im Vergleich zum Ergebnis von {w} ist deins um {d} niedriger',cmpTie:'Gleichstand! Ihr habt beide {v} 🤝',cmpDiff:'Unterschied zwischen deinem Ergebnis und dem von {w}: {d}',
  mine:'Mein Ergebnis',mineN:'Ergebnis von {n}',chal:'Berechne deins und vergleiche mit meinem',cta:'Lade die Adawati-App (أدواتي) herunter',shareT:'Mein Ergebnis bei „{t}“: {v}. Berechne deins und vergleiche mit meinem auf Adawati:'},
-ru:{btn:'Поделиться результатом 📤',hint:'Отправь результат другу и предложи ему посчитать свой и сравнить.',nameL:'Твоё имя (по желанию)',nameP:'напр. Саша',nat:'Поделиться',wa:'WhatsApp',copy:'Копировать ссылку',save:'Сохранить картинку',busy:'Готовим карточку…',copied:'Ссылка скопирована ✓',saved:'Картинка сохранена ✓',err:'Не удалось создать карточку',alt:'Твоя карточка с результатом',friend:'друг',
+ru:{ins:'Калькуляторы в бесплатном приложении Adawati (أدواتي):',btn:'Поделиться результатом 📤',hint:'Отправь результат другу и предложи ему посчитать свой и сравнить.',nameL:'Твоё имя (по желанию)',nameP:'напр. Саша',nat:'Поделиться',wa:'WhatsApp',copy:'Копировать ссылку',save:'Сохранить картинку',busy:'Готовим карточку…',copied:'Ссылка скопирована ✓',saved:'Картинка сохранена ✓',err:'Не удалось создать карточку',alt:'Твоя карточка с результатом',friend:'друг',
  bannerA:'Твоему другу {v} — посчитай свой возраст и сравни',bannerAN:'Возраст {n}: {v} — посчитай свой и сравни',banner:'Твой друг получил {v} — посчитай свой результат и сравни',bannerN:'Результат {n}: {v} — посчитай свой и сравни',go:'Посчитать мой',
  cmpHi:'Сравнение с результатом ({w}): твой выше на {d} 🎉',cmpLo:'Сравнение с результатом ({w}): твой ниже на {d}',cmpTie:'Ничья! У вас обоих {v} 🤝',cmpDiff:'Разница между твоим результатом и результатом ({w}): {d}',
  mine:'Мой результат',mineN:'Результат: {n}',chal:'Посчитай свой и сравни с моим',cta:'Скачай приложение Adawati (أدواتي)',shareT:'Мой результат в «{t}»: {v}. Посчитай свой и сравни с моим на Adawati:'}
 };
+var NATIVE=!!window.Capacitor||(navigator.userAgent||'').indexOf('; wv)')>-1;
 function lang(){var l=(document.documentElement.lang||'en').slice(0,2);return T[l]?l:'en'}
 function tx(){return T[lang()]}
 function fmt(s,o){for(var k in o)s=s.split('{'+k+'}').join(o[k]);return s}
@@ -183,7 +184,7 @@ function buildCard(it,name){
   var t=tx(),L=lang(),rtl=(L==='ar'),m=it.model;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
   backdrop(c);var cx=W/2;
-  text(c,'Adawati  |  أدواتي',cx,96,{size:60,wt:900,shadow:true,dir:'ltr'});
+  text(c,'Adawati · أدواتي',cx,96,{size:60,wt:900,shadow:true,dir:'ltr'});
 
   var title=pageTitle(),tsz=70,lines;
   for(;;){setFont(c,tsz,900);c.direction=dirFor(title,rtl);lines=wrapLines(c,title,900);if(lines.length<=2||tsz<=44)break;tsz-=4}
@@ -302,6 +303,7 @@ var CSS='.cs-wrap{margin-top:14px}.cs-wrap[hidden],.cs-panel[hidden],.cs-cmp[hid
 '.cs-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.cs-btn{padding:11px 8px;border:1.5px solid var(--border,#e2e8f0);background:var(--surface,#fff);color:var(--text,#0f172a);border-radius:var(--radius-sm,10px);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}'+
 '.cs-btn:hover{border-color:var(--primary,#2563eb);color:var(--primary,#2563eb)}.cs-btn.cs-main{grid-column:1/-1;background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}.cs-btn.cs-main:hover{color:#fff;opacity:.92}'+
 '.cs-msg{min-height:20px;margin-top:8px;font-size:13px;font-weight:700;color:var(--green,#16a34a);text-align:center;overflow-wrap:anywhere}'+
+'.cs-ins{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--text-muted,#5c6b83)}.cs-ins-a{padding:3px 10px;border:1px solid var(--border,#e2e8f0);border-radius:999px;color:var(--primary,#2563eb);font-weight:700;text-decoration:none;white-space:nowrap}.cs-ins-a:hover{border-color:var(--primary,#2563eb)}'+
 '.cs-cmp{margin-bottom:10px;padding:12px 14px;border-radius:var(--radius-sm,10px);background:var(--primary-light,#eff6ff);border:1.5px solid var(--border-focus,#93c5fd);color:var(--text,#0f172a);font-size:14px;font-weight:700;line-height:1.7;text-align:center;overflow-wrap:anywhere}'+
 '.cs-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border-radius:var(--radius,14px);background:linear-gradient(135deg,#1e1b4b,#1d4ed8 60%,#7c3aed);color:#fff;box-shadow:0 8px 24px rgba(29,78,216,.28)}'+
 '.cs-bn-t{flex:1 1 200px;font-size:15px;font-weight:800;line-height:1.7;overflow-wrap:anywhere}.cs-bn-go{flex:0 0 auto;padding:10px 16px;border:none;border-radius:var(--radius-sm,10px);background:#fde68a;color:#1e1b4b;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:44px}';
@@ -328,6 +330,7 @@ function buildWrap(it,idx){
   var m=mk('div','cs-msg');m.setAttribute('role','status');
   [hint,lbl,inp,prev,acts,m].forEach(function(e){panel.appendChild(e)});
   w.appendChild(cmp);w.appendChild(open);w.appendChild(panel);
+  if(!NATIVE){var ins=mk('p','cs-ins');ins.appendChild(mk('span','cs-ins-t'));[['play','Google Play','https://play.google.com/store/apps/details?id=space.adawati.app'],['apple','App Store','https://apps.apple.com/app/id6824287485']].forEach(function(x){var a=mk('a','cs-ins-a',x[1]);a.href=x[2];a.target='_blank';a.rel='noopener';a.setAttribute('data-store',x[0]);a.setAttribute('data-placement','calc_share');ins.appendChild(a)});w.appendChild(ins)}
   var timer=null;
   open.addEventListener('click',function(){
     var show=panel.hidden;panel.hidden=!show;open.setAttribute('aria-expanded',String(show));
@@ -348,6 +351,7 @@ function labelWrap(it){
   var t=tx(),w=it.wrap;it.lang=lang();
   w.querySelector('.cs-open').textContent=t.btn;
   w.querySelector('.cs-hint').textContent=t.hint;
+  var ib=w.querySelector('.cs-ins-t');if(ib)ib.textContent=t.ins;
   w.querySelector('.cs-lbl').textContent=t.nameL;
   w.querySelector('.cs-name').placeholder=t.nameP;
   w.querySelector('.cs-nat').textContent=t.nat+' 📤';
