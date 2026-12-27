@@ -72,9 +72,9 @@
 .tc-name{display:flex;align-items:center;gap:10px}
 .tc-name i{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--surface),0 0 0 4px currentColor}
 .tc-name input{margin:0;min-height:48px;font-weight:700;font-size:16px}
-.tc-lfp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.tc-lfp button{min-height:86px;padding:6px 2px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.2;transition:all .15s}
-.tc-lfp button .ic{width:34px;height:34px;filter:grayscale(1);opacity:.55;transition:all .15s}
+.tc-lfp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.tc-lfp button{min-height:60px;padding:8px 10px;border-radius:12px;text-align:start;border:2px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;line-height:1.35;transition:all .15s}.tc-lfp button .tx{display:flex;flex-direction:column;gap:2px}.tc-lfp button .tx small{font-size:12px;font-weight:600;opacity:.85;line-height:1.45}
+.tc-lfp button .ic{flex:none;width:36px;height:36px;filter:grayscale(1);opacity:.55;transition:all .15s}
 .tc-lfp button.on{border-color:#2f7fd6;background:#eaf3fd;color:#17406e;box-shadow:0 0 0 3px rgba(47,127,214,.16)}
 .tc-lfp button.on .ic{filter:none;opacity:1}
 .tc-lfn{font-size:12px;font-weight:700;color:var(--text-muted)}
@@ -204,7 +204,7 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 .q-side{display:grid;gap:10px;align-content:start}
 .q-side .tb.off{opacity:.9}
 .q-side .lfb{display:flex;gap:6px}
-.q-side .lfb button{flex:1;min-height:48px;border-radius:10px;border:2px solid #2563eb;background:#e0e7ff;cursor:pointer;line-height:0;padding:6px;display:flex;align-items:center;justify-content:center}
+.q-side .lfb button{flex:1;min-height:62px;border-radius:10px;border:2px solid #2563eb;background:#e0e7ff;color:#1e3a8a;cursor:pointer;line-height:1.1;padding:5px 2px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;font-family:inherit}.q-side .lfb button .lbl{font-size:10.5px;font-weight:800;white-space:nowrap}
 .q-side .lfb button .ic{width:30px;height:30px}
 .q-side .lfb button:disabled{opacity:.4;cursor:not-allowed;border-color:#ccc;background:#eee}
 .q-side .lfb button:disabled .ic{filter:grayscale(1)}
@@ -233,7 +233,7 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 .tc-how ol{padding-inline-start:20px;font-size:14px;color:var(--text-muted);line-height:1.9}
 .tc-how h2{font-size:17px;margin:16px 0 8px}
 .tc-how p{font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px}
-@media (max-width:380px){.q-text{font-size:20px}.q-opts{grid-template-columns:minmax(0,1fr)}.pl{font-size:17px}.tc-hero h1{font-size:26px}.tc-lfp button{font-size:10.5px}}
+@media (max-width:380px){.q-text{font-size:20px}.q-opts{grid-template-columns:minmax(0,1fr)}.pl{font-size:17px}.tc-hero h1{font-size:26px}}
 @media (max-width:420px){.gm-top b{display:none}.gm-top{justify-content:center}.gm-turn{flex:1 1 100%;justify-content:center}.gm-act{width:100%;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -378,11 +378,11 @@ var CH=[
  ['فيلم رعب','مراقب في امتحان','عازف كمان','الجاذبية','بائع خضار','انقطاع الكهرباء','القفز بالمظلة','رحلة إلى الفضاء','اجتماع طويل','إنسان آلي','الغيرة','الانتظار في طابور','الخجل','سباق الفضاء','الملل','عاصفة رملية','الانتظار في المطار','تحضير القهوة العربية','مباراة مثيرة','ضياع في الغابة','مفاجأة عيد ميلاد','تسلق جبل','الكاميرا الخفية','الشلال']
 ];
 var LF=[
- {id:'two',n:'جاوب جوابين',d:'محاولتان للإجابة'},
- {id:'call',n:'اتصال بصديق',d:'30 ثانية للاتصال'},
- {id:'swap',n:'الحفرة',d:'تبديل السؤال'},
- {id:'rest',n:'استرِح',d:'يجاوب الفريق التالي'},
- {id:'trap',n:'الفخ',d:'ضعف النقاط أو خسارتها'}
+ {id:'two',n:'جاوب جوابين',d:'محاولتان للإجابة',x:'لفريقك محاولتان على السؤال نفسه: إن أخطأتم في الأولى جرّبوا جواباً ثانياً.',s:'جوابين'},
+ {id:'call',n:'اتصال بصديق',d:'30 ثانية للاتصال',x:'عندكم 30 ثانية للاتصال بصديق ليساعدكم في الجواب.',s:'اتصال'},
+ {id:'swap',n:'الحفرة',d:'تبديل السؤال',x:'يتبدّل السؤال بسؤال آخر من الفئة والمستوى نفسه.',s:'الحفرة'},
+ {id:'rest',n:'استرِح',d:'يجاوب الفريق التالي',x:'يمرّر السؤال إلى الفريق التالي ليجاوب بدلاً منكم.',s:'استرِح'},
+ {id:'trap',n:'الفخ',d:'ضعف النقاط أو خسارتها',x:'إن أجبتم صح تأخذون ضعف نقاط السؤال، وإن أخطأتم تخسرون نقاطه ويأخذها الفريق الذي يجاوب صح.',s:'الفخ'}
 ];
 var COLORS=['#2563eb','#e11d48','#059669','#0891b2'];
 var DEF_NAMES=['الفريق الأول','الفريق الثاني','الفريق الثالث','الفريق الرابع'];
@@ -446,7 +446,7 @@ function renderNames(){
       var p=el('div','tc-lfp');
       LF.forEach(function(l){
         var on=pref.life[i].indexOf(l.id)>-1,b=el('button',on?'on':'');b.type='button';b.setAttribute('aria-pressed',on);
-        b.appendChild(ico('lf_'+l.id));b.appendChild(document.createTextNode(l.n));
+        b.appendChild(ico('lf_'+l.id));var tx=el('span','tx');tx.appendChild(document.createTextNode(l.n));tx.appendChild(el('small','',l.x));b.appendChild(tx);
         b.onclick=function(){
           var a=pref.life[i],k=a.indexOf(l.id);
           if(k>-1)a.splice(k,1);else if(a.length<3)a.push(l.id);
@@ -640,7 +640,7 @@ function renderSide(){
     var sc=el('div','sc');sc.appendChild(el('b','',t.s));d.appendChild(sc);
     var lf=el('div','lfb');
     Object.keys(t.L).forEach(function(id){
-      var l=lfInfo(id),b=el('button');b.type='button';b.appendChild(ico('lf_'+id));b.title=l.n+' — '+l.d;b.setAttribute('aria-label',l.n+' — '+l.d);
+      var l=lfInfo(id),b=el('button');b.type='button';b.appendChild(ico('lf_'+id));b.appendChild(el('span','lbl',l.s));b.title=l.n+' — '+l.x;b.setAttribute('aria-label',l.n+' — '+l.d);
       b.disabled=!(t.L[id]&&i===G.turn&&!revealed);
       b.onclick=function(){useLife(id)};
       lf.appendChild(b);
