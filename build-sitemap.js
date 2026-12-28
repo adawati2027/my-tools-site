@@ -155,6 +155,7 @@ const countryTools = [
   `${BASE}/jo/games/water-sort/`,
   `${BASE}/jo/games/royal-blast/`,
   `${BASE}/app/`,
+  `${BASE}/follow/`,
   `${BASE}/jo/gold-price/`,
   `${BASE}/jo/students/scholarships-loans/`,
   `${BASE}/jo/students/masters-guide/`,
