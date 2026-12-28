@@ -1278,7 +1278,7 @@ function qCard(rawText) {
 }
 
 function adwShared() {
-  try { var e = function() { window.dispatchEvent(new CustomEvent('adw:shared')); }; if (window.__adwFN) return e(); window.__adwFN = 1; var s = document.createElement('script'); s.src = '/follow-nudge.js?v=3'; s.onload = e; document.head.appendChild(s); } catch (x) {}
+  try { var e = function() { window.dispatchEvent(new CustomEvent('adw:shared')); }; if (window.__adwFN) return e(); window.__adwFN = 1; var s = document.createElement('script'); s.src = '/follow-nudge.js?v=4'; s.onload = e; document.head.appendChild(s); } catch (x) {}
 }
 
 function adwSharedAfterPreview() {
