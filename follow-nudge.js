@@ -6,10 +6,16 @@ var P=L.pathname;
 if(w.Capacitor||(navigator.userAgent||'').indexOf('; wv)')>-1||P==='/app'||P.indexOf('/app/')===0||P.indexOf('/follow')===0)return;
 w.__adwFN=1;
 var pl=((S&&S.getAttribute('data-placement'))||'site').replace(/[^a-z_]/g,'')||'site';
-var ar=(d.documentElement.lang||'').slice(0,2)==='ar';
-var T=ar?['تابعنا لتصلك الأدوات والتحديات الجديدة.','اختر قناتك','إغلاق']:['Follow us for new tools and challenges.','Choose your channel','Close'];
-if(pl==='notfound')T[0]=ar?'اقترح علينا أداة تحتاجها، وتابعنا لتعرف متى تصبح جاهزة.':'Suggest a tool you need, and follow us to see when it is ready.';
-if(pl==='guide_end')T[0]=ar?'هل أفادك هذا الدليل؟ تابعنا لتصلك أدلة وأدوات جديدة.':'Did this guide help? Follow us for new guides and tools.';
+var lg=(d.documentElement.lang||'').slice(0,2).toLowerCase(),ar=lg==='ar';
+var I={ar:['تابعنا لتصلك الأدوات والتحديات الجديدة.','اختر قناتك','إغلاق','اقترح علينا أداة تحتاجها، وتابعنا لتعرف متى تصبح جاهزة.','هل أفادك هذا الدليل؟ تابعنا لتصلك أدلة وأدوات جديدة.','شكرًا لمشاركتك. تابعنا لتصلك التحديات الجديدة.','تابعنا على %','تابعنا'],
+en:['Follow us for new tools and challenges.','Choose your channel','Close','Suggest a tool you need, and follow us to see when it is ready.','Did this guide help? Follow us for new guides and tools.','Thanks for sharing. Follow us for new challenges.','Follow on %','Follow'],
+fr:['Suivez-nous pour découvrir nos nouveaux outils et défis.','Choisissez un canal','Fermer','Proposez-nous un outil dont vous avez besoin, et suivez-nous pour savoir quand il sera prêt.','Ce guide vous a aidé ? Suivez-nous pour recevoir de nouveaux guides et outils.','Merci pour le partage ! Suivez-nous pour découvrir les prochains défis.','Suivre sur %','Nous suivre'],
+es:['Síguenos para enterarte de las nuevas herramientas y retos.','Elige tu canal','Cerrar','Sugiérenos la herramienta que necesitas y síguenos para saber cuándo estará lista.','¿Te ha servido esta guía? Síguenos para recibir nuevas guías y herramientas.','¡Gracias por compartir! Síguenos para no perderte los próximos retos.','Seguir en %','Síguenos'],
+de:['Folge uns, um neue Tools und Challenges nicht zu verpassen.','Kanal wählen','Schließen','Schlag uns ein Tool vor, das du brauchst, und folge uns, um zu erfahren, wann es fertig ist.','Hat dir dieser Leitfaden geholfen? Folge uns für neue Leitfäden und Tools.','Danke fürs Teilen! Folge uns für neue Challenges.','% folgen','Folge uns'],
+ru:['Подписывайтесь, чтобы не пропустить новые инструменты и челленджи.','Выберите канал','Закрыть','Предложите нам инструмент, который вам нужен, и подпишитесь, чтобы узнать, когда он будет готов.','Это руководство было полезно? Подписывайтесь, чтобы получать новые руководства и инструменты.','Спасибо, что поделились! Подписывайтесь, чтобы не пропустить новые челленджи.','Мы в %','Подписаться']};
+var T=(I[lg]||I.en).slice();
+if(pl==='notfound')T[0]=T[3];
+if(pl==='guide_end')T[0]=T[4];
 var n=(+ss('adw_fn_pv')||0)+1;ss('adw_fn_pv',String(n));
 var H='https://',C={whatsapp:[H+'whatsapp.com/channel/0029VbAEHPND38CTX75YYy0w','واتساب','WhatsApp'],instagram:[H+'www.instagram.com/adawati2027/','إنستغرام','Instagram'],telegram:[H+'t.me/adawati_space','تيليغرام','Telegram'],facebook:[H+'www.facebook.com/profile.php?id=61593608377294','فيسبوك','Facebook'],youtube:[H+'www.youtube.com/channel/UCenNot5GKPbz9pNx1q9PXeA','يوتيوب','YouTube'],x:[H+'x.com/adawati20270','إكس','X']},
 R=[['whatsapp',/whatsapp|^wa$/],['instagram',/instagram|^ig$/],['telegram',/telegram|^tg$|^t\.me/],['facebook',/facebook|^fb/],['youtube',/youtube|youtu\.be|^yt$/],['x',/^x\b|twitter|^t\.co$/]];
@@ -44,7 +50,7 @@ card.append(tx,a,x);d.body.appendChild(card);var cc=card;setTimeout(function(){i
 new MutationObserver(function(){if(card&&app()){card.remove();card=0}}).observe(d.body,{childList:true});
 setTimeout(function(){if(card)card.style.transform='none'},50);
 }
-w.addEventListener('adw:shared',function(e){if(done||hs)return;hs=1;pl='share_done';mt=pick(e&&e.detail&&e.detail.method);T[0]=ar?'شكرًا لمشاركتك. تابعنا لتصلك التحديات الجديدة.':'Thanks for sharing. Follow us for new challenges.';T[1]=mt?(ar?'تابعنا على ':'Follow on ')+C[mt][ar?1:2]:ar?'تابعنا':'Follow';setTimeout(function(){hs=0;show()},900)});
+w.addEventListener('adw:shared',function(e){if(done||hs)return;hs=1;pl='share_done';mt=pick(e&&e.detail&&e.detail.method);T[0]=T[5];T[1]=mt?T[6].replace('%',C[mt][ar?1:2]):T[7];setTimeout(function(){hs=0;show()},900)});
 if(pl==='notfound'){setTimeout(show,1500);return}
 if(n<2)return;
 if(pl==='guide_end'){
