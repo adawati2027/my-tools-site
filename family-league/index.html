@@ -247,14 +247,14 @@ function shareText(){
 }
 function save(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='adawati-family-league.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 document.getElementById('flMake').onclick=make;
-function adwShared(){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared'))};if(window.__adwFN)return e();window.__adwFN=1;var sc=document.createElement('script');sc.src='/follow-nudge.js?v=4';sc.onload=e;document.head.appendChild(sc)}catch(x){}}
+function adwShared(m){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared',m?{detail:{method:m}}:undefined))};if(window.__adwFN)return e();window.__adwFN=1;var sc=document.createElement('script');sc.src='/follow-nudge.js?v=4';sc.onload=e;document.head.appendChild(sc)}catch(x){}}
 function hasEx(){return !!(lastRes&&lastRes.list.some(function(x){return x.ex}))}
 function guard(){if(hasEx()){msg.textContent='هذه بطاقة تجريبية. اكتب أسماء عائلتك ونقاطهم الحقيقية ثم أنشئ البطاقة من جديد قبل المشاركة.';return true}return false}
 function saved(m){try{save(lastBlob);msg.textContent=m;adwShared()}catch(e){msg.textContent='تعذّر حفظ الصورة.'}}
 document.getElementById('flSaveImg').onclick=function(){if(!lastBlob)return;ga('share',{method:'save_image',content_type:'family_league'});saved('تم حفظ الصورة.')};
 document.getElementById('flWa').onclick=function(){
   var t=shareText();if(!t||guard())return;ga('share',{method:'whatsapp_text',content_type:'family_league'});
-  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');adwShared();
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');adwShared('whatsapp');
 };
 document.getElementById('flShare').onclick=function(){
   if(!lastBlob||guard())return;var t=shareText();

@@ -37,7 +37,7 @@ function tx(){return T[lang()]}
 function fmt(s,o){for(var k in o)s=s.split('{'+k+'}').join(o[k]);return s}
 function qs(s){try{return document.querySelector(s)}catch(e){return null}}
 function ga(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
-function adwShared(){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared'))};if(window.__adwFN)return e();window.__adwFN=1;var s=document.createElement('script');s.src='/follow-nudge.js?v=4';s.onload=e;document.head.appendChild(s)}catch(x){}}
+function adwShared(m){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared',m?{detail:{method:m}}:undefined))};if(window.__adwFN)return e();window.__adwFN=1;var s=document.createElement('script');s.src='/follow-nudge.js?v=4';s.onload=e;document.head.appendChild(s)}catch(x){}}
 function pick(o,l){if(!o)return'';if(typeof o==='string')return o;return o[l]||o.en||''}
 
 /* ---------- number parsing / formatting ---------- */
@@ -282,7 +282,7 @@ function doNative(it){
 function doWa(it){
   var name=nameVal(it);
   ga('share',{method:'whatsapp_text',content_type:'calc_result',item_id:it.res.key});
-  window.open('https://wa.me/?text='+encodeURIComponent(shareTextFor(it)+' '+linkFor(it,name)),'_blank','noopener');adwShared();
+  window.open('https://wa.me/?text='+encodeURIComponent(shareTextFor(it)+' '+linkFor(it,name)),'_blank','noopener');adwShared('whatsapp');
 }
 function doCopy(it){
   var t=tx();ga('share',{method:'copy',content_type:'calc_result',item_id:it.res.key});
