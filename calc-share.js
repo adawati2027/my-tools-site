@@ -37,6 +37,7 @@ function tx(){return T[lang()]}
 function fmt(s,o){for(var k in o)s=s.split('{'+k+'}').join(o[k]);return s}
 function qs(s){try{return document.querySelector(s)}catch(e){return null}}
 function ga(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+function adwShared(){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared'))};if(window.__adwFN)return e();window.__adwFN=1;var s=document.createElement('script');s.src='/follow-nudge.js?v=2';s.onload=e;document.head.appendChild(s)}catch(x){}}
 function pick(o,l){if(!o)return'';if(typeof o==='string')return o;return o[l]||o.en||''}
 
 /* ---------- number parsing / formatting ---------- */
@@ -275,18 +276,18 @@ function doNative(it){
     var canFile=navigator.canShare&&navigator.canShare({files:[file]});
     ga('share',{method:canFile?'native_file':'native_text',content_type:'calc_result',item_id:it.res.key});
     var p=canFile?navigator.share({files:[file],text:text,title:pageTitle()}):navigator.share({text:text,title:pageTitle()});
-    return p.then(function(){msg(it,'')},function(e){if(e&&e.name==='AbortError'){msg(it,'');return}saveBlob(blob);msg(it,t.saved)});
+    return p.then(function(){msg(it,'');adwShared()},function(e){if(e&&e.name==='AbortError'){msg(it,'');return}saveBlob(blob);msg(it,t.saved)});
   }).catch(function(){msg(it,t.err)});
 }
 function doWa(it){
   var name=nameVal(it);
   ga('share',{method:'whatsapp_text',content_type:'calc_result',item_id:it.res.key});
-  window.open('https://wa.me/?text='+encodeURIComponent(shareTextFor(it)+' '+linkFor(it,name)),'_blank','noopener');
+  window.open('https://wa.me/?text='+encodeURIComponent(shareTextFor(it)+' '+linkFor(it,name)),'_blank','noopener');adwShared();
 }
 function doCopy(it){
   var t=tx();ga('share',{method:'copy',content_type:'calc_result',item_id:it.res.key});
   var link=linkFor(it,nameVal(it));
-  copyText(link).then(function(){msg(it,t.copied)},function(){msg(it,link)});
+  copyText(link).then(function(){msg(it,t.copied);adwShared()},function(){msg(it,link)});
 }
 function doSave(it){
   var t=tx();msg(it,t.busy);

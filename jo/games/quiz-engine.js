@@ -1277,6 +1277,10 @@ function qCard(rawText) {
   return c;
 }
 
+function adwShared() {
+  try { var e = function() { window.dispatchEvent(new CustomEvent('adw:shared')); }; if (window.__adwFN) return e(); window.__adwFN = 1; var s = document.createElement('script'); s.src = '/follow-nudge.js?v=2'; s.onload = e; document.head.appendChild(s); } catch (x) {}
+}
+
 function shareResult() {
   const pct = Math.round((score / activeQuestions.length) * 100);
   let text = qResultText(score, activeQuestions.length, pct);
@@ -1291,7 +1295,7 @@ function shareResult() {
   text += appLine;
 
   if (viaCard) {
-    AdawatiShareCard.share(qCard(text + ' ' + url)).then(function(r) { if (r === 'failed') legacyShareResult(text, url); }, function() { legacyShareResult(text, url); });
+    AdawatiShareCard.share(qCard(text + ' ' + url)).then(function(r) { if (r === 'failed') legacyShareResult(text, url); else if (r === 'shared') adwShared(); }, function() { legacyShareResult(text, url); });
     return;
   }
   legacyShareResult(text, url);
@@ -1308,7 +1312,7 @@ function legacyShareResult(text, url) {
     const blob = dataURLtoBlob(dataUrl);
     const file = new File([blob], 'adawati-result.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: qShareTitle(), text: text + ' ' + url }).catch(function(err) {
+      navigator.share({ files: [file], title: qShareTitle(), text: text + ' ' + url }).then(adwShared, function(err) {
         if (err && err.name === 'AbortError') return;
         downloadCanvasImage(blob, dataUrl);
       });
@@ -1322,12 +1326,12 @@ function legacyShareResult(text, url) {
 
 function shareResultTextOnly(text, url) {
   if (navigator.share) {
-    navigator.share({ title: qShareTitle(), text: text, url: url }).catch(function() {});
+    navigator.share({ title: qShareTitle(), text: text, url: url }).then(adwShared, function() {});
     return;
   }
   const full = text + ' ' + url;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(full).then(function() { alert(qt('result_copied')); }).catch(function() { alert(full); });
+    navigator.clipboard.writeText(full).then(function() { adwShared(); alert(qt('result_copied')); }).catch(function() { alert(full); });
   } else {
     alert(full);
   }
@@ -1336,7 +1340,7 @@ function shareResultTextOnly(text, url) {
 function shareOrCopy(inputId, btnId) {
   const url = document.getElementById(inputId).value;
   if (navigator.share) {
-    navigator.share({ title: qShareTitle(), text: qChallengeText(), url: url }).catch(function() {});
+    navigator.share({ title: qShareTitle(), text: qChallengeText(), url: url }).then(adwShared, function() {});
   } else {
     copyLinkGeneric(inputId, btnId);
   }
@@ -1350,6 +1354,7 @@ function copyLinkGeneric(inputId, btnId) {
   const done = function() {
     const old = btn.textContent;
     btn.textContent = qt('copied');
+    adwShared();
     setTimeout(function(){ btn.textContent = old; }, 1500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {

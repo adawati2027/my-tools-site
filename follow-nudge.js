@@ -4,6 +4,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}}
 var P=L.pathname;
 if(w.Capacitor||(navigator.userAgent||'').indexOf('; wv)')>-1||P==='/app'||P.indexOf('/app/')===0||P.indexOf('/follow')===0)return;
+w.__adwFN=1;
 var pl=((S&&S.getAttribute('data-placement'))||'site').replace(/[^a-z_]/g,'')||'site';
 var ar=(d.documentElement.lang||'').slice(0,2)==='ar';
 var T=ar?['تابعنا لتصلك الأدوات والتحديات الجديدة.','اختر قناتك','إغلاق']:['Follow us for new tools and challenges.','Choose your channel','Close'];
@@ -31,6 +32,7 @@ card.append(tx,a,x);d.body.appendChild(card);ga('view');
 new MutationObserver(function(){if(card&&app()){card.remove();card=0}}).observe(d.body,{childList:true});
 setTimeout(function(){if(card)card.style.transform='none'},50);
 }
+w.addEventListener('adw:shared',function(){if(done)return;pl='share_done';T[0]=ar?'شكرًا لمشاركتك. تابعنا لتصلك التحديات الجديدة.':'Thanks for sharing. Follow us for new challenges.';T[1]=ar?'تابعنا':'Follow';setTimeout(show,900)});
 if(pl==='notfound'){setTimeout(show,1500);return}
 if(n<2)return;
 if(pl==='guide_end'){
