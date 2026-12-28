@@ -64,59 +64,75 @@
 <nav class="navbar"><div class="nav-container">
   <a href="/" class="nav-brand">Adawati</a>
   <div class="nav-links">
-    <a href="/" data-i18n="nav_home">الرئيسية</a>
-    <a href="about.html" data-i18n="nav_about">من نحن</a>
-    <a href="contact.html" data-i18n="nav_contact">تواصل</a>
+    <a href="/" data-fl="home">الرئيسية</a>
+    <a href="about.html" data-fl="about">من نحن</a>
+    <a href="contact.html" data-fl="contact">تواصل</a><a href="#" id="flLang" data-fl="langBtn">English</a>
   </div>
 </div></nav>
-<main dir="rtl"><div class="tool-page">
-  <div class="page-header"><a href="/" data-i18n="back">← العودة للرئيسية</a></div>
+<main dir="rtl" id="flMain"><div class="tool-page">
+  <div class="page-header"><a href="/" data-fl="back">← العودة للرئيسية</a></div>
   <div class="card">
     <div class="card-icon" style="background:#fffbeb;">🏆</div>
-    <h1 class="card-title">دوري العائلة</h1>
-    <p class="fl-lead">أدخل أسماء من 2 إلى 8 أشخاص ونقاط كل واحد منهم، ثم احصل على بطاقة الترتيب الأسبوعية جاهزة للمشاركة في مجموعة العائلة.</p>
+    <h1 class="card-title" data-fl="h1">دوري العائلة</h1>
+    <p class="fl-lead" data-fl="lead">أدخل أسماء من 2 إلى 8 أشخاص ونقاط كل واحد منهم، ثم احصل على بطاقة الترتيب الأسبوعية جاهزة للمشاركة في مجموعة العائلة.</p>
 
-    <label class="fl-lab" for="flWeek">عنوان الأسبوع (اختياري)</label>
-    <input class="fl-in" id="flWeek" type="text" maxlength="30" placeholder="مثال: الأسبوع 3" autocomplete="off">
+    <label class="fl-lab" for="flWeek" data-fl="weekLab">عنوان الأسبوع (اختياري)</label>
+    <input class="fl-in" id="flWeek" type="text" maxlength="30" placeholder="مثال: الأسبوع 3" data-fl-ph="weekPh" autocomplete="off">
 
-    <span class="fl-lab">الأسماء والنقاط</span>
+    <span class="fl-lab" data-fl="rowsLab">الأسماء والنقاط</span>
     <div class="fl-rows" id="flRows"></div>
-    <p class="fl-ex" id="flEx">الأسماء الظاهرة الآن أمثلة فقط. اكتب أسماء عائلتك ونقاطهم الحقيقية، وتُعدّ أي بطاقة تحمل علامة «مثال» غير حقيقية.</p>
+    <p class="fl-ex" id="flEx" data-fl="exNote">الأسماء الظاهرة الآن أمثلة فقط. اكتب أسماء عائلتك ونقاطهم الحقيقية، وتُعدّ أي بطاقة تحمل علامة «مثال» غير حقيقية.</p>
     <div class="fl-pair">
-      <button class="fl-btn" type="button" id="flAdd">+ إضافة شخص</button>
-      <button class="fl-btn" type="button" id="flClear">مسح الكل</button>
+      <button class="fl-btn" type="button" id="flAdd" data-fl="add">+ إضافة شخص</button>
+      <button class="fl-btn" type="button" id="flClear" data-fl="clear">مسح الكل</button>
     </div>
 
-    <label class="fl-chk"><input type="checkbox" id="flSave"><span>احفظ الأسماء على هذا الجهاز فقط لأستخدمها الأسبوع القادم. لا نرسل أي شيء إلى خادم.</span></label>
+    <label class="fl-chk"><input type="checkbox" id="flSave"><span data-fl="saveChk">احفظ الأسماء على هذا الجهاز فقط لأستخدمها الأسبوع القادم. لا نرسل أي شيء إلى خادم.</span></label>
 
-    <button class="fl-btn fl-main" type="button" id="flMake">أنشئ بطاقة الترتيب</button>
+    <button class="fl-btn fl-main" type="button" id="flMake" data-fl="make">أنشئ بطاقة الترتيب</button>
     <p class="fl-msg" id="flMsg" role="status" aria-live="polite"></p>
 
     <div class="fl-out" id="flOut" hidden>
-      <canvas id="flCv" width="1080" height="1350" aria-label="بطاقة دوري العائلة"></canvas>
-      <button class="fl-btn fl-main" type="button" id="flShare">شارك البطاقة 📤</button>
+      <canvas id="flCv" width="1080" height="1350" data-fl-aria="cardAria" aria-label="بطاقة دوري العائلة"></canvas>
+      <button class="fl-btn fl-main" type="button" id="flShare" data-fl="shareBtn">شارك البطاقة 📤</button>
       <div class="fl-pair">
-        <button class="fl-btn" type="button" id="flSaveImg">حفظ الصورة</button>
-        <button class="fl-btn" type="button" id="flWa">واتساب</button>
+        <button class="fl-btn" type="button" id="flSaveImg" data-fl="saveImg">حفظ الصورة</button>
+        <button class="fl-btn" type="button" id="flWa" data-fl="wa">واتساب</button>
       </div>
+      <p class="fl-msg" id="flMsg2" role="status" aria-live="polite"></p>
     </div>
 
-    <p class="fl-note">أداة للتسلية والمنافسة الودية. النقاط تُدخَل يدويًا ولا تُحفَظ خارج جهازك.</p>
-    <p class="fl-ins">تابع جديد أدواتي: <a href="follow/?utm_source=family_league&amp;utm_medium=page">adawati.space/follow</a></p>
+    <p class="fl-note" data-fl="note">أداة للتسلية والمنافسة الودية. النقاط تُدخَل يدويًا ولا تُحفَظ خارج جهازك.</p>
+    <p class="fl-ins"><span data-fl="follow">تابع جديد أدواتي:</span> <a href="follow/?utm_source=family_league&amp;utm_medium=page">adawati.space/follow</a></p>
   </div>
 </div></main>
 <footer class="footer">
-  <div class="footer-links"><a href="about.html" data-i18n="footer_about">من نحن</a><a href="contact.html" data-i18n="footer_contact">تواصل</a><a href="privacy.html">سياسة الخصوصية</a></div>
-  <div class="footer-copy" data-i18n="footer_copy" style="text-align:center">© 2026 Adawati</div>
+  <div class="footer-links"><a href="about.html" data-fl="about">من نحن</a><a href="contact.html" data-fl="contact">تواصل</a><a href="privacy.html" data-fl="privacy">سياسة الخصوصية</a></div>
+  <div class="footer-copy" style="text-align:center">© 2026 Adawati</div>
 </footer>
 <script>
 (function(){
 'use strict';
+var DICT={"ar":{"title":"دوري العائلة | بطاقة الترتيب الأسبوعية | أدواتي Adawati","home":"الرئيسية","about":"من نحن","contact":"تواصل","langBtn":"English","back":"← العودة للرئيسية","h1":"دوري العائلة","lead":"أدخل أسماء من 2 إلى 8 أشخاص ونقاط كل واحد منهم، ثم احصل على بطاقة الترتيب الأسبوعية جاهزة للمشاركة في مجموعة العائلة.","weekLab":"عنوان الأسبوع (اختياري)","weekPh":"مثال: الأسبوع 3","rowsLab":"الأسماء والنقاط","exNote":"الأسماء الظاهرة الآن أمثلة فقط. اكتب أسماء عائلتك ونقاطهم الحقيقية، وتُعدّ أي بطاقة تحمل علامة «مثال» غير حقيقية.","add":"+ إضافة شخص","clear":"مسح الكل","saveChk":"احفظ الأسماء على هذا الجهاز فقط لأستخدمها الأسبوع القادم. لا نرسل أي شيء إلى خادم.","make":"أنشئ بطاقة الترتيب","cardAria":"بطاقة دوري العائلة","shareBtn":"شارك البطاقة 📤","saveImg":"حفظ الصورة","wa":"واتساب","note":"أداة للتسلية والمنافسة الودية. النقاط تُدخَل يدويًا ولا تُحفَظ خارج جهازك.","follow":"تابع جديد أدواتي:","privacy":"سياسة الخصوصية","nameAria":"الاسم","scoreAria":"النقاط","delAria":"حذف","ex":[["مثال: أبو أحمد","42"],["مثال: أم أحمد","38"],["مثال: سارة","35"],["مثال: عمر","27"]],"errBad":"تأكد أن لكل اسم نقاطًا، وأن لكل نقاط اسمًا، وأن النقاط أرقام صحيحة.","errMin":"أدخل اسمين على الأقل مع نقاطهما.","errMake":"تعذّر إنشاء الصورة. حاول مرة أخرى.","shareTxt":"دوري عائلتنا هذا الأسبوع: المركز الأول {n} ({s}). أنشئ بطاقة عائلتك مجانًا مع Adawati (أدواتي): ","cardTitle":"دوري عائلتنا هذا الأسبوع","renews":"الدوري يتجدد كل جمعة","getApp":"حمّل تطبيق Adawati (أدواتي) المجاني","exTag":"مثال","guard":"هذه بطاقة تجريبية. اكتب أسماء عائلتك ونقاطهم الحقيقية في الأعلى ثم اضغط «أنشئ بطاقة الترتيب» من جديد قبل المشاركة.","imgHint":"اضغط مطولًا على الصورة ثم اختر «حفظ إلى الصور»","close":"إغلاق","longPress":"اضغط مطولًا على الصورة لحفظها.","saveFail":"تعذّر حفظ الصورة.","savedOk":"تم حفظ الصورة.","savedSend":"تم حفظ الصورة، أرسلها في مجموعة العائلة."},"en":{"title":"Family League | Weekly Ranking Card | Adawati","home":"Home","about":"About","contact":"Contact","langBtn":"العربية","back":"← Back to home","h1":"Family League","lead":"Enter 2 to 8 names with each person’s points, then get a weekly ranking card ready to share in your family group.","weekLab":"Week title (optional)","weekPh":"e.g. Week 3","rowsLab":"Names and points","exNote":"The names shown are examples only. Enter your family’s real names and points. Any card marked “Example” is not real.","add":"+ Add person","clear":"Clear all","saveChk":"Save the names on this device only to reuse next week. Nothing is sent to a server.","make":"Create ranking card","cardAria":"Family league card","shareBtn":"Share card 📤","saveImg":"Save image","wa":"WhatsApp","note":"A tool for fun and friendly competition. Points are entered manually and never stored outside your device.","follow":"Follow Adawati news:","privacy":"Privacy policy","nameAria":"Name","scoreAria":"Points","delAria":"Delete","ex":[["Example: Dad","42"],["Example: Mom","38"],["Example: Sara","35"],["Example: Omar","27"]],"errBad":"Make sure every name has points, every score has a name, and points are numbers.","errMin":"Enter at least two names with their points.","errMake":"Could not create the image. Try again.","shareTxt":"Our family league this week: first place {n} ({s}). Make your family’s card free with Adawati: ","cardTitle":"Our Family League This Week","renews":"The league resets every Friday","getApp":"Get the free Adawati app","exTag":"Example","guard":"This is a sample card. Enter your family’s real names and points above, then tap “Create ranking card” again before sharing.","imgHint":"Press and hold the image, then choose “Save to Photos”","close":"Close","longPress":"Press and hold the image to save it.","saveFail":"Could not save the image.","savedOk":"Image saved.","savedSend":"Image saved. Send it in your family group."}};
+var LANG=(function(){try{var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],s=localStorage.getItem('adawati_fl_lang'),g=localStorage.getItem('lang'),p=q||s||g||'ar';return p==='ar'?'ar':'en'}catch(e){return 'ar'}})();
+var RTL=LANG==='ar',DIR=RTL?'rtl':'ltr';
+function T(k){var d=DICT[LANG];return d[k]!==undefined?d[k]:DICT.ar[k]}
+(function(){
+  var d=document.documentElement;d.lang=LANG;d.dir=DIR;d.classList.remove('i18n-wait');
+  document.getElementById('flMain').dir=DIR;
+  [].forEach.call(document.querySelectorAll('[data-fl]'),function(e){e.textContent=T(e.getAttribute('data-fl'))});
+  [].forEach.call(document.querySelectorAll('[data-fl-ph]'),function(e){e.placeholder=T(e.getAttribute('data-fl-ph'))});
+  [].forEach.call(document.querySelectorAll('[data-fl-aria]'),function(e){e.setAttribute('aria-label',T(e.getAttribute('data-fl-aria')))});
+  document.title=T('title');
+  var lb=document.getElementById('flLang');
+  lb.onclick=function(e){e.preventDefault();var n=RTL?'en':'ar';try{localStorage.setItem('adawati_fl_lang',n)}catch(x){}location.href=location.pathname+'?lang='+n};
+})();
 var MAX=8,MIN=2,KEY='adawati_family_league_v1',LINK='https://adawati.space/follow/?utm_source=family_league&utm_medium=card';
-var EX=[['مثال: أبو أحمد','42'],['مثال: أم أحمد','38'],['مثال: سارة','35'],['مثال: عمر','27']];
+
 var rowsEl=document.getElementById('flRows'),msg=document.getElementById('flMsg'),exEl=document.getElementById('flEx'),
  weekEl=document.getElementById('flWeek'),saveEl=document.getElementById('flSave'),out=document.getElementById('flOut'),cv=document.getElementById('flCv');
 var lastBlob=null,lastRes=null;
+var EX=T('ex');
 function ga(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
 function fixNum(s){
   s=s.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٫،]/g,'.').replace(/,(?=\d{1,2}$)/,'.').replace(/,/g,'');
@@ -126,19 +142,19 @@ function rows(){return [].slice.call(rowsEl.children)}
 function addRow(n,s,ex){
   if(rows().length>=MAX)return;
   var r=document.createElement('div');r.className='fl-row';if(ex)r.setAttribute('data-ex','1');
-  r.innerHTML='<span class="fl-n"></span><input class="fl-in fl-name" type="text" maxlength="18" autocomplete="off" aria-label="الاسم"><input class="fl-in fl-score" type="text" data-num inputmode="decimal" placeholder="0" aria-label="النقاط"><button type="button" class="fl-x" aria-label="حذف">✕</button>';
+  r.innerHTML='<span class="fl-n"></span><input class="fl-in fl-name" type="text" maxlength="18" autocomplete="off" aria-label="'+T('nameAria')+'"><input class="fl-in fl-score" type="text" data-num inputmode="decimal" placeholder="0" aria-label="'+T('scoreAria')+'"><button type="button" class="fl-x" aria-label="'+T('delAria')+'">✕</button>';
   r.querySelector('.fl-name').value=n||'';r.querySelector('.fl-score').value=s||'';
   rowsEl.appendChild(r);renum();
 }
 function renum(){
   var rs=rows();
-  rs.forEach(function(r,i){r.querySelector('.fl-n').textContent=(i+1);r.querySelector('.fl-name').placeholder='الاسم';r.querySelector('.fl-x').disabled=rs.length<=MIN});
+  rs.forEach(function(r,i){r.querySelector('.fl-n').textContent=(i+1);r.querySelector('.fl-name').placeholder=T('nameAria');r.querySelector('.fl-x').disabled=rs.length<=MIN});
   document.getElementById('flAdd').disabled=rs.length>=MAX;
   exEl.hidden=!rs.some(function(r){return r.hasAttribute('data-ex')});
 }
 function loadSaved(){
   try{var d=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(d&&d.rows&&d.rows.length>=MIN){d.rows.slice(0,MAX).forEach(function(x){var nm=String(x[0]||'');addRow(nm,String(x[1]||''),x[2]===1||(x.length<3&&/^مثال:/.test(nm)))});weekEl.value=d.week||'';saveEl.checked=true;return true}}catch(e){}
+    if(d&&d.rows&&d.rows.length>=MIN){d.rows.slice(0,MAX).forEach(function(x){var nm=String(x[0]||'');addRow(nm,String(x[1]||''),x[2]===1||(x.length<3&&/^(مثال|Example):/.test(nm)))});weekEl.value=d.week||'';saveEl.checked=true;return true}}catch(e){}
   return false;
 }
 function persist(){
@@ -178,8 +194,8 @@ function collect(){
     if(!/^-?\d+(\.\d+)?$/.test(sv)){bad=true;si.setAttribute('aria-invalid','true');return}
     list.push({n:n,s:parseFloat(sv),ex:r.hasAttribute('data-ex')});
   });
-  if(bad)return {err:'تأكد أن لكل اسم نقاطًا، وأن لكل نقاط اسمًا، وأن النقاط أرقام صحيحة.'};
-  if(list.length<MIN)return {err:'أدخل اسمين على الأقل مع نقاطهما.'};
+  if(bad)return {err:T('errBad')};
+  if(list.length<MIN)return {err:T('errMin')};
   list.sort(function(a,b){return b.s-a.s});
   var rk=0,prev=null;
   list.forEach(function(x,i){if(prev===null||x.s!==prev){rk=i+1;prev=x.s}x.r=rk});
@@ -197,12 +213,12 @@ function txt(c,s,x,y,o){
   c.fillStyle=o.color||'#fff';c.fillText(s,x,y);c.restore();
 }
 function draw(res,week){
-  var W=1080,H=1350,c=cv.getContext('2d'),cx=W/2,list=res.list,n=list.length;
+  var W=1080,H=1350,c=cv.getContext('2d'),cx=W/2,list=res.list,n=list.length;function mx(v){return RTL?v:W-v}
   var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1d4ed8');g.addColorStop(1,'#7c3aed');
   c.fillStyle=g;c.fillRect(0,0,W,H);
   c.save();c.globalAlpha=.08;c.fillStyle='#fff';c.beginPath();c.arc(W-60,120,260,0,7);c.fill();c.beginPath();c.arc(40,H-300,200,0,7);c.fill();c.restore();
   txt(c,'🏆',cx,120,{size:80,wt:700});
-  txt(c,'دوري عائلتنا هذا الأسبوع',cx,224,{size:70,wt:900,fit:960,dir:'rtl'});
+  txt(c,T('cardTitle'),cx,224,{size:70,wt:900,fit:960,dir:DIR});
   if(week)txt(c,week,cx,300,{size:40,wt:800,color:'#fde68a',fit:880});
   var rh=Math.min(104,Math.floor(620/n)),ph=n*rh+36,top=Math.round(380+(640-ph)/2),px=70,pw=W-140;
   c.save();c.shadowColor='rgba(0,0,30,.4)';c.shadowBlur=40;c.shadowOffsetY=16;rr(c,px,top,pw,ph,40);c.fillStyle='#fff';c.fill();c.restore();
@@ -210,21 +226,21 @@ function draw(res,week){
     var y=top+18+i*rh,mid=y+rh/2,first=x.r===1;
     if(first){rr(c,px+14,y+4,pw-28,rh-8,24);c.fillStyle='#fef3c7';c.fill();c.lineWidth=3;c.strokeStyle='#f59e0b';c.stroke()}
     var br=Math.min(30,rh/2-10);
-    c.beginPath();c.arc(px+pw-56,mid,br,0,7);c.fillStyle=first?'#f59e0b':'#e2e8f0';c.fill();
-    txt(c,String(x.r),px+pw-56,mid+2,{size:Math.round(br*1.15),wt:900,color:first?'#fff':'#475569',dir:'ltr'});
+    c.beginPath();c.arc(mx(px+pw-56),mid,br,0,7);c.fillStyle=first?'#f59e0b':'#e2e8f0';c.fill();
+    txt(c,String(x.r),mx(px+pw-56),mid+2,{size:Math.round(br*1.15),wt:900,color:first?'#fff':'#475569',dir:'ltr'});
     var nm=x.n,nameX=px+pw-56-br-18,ns=Math.min(46,Math.round(rh*.5));
-    txt(c,nm,nameX,mid+2,{size:ns,wt:800,color:'#0f172a',align:'right',fit:pw-56-br-18-250-30,dir:hasAr(nm)?'rtl':'ltr'});
+    txt(c,nm,mx(nameX),mid+2,{size:ns,wt:800,color:'#0f172a',align:RTL?'right':'left',fit:pw-56-br-18-250-30,dir:hasAr(nm)?'rtl':'ltr'});
     if(x.ex){
       c.save();c.font='700 22px '+FONT;var tw=60;c.restore();
-      rr(c,px+34+170,mid-16,tw,32,10);c.fillStyle='#fde68a';c.fill();txt(c,'مثال',px+34+170+tw/2,mid+1,{size:22,wt:800,color:'#92400e',dir:'rtl'});
+      var tx=RTL?px+34+170:W-(px+34+170)-tw;rr(c,tx,mid-16,tw,32,10);c.fillStyle='#fde68a';c.fill();txt(c,T('exTag'),tx+tw/2,mid+1,{size:22,wt:800,color:'#92400e',dir:DIR});
     }
-    txt(c,fmtN(x.s),px+44,mid+2,{size:Math.min(52,Math.round(rh*.55)),wt:900,color:first?'#b45309':'#1d4ed8',align:'left',dir:'ltr',fit:150});
+    txt(c,fmtN(x.s),mx(px+44),mid+2,{size:Math.min(52,Math.round(rh*.55)),wt:900,color:first?'#b45309':'#1d4ed8',align:RTL?'left':'right',dir:'ltr',fit:150});
   });
   var ry=top+ph+54;
-  txt(c,'الدوري يتجدد كل جمعة',cx,ry,{size:38,wt:800,color:'#fde68a',fit:900,dir:'rtl'});
+  txt(c,T('renews'),cx,ry,{size:38,wt:800,color:'#fde68a',fit:900,dir:DIR});
   var fy=H-132;
   c.save();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;c.beginPath();c.moveTo(150,fy-58);c.lineTo(W-150,fy-58);c.stroke();c.restore();
-  txt(c,'حمّل تطبيق Adawati (أدواتي) المجاني',cx,fy-6,{size:44,wt:900,fit:940,dir:'rtl'});
+  txt(c,T('getApp'),cx,fy-6,{size:44,wt:900,fit:940,dir:DIR});
   txt(c,'adawati.space/follow',cx,fy+50,{size:34,wt:800,color:'rgba(255,255,255,.92)',dir:'ltr'});
   txt(c,'Google Play   •   App Store',cx,fy+96,{size:26,wt:700,color:'rgba(255,255,255,.75)',dir:'ltr'});
 }
@@ -238,22 +254,37 @@ function make(){
     draw(res,weekEl.value.trim());lastRes=res;out.hidden=false;
     ga('league_card_made',{players:res.list.length,example:res.list.some(function(x){return x.ex})?1:0});
     return toBlob();
-  }).then(function(b){lastBlob=b;out.scrollIntoView({behavior:'smooth',block:'nearest'})}).catch(function(){msg.textContent='تعذّر إنشاء الصورة. حاول مرة أخرى.'});
+  }).then(function(b){lastBlob=b;out.scrollIntoView({behavior:'smooth',block:'nearest'})}).catch(function(){msg.textContent=T('errMake')});
 }
 function shareText(){
   var res=lastRes;if(!res)return '';
   var top=res.list[0];
-  return 'دوري عائلتنا هذا الأسبوع: المركز الأول '+top.n+' ('+fmtN(top.s)+'). أنشئ بطاقة عائلتك مجانًا مع Adawati (أدواتي): '+LINK;
+  return T('shareTxt').replace('{n}',top.n).replace('{s}',fmtN(top.s))+LINK;
 }
-function save(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='adawati-family-league.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+var msg2=document.getElementById('flMsg2');
+function say(t){msg2.textContent=t;msg2.scrollIntoView({behavior:'smooth',block:'center'})}
+var NATIVE=!!window.Capacitor||(navigator.userAgent||'').indexOf('; wv)')>-1;
+function showImg(b){
+  var ov=document.createElement('div');ov.setAttribute('role','dialog');ov.dir=DIR;
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(5,8,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;font-family:Cairo,sans-serif';
+  var im=document.createElement('img'),fr=new FileReader();fr.onload=function(){im.src=fr.result};fr.readAsDataURL(b);
+  im.alt='';im.style.cssText='max-width:100%;max-height:70vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto';
+  var h=document.createElement('div');h.textContent=T('imgHint');h.style.cssText='color:#fff;font:700 15px Cairo,sans-serif;text-align:center';
+  var c=document.createElement('button');c.type='button';c.textContent=T('close');c.style.cssText='padding:12px 26px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font:700 15px Cairo,sans-serif';
+  c.onclick=function(){ov.remove()};
+  ov.appendChild(im);ov.appendChild(h);ov.appendChild(c);document.body.appendChild(ov);
+}
+function save(b){if(NATIVE){showImg(b);return}var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='adawati-family-league.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 document.getElementById('flMake').onclick=make;
 function adwShared(m){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared',m?{detail:{method:m}}:undefined))};if(window.__adwFN)return e();window.__adwFN=1;var sc=document.createElement('script');sc.src='/follow-nudge.js?v=5';sc.onload=e;document.head.appendChild(sc)}catch(x){}}
 function hasEx(){return !!(lastRes&&lastRes.list.some(function(x){return x.ex}))}
-function guard(){if(hasEx()){msg.textContent='هذه بطاقة تجريبية. اكتب أسماء عائلتك ونقاطهم الحقيقية ثم أنشئ البطاقة من جديد قبل المشاركة.';return true}return false}
-function saved(m){try{save(lastBlob);msg.textContent=m;adwShared()}catch(e){msg.textContent='تعذّر حفظ الصورة.'}}
-document.getElementById('flSaveImg').onclick=function(){if(!lastBlob)return;ga('share',{method:'save_image',content_type:'family_league'});saved('تم حفظ الصورة.')};
+function guard(){if(hasEx()){say(T('guard'));return true}return false}
+function saved(m){try{save(lastBlob);say(NATIVE?T('longPress'):m);adwShared()}catch(e){say(T('saveFail'))}}
+document.getElementById('flSaveImg').onclick=function(){if(!lastBlob||guard())return;ga('share',{method:'save_image',content_type:'family_league'});saved(T('savedOk'))};
 document.getElementById('flWa').onclick=function(){
   var t=shareText();if(!t||guard())return;ga('share',{method:'whatsapp_text',content_type:'family_league'});
+  if(NATIVE&&navigator.share){navigator.share({text:t,title:T('h1')}).then(function(){adwShared('whatsapp')},function(e){if(e&&e.name==='AbortError')return;location.href='https://wa.me/?text='+encodeURIComponent(t)});return}
+  if(NATIVE){location.href='https://wa.me/?text='+encodeURIComponent(t);adwShared('whatsapp');return}
   window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');adwShared('whatsapp');
 };
 document.getElementById('flShare').onclick=function(){
@@ -261,10 +292,11 @@ document.getElementById('flShare').onclick=function(){
   try{
     var file=new File([lastBlob],'adawati-family-league.png',{type:'image/png'});
     var can=navigator.canShare&&navigator.canShare({files:[file]});
-    if(!navigator.share){saved('تم حفظ الصورة، أرسلها في مجموعة العائلة.');return}
+    if(!navigator.share){saved(T('savedSend'));return}
+    if(!can&&NATIVE){saved('');return}
     ga('share',{method:can?'native_file':'native_text',content_type:'family_league'});
-    (can?navigator.share({files:[file],text:t,title:'دوري العائلة'}):navigator.share({text:t,title:'دوري العائلة'})).then(adwShared,function(e){if(e&&e.name==='AbortError')return;saved('تم حفظ الصورة.')});
-  }catch(e){if(e&&e.name==='AbortError')return;saved('تم حفظ الصورة.')}
+    (can?navigator.share({files:[file],text:t,title:T('h1')}):navigator.share({text:t,title:T('h1')})).then(adwShared,function(e){if(e&&e.name==='AbortError')return;saved(T('savedOk'))});
+  }catch(e){if(e&&e.name==='AbortError')return;saved(T('savedOk'))}
 };
 })();
 </script>
