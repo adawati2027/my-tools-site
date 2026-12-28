@@ -1259,7 +1259,7 @@ const PAGE_META = {
   'percentage-calculator': {
     title: {
       en:'Free Percentage Calculator — Discount, VAT & Ratio | Adawati',
-      ar:'حاسبة النسبة المئوية المجانية — خصم، ضريبة ونسبة | أدواتي',
+      ar:'حاسبة النسبة المئوية والخصم — احسب المبلغ من النسبة | أدواتي',
       fr:'Calculateur de pourcentage — Remise, TVA & ratio | Adawati',
       es:'Calculadora de porcentaje — Descuento, IVA y ratio | Adawati',
       de:'Prozentrechner — Rabatt, MwSt & Verhältnis | Adawati',
@@ -1267,7 +1267,7 @@ const PAGE_META = {
     },
     desc: {
       en:'Free online percentage calculator: find X% of any number, calculate percentage increase or decrease, and percentage ratio. Instant results, no signup.',
-      ar:'حاسبة نسبة مئوية مجانية: احسب X% من أي رقم، نسبة الزيادة أو النقص، والنسبة بين رقمين. نتائج فورية بدون تسجيل.',
+      ar:'احسب النسبة المئوية والخصم والمبلغ من النسبة بسهولة: كم يساوي 20% من 500؟ وكم السعر بعد الخصم؟ نتائج فورية مجاناً وبدون تسجيل.',
       fr:'Calculateur de pourcentage gratuit en ligne : trouvez X% d\'un nombre, calculez l\'augmentation ou la diminution en pourcentage. Résultats instantanés.',
       es:'Calculadora de porcentaje gratuita en línea: encuentra X% de cualquier número, calcula aumento o disminución porcentual. Resultados instantáneos.',
       de:'Kostenloser Online-Prozentrechner: X% einer Zahl berechnen, prozentuale Zu- oder Abnahme ermitteln. Sofortige Ergebnisse, keine Anmeldung.',
@@ -1277,7 +1277,7 @@ const PAGE_META = {
   'loan-calculator': {
     title: {
       en:'Free Loan & Monthly Payment Calculator | Adawati',
-      ar:'حاسبة القسط الشهري والقرض المجانية | أدواتي',
+      ar:'حاسبة القرض الشخصي — القسط الشهري وجدول السداد | أدواتي',
       fr:'Calculateur de prêt et mensualités gratuit | Adawati',
       es:'Calculadora de préstamo y cuota mensual gratuita | Adawati',
       de:'Kostenloser Kredit- und Ratenrechner | Adawati',
@@ -1285,7 +1285,7 @@ const PAGE_META = {
     },
     desc: {
       en:'Calculate monthly loan payments, total interest and repayment schedule for any loan amount, interest rate and duration. Free, instant, no signup.',
-      ar:'احسب القسط الشهري للقرض، إجمالي الفائدة وجدول السداد لأي مبلغ ومدة. مجاني وفوري بدون تسجيل.',
+      ar:'احسب القسط الشهري وإجمالي الفائدة وجدول السداد لقرض شخصي أو قرض سيارة أو تمويل عقاري. أدخل المبلغ والفائدة والمدة لتحصل على النتيجة فوراً، مجاناً وبدون تسجيل.',
       fr:'Calculez vos mensualités de prêt, le coût total des intérêts et le calendrier de remboursement. Gratuit, instantané, sans inscription.',
       es:'Calcula cuotas mensuales de préstamo, intereses totales y cronograma de pago. Gratis, instantáneo, sin registro.',
       de:'Berechnen Sie monatliche Kreditraten, Gesamtzinsen und Rückzahlungsplan. Kostenlos, sofort, ohne Anmeldung.',
