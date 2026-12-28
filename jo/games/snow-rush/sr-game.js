@@ -1165,7 +1165,7 @@ function redeemLives() {
       btn.disabled = false;
       if (d && d.ok) { ga('sr_key_success', { item: 'lives' }); inp.value = ''; grantLives(Math.max(1, Math.min(50, +d.lives || LIVES_PACK))); return; }
       ga('sr_key_fail', { item: 'lives', err: String(d && d.err || 'unknown').slice(0, 20) });
-      var m = { invalid: 'المفتاح غير صحيح', used: 'هذا المفتاح استُخدم من قبل', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
+      var m = { invalid: 'المفتاح غير صحيح، تأكد أنه لنفس نوع الطقم (عادي أو ملكي)', used: 'هذا المفتاح استُخدم من قبل. إن لم يُفتح الطقم راسلنا من صفحة اتصل بنا', refunded: 'هذا المفتاح غير صالح', format: 'شكل المفتاح غير صحيح' };
       toast((d && m[d.err]) || 'تعذّر التحقق، حاول لاحقًا'); AU.tick(false);
     })
     .catch(function () { btn.disabled = false; ga('sr_key_fail', { item: 'lives', err: 'net' }); toast('تعذّر الاتصال، حاول لاحقًا'); });
@@ -1221,7 +1221,7 @@ function claimClick() {
 }
 function autoDaily() { if (dailyAuto || state !== 'menu' || curUI !== 'menu' || $('srBoard').classList.contains('on') || $('srRace').classList.contains('on')) return; var i = dailyInfo(); if (i.claimed) return; dailyAuto = true; openDaily(); }
 var toastT = 0;
-function toast(msg) { var t = $('srToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+function toast(msg) { var t = $('srToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, Math.max(1800, msg.length * 55)); }
 
 /* ---------- shop ---------- */
 var shopTab = 'sled', shopFrom = 'menu', shopAnim = [], shopTimer = 0;
@@ -1344,6 +1344,7 @@ function redeemTrad(it, idx, key, btn) {
 }
 function renderTrad(host) {
   iapLoad();
+  if (!TRAD_NATIVE && !iapP()) { var nt = document.createElement('div'); nt.className = 'sr-sec'; nt.style.cssText = 'font-size:12.5px;font-weight:700;color:#fff;margin:4px 0'; nt.textContent = 'دفع لمرة واحدة في تبويب جديد، ثم يصلك مفتاح بالبريد لفتح الطقم'; host.appendChild(nt); }
   SR.trad.list.forEach(function (it, idx) {
     var row = null;
     var owned = idx === 0 || !!save.tradOwn[it.id] || !!(SR.comm && SR.comm.has(it.id)), eq = save.trad === idx;
@@ -1363,7 +1364,7 @@ function renderTrad(host) {
       var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'sr-btn sm ' + (save.coins >= cp ? 'gold' : 'dis'); cb.innerHTML = (save.coins >= cp ? '' : '🔒 ') + '<i class="sr-cd"></i>' + fmt(cp);
       cb.addEventListener('click', function () { buyTradCoins(it, idx); }); b.appendChild(cb);
       if (usdOk) {
-        var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || '$' + it.usd;
+        var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || 'اشترِ $' + it.usd;
         db.addEventListener('click', function () { if (buyTrad(it, idx) && row) { row.hidden = false; var ki = row.querySelector('input'); if (ki) ki.focus(); } }); b.appendChild(db);
       }
     }
@@ -1373,6 +1374,7 @@ function renderTrad(host) {
       var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'الصق المفتاح هنا'; inp.setAttribute('dir', 'ltr'); inp.autocomplete = 'off'; inp.maxLength = 64;
       var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'sr-btn sm'; ok.textContent = 'تفعيل';
       ok.addEventListener('click', function () { redeemTrad(it, idx, inp.value.trim(), ok); });
+      var hn = document.createElement('div'); hn.className = 'sr-hint'; hn.innerHTML = 'بعد الشراء يصلك مفتاح بالبريد. الصقه هنا.<br>إن لم يصلك البريد فافحص البريد المزعج'; row.appendChild(hn);
       row.appendChild(inp); row.appendChild(ok);
       var hk = document.createElement('button'); hk.type = 'button'; hk.className = 'sr-lnk'; hk.textContent = 'عندي مفتاح';
       hk.addEventListener('click', function () { row.hidden = !row.hidden; if (!row.hidden) inp.focus(); });
