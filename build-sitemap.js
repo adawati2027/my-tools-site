@@ -170,6 +170,7 @@ const countryTools = [
   `${BASE}/jo/tools/what-to-cook/`,
   `${BASE}/jo/students/parallel-results/`,
   `${BASE}/jo/ads/`,
+  `${BASE}/sponsor/`,
   `${BASE}/jo/restaurants/`,
   `${BASE}/quran/`,
   `${BASE}/quran/mushaf/`,
