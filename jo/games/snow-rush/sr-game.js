@@ -1364,7 +1364,7 @@ function renderTrad(host) {
       var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'sr-btn sm ' + (save.coins >= cp ? 'gold' : 'dis'); cb.innerHTML = (save.coins >= cp ? '' : '🔒 ') + '<i class="sr-cd"></i>' + fmt(cp);
       cb.addEventListener('click', function () { buyTradCoins(it, idx); }); b.appendChild(cb);
       if (usdOk) {
-        var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || 'اشترِ $' + it.usd;
+        var db = document.createElement('button'); db.type = 'button'; db.className = 'sr-btn sm usd'; db.textContent = (iapP() && iapPrice[IAP_IDS[tier]]) || 'اشترِ ‎$' + it.usd;
         db.addEventListener('click', function () { if (buyTrad(it, idx) && row) { row.hidden = false; var ki = row.querySelector('input'); if (ki) ki.focus(); } }); b.appendChild(db);
       }
     }
