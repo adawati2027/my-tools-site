@@ -81,11 +81,11 @@
 
     <!-- Tab 1: X% of Y — bidirectional, solve for any of the 3 -->
     <div id="panel1">
-      <label style="font-size:13px;color:var(--text-muted);margin-bottom:6px;display:block;" data-i18n="pct_solve_for">Solve for</label>
+      <label style="font-size:13px;color:var(--text-muted);margin-bottom:6px;display:block;" data-i18n="pct_solve_for">Найти</label>
       <div class="option-toggle" id="p1SolveToggle" style="margin-bottom:16px;">
-        <button class="option-btn active" data-solve="result" data-i18n="pct_solve_result">Result</button>
-        <button class="option-btn" data-solve="pct" data-i18n="pct_solve_pct">Percentage</button>
-        <button class="option-btn" data-solve="num" data-i18n="pct_solve_num">Number</button>
+        <button class="option-btn active" data-solve="result" data-i18n="pct_solve_result">Результат</button>
+        <button class="option-btn" data-solve="pct" data-i18n="pct_solve_pct">Процент</button>
+        <button class="option-btn" data-solve="num" data-i18n="pct_solve_num">Число</button>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
         <div style="flex:1;min-width:100px;" id="p1pctWrap">
@@ -99,7 +99,7 @@
         </div>
       </div>
       <div style="margin-bottom:16px;display:none;" id="p1resWrap">
-        <label for="p1res" data-i18n="pct_result_field">Result</label>
+        <label for="p1res" data-i18n="pct_result_field">Результат</label>
         <input type="number" inputmode="decimal" id="p1res" placeholder="e.g. 30" step="any" >
       </div>
       <div id="res1" class="result-box" style="display:none;">
@@ -397,7 +397,7 @@ document.getElementById('p2b').addEventListener('input', calc2);
 document.getElementById('p3a').addEventListener('input', calc3);
 document.getElementById('p3b').addEventListener('input', calc3);
 </script>
-<script src="i18n-lang-ru.js?v=3" defer></script>
+<script src="i18n-lang-ru.js?v=6" defer></script>
 <script src="i18n.js?v=82" defer></script>
 <script src="calc-share.js?v=3" data-cs='{"results":[{"key":"p2","sel":"#res2val","mode":"diff","unit":"%"},{"key":"p3","sel":"#res3val","mode":"diff","unit":"%"}]}' defer></script>
 </body></html>

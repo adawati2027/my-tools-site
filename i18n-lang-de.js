@@ -154,6 +154,7 @@ cty_global:'Global', cty_om:'Oman', cty_ae:'Vereinigte Arabische Emirate', cty_s
     pct_tab1:'X% einer Zahl', pct_tab2:'Welcher Prozentsatz?', pct_tab3:'% Änderung',
     pct_pct:'Prozentsatz %', pct_num:'Zahl', pct_first:'Erste Zahl', pct_second:'Zweite Zahl',
     pct_from_val:'Von Wert', pct_to_val:'Zu Wert', pct_quick_ref_title:'🧮 Schnellreferenz',
+    pct_solve_for:'Berechnen', pct_solve_result:'Ergebnis', pct_solve_pct:'Prozentsatz', pct_solve_num:'Zahl', pct_result_field:'Ergebnis',
     pct_increase:'Zunahme von', pct_decrease:'Abnahme von', pct_pct_of:'% von', pct_is:'ist',
     pct_intro:'Drei Berechnungsarten in einem Tool: X% einer Zahl berechnen (z.B. 20% von 500), ermitteln, wie viel Prozent eine Zahl von einer anderen ausmacht, und die prozentuale Änderung berechnen. Nützlich für Rabatte, MwSt., Statistiken und Finanzvergleiche.',
     pct_of:'von', pct_vat5_lbl:'MwSt. Oman/VAE', pct_tenth_lbl:'Ein Zehntel', pct_vat15_lbl:'MwSt. Saudi-Arabien', pct_fifth_lbl:'Ein Fünftel', pct_quarter_lbl:'Ein Viertel', pct_half_lbl:'Hälfte',

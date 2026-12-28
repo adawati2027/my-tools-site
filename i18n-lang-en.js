@@ -241,6 +241,7 @@ cty_global:'Global', cty_om:'Oman', cty_ae:'UAE', cty_sa:'Saudi Arabia', cty_us:
     pct_tab1:'X% of a number', pct_tab2:'What percentage?', pct_tab3:'% change',
     pct_pct:'Percentage %', pct_num:'Number', pct_first:'First number', pct_second:'Second number',
     pct_from_val:'From value', pct_to_val:'To value',
+    pct_solve_for:'Solve for', pct_solve_result:'Result', pct_solve_pct:'Percentage', pct_solve_num:'Number', pct_result_field:'Result',
     pct_quick_ref_title:'🧮 Quick Reference — Common Rates',
     pct_increase:'increase of', pct_decrease:'decrease of', pct_pct_of:'% of', pct_is:'is',
     pct_intro:'Three types of percentage calculations in one tool: find X% of a number (e.g. 20% of 500), find what percentage one number is of another, and calculate percentage increase or decrease. Useful for discounts, VAT, statistics and financial comparisons.',

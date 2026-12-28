@@ -154,6 +154,7 @@ cty_global:'Global', cty_om:'Omán', cty_ae:'Emiratos Árabes Unidos', cty_sa:'A
     pct_tab1:'X% de un número', pct_tab2:'¿Qué porcentaje?', pct_tab3:'Variación %',
     pct_pct:'Porcentaje %', pct_num:'Número', pct_first:'Primer número', pct_second:'Segundo número',
     pct_from_val:'Desde valor', pct_to_val:'Hasta valor', pct_quick_ref_title:'🧮 Referencia rápida',
+    pct_solve_for:'Calcular', pct_solve_result:'Resultado', pct_solve_pct:'Porcentaje', pct_solve_num:'Número', pct_result_field:'Resultado',
     pct_increase:'aumento de', pct_decrease:'disminución de', pct_pct_of:'% de', pct_is:'es',
     pct_intro:'Tres tipos de cálculos de porcentaje en una herramienta: encuentra X% de un número (ej. 20% de 500), calcula qué porcentaje representa un número de otro, y calcula el aumento o disminución porcentual. Útil para descuentos, IVA, estadísticas y comparaciones financieras.',
     pct_of:'de', pct_vat5_lbl:'IVA Omán/EAU', pct_tenth_lbl:'Un décimo', pct_vat15_lbl:'IVA Arabia Saudita', pct_fifth_lbl:'Un quinto', pct_quarter_lbl:'Un cuarto', pct_half_lbl:'Mitad',
