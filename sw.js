@@ -1,4 +1,4 @@
-const CACHE = 'adawati-v93';
+const CACHE = 'adawati-v94';
 const BASE = '';
 const STATIC = [
   BASE + '/',
