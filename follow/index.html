@@ -23,13 +23,13 @@
 <meta property="og:description" content="اختر القناة التي تناسبك، وحمّل تطبيق أدواتي مجانًا على أندرويد وآيفون.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adawati.space/follow/">
-<meta property="og:image" content="https://adawati.space/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://adawati.space/og-follow.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="تابعنا | أدواتي Adawati">
 <meta name="twitter:description" content="اختر القناة التي تناسبك، وحمّل تطبيق أدواتي مجانًا على أندرويد وآيفون.">
-<meta name="twitter:image" content="https://adawati.space/og-image.png">
+<meta name="twitter:image" content="https://adawati.space/og-follow.png">
 <link rel="stylesheet" href="style.css?v=6">
 <style>
 .fh-lead{font-size:15px;color:var(--text-muted);margin:6px 0 0;line-height:1.85}
@@ -43,7 +43,8 @@
 .fh-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;text-decoration:none;font-size:15px;font-weight:700;line-height:1.3;font-family:inherit;box-shadow:0 4px 16px rgba(37,99,235,.35)}
 @media (hover:hover){.fh-go:hover{background:linear-gradient(135deg,#1d4ed8,#1e40af);transform:translateY(-2px)}}
 .fh-go:focus-visible,.fh-sb:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
-html.dark .fh-go{background:linear-gradient(135deg,#388bfd,#1d4ed8)}
+html.dark .fh-go{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+html.dark .fh-end b{color:#60a5fa}
 .fh-app{margin-top:24px;text-align:center}
 .fh-app h2{font-size:20px;font-weight:800;margin:0 0 4px;color:var(--text)}
 .fh-app p{font-size:14px;color:var(--text-muted);margin:0 0 16px}
@@ -56,6 +57,11 @@ html.dark .fh-go{background:linear-gradient(135deg,#388bfd,#1d4ed8)}
 .fh-end{margin-top:22px;text-align:center;font-size:14px;font-weight:700;color:var(--text-muted)}
 .fh-end b{direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--primary)}
 @media (max-width:520px){.fh-sb{flex:1 1 100%}}
+.fh-strip-t{margin:18px 0 0;font-size:14px;font-weight:800;color:var(--text);text-align:center}
+.fh-strip{display:flex;gap:12px;margin-top:10px}
+.fh-strip .fh-sb{flex:1 1 0;min-width:0;min-height:52px;padding:8px 10px;gap:8px}
+.fh-strip .fh-sb svg{width:22px;height:22px}
+.fh-strip .fh-sb span{font-size:16px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"أدواتي","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"تابعنا","item":"https://adawati.space/follow/"}]},{"@type":"WebPage","name":"تابعنا | أدواتي Adawati","url":"https://adawati.space/follow/","description":"قنوات أدواتي على إنستغرام وواتساب وتيليغرام ويوتيوب وإكس وفيسبوك، وروابط تحميل التطبيق.","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"Adawati","url":"https://adawati.space/"}}]}</script>
 </head>
@@ -74,6 +80,17 @@ html.dark .fh-go{background:linear-gradient(135deg,#388bfd,#1d4ed8)}
     <div class="card-icon" style="background:#eff6ff;">🔔</div>
     <h1 class="card-title">أي قناة تناسبك؟</h1>
     <p class="fh-lead">اختر المنصة التي تستخدمها كل يوم وتابعنا فيها. كل قنواتنا مجانية.</p>
+    <p class="fh-strip-t">حمّل التطبيق مجانًا</p>
+    <div class="fh-strip">
+      <a class="fh-sb" data-p="app_play_top" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=space.adawati.app&amp;referrer=utm_source%3Dfollowhub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19L14 12 4 2.5zm11.4 10.7L6.2 22.1 18 15.4l-2.6-2.2zM6.2 1.9l9.2 8.9L18 8.6 6.2 1.9zm13.2 7.7-2.4 2.4 2.4 2.4 2.1-1.2c.9-.5.9-2.4 0-2.9l-2.1-1.1z"/></svg>
+          <div><small>حمّله من</small><span>Google Play</span></div>
+        </a>
+        <a class="fh-sb" data-p="app_apple_top" target="_blank" rel="noopener" href="https://apps.apple.com/app/id6824287485">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.15-2.9.9-3.6.9-.75 0-1.9-.85-3.1-.82-1.6.02-3.1.95-3.9 2.4-1.7 2.9-.45 7.2 1.2 9.6.8 1.15 1.75 2.45 3 2.4 1.2-.05 1.65-.77 3.1-.77 1.45 0 1.85.77 3.1.75 1.3-.02 2.1-1.15 2.9-2.3.9-1.3 1.3-2.6 1.3-2.65-.03-.02-2.5-.95-2.6-3.9zM14.1 5.5c.65-.8 1.1-1.9.97-3-.95.04-2.1.64-2.8 1.45-.6.7-1.15 1.85-1 2.9 1.05.08 2.1-.53 2.83-1.35z"/></svg>
+          <div><small>حمّله من</small><span>App Store</span></div>
+        </a>
+    </div>
     <div class="divider"></div>
 
     <div class="fh-list" id="fhList">
