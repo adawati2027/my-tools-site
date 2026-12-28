@@ -1635,6 +1635,7 @@ SOLO_T.fr = { title: '🎮 Jouer maintenant', sub: 'Sans inscription — commenc
 SOLO_T.es = { title: '🎮 Jugar ahora', sub: 'Sin registro — empieza al instante', btn: 'Empezar el quiz ▶', or: 'O reta a tus amigos con las mismas preguntas 👇', next: 'Siguiente quiz ▶', again: '🔄 Jugar de nuevo', chal: '🏆 Retar a amigos', more: '🎯 Más quizzes', app: '📲 Descarga gratis la app de Adawati', play: 'Google Play', ios: 'App Store' };
 SOLO_T.de = { title: '🎮 Jetzt spielen', sub: 'Ohne Anmeldung — sofort loslegen', btn: 'Quiz starten ▶', or: 'Oder fordere deine Freunde mit denselben Fragen heraus 👇', next: 'Nächstes Quiz ▶', again: '🔄 Nochmal spielen', chal: '🏆 Freunde herausfordern', more: '🎯 Weitere Quizze', app: '📲 Adawati-App kostenlos holen', play: 'Google Play', ios: 'App Store' };
 SOLO_T.ru = { title: '🎮 Играть сейчас', sub: 'Без регистрации — начните прямо сейчас', btn: 'Начать викторину ▶', or: 'Или бросьте друзьям вызов с теми же вопросами 👇', next: 'Следующая викторина ▶', again: '🔄 Сыграть ещё раз', chal: '🏆 Бросить вызов друзьям', more: '🎯 Другие викторины', app: '📲 Скачайте приложение Adawati бесплатно', play: 'Google Play', ios: 'App Store' };
+const DAILY_LBL = { ar: '🔥 تحدي اليوم', en: '🔥 Daily challenge', fr: '🔥 Défi du jour', es: '🔥 Reto del día', de: '🔥 Tageschallenge', ru: '🔥 Задача дня' };
 function st(k) { return SOLO_T[quizLang][k]; }
 const QUIZ_ORDER = ['science-quiz','english-quiz','inventions-quiz','culture-quiz','geography-quiz','jordan-quiz','general-quiz','arabic-language-quiz','animals-quiz','cooking-quiz','islamic-history-quiz','math-quiz','world-football-quiz','world-sports-quiz','songs-quiz','arabic-proverbs-quiz','logo-quiz','makeup-quiz'];
 function nextQuizHref() {
@@ -1695,7 +1696,7 @@ function showSoloExtras() {
     ex.innerHTML =
       '<div style="' + row + '"><a id="soloNextBtn" href="' + nextQuizHref() + '" style="' + b + 'background:var(--primary);color:#fff;">' + st('next') + '</a><button id="soloAgainBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('again') + '</button>' +
       '<button id="soloChalBtn" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('chal') + '</button>' +
-      '<a href="' + (qCountryCode() ? '/' + qCountryCode() + '/' : '/jo/games/') + '" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a></div>';
+      '<a href="' + (qCountryCode() ? '/' + qCountryCode() + '/' : '/jo/games/') + '" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + st('more') + '</a><a href="/jo/games/daily-challenge/" style="' + b + 'background:var(--surface-2);color:var(--text);border:1px solid var(--border);">' + DAILY_LBL[quizLang] + '</a></div>';
     document.getElementById('resultArea').appendChild(ex);
     document.getElementById('soloAgainBtn').onclick = restart;
     document.getElementById('soloChalBtn').onclick = function() {
