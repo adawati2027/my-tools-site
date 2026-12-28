@@ -35,6 +35,7 @@
 .fl-lead{font-size:15px;color:var(--text-muted);margin:6px 0 0;line-height:1.85}
 .fl-lab{display:block;font-size:13.5px;font-weight:700;color:var(--text);margin:16px 0 6px}
 .fl-in{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-size:16px;font-weight:600;font-family:inherit;box-sizing:border-box}
+.fl-in[aria-invalid=true]{border-color:#dc2626}
 .fl-in:focus{outline:3px solid var(--primary-glow);border-color:var(--border-focus)}
 .fl-rows{display:grid;gap:10px;margin-top:6px}
 .fl-row{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 40px;gap:8px;align-items:center}
@@ -115,7 +116,7 @@ var MAX=8,MIN=2,KEY='adawati_family_league_v1',LINK='https://adawati.space/follo
 var EX=[['مثال: أبو أحمد','42'],['مثال: أم أحمد','38'],['مثال: سارة','35'],['مثال: عمر','27']];
 var rowsEl=document.getElementById('flRows'),msg=document.getElementById('flMsg'),exEl=document.getElementById('flEx'),
  weekEl=document.getElementById('flWeek'),saveEl=document.getElementById('flSave'),out=document.getElementById('flOut'),cv=document.getElementById('flCv');
-var lastBlob=null;
+var lastBlob=null,lastRes=null;
 function ga(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
 function fixNum(s){
   s=s.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٫،]/g,'.').replace(/,(?=\d{1,2}$)/,'.').replace(/,/g,'');
@@ -137,13 +138,13 @@ function renum(){
 }
 function loadSaved(){
   try{var d=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(d&&d.rows&&d.rows.length>=MIN){d.rows.slice(0,MAX).forEach(function(x){addRow(String(x[0]||''),String(x[1]||''),false)});weekEl.value=d.week||'';saveEl.checked=true;return true}}catch(e){}
+    if(d&&d.rows&&d.rows.length>=MIN){d.rows.slice(0,MAX).forEach(function(x){var nm=String(x[0]||'');addRow(nm,String(x[1]||''),x[2]===1||(x.length<3&&/^مثال:/.test(nm)))});weekEl.value=d.week||'';saveEl.checked=true;return true}}catch(e){}
   return false;
 }
 function persist(){
   try{
     if(!saveEl.checked){localStorage.removeItem(KEY);return}
-    localStorage.setItem(KEY,JSON.stringify({week:weekEl.value,rows:rows().map(function(r){return [r.querySelector('.fl-name').value,r.querySelector('.fl-score').value]})}));
+    localStorage.setItem(KEY,JSON.stringify({week:weekEl.value,rows:rows().map(function(r){return [r.querySelector('.fl-name').value,r.querySelector('.fl-score').value,r.hasAttribute('data-ex')?1:0]})}));
   }catch(e){}
 }
 if(!loadSaved())EX.forEach(function(x){addRow(x[0],x[1],true)});
@@ -152,6 +153,7 @@ renum();
 rowsEl.addEventListener('input',function(e){
   var t=e.target;
   if(t.hasAttribute('data-num')){var v=fixNum(t.value);if(v!==t.value)t.value=v}
+  if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');if(!rowsEl.querySelector('[aria-invalid]'))msg.textContent=''}
   var r=t.closest('.fl-row');if(r&&r.hasAttribute('data-ex')){r.removeAttribute('data-ex');renum()}
   persist();
 });
@@ -169,14 +171,14 @@ saveEl.addEventListener('change',persist);
 function collect(){
   var list=[],bad=false;
   rows().forEach(function(r){
-    var n=r.querySelector('.fl-name').value.trim(),sv=r.querySelector('.fl-score').value.trim();
+    var ni=r.querySelector('.fl-name'),si=r.querySelector('.fl-score'),n=ni.value.trim(),sv=si.value.trim();
+    ni.removeAttribute('aria-invalid');si.removeAttribute('aria-invalid');
     if(!n&&!sv)return;
-    if(!n){bad=true;return}
-    var s=sv===''?0:parseFloat(sv);
-    if(isNaN(s)){bad=true;return}
-    list.push({n:n,s:s,ex:r.hasAttribute('data-ex')});
+    if(!n){bad=true;ni.setAttribute('aria-invalid','true');return}
+    if(!/^-?\d+(\.\d+)?$/.test(sv)){bad=true;si.setAttribute('aria-invalid','true');return}
+    list.push({n:n,s:parseFloat(sv),ex:r.hasAttribute('data-ex')});
   });
-  if(bad)return {err:'تأكد أن لكل نقاط اسمًا، وأن النقاط أرقام صحيحة.'};
+  if(bad)return {err:'تأكد أن لكل اسم نقاطًا، وأن لكل نقاط اسمًا، وأن النقاط أرقام صحيحة.'};
   if(list.length<MIN)return {err:'أدخل اسمين على الأقل مع نقاطهما.'};
   list.sort(function(a,b){return b.s-a.s});
   var rk=0,prev=null;
@@ -229,34 +231,40 @@ function draw(res,week){
 function toBlob(){return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/png')})}
 function make(){
   var res=collect();
-  if(res.err){msg.textContent=res.err;out.hidden=true;return}
+  if(res.err){msg.textContent=res.err;out.hidden=true;lastBlob=null;lastRes=null;return}
   msg.textContent='';
   var fonts=['700','800','900'].map(function(w){return document.fonts&&document.fonts.load?document.fonts.load(w+' 40px Cairo','دوري عائلتنا مثال أدواتي 0123456789').catch(function(){}):0});
   return Promise.all(fonts).then(function(){return document.fonts?document.fonts.ready:0}).catch(function(){}).then(function(){
-    draw(res,weekEl.value.trim());out.hidden=false;
+    draw(res,weekEl.value.trim());lastRes=res;out.hidden=false;
     ga('league_card_made',{players:res.list.length,example:res.list.some(function(x){return x.ex})?1:0});
     return toBlob();
   }).then(function(b){lastBlob=b;out.scrollIntoView({behavior:'smooth',block:'nearest'})}).catch(function(){msg.textContent='تعذّر إنشاء الصورة. حاول مرة أخرى.'});
 }
 function shareText(){
-  var res=collect();if(res.err)return '';
+  var res=lastRes;if(!res)return '';
   var top=res.list[0];
   return 'دوري عائلتنا هذا الأسبوع: المركز الأول '+top.n+' ('+fmtN(top.s)+'). أنشئ بطاقة عائلتك مجانًا مع Adawati (أدواتي): '+LINK;
 }
 function save(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='adawati-family-league.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 document.getElementById('flMake').onclick=make;
-document.getElementById('flSaveImg').onclick=function(){if(!lastBlob)return;ga('share',{method:'save_image',content_type:'family_league'});save(lastBlob);msg.textContent='تم حفظ الصورة.'};
+function adwShared(){try{var e=function(){window.dispatchEvent(new CustomEvent('adw:shared'))};if(window.__adwFN)return e();window.__adwFN=1;var sc=document.createElement('script');sc.src='/follow-nudge.js?v=3';sc.onload=e;document.head.appendChild(sc)}catch(x){}}
+function hasEx(){return !!(lastRes&&lastRes.list.some(function(x){return x.ex}))}
+function guard(){if(hasEx()){msg.textContent='هذه بطاقة تجريبية. اكتب أسماء عائلتك ونقاطهم الحقيقية ثم أنشئ البطاقة من جديد قبل المشاركة.';return true}return false}
+function saved(m){try{save(lastBlob);msg.textContent=m;adwShared()}catch(e){msg.textContent='تعذّر حفظ الصورة.'}}
+document.getElementById('flSaveImg').onclick=function(){if(!lastBlob)return;ga('share',{method:'save_image',content_type:'family_league'});saved('تم حفظ الصورة.')};
 document.getElementById('flWa').onclick=function(){
-  var t=shareText();if(!t)return;ga('share',{method:'whatsapp_text',content_type:'family_league'});
-  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  var t=shareText();if(!t||guard())return;ga('share',{method:'whatsapp_text',content_type:'family_league'});
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');adwShared();
 };
 document.getElementById('flShare').onclick=function(){
-  if(!lastBlob)return;var t=shareText();
-  var file=new File([lastBlob],'adawati-family-league.png',{type:'image/png'});
-  var can=navigator.canShare&&navigator.canShare({files:[file]});
-  if(!navigator.share){save(lastBlob);msg.textContent='تم حفظ الصورة، أرسلها في مجموعة العائلة.';return}
-  ga('share',{method:can?'native_file':'native_text',content_type:'family_league'});
-  (can?navigator.share({files:[file],text:t,title:'دوري العائلة'}):navigator.share({text:t,title:'دوري العائلة'})).catch(function(e){if(e&&e.name==='AbortError')return;save(lastBlob);msg.textContent='تم حفظ الصورة.'});
+  if(!lastBlob||guard())return;var t=shareText();
+  try{
+    var file=new File([lastBlob],'adawati-family-league.png',{type:'image/png'});
+    var can=navigator.canShare&&navigator.canShare({files:[file]});
+    if(!navigator.share){saved('تم حفظ الصورة، أرسلها في مجموعة العائلة.');return}
+    ga('share',{method:can?'native_file':'native_text',content_type:'family_league'});
+    (can?navigator.share({files:[file],text:t,title:'دوري العائلة'}):navigator.share({text:t,title:'دوري العائلة'})).then(adwShared,function(e){if(e&&e.name==='AbortError')return;saved('تم حفظ الصورة.')});
+  }catch(e){if(e&&e.name==='AbortError')return;saved('تم حفظ الصورة.')}
 };
 })();
 </script>

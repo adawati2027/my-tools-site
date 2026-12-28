@@ -1,5 +1,5 @@
 (function(){
-var w=window,d=document,L=location,S=d.currentScript,K='adw_follow_nx',card,done=0;
+var w=window,d=document,L=location,S=d.currentScript,K='adw_follow_nx',card,done=0,pend=0;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}}
 var P=L.pathname;
@@ -13,9 +13,10 @@ if(pl==='guide_end')T[0]=ar?'هل أفادك هذا الدليل؟ تابعنا 
 var n=(+ss('adw_fn_pv')||0)+1;ss('adw_fn_pv',String(n));
 function ga(a){try{if(w.gtag)w.gtag('event','follow_nudge',{placement:pl,action:a,transport_type:'beacon'})}catch(e){}}
 function app(){var c=d.body.children;for(var i=0;i<c.length;i++){var e=c[i];if(e!==card&&e.getAttribute('role')==='complementary'&&e.style.zIndex==='10001')return 1}}
-function show(){
+function show(r){
 var t=+ls(K),pb=d.getElementById('pwaBanner');
-if(done||(t&&Date.now()-t<12096e5)||ss('adw_fn_shown')||d.querySelector('.adwfl')||app()||(pb&&pb.getClientRects().length))return;
+if(done||pend||(t&&Date.now()-t<12096e5)||ss('adw_fn_shown')||d.querySelector('.adwfl')||app()||(pb&&pb.getClientRects().length))return;
+if(r!==1&&typeof w.adwNudge==='function'){var an=+ls('adw_nudge_x');if(!(an&&Date.now()-an<12096e5)){pend=1;setTimeout(function(){pend=0;show(1)},1500);return}}
 done=1;ss('adw_fn_shown','1');
 var dk=d.documentElement.classList.contains('dark'),nav=d.querySelector('.bottom-nav');
 function el(t,c){var e=d.createElement(t);e.style.cssText=c;return e}
@@ -28,7 +29,7 @@ a.addEventListener('click',function(){ga('click');ls(K,String(Date.now()))});
 var x=el('button','flex:none;width:44px;height:44px;border:0;background:none;color:inherit;opacity:.6;font-size:22px;cursor:pointer');
 x.type='button';x.textContent='×';x.setAttribute('aria-label',T[2]);
 x.addEventListener('click',function(){ls(K,String(Date.now()));ga('dismiss');var c=card;card=0;c.style.transform='translateY(150%)';setTimeout(function(){c.remove()},300)});
-card.append(tx,a,x);d.body.appendChild(card);ga('view');
+card.append(tx,a,x);d.body.appendChild(card);var cc=card;setTimeout(function(){if(card&&card===cc)ga('view')},700);
 new MutationObserver(function(){if(card&&app()){card.remove();card=0}}).observe(d.body,{childList:true});
 setTimeout(function(){if(card)card.style.transform='none'},50);
 }

@@ -1278,7 +1278,16 @@ function qCard(rawText) {
 }
 
 function adwShared() {
-  try { var e = function() { window.dispatchEvent(new CustomEvent('adw:shared')); }; if (window.__adwFN) return e(); window.__adwFN = 1; var s = document.createElement('script'); s.src = '/follow-nudge.js?v=2'; s.onload = e; document.head.appendChild(s); } catch (x) {}
+  try { var e = function() { window.dispatchEvent(new CustomEvent('adw:shared')); }; if (window.__adwFN) return e(); window.__adwFN = 1; var s = document.createElement('script'); s.src = '/follow-nudge.js?v=3'; s.onload = e; document.head.appendChild(s); } catch (x) {}
+}
+
+function adwSharedAfterPreview() {
+  try {
+    var ov = [].slice.call(document.body.children).filter(function(e) { return e.getAttribute('role') === 'dialog'; }).pop();
+    if (!ov) return;
+    var mo = new MutationObserver(function() { if (!document.body.contains(ov)) { mo.disconnect(); adwShared(); } });
+    mo.observe(document.body, { childList: true });
+  } catch (x) {}
 }
 
 function shareResult() {
@@ -1295,7 +1304,7 @@ function shareResult() {
   text += appLine;
 
   if (viaCard) {
-    AdawatiShareCard.share(qCard(text + ' ' + url)).then(function(r) { if (r === 'failed') legacyShareResult(text, url); else if (r === 'shared') adwShared(); }, function() { legacyShareResult(text, url); });
+    AdawatiShareCard.share(qCard(text + ' ' + url)).then(function(r) { if (r === 'failed') legacyShareResult(text, url); else if (r === 'shared') adwShared(); else if (r === 'preview') adwSharedAfterPreview(); }, function() { legacyShareResult(text, url); });
     return;
   }
   legacyShareResult(text, url);
@@ -1315,10 +1324,12 @@ function legacyShareResult(text, url) {
       navigator.share({ files: [file], title: qShareTitle(), text: text + ' ' + url }).then(adwShared, function(err) {
         if (err && err.name === 'AbortError') return;
         downloadCanvasImage(blob, dataUrl);
+        adwShared();
       });
       return;
     }
     downloadCanvasImage(blob, dataUrl);
+    adwShared();
     return;
   } catch (e) { /* fall through to text-only share below */ }
   shareResultTextOnly(text, url);
