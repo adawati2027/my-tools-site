@@ -26,7 +26,7 @@ a{color:#1d4ed8}
 </main>
 <script>
 (function(){
-var S=[['photo-landmarks','معالم بالصور'],['photo-arab-places','أماكن عربية بالصور'],['photo-animals','حيوانات بالصور'],['photo-portraits','من صاحب الصورة؟'],['photo-space','فضاء وطبيعة بالصور'],['photo-food','طعام وفواكه بالصور']];
+var S=[['bab-alhara','باب الحارة'],['photo-landmarks','معالم بالصور'],['photo-arab-places','أماكن عربية بالصور'],['photo-animals','حيوانات بالصور'],['photo-portraits','من صاحب الصورة؟'],['photo-space','فضاء وطبيعة بالصور'],['photo-food','طعام وفواكه بالصور']];
 var out=document.getElementById('out');out.textContent='';
 S.forEach(function(s){
   fetch('/jo/games/who-is-smarter/img/'+s[0]+'/credits.json').then(function(r){return r.ok?r.json():[]}).then(function(a){
