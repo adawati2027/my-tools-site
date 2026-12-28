@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(!l&&/^ar(-|$)/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"")){l="ar";s.setItem("lang","ar")}if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<script>(function(){try{if(!window.Capacitor||/[?&]country=/.test(location.search))return;var M={OM:'om',SA:'sa',JO:'jo',AE:'ae',US:'us',GB:'uk',EG:'eg',IN:'in',PK:'pk',BD:'bd',PH:'ph'},c=null,k=JSON.parse(localStorage.getItem('adawati_country_cache')||'null');if(k&&k.c&&Date.now()-k.t<6048e5)c=k.c;if(!c){var z=Intl.DateTimeFormat().resolvedOptions().timeZone;c=z==='Asia/Muscat'?'OM':z==='Asia/Dubai'?'AE':z==='Asia/Riyadh'?'SA':z==='Asia/Amman'?'JO':z==='Africa/Cairo'?'EG':null}if(c&&M[c])location.replace('/'+M[c]+'/')}catch(e){}})();</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
