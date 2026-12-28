@@ -119,6 +119,7 @@ var RTL=LANG==='ar',DIR=RTL?'rtl':'ltr';
 function T(k){var d=DICT[LANG];return d[k]!==undefined?d[k]:DICT.ar[k]}
 (function(){
   var d=document.documentElement;d.lang=LANG;d.dir=DIR;d.classList.remove('i18n-wait');
+  try{if(/[?&]lang=(ar|en)/.test(location.search))localStorage.setItem('lang',LANG)}catch(e){}
   document.getElementById('flMain').dir=DIR;
   [].forEach.call(document.querySelectorAll('[data-fl]'),function(e){e.textContent=T(e.getAttribute('data-fl'))});
   [].forEach.call(document.querySelectorAll('[data-fl-ph]'),function(e){e.placeholder=T(e.getAttribute('data-fl-ph'))});
