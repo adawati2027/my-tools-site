@@ -1237,7 +1237,7 @@ document.addEventListener('click',function(e){
     });
     section.style.display='';
   }
-  window._renderCountrySection=renderCountrySection;
+  window._renderCountrySection=renderCountrySection;try{renderCountrySection()}catch(e){}
   document.addEventListener('DOMContentLoaded',function(){setTimeout(renderCountrySection,40);});
 })();
 </script>
