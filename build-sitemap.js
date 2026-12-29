@@ -214,6 +214,9 @@ for (const code of ['om','sa','ae','us','uk']) {
   countryTools.push(`${BASE}/${code}/emergency-numbers/`);
 }
 
+// Oman study-hours planner — built 2026-12-29
+countryTools.push(`${BASE}/om/calculators/study-planner/`);
+
 // Saudi GOSI retirement pension calculator — built 2026-09-16
 countryTools.push(`${BASE}/sa/calculators/gosi-pension/`);
 

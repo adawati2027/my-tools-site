@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../fonts/cairo-arabic.woff2" crossorigin>
+<base href="https://adawati.space/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DQT5FHPF');</script>
+<script>try{(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(localStorage.getItem("adawati_ad_consent")==="personalized")?0:1;}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>مخطط ساعات المذاكرة قبل الامتحان | Adawati</title>
+<meta name="description" content="وزّع ساعات مذاكرتك على المواد قبل الامتحان: أدخل عدد الأيام وساعاتك اليومية ومستوى كل مادة، وسيحسب لك المخطط عدد الساعات اللازمة لكل مادة في اليوم وفي المجموع.">
+<meta name="keywords" content="جدول مذاكرة, تنظيم وقت المذاكرة, حاسبة ساعات المذاكرة, امتحانات الجامعة, مخطط دراسة">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adawati.space/om/calculators/study-planner/">
+<link rel="alternate" hreflang="x-default" href="https://adawati.space/om/calculators/study-planner/">
+<link rel="alternate" hreflang="ar" href="https://adawati.space/om/calculators/study-planner/">
+<meta property="og:title" content="مخطط ساعات المذاكرة قبل الامتحان | Adawati">
+<meta property="og:description" content="كم ساعة تحتاج كل مادة؟ وزّع وقتك بحسب صعوبة المادة وجاهزيتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adawati.space/om/calculators/study-planner/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},
+  {"@type":"ListItem","position":2,"name":"أدوات عمان","item":"https://adawati.space/om/"},
+  {"@type":"ListItem","position":3,"name":"مخطط ساعات المذاكرة","item":"https://adawati.space/om/calculators/study-planner/"}
+]},
+{"@type":"WebApplication","name":"مخطط ساعات المذاكرة قبل الامتحان","url":"https://adawati.space/om/calculators/study-planner/","description":"يوزّع ساعات المذاكرة على المواد بحسب صعوبة كل مادة ومستوى جاهزيتك.","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"OMR"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"كيف يوزّع المخطط الساعات على المواد؟","acceptedAnswer":{"@type":"Answer","text":"يعطي كل مادة وزناً يساوي صعوبتها مضروبة في عامل الجاهزية: مادة لم تبدأها تأخذ وزناً كاملاً، ومادة بدأتها أقل، ومادة راجعتها أقل. ثم يقسم ساعاتك المتاحة بنسبة هذه الأوزان بعد حجز عُشر الوقت للمراجعة الأخيرة."}},
+{"@type":"Question","name":"هل هذه الخطة تناسب كل الطلاب؟","acceptedAnswer":{"@type":"Answer","text":"هي أداة تقديرية للتنظيم فقط. إذا أعطاك معلمك أو جامعتك خطة مراجعة، فاتبعها وراجع جدول امتحاناتك الرسمي."}}
+]}
+]}
+</script>
+<link rel="stylesheet" href="../../../style.css?v=6">
+<style>
+.sp-row{display:grid;grid-template-columns:1fr 92px 108px 36px;gap:8px;align-items:center;margin-top:8px}
+.sp-row input,.sp-row select{width:100%;min-width:0}
+.sp-del{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;height:40px;cursor:pointer;font-size:16px}
+.sp-head{display:grid;grid-template-columns:1fr 92px 108px 36px;gap:8px;font-size:12px;color:var(--text-muted);margin-top:12px}
+.sp-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.sp-bar i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.sp-res{padding:12px 0;border-bottom:1px solid var(--border)}
+.sp-res:last-child{border-bottom:0}
+.sp-res b{font-size:15px}
+.sp-res span{font-size:13px;color:var(--text-muted)}
+@media(max-width:420px){.sp-row,.sp-head{grid-template-columns:1fr 78px 96px 34px}}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container">
+  <a href="om/" class="nav-brand">Adawati 🇴🇲</a>
+  <div class="nav-links">
+    <a href="om/">أدوات عمان</a>
+    <a href="/">عالمي</a>
+  </div>
+</div></nav>
+
+<main><div class="tool-page">
+  <div class="page-header"><a href="om/">→ العودة لأدوات عمان</a></div>
+
+  <div class="card">
+    <div class="card-icon" style="background:#eff6ff;">📚</div>
+    <h1 class="card-title">مخطط ساعات المذاكرة قبل الامتحان 🇴🇲</h1>
+    <div class="card-subtitle">كم ساعة تحتاج كل مادة؟ وزّع وقتك بذكاء.</div>
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:14px;">أدخل الأيام المتبقية وساعاتك اليومية، ثم أضف موادك. المادة الأصعب والتي لم تبدأها تأخذ وقتاً أكثر. ونحجز عُشر الوقت للمراجعة الأخيرة.</p>
+
+    <div class="row">
+      <div><label for="spDays">الأيام المتبقية للامتحان</label><input type="number" inputmode="numeric" id="spDays" value="14" min="1" max="120" step="1"></div>
+      <div><label for="spHours">ساعات المذاكرة في اليوم</label><input type="number" inputmode="decimal" id="spHours" value="4" min="0.5" max="16" step="0.5"></div>
+    </div>
+
+    <div class="sp-head"><span>المادة</span><span>الصعوبة</span><span>جاهزيتك</span><span></span></div>
+    <div id="spRows"></div>
+    <button type="button" id="spAdd" style="margin-top:12px;padding:9px 14px;border:1px dashed var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;cursor:pointer;font-size:14px;">+ أضف مادة</button>
+
+    <div id="spResult" style="margin-top:20px;">
+      <div class="result-box show success" style="margin-top:0;">
+        <div class="result-value" id="spTotal"></div>
+        <div class="result-label" id="spTotalLbl"></div>
+      </div>
+      <div id="spList" style="margin-top:10px;"></div>
+      <button type="button" id="spCopy" style="width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;font-size:14px;cursor:pointer;">نسخ الخطة</button>
+      <div id="spCopied" style="display:none;text-align:center;font-size:13px;color:var(--text-muted);margin-top:6px;">تم نسخ الخطة</div>
+    </div>
+  </div>
+
+  <div data-install-cta="خطتك تبقى معك: حمّل تطبيق أدواتي (Adawati) مجاناً" data-install-placement="om_study_planner"></div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">❓ أسئلة شائعة</div>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">كيف يوزّع المخطط الساعات؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">لكل مادة وزن يساوي صعوبتها (من 1 إلى 3) مضروبة في عامل الجاهزية: لم أبدأ (1)، بدأت (0.7)، راجعت (0.4). ثم تُقسم الساعات المتاحة بنسبة الأوزان بعد حجز 10% للمراجعة الأخيرة.</p>
+    </details>
+    <details style="margin-top:10px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">هل هذه الخطة تناسب كل الطلاب؟</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">هي أداة تقديرية للتنظيم فقط. إذا أعطاك معلمك أو جامعتك خطة مراجعة، فاتبعها وراجع جدول امتحاناتك الرسمي.</p>
+    </details>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="font-size:15px;">📌 تنبيه</div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.7;">أداة تقديرية للتنظيم الشخصي. أنت من يدخل أيامك وموادك، ولا تعتمد على أي مواعيد أو قواعد امتحانات رسمية. للمواعيد الرسمية راجع وزارة التربية والتعليم أو جامعتك.</p>
+  </div>
+
+  <div style="margin-top:16px;text-align:center;">
+    <strong>أدوات أخرى للطلاب:</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      <a href="om/calculators/university-cost/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎓 تكلفة الجامعة</a>
+      <a href="om/" style="font-size:13px;padding:8px 14px;background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;">🇴🇲 كل أدوات عمان</a>
+    </div>
+  </div>
+</div></main>
+
+<footer class="footer" style="padding:28px;">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="om/">أدوات عمان</a></div>
+    <div class="footer-copy-simple">© 2026 أدواتي</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DIFF={1:'سهلة',2:'متوسطة',3:'صعبة'}, READY={1:'لم أبدأ',0.7:'بدأت',0.4:'راجعت'};
+  var rows=document.getElementById('spRows'), plan='', sent=false, touched=false;
+  function opt(map,sel){return Object.keys(map).map(function(k){return '<option value="'+k+'"'+(String(k)===String(sel)?' selected':'')+'>'+map[k]+'</option>'}).join('')}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function addRow(name,d,r){
+    var el=document.createElement('div');el.className='sp-row';
+    el.innerHTML='<input type="text" maxlength="30" placeholder="اسم المادة" aria-label="اسم المادة"><select aria-label="الصعوبة">'+opt(DIFF,d)+'</select><select aria-label="الجاهزية">'+opt(READY,r)+'</select><button type="button" class="sp-del" aria-label="حذف المادة">×</button>';
+    el.querySelector('input').value=name||'';
+    el.querySelector('.sp-del').addEventListener('click',function(){if(rows.children.length>1){el.remove();touched=true;calc();}});
+    rows.appendChild(el);
+  }
+  function fmt(h){var m=Math.round(h*60),hh=Math.floor(m/60),mm=m%60;return (hh?hh+' س':'')+(hh&&mm?' و ':'')+(mm?mm+' د':(hh?'':'0 د'))}
+  function calc(){
+    var D=Math.max(1,Math.min(120,parseFloat(document.getElementById('spDays').value)||1));
+    var H=Math.max(0.5,Math.min(16,parseFloat(document.getElementById('spHours').value)||0.5));
+    var subs=[].map.call(rows.children,function(r,i){
+      var s=r.querySelectorAll('select');
+      return {n:r.querySelector('input').value.trim()||('مادة '+(i+1)),w:parseFloat(s[0].value)*parseFloat(s[1].value)};
+    });
+    var sum=subs.reduce(function(a,s){return a+s.w},0)||1;
+    var total=D*H, study=total*0.9, rev=total*0.1;
+    document.getElementById('spTotal').textContent=fmt(total);
+    document.getElementById('spTotalLbl').textContent='مجموع ساعاتك المتاحة ('+D+' يوم × '+H+' ساعة)، منها '+fmt(rev)+' للمراجعة الأخيرة';
+    var html='',txt='خطة مذاكرتي ('+D+' يوم، '+H+' ساعة يومياً):\n';
+    subs.forEach(function(s){
+      var share=s.w/sum, h=study*share;
+      html+='<div class="sp-res"><b>'+esc(s.n)+'</b> <span>— '+fmt(h)+' في المجموع، ونحو '+fmt(h/D)+' يومياً</span><div class="sp-bar"><i style="width:'+Math.round(share*100)+'%"></i></div></div>';
+      txt+='• '+s.n+': '+fmt(h)+' ('+fmt(h/D)+' يومياً)\n';
+    });
+    txt+='مراجعة أخيرة: '+fmt(rev)+'\nمخطط من أدواتي: https://adawati.space/om/calculators/study-planner/';
+    document.getElementById('spList').innerHTML=html;plan=txt;
+    if(touched&&!sent){sent=true;try{gtag('event','study_planner_used',{subjects:subs.length,days:D})}catch(e){}}
+  }
+  addRow('الرياضيات',3,1);addRow('الفيزياء',3,0.7);addRow('اللغة الإنجليزية',2,0.4);
+  document.getElementById('spAdd').addEventListener('click',function(){if(rows.children.length<8){addRow('',2,1);touched=true;calc();}});
+  document.querySelector('.card').addEventListener('input',function(){touched=true;calc()});
+  document.querySelector('.card').addEventListener('change',function(){touched=true;calc()});
+  document.getElementById('spCopy').addEventListener('click',function(){
+    var done=function(){var c=document.getElementById('spCopied');c.style.display='block';setTimeout(function(){c.style.display='none'},2000)};
+    try{navigator.clipboard.writeText(plan).then(done,done)}catch(e){var t=document.createElement('textarea');t.value=plan;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove();done()}
+  });
+  calc();
+})();
+</script>
+<script src="i18n.js?v=85" defer></script>
+</body></html>
