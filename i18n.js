@@ -3063,10 +3063,10 @@ window.addEventListener('offline', initOfflineBanner);
         io.unobserve(l);
         if (seen[p]) return;
         seen[p] = 1;
-        track('install_view', 'play', p);
+        track('install_view', l.getAttribute('data-store') === 'apple' ? 'apple' : 'play', p);
       });
     }, { threshold: 0.6 });
-    document.querySelectorAll('[data-app-badge][data-store=play],[data-app-badge][data-store=google]').forEach(function(l) { io.observe(l); });
+    document.querySelectorAll('[data-app-badge]').forEach(function(l) { if (l.offsetParent !== null) io.observe(l); });
   });
   document.addEventListener('DOMContentLoaded', function() {
     if (isNative()) return;
