@@ -1,4 +1,4 @@
-const CACHE = 'adawati-v114';
+const CACHE = 'adawati-v115';
 const BASE = '';
 const STATIC = [
   BASE + '/',
@@ -107,13 +107,14 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim()).then(() =>
-      self.clients.matchAll({type:'window'}).then(clients =>
+    caches.keys().then(keys => {
+      const isUpdate = keys.some(k => k !== CACHE);
+      return Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))).then(() => isUpdate);
+    }).then(isUpdate => self.clients.claim().then(() =>
+      isUpdate ? self.clients.matchAll({type:'window'}).then(clients =>
         clients.forEach(c => c.postMessage({type:'SW_UPDATED'}))
-      )
-    )
+      ) : null
+    ))
   );
 });
 
