@@ -24,7 +24,7 @@ function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
 function norm(d) {
   var u = d.upg || {}, o = {}; for (var k in (d.owned || {})) o[k] = 1;
   return { coins: int(d.coins, 0, 1e12), best: int(d.best, 0, 500000), shields: int(d.shields, 0, 5), sled: int(d.sled, 0, 99), hat: int(d.hat, 0, 99), out: int(d.out, 0, 99), pen: int(d.pen, 0, 99), trl: int(d.trl, 0, 99),
-    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length), refN: int(d.refN, 0, 10), refGot: !!d.refGot };
+    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length), refN: int(d.refN, 0, 10), refGot: !!d.refGot, igGot: !!d.igGot };
 }
 function buildCreate(l) {
   var owned = { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 }, capped = false;
@@ -161,6 +161,15 @@ SR.sync = {
       if (paid && H) H.toast('🎁 تعويض إنجازاتك السابقة: +' + paid + ' عملة');
       if (owedGet() > 0) { clearTimeout(owedT); var need = Math.min(owedGet(), 24100); owedT = setTimeout(function () { SR.sync.payOwed(); }, Math.max(30000, Math.min(620000, ((need - 100) / 40 + 25) * 1000))); }
     });
+  },
+  igGot: function () { return !!(srv && srv.igGot); },
+  igGift: function () {
+    var r = 'no';
+    return enqueue(function () {
+      if (!srv) return null;
+      if (srv.igGot) { r = 'already'; return null; }
+      return commit({ coins: srv.coins + 10000, igGot: true }).then(function () { r = 'ok'; dirty = true; }, function () {});
+    }).then(function () { if (r === 'ok') { apply(); if (H) H.toast('🎁 هدية المتابعة: +10000 عملة'); } return r; });
   },
   owedLeft: function () { return owedGet(); },
   owe: function (n) { owedSet(owedGet() + n); },

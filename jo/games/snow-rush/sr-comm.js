@@ -83,8 +83,8 @@ function claim() {
   if (ls('sr_igclaim_' + uid)) return;
   var t = +ls('sr_ig_t') || 0;
   if (!t || Date.now() - t < 8000) { toast(X('need')); return; }
-  ls('sr_igclaim_' + uid, Date.now()); sy.owe(10000); sy.payOwed(); ga('sr_comm_claim', {});
-  toast(X('got')); render();
+  ls('sr_igclaim_' + uid, Date.now()); ga('sr_comm_claim', {});
+  sy.igGift().then(function (r) { if (r === 'no') { sy.owe(10000); sy.payOwed(); toast(X('got')); } render(); });
 }
 function render() {
   var c = S.cfg, pass = $('srPass'), menu = $('srMenu');
@@ -111,7 +111,7 @@ function render() {
       '<a class="sr-btn gold" id="srCommIg" href="' + IG + '" target="_blank" rel="noopener">' + X('follow') + '</a><p style="margin:6px 0 0;font-size:12px;opacity:.9">' + X('share') + '</p>' +
       (c.d ? '<p style="margin:3px 0 0;font-size:11px;opacity:.7;direction:ltr">' + X('upd') + ': ' + c.d + '</p>' : '');
   }
-  var uid = SR.sync && SR.sync.uid ? SR.sync.uid() : '', done = !!(uid && ls('sr_igclaim_' + uid));
+  var uid = SR.sync && SR.sync.uid ? SR.sync.uid() : '', done = !!(uid && (ls('sr_igclaim_' + uid) || (SR.sync.igGot && SR.sync.igGot())));
   var left = done && SR.sync.owedLeft ? SR.sync.owedLeft() : 0;
   h += '<button class="sr-btn" id="srCommClaim" type="button">' + X(done ? 'claimed' : 'claim') + '</button>' + (done ? '<p style="margin:6px 0 0;font-size:12.5px">' + (left > 0 ? X('left') + ': <b dir="ltr">' + left.toLocaleString('en-US') + '</b>' : X('all')) + '</p>' : '');
   el.innerHTML = h + '</div>'; el.hidden = false; syncLobby();
