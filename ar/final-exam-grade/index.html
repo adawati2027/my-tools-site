@@ -62,6 +62,7 @@
       <div><label>علامتك في أعمال الفصل (امتحان منتصف الفصل + واجبات + مشاريع)</label><input type="text" data-num inputmode="decimal" id="fgEarned" min="0" step="any" placeholder="مثال: 38"></div>
       <div><label>من كم؟ (مجموع علامات أعمال الفصل)</label><input type="text" data-num inputmode="decimal" id="fgOutOf" min="1" max="99" step="any" placeholder="مثال: 60" value="60"></div>
     </div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text-muted);">أنظمة شائعة: <button type="button" class="option-btn" id="fgPreset7030">أعمال الفصل 70 والنهائي 30</button> <span style="display:block;margin-top:4px;">هذا هو التقسيم المذكور في دليل التقويم الصادر عن وزارة التربية والتعليم في سلطنة عمان (2026). تختلف الأنظمة بين المواد والمدارس، فتأكد من نظام مادتك.</span></div>
     <div class="row">
       <div><label>العلامة التي تريد بلوغها في المادة (من 100)</label><input type="text" data-num inputmode="decimal" id="fgTarget" min="0" max="100" step="any" value="60"></div>
     </div>
@@ -266,6 +267,10 @@ document.addEventListener('DOMContentLoaded', function () {
       fgSetChips(parseFloat(b.dataset.t));
       calc();
     });
+  });
+  document.getElementById('fgPreset7030').addEventListener('click', function () {
+    document.getElementById('fgOutOf').value = 70;
+    calc();
   });
   document.getElementById('fgCopyBtn').addEventListener('click', function () {
     const btn = this;
