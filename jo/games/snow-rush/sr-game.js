@@ -1082,7 +1082,7 @@ function perkClick(e) {
 }
 function openPass(quiet) {
   if (!CD) return; if (quiet !== true) AU.ui();
-  var have = [], miss = [], i, c, n = CD.list.length; $('srPassX').innerHTML = perksHtml();
+  var have = [], miss = [], i, c, n = CD.list.length; $('srPassX').innerHTML = perksHtml() + '<div class="pk-n" dir="rtl" style="margin-top:8px;opacity:.7">' + (SR.sync && SR.sync.diag ? SR.sync.diag() : '') + '</div>';
   for (i = 0; i < n; i++) { c = CD.list[i]; (save.cities[c.cc + ':' + c.k] ? have : miss).push(c); }
   $('srPassSum').textContent = 'زرتَ ' + have.length + ' من ' + n + ' مدينة · المتبقي ' + miss.length;
   function row(c, ok) { return '<li class="' + (ok ? 'yes' : 'no') + '"><span>' + flag(c.cc) + '</span><span>' + c.ar + '</span><span class="st">' + (ok ? 'ختم ✓' : 'لم تُزَر') + '</span></li>'; }

@@ -6,7 +6,7 @@ var CHEAP = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h
 var MS = [[3000,50],[5000,100],[10000,200],[15000,250],[20000,500],[25000,750],[30000,10000],[35000,11000],[40000,12000],[45000,13000],[50000,14000],[55000,15000],[60000,16500],[65000,18000],[70000,19500],[75000,21000],[80000,22000],[85000,23000],[90000,24000],[95000,24500],[100000,25000],[150000,35000],[200000,50000]];
 SR.MS = MS;
 var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
-var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false, runAtS = 0, owedT = 0;
+var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false, runAtS = 0, owedT = 0, lastErr = '';
 var q = Promise.resolve(), pending = 0, subs = [], opTag = '?';
 
 function now() { return Date.now(); }
@@ -46,7 +46,7 @@ function resync() {
   return timeout(ref.get(), 12000).then(function (s) { if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); } emit(); }, function () {});
 }
 function fail(e, tag) {
-  var c = e && (e.code || e.message) || '?'; try { console.warn('[sr-sync]', tag, c, e); } catch (x) {}
+  var c = e && (e.code || e.message) || '?'; lastErr = tag + ':' + String(c).replace('permission-denied', 'denied'); try { console.warn('[sr-sync]', tag, c, e); } catch (x) {}
   if (H) H.toast('تعذّر حفظ تقدّمك، حدّثنا حالتك من الحساب (' + tag + ': ' + String(c).replace('permission-denied', 'denied') + ')');
   return resync();
 }
@@ -100,6 +100,11 @@ function dbReady() {
 SR.sync = {
   init: init,
   db: dbReady,
+  diag: function () {
+    if (!uid) return '☁️ الحساب: غير مسجّل دخول';
+    if (!srv) return '☁️ الحساب: جارٍ التحميل…';
+    return '☁️ متصل ✓ · على السيرفر ' + srv.coins + ' عملة · تعويض متبقٍّ ' + owedGet() + (lastErr ? ' · خطأ: ' + lastErr : '');
+  },
   active: function () { return !!(uid && srv && ref); },
   signedIn: function () { return !!uid; },
   blocked: function () { return blocked; },
