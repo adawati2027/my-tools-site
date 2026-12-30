@@ -6,7 +6,7 @@ var CHEAP = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h
 var MS = [[3000,50],[5000,100],[10000,200],[15000,250],[20000,500],[25000,750],[30000,10000],[35000,11000],[40000,12000],[45000,13000],[50000,14000],[55000,15000],[60000,16500],[65000,18000],[70000,19500],[75000,21000],[80000,22000],[85000,23000],[90000,24000],[95000,24500],[100000,25000],[150000,35000],[200000,50000]];
 SR.MS = MS;
 var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
-var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false;
+var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false, runAtS = 0, owedT = 0;
 var q = Promise.resolve(), pending = 0, subs = [], opTag = '?';
 
 function now() { return Date.now(); }
@@ -58,7 +58,7 @@ function enqueue(fn) {
 }
 function commit(f) {
   var u = {}; for (var k in f) u[k] = f[k]; u.updatedAt = ts();
-  return timeout(ref.update(u), 12000).then(function () { var t = now(); for (var k in f) { if (k === 'runAt') runAtL = t; else setPath(srv, k, f[k]); } });
+  return timeout(ref.update(u), 12000).then(function () { var t = now(); for (var k in f) { if (k === 'runAt') { runAtL = t; runAtS = t; } else setPath(srv, k, f[k]); } });
 }
 
 function commitB(f, fn) {
@@ -76,7 +76,7 @@ function onUser(u) {
   if (u.uid === uid && srv) return;
   uid = u.uid; srv = null; blocked = false; ref = window.__srDb.collection(COL).doc(uid);
   timeout(ref.get(), 15000).then(function (s) {
-    if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); SR.sync.milestone(); return; }
+    if (s.exists) { var sd = s.data(); srv = norm(sd); runAtL = now(); runAtS = sd.runAt && sd.runAt.toMillis ? sd.runAt.toMillis() : 0; apply(); SR.sync.milestone(); SR.sync.payOwed(); return; }
     var c = buildCreate(H.local()), d = c.doc;
     var full = {}; for (var k in d) full[k] = d[k]; full.runAt = ts(); full.updatedAt = ts();
     return timeout(ref.set(full), 12000).then(function () {
@@ -145,6 +145,18 @@ SR.sync = {
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
+  payOwed: function () {
+    var paid = 0;
+    return enqueue(function () {
+      var owed = owedGet(); if (owed <= 0 || !runAtS) return null;
+      var el = (now() - runAtS) / 1000 - 15; if (el < 6) return null;
+      var gain = Math.min(owed, Math.floor(100 + 40 * Math.min(600, el)));
+      return commit({ coins: srv.coins + gain, best: srv.best, shields: srv.shields, runAt: ts() }).then(function () { owedSet(owed - gain); dirty = true; paid = gain; });
+    }).then(function () {
+      if (paid && H) H.toast('🎁 تعويض إنجازاتك السابقة: +' + paid + ' عملة');
+      if (owedGet() > 0) { clearTimeout(owedT); owedT = setTimeout(function () { SR.sync.payOwed(); }, 620000); }
+    });
+  },
   owe: function (n) { owedSet(owedGet() + n); },
   milestone: function () {
     var paid = 0;
