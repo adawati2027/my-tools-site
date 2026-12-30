@@ -73,7 +73,7 @@ function onUser(u) {
   if (u.uid === uid && srv) return;
   uid = u.uid; srv = null; blocked = false; ref = window.__srDb.collection(COL).doc(uid);
   timeout(ref.get(), 15000).then(function (s) {
-    if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); return; }
+    if (s.exists) { srv = norm(s.data()); runAtL = now(); apply(); SR.sync.milestone(); return; }
     var c = buildCreate(H.local()), d = c.doc;
     var full = {}; for (var k in d) full[k] = d[k]; full.runAt = ts(); full.updatedAt = ts();
     return timeout(ref.set(full), 12000).then(function () {
@@ -135,7 +135,15 @@ SR.sync = {
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
-  milestone: function (idx, reward) { return enqueue(function () { return commit({ coins: srv.coins + reward, msIdx: idx }); }); },
+  milestone: function () {
+    var paid = 0;
+    return enqueue(function () {
+      var idx = 0, from = srv.ms, r = 0, i; while (idx < MS.length && MS[idx][0] <= srv.best) idx++;
+      if (idx <= from) return null;
+      for (i = from; i < idx; i++) r += MS[i][1];
+      return commit({ coins: srv.coins + r, msIdx: idx }).then(function () { paid = r; dirty = true; });
+    }).then(function () { if (paid && H) H.toast('🏆 تمّ صرف مكافآت إنجازاتك: +' + paid + ' عملة'); });
+  },
   claim: function (day, streak, reward, shield) { return enqueue(function () { var f = { coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }; if (shield) f.shields = srv.shields + 1; return commit(f); }); }
 };
 ['runEnd', 'buy', 'spend', 'equip', 'shield', 'upgrade', 'milestone', 'claim'].forEach(function (k) { var f = SR.sync[k]; SR.sync[k] = function () { opTag = k; return f.apply(this, arguments); }; });
