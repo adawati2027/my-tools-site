@@ -14,14 +14,13 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#2563eb">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>تصحيح الكتابة بلغة خاطئة: عربي وإنجليزي | أدواتي</title>
+<title>تصحيح الكتابة بلغة خاطئة وترجمتها: عربي وإنجليزي | أدواتي</title>
 <meta name="description" content="حوّل النص المكتوب بلوحة مفاتيح خاطئة: «hgsghl ugd;l» تصبح «السلام عليكم» وبالعكس. تحويل فوري بين العربية والإنجليزية بلا إعادة كتابة، ونسخ بنقرة.">
 <meta name="keywords" content="تحويل الكتابة من انجليزي الى عربي, تصحيح لغة الكتابة, كتابة عربي بحروف انجليزية خطأ, محول لوحة المفاتيح, hgsghl ugd;l, تغيير لغة النص الخاطئ">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://adawati.space/jo/tools/keyboard-layout-fixer/">
+<link rel="canonical" href="https://adawati.space/ar/keyboard-layout-fixer/">
 <link rel="alternate" hreflang="x-default" href="https://adawati.space/">
-<link rel="alternate" hreflang="ar" href="https://adawati.space/jo/tools/keyboard-layout-fixer/">
-<link rel="alternate" hreflang="ar-JO" href="https://adawati.space/jo/tools/keyboard-layout-fixer/">
+<link rel="alternate" hreflang="ar" href="https://adawati.space/ar/keyboard-layout-fixer/">
 <meta property="og:title" content="تصحيح الكتابة بلغة خاطئة">
 <meta property="og:description" content="حوّل النص المكتوب بلوحة مفاتيح خاطئة: «hgsghl ugd;l» تصبح «السلام عليكم» وبالعكس. تحويل فوري بين العربية والإنجليزية بلا إعادة كتابة، ونسخ بنقرة.">
 <meta property="og:type" content="website">
@@ -164,6 +163,8 @@
     <textarea id="tOut" class="tx-ta" rows="5" readonly></textarea>
     <div class="tx-stat" id="tStat" aria-live="polite"></div>
     <div class="tx-row"><button type="button" class="tx-btn main" id="bCopy">📋 انسخ النص الناتج</button><button type="button" class="tx-btn" id="bDemo">✨ جرّب مثالاً</button><button type="button" class="tx-btn" id="bClear">🗑️ امسح</button></div>
+    <div class="tx-row" role="group" aria-label="الترجمة"><label for="tLang" style="margin:0;align-self:center;">ترجمة النتيجة إلى:</label><select id="tLang" class="tx-btn" style="min-width:120px;"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ur">اردو</option></select><button type="button" class="tx-btn main" id="bTr">🌐 ترجم النص الناتج</button></div>
+    <div class="tx-stat">يفتح الترجمة في نافذة جديدة بخدمة «ترجمة جوجل». لا نحفظ نصك.</div>
     <div id="xWrap" style="display:none;margin-top:12px;">
       <button type="button" id="xBtn" data-i18n="export_img_btn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:linear-gradient(135deg,#2563eb,#7c3aed);border:none;border-radius:12px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,0.28);">📸 صدّر النتيجة كصورة</button>
     </div>
@@ -316,6 +317,7 @@ function run() {
   if (!v) { st.textContent = 'اكتب أو الصق النص الذي خرج بلغة خاطئة.'; showX(false); last = null; return; }
   if (!r.mode) { st.textContent = 'لم أجد حروفاً عربية أو لاتينية في النص لأحوّلها.'; showX(false); last = null; return; }
   st.textContent = r.mode === 'en2ar' ? 'تم التحويل من الإنجليزية إلى العربية.' : 'تم التحويل من العربية إلى الإنجليزية.';
+  $('tLang').value = r.mode === 'en2ar' ? 'en' : 'ar';
   last = { src: v, out: r.text, dir: r.mode === 'en2ar' ? 'إنجليزي ← عربي' : 'عربي ← إنجليزي' };
   showX(true);
 }
@@ -324,6 +326,12 @@ document.addEventListener('DOMContentLoaded', function () {
   $('tIn').addEventListener('input', run);
   $('oGH').addEventListener('change', run);
   $('bCopy').addEventListener('click', function () { copyOut(this, $('tOut').value, '📋 انسخ النص الناتج'); });
+  $('bTr').addEventListener('click', function () {
+    var t = $('tOut').value.trim();
+    if (!t) { $('tStat').textContent = 'لا يوجد نص ناتج لترجمته بعد.'; return; }
+    window.open('https://translate.google.com/?sl=auto&tl=' + $('tLang').value + '&op=translate&text=' + encodeURIComponent(t.slice(0, 1800)), '_blank', 'noopener');
+    try { if (typeof gtag === 'function') gtag('event', 'translate_result', { page_path: location.pathname, lang: $('tLang').value }); } catch (e3) {}
+  });
   $('bClear').addEventListener('click', function () { $('tIn').value = ''; run(); $('tIn').focus(); });
   $('bDemo').addEventListener('click', function () { $('tIn').value = 'hgsghl ugd;l'; run(); });
   bindExport('تصحيح لغة الكتابة', function () {
