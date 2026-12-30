@@ -557,7 +557,8 @@ function crash() {
 function gameOver() {
   state = 'over'; var nb = score > save.best; if (nb) save.best = score;
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
-  var hiB = raceSeed ? 0 : score >= 45000 ? Math.min(5000, 1500 + 500 * Math.floor((score - 45000) / 10000)) : score >= 30000 ? 800 : score >= 20000 ? 300 : score >= 10000 ? 100 : 0; run.coins += hiB;
+  var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1]; }
+  if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
   save.coins += run.coins; var msR = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) msR += MS[msN++][1]; if (msR) { save.ms = msN; save.coins += msR; } persist();
   if (SR.sync) { SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields }); if (msR) SR.sync.milestone(msN, msR); }
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }

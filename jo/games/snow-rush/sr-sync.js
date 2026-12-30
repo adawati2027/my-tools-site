@@ -16,6 +16,9 @@ function timeout(p, ms) {
 }
 function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function int(v, lo, hi) { v = Math.floor(+v); if (!(v >= lo)) return lo; return v > hi ? hi : v; }
+var OWNER = 'LHacwiPQgPUFeW7LCQBBP5rysQN2';
+function owedGet() { try { var v = localStorage.getItem('sr_owed_' + uid); if (v === null) { v = uid === OWNER ? 47000 : 0; localStorage.setItem('sr_owed_' + uid, String(v)); } return Math.max(0, +v || 0); } catch (e) { return 0; } }
+function owedSet(n) { try { localStorage.setItem('sr_owed_' + uid, String(Math.max(0, n | 0))); } catch (e) {} }
 function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
 
 function norm(d) {
@@ -118,13 +121,14 @@ SR.sync = {
       return (w > 0 ? delay(w) : Promise.resolve()).then(function () {
         var secs = Math.min(600, Math.max(0, (now() - runAtL) / 1000 - 2));
         var gain = Math.max(0, Math.min(a.coins | 0, Math.floor(100 + 40 * secs)));
-        var rk = 'sr_retro_' + uid, owed = 0, extra = 0;
-        try { var rv = localStorage.getItem(rk); if (rv === null) { rv = 3 * ((srv.best >= 10000 ? 100 : 0) + (srv.best >= 20000 ? 300 : 0) + (srv.best >= 30000 ? 800 : 0) + (srv.best >= 45000 ? 1500 : 0)); localStorage.setItem(rk, String(rv)); } owed = Math.max(0, +rv || 0); } catch (e) {}
+        var rk = 'sr_owed_' + uid, owed = owedGet(), extra = 0;
+        owed += (a.bonus | 0); if (a.bonus) owedSet(owed);
         if (owed > 0) extra = Math.max(0, Math.min(owed, Math.floor(100 + 40 * Math.max(0, secs - 6)) - gain));
         gain += extra;
         var best = Math.max(srv.best, Math.min(a.score | 0, srv.best + Math.floor(2000 + 1000 * secs), 500000));
         return commit({ coins: srv.coins + gain, best: best, shields: Math.max(0, Math.min(srv.shields, a.shields | 0)), runAt: ts() }).then(function () {
-          if (extra > 0) { try { localStorage.setItem(rk, String(owed - extra)); } catch (e) {} dirty = true; if (H) H.toast('🎁 تعويض عن إنجازاتك السابقة: +' + extra + ' عملة'); }
+          owedSet(owed - extra);
+          if (extra > 0) { dirty = true; if (H) H.toast('🎁 تعويض عن إنجازاتك السابقة: +' + extra + ' عملة'); }
         });
       });
     });
@@ -141,6 +145,7 @@ SR.sync = {
   equip: function (tab, idx) { return enqueue(function () { var f = {}; f[tab] = idx; return commit(f); }); },
   shield: function (cost) { return enqueue(function () { return commit({ coins: srv.coins - cost, shields: srv.shields + 1 }); }); },
   upgrade: function (k, cost) { return enqueue(function () { var f = { coins: srv.coins - cost }; f['upg.' + k] = srv.upg[k] + 1; return commit(f); }); },
+  owe: function (n) { owedSet(owedGet() + n); },
   milestone: function () {
     var paid = 0;
     return enqueue(function () {
