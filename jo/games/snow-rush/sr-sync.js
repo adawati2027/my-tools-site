@@ -159,9 +159,10 @@ SR.sync = {
       return commit({ coins: srv.coins + gain, best: srv.best, shields: srv.shields, runAt: ts() }).then(function () { owedSet(owed - gain); dirty = true; paid = gain; });
     }).then(function () {
       if (paid && H) H.toast('🎁 تعويض إنجازاتك السابقة: +' + paid + ' عملة');
-      if (owedGet() > 0) { clearTimeout(owedT); owedT = setTimeout(function () { SR.sync.payOwed(); }, 620000); }
+      if (owedGet() > 0) { clearTimeout(owedT); var need = Math.min(owedGet(), 24100); owedT = setTimeout(function () { SR.sync.payOwed(); }, Math.max(30000, Math.min(620000, ((need - 100) / 40 + 25) * 1000))); }
     });
   },
+  owedLeft: function () { return owedGet(); },
   owe: function (n) { owedSet(owedGet() + n); },
   milestone: function () {
     var paid = 0;
