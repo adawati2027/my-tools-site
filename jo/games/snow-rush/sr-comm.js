@@ -7,7 +7,7 @@ function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); i
 function ga(n, p) { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} }
 function $(id) { return document.getElementById(id); }
 
-var AR = { title: 'هدف المجتمع', intro: 'عندما يصل حسابنا على إنستغرام إلى الهدف يحصل كل اللاعبين على هدية مجانية لفترة محدودة', reward: 'الجائزة', fol: 'متابع', follow: 'تابعنا على إنستغرام', share: 'وشارك اللعبة مع أصدقائك لنصل أسرع', done: 'تحقق الهدف! شكراً لكم', free: 'الطقم مفتوح لك مجاناً. افتح المتجر وجرّبه الآن', ends: 'ينتهي بعد', days: 'أيام', today: 'ينتهي اليوم', shop: 'افتح المتجر', gift: 'هدية المجتمع', temp: 'مؤقتة', upd: 'آخر تحديث' };
+var AR = { title: 'هدف المجتمع', intro: 'عندما يصل حسابنا على إنستغرام إلى الهدف يحصل كل اللاعبين على هدية مجانية لفترة محدودة', reward: 'الجائزة', fol: 'متابع', follow: 'تابعنا على إنستغرام', share: 'وشارك اللعبة مع أصدقائك لنصل أسرع', done: 'تحقق الهدف! شكراً لكم', free: 'الطقم مفتوح لك مجاناً. افتح المتجر وجرّبه الآن', ends: 'ينتهي بعد', days: 'أيام', today: 'ينتهي اليوم', shop: 'افتح المتجر', gift: 'هدية المجتمع', temp: 'مؤقتة', upd: 'آخر تحديث', claim: 'تابعتنا؟ استلم ١٠٬٠٠٠ عملة', claimed: 'استلمت هديتك: ١٠٬٠٠٠ عملة ✓', need: 'اضغط «تابعنا على إنستغرام» وتابع الحساب أولاً، ثم ارجع واستلم', login: 'سجّل دخولك أولاً لتستلم الهدية', got: '🎁 هدية المتابعة: +١٠٬٠٠٠ عملة' };
 var E = {
   en: { title: 'Community goal', intro: 'When our Instagram account reaches the goal, every player gets a free gift for a limited time', reward: 'Reward', fol: 'followers', follow: 'Follow us on Instagram', share: 'and share the game with friends to get there faster', done: 'Goal reached! Thank you all', free: 'The outfit is unlocked for you for free. Open the shop and try it now', ends: 'Ends in', days: 'days', today: 'Ends today', shop: 'Open the shop', gift: 'Community gift', temp: 'temporary', upd: 'Last update' },
   fr: { title: 'Objectif communautaire', intro: 'Quand notre compte Instagram atteint l’objectif, tous les joueurs reçoivent un cadeau gratuit pour une durée limitée', reward: 'Récompense', fol: 'abonnés', follow: 'Suis-nous sur Instagram', share: 'et partage le jeu avec tes amis pour y arriver plus vite', done: 'Objectif atteint ! Merci à tous', free: 'La tenue est débloquée gratuitement pour toi. Ouvre la boutique et essaie-la', ends: 'Se termine dans', days: 'jours', today: 'Se termine aujourd’hui', shop: 'Ouvrir la boutique', gift: 'Cadeau de la communauté', temp: 'temporaire', upd: 'Dernière mise à jour' },
@@ -76,6 +76,16 @@ function css() {
 function lobbyOn() { var r = $('srRace'), i = $('srInv'); return !!((r && r.classList.contains('on')) || (i && i.classList.contains('on'))); }
 function syncLobby() { if (S.el) S.el.style.display = lobbyOn() ? 'none' : ''; }
 
+function toast(m) { var t = $('srToast'); if (!t) return; t.textContent = window.SRI ? SRI.t(m) : m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+function claim() {
+  var sy = SR.sync, uid = sy && sy.uid ? sy.uid() : '';
+  if (!uid) { toast(X('login')); return; }
+  if (ls('sr_igclaim_' + uid)) return;
+  var t = +ls('sr_ig_t') || 0;
+  if (!t || Date.now() - t < 8000) { toast(X('need')); return; }
+  ls('sr_igclaim_' + uid, Date.now()); sy.owe(10000); sy.payOwed(); ga('sr_comm_claim', {});
+  toast(X('got')); render();
+}
 function render() {
   var c = S.cfg, pass = $('srPass'), menu = $('srMenu');
   if (!c || !menu) return;
@@ -101,9 +111,12 @@ function render() {
       '<a class="sr-btn gold" id="srCommIg" href="' + IG + '" target="_blank" rel="noopener">' + X('follow') + '</a><p style="margin:6px 0 0;font-size:12px;opacity:.9">' + X('share') + '</p>' +
       (c.d ? '<p style="margin:3px 0 0;font-size:11px;opacity:.7;direction:ltr">' + X('upd') + ': ' + c.d + '</p>' : '');
   }
+  var uid = SR.sync && SR.sync.uid ? SR.sync.uid() : '', done = !!(uid && ls('sr_igclaim_' + uid));
+  h += '<button class="sr-btn" id="srCommClaim" type="button"' + (done ? ' disabled' : '') + '>' + X(done ? 'claimed' : 'claim') + '</button>';
   el.innerHTML = h + '</div>'; el.hidden = false; syncLobby();
+  var cb = $('srCommClaim'); if (cb && !done) cb.addEventListener('click', claim);
   var sb = $('srCommShop'); if (sb) sb.addEventListener('click', function () { var b = $('srShopBtn'); if (b) b.click(); });
-  var ig = $('srCommIg'); if (ig) ig.addEventListener('click', function () { ga('sr_comm_follow', { campaign: c.c }); });
+  var ig = $('srCommIg'); if (ig) ig.addEventListener('click', function () { ls('sr_ig_t', Date.now()); ga('sr_comm_follow', { campaign: c.c }); });
   if (live && ls('sr_comm_open') !== c.c) { ls('sr_comm_open', c.c); el.open = true; }
 }
 
