@@ -101,6 +101,7 @@
       <div style="display:flex;gap:8px;margin-top:10px;">
         <button type="button" id="fgCopyBtn" style="flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;cursor:pointer;">📋 انسخ النتيجة</button>
         <button type="button" id="fgShareBtn" style="flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;cursor:pointer;">🔗 شارك</button>
+        <button type="button" id="fgImgBtn" style="flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;cursor:pointer;">🖼️ صورة النتيجة</button>
       </div>
     </div>
   </div>
@@ -274,6 +275,14 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.textContent = '✅ تم النسخ';
       setTimeout(function () { btn.textContent = '📋 انسخ النتيجة'; }, 1600);
     }).catch(function () {});
+  });
+  document.getElementById('fgImgBtn').addEventListener('click', function () {
+    if (!fgLast || typeof exportResultImage !== 'function') return;
+    const l = fgLast, rows = [{ label: 'علامة أعمال الفصل', value: fgFmt(l.earned) + ' / ' + fgFmt(l.outOf) }, { label: 'العلامة المطلوبة', value: fgFmt(l.target) }];
+    if (l.status === 'secured') rows.push({ label: 'النتيجة', value: 'علامتي مضمونة', highlight: true });
+    else if (l.status === 'impossible') rows.push({ label: 'النتيجة', value: 'الهدف أعلى من الممكن', highlight: true });
+    else { rows.push({ label: 'أحتاج في النهائي', value: fgFmt(l.need) + ' من ' + fgFmt(l.finalMax) }); rows.push({ label: 'أي نسبة', value: fgFmt(l.pct) + '%', highlight: true }); }
+    exportResultImage('كم أحتاج في الامتحان النهائي؟', rows);
   });
   document.getElementById('fgShareBtn').addEventListener('click', function () {
     const txt = fgShareText();
