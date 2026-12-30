@@ -2324,10 +2324,12 @@ function captureFavMeta(id) {
     var key = _favHasArabic(title) ? 'ar' : (ul === 'ar' ? 'en' : ul);
     var titles = cur.titles || {};
     titles[key] = title;
-    meta[id] = { title: title, titles: titles, icon: _favSplitEmoji(title).icon || cur.icon || '', url: location.pathname };
+    meta[id] = { title: title, titles: titles, icon: _favSplitEmoji(title).icon || _favCardIcon() || cur.icon || '', desc: _favDesc() || cur.desc || '', url: location.pathname };
     localStorage.setItem('adawati_fav_meta', JSON.stringify(meta));
   } catch (e) {}
 }
+function _favCardIcon() { var e = document.querySelector('.card-icon, .tool-icon'); return e ? _favSplitEmoji(_favClean(e.textContent)).icon : ''; }
+function _favDesc() { var e = document.querySelector('.card-subtitle'); var d = e ? _favClean(e.textContent) : ''; return d.length > 90 ? d.slice(0, 88) + '…' : d; }
 function _favClean(s) {
   var out = '', sp = false;
   s = String(s || '');
@@ -2393,13 +2395,16 @@ function buildMiniCard(id, t, base) {
   a.innerHTML =
     '<div class="tool-icon-wrap" style="background:rgba(99,102,241,.16);"></div>' +
     '<div class="tool-card-title" dir="auto"></div>' +
+    (favMeta.desc ? '<div class="tool-card-desc" dir="auto"></div>' : '') +
     '<div class="tool-card-arrow" data-i18n="start"></div>';
   a.children[0].textContent = fi;
   a.children[1].textContent = ft;
-  a.children[2].textContent = t.start || '→';
+  if (favMeta.desc) { a.children[2].textContent = favMeta.desc; a.children[3].textContent = t.start || '→'; } else a.children[2].textContent = t.start || '→';
   a.appendChild(_makeFavStar(id, t));
   return a;
 }
+
+function _homeAll() { try { return typeof activeCat === 'undefined' || activeCat === 'all'; } catch (e) { return true; } }
 
 function renderFavSection() {
   const favSection = document.getElementById('favSection');
@@ -2417,7 +2422,7 @@ function renderFavSection() {
     if (card) { favGrid.appendChild(card); validFavs.push(id); }
   });
   if (validFavs.length !== favs.length) saveFavs(validFavs);
-  favSection.style.display = favGrid.querySelector('.tool-card') ? '' : 'none';
+  favSection.style.display = favGrid.querySelector('.tool-card') && _homeAll() ? '' : 'none';
   injectStarBtns();
 }
 
@@ -2435,7 +2440,7 @@ function renderRecentSection() {
     const card = buildMiniCard(id, t, base);
     if (card) recentGrid.appendChild(card);
   });
-  recentSection.style.display = recentGrid.querySelector('.tool-card') ? '' : 'none';
+  recentSection.style.display = recentGrid.querySelector('.tool-card') && _homeAll() ? '' : 'none';
 }
 
 function injectStarBtns() {
