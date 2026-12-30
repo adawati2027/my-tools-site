@@ -1,0 +1,11 @@
+.streak-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.4;text-decoration:none;background:#fff7ed;color:#9a3412;border:1px solid #fdba74}
+.streak-chip[hidden]{display:none}
+a.streak-chip:hover{background:#ffedd5}
+.streak-row{display:flex;justify-content:center;min-height:40px;margin:8px 0}
+.streak-row[hidden]{display:none}
+.streak-remind{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px 0;padding:12px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:600;line-height:1.8;text-align:center}
+.streak-remind button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:#ea580c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.streak-remind button.off{background:#fff;color:#9a3412;border:1px solid #fdba74}
+html.dark .streak-chip,html.dark .streak-remind{background:#431407;color:#fed7aa;border-color:#9a3412}
+html.dark a.streak-chip:hover{background:#7c2d12}
+html.dark .streak-remind button.off{background:transparent;color:#fed7aa;border-color:#9a3412}

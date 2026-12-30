@@ -527,6 +527,7 @@ function renderResult() {
   });
   drawCard(cv);
 
+  if (DATE === TODAY && window.AdawatiStreak) { AdawatiStreak.complete(); AdawatiStreak.mountReminder(w); }
   if (DATE === TODAY) w.appendChild(el('div', 'dc-comeback', t('back')));
 
   w.appendChild(el('div', 'dc-sec-t', t('past')));
