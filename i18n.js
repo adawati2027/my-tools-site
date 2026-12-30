@@ -572,6 +572,8 @@ function toggleLangMenu() {
 }
 
 document.addEventListener('click', function(e) {
+  var _la = e.target.closest && e.target.closest('#langMenu a[data-lang][href]');
+  if (_la) e.preventDefault();
   if (!e.target.closest('.lang-switcher')) {
     const m = document.getElementById('langMenu');
     if (m) m.classList.remove('open');

@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
@@ -74,9 +74,9 @@
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/image-compressor/">🇸🇦 العربية</a><a data-lang="en" href="/image-compressor.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/image-compressor/">🇫🇷 Français</a><a data-lang="es" href="/es/image-compressor/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/image-compressor/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/image-compressor/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -97,6 +97,7 @@
       <div class="drop-zone-sub" data-i18n="ic_drop_sub">JPG، PNG، WebP — حتى 20MB</div>
     </div>
     <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" style="display:none" >
+    <div id="icErr" role="alert" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7;background:#fef2f2;color:#b91c1c;"></div>
 
     <div id="pngWarning" style="display:none;margin-top:12px;padding:12px 16px;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;font-size:13px;line-height:1.7;color:#92400e;">
       ⚠️ <strong>تنبيه حول شفافية PNG:</strong> يحوّل هذا الضاغط صور PNG إلى JPEG، فإذا كانت خلفية صورتك شفافة فسيُستبدل بها <strong>خلفية بيضاء</strong>، وإذا كانت الشفافية ضرورية فلا تستخدم هذا الضاغط لتلك الصورة.
@@ -243,10 +244,10 @@
   <div style="margin-top:16px;text-align:center;">
     <strong>أدوات ذات صلة:</strong>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-      <a href="video-compressor.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎬 Video Compressor</a>
-      <a href="file-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 محوّل الملفات</a>
-      <a href="qr-generator.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📱 مولّد رمز QR</a>
-      <a href="word-counter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📝 عدّاد الكلمات</a>
+      <a href="ar/video-compressor/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎬 Video Compressor</a>
+      <a href="ar/file-converter/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 محوّل الملفات</a>
+      <a href="ar/qr-generator/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📱 مولّد رمز QR</a>
+      <a href="ar/word-counter/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📝 عدّاد الكلمات</a>
     </div>
   </div>
 
@@ -285,59 +286,93 @@ function formatSize(bytes) {
   return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
 }
 
+const IC_MSG = {
+  ar: { type: 'هذا النوع غير مدعوم. اختر صورة JPG أو PNG أو WebP (صور الآيفون HEIC تحتاج تحويلها إلى JPG أولاً).', size: 'حجم الصورة أكبر من 20 ميغابايت. اختر صورة أصغر.', bad: 'تعذّر قراءة هذه الصورة. قد يكون الملف تالفاً. جرّب صورة أخرى.', out: 'تعذّر ضغط الصورة. جرّب جودة أخرى أو صورة أصغر.' },
+  en: { type: 'This file type is not supported. Choose a JPG, PNG or WebP image (iPhone HEIC photos must be converted to JPG first).', size: 'The image is larger than 20 MB. Choose a smaller one.', bad: 'This image could not be read. The file may be damaged. Try another image.', out: 'The image could not be compressed. Try another quality or a smaller image.' },
+  fr: { type: "Ce type de fichier n'est pas pris en charge. Choisissez une image JPG, PNG ou WebP (les photos HEIC d'iPhone doivent d'abord être converties en JPG).", size: "L'image dépasse 20 Mo. Choisissez-en une plus petite.", bad: "Impossible de lire cette image. Le fichier est peut-être endommagé. Essayez une autre image.", out: "Impossible de compresser l'image. Essayez une autre qualité ou une image plus petite." },
+  es: { type: 'Este tipo de archivo no es compatible. Elige una imagen JPG, PNG o WebP (las fotos HEIC del iPhone deben convertirse primero a JPG).', size: 'La imagen supera los 20 MB. Elige una más pequeña.', bad: 'No se pudo leer esta imagen. El archivo puede estar dañado. Prueba con otra.', out: 'No se pudo comprimir la imagen. Prueba otra calidad o una imagen más pequeña.' },
+  de: { type: 'Dieser Dateityp wird nicht unterstützt. Wählen Sie ein JPG-, PNG- oder WebP-Bild (iPhone-HEIC-Fotos zuerst in JPG umwandeln).', size: 'Das Bild ist größer als 20 MB. Wählen Sie ein kleineres.', bad: 'Dieses Bild konnte nicht gelesen werden. Die Datei ist möglicherweise beschädigt. Versuchen Sie ein anderes.', out: 'Das Bild konnte nicht komprimiert werden. Versuchen Sie eine andere Qualität oder ein kleineres Bild.' },
+  ru: { type: 'Этот тип файла не поддерживается. Выберите изображение JPG, PNG или WebP (фото HEIC с iPhone сначала преобразуйте в JPG).', size: 'Изображение больше 20 МБ. Выберите меньшее.', bad: 'Не удалось прочитать это изображение. Возможно, файл повреждён. Попробуйте другое.', out: 'Не удалось сжать изображение. Попробуйте другое качество или меньшее изображение.' }
+};
+function icT(k) { const l = (document.documentElement.lang || 'en').slice(0, 2); return (IC_MSG[l] || IC_MSG.en)[k]; }
+function icShow(text) {
+  const e = document.getElementById('icErr');
+  e.textContent = text || ''; e.style.display = text ? 'block' : 'none';
+}
+let srcImg = null, compJob = 0;
+
+function icFail(input, k) {
+  srcImg = null; compJob++; originalFile = null; compressedBlob = null;
+  document.getElementById('controls').style.display = 'none';
+  icShow(icT(k)); input.value = '';
+}
+
 function loadImage(input) {
   const file = input.files[0];
   if (!file) return;
-  originalFile = file;
-  originalFileName = file.name.replace(/\.[^.]+$/, '') + '_compressed.jpg';
-  const pngWarn = document.getElementById('pngWarning');
-  if (pngWarn) pngWarn.style.display = file.type === 'image/png' ? 'block' : 'none';
+  icShow('');
+  const okType = /^image\/(jpeg|png|webp)$/.test(file.type) || (!file.type && /\.(jpe?g|png|webp)$/i.test(file.name));
+  if (!okType) { icFail(input, 'type'); return; }
+  if (file.size > 20 * 1024 * 1024) { icFail(input, 'size'); return; }
   const reader = new FileReader();
-  reader.onload = function(e) {
-    originalDataUrl = e.target.result;
-    document.getElementById('origPreview').src = originalDataUrl;
+  reader.onerror = function() { icFail(input, 'bad'); };
+  reader.onload = function(ev) {
+  const url = ev.target.result;
+  const img = new Image();
+  img.onload = function() {
+    originalFile = file;
+    originalFileName = file.name.replace(/\.[^.]+$/, '') + '_compressed.jpg';
+    const pngWarn = document.getElementById('pngWarning');
+    if (pngWarn) pngWarn.style.display = file.type === 'image/png' ? 'block' : 'none';
+    srcImg = img;
+    originalDataUrl = url;
+    document.getElementById('origPreview').src = url;
     document.getElementById('origSize').textContent = formatSize(file.size);
     document.getElementById('controls').style.display = 'block';
     compress(parseInt(document.getElementById('qualitySlider').value));
+  };
+  img.onerror = function() { icFail(input, 'bad'); };
+  img.src = url;
   };
   reader.readAsDataURL(file);
 }
 
 function compress(quality) {
-  if (!originalDataUrl) return;
-  const img = new Image();
-  img.onload = function() {
-    let w = img.naturalWidth, h = img.naturalHeight;
-    // Scale down if very large (>4000px)
-    const maxDim = 4000;
-    if (w > maxDim || h > maxDim) {
-      const scale = maxDim / Math.max(w, h);
-      w = Math.round(w * scale);
-      h = Math.round(h * scale);
-    }
-    canvas.width = w;
-    canvas.height = h;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(img, 0, 0, w, h);
-    canvas.toBlob(function(blob) {
-      compressedBlob = blob;
-      const url = URL.createObjectURL(blob);
-      document.getElementById('compPreview').src = url;
-      document.getElementById('compSize').textContent = formatSize(blob.size);
-      const saved = originalFile.size - blob.size;
-      const pct = ((saved / originalFile.size) * 100).toFixed(0);
-      document.getElementById('savings').textContent = (saved > 0 ? '−' : '+') + formatSize(Math.abs(saved)) + ' (' + Math.abs(pct) + '%)';
-      document.getElementById('savings').style.color = saved > 0 ? '#ca8a04' : '#dc2626';
-      const lang = (document.documentElement.lang!=='en'?document.documentElement.lang:null)||localStorage.getItem('lang')||document.documentElement.lang||'en';
-      const tObj = (typeof T !== 'undefined' && T[lang]) ? T[lang] : T.en;
-      document.getElementById('compLabel').textContent = (tObj.ic_comp_img || 'Compressed') + ' — ' + (tObj.ic_quality_short || 'Quality') + ' ' + quality + '%';
-      // Show hint for images where compression is minimal
-      const hint = document.getElementById('smallImgHint');
-      if (hint) hint.style.display = (originalFile.size < 50000 || Math.abs(pct) < 5) ? 'block' : 'none';
-    }, 'image/jpeg', quality / 100);
-  };
-  img.src = originalDataUrl;
+  if (!srcImg) return;
+  const img = srcImg, job = ++compJob;
+  let w = img.naturalWidth, h = img.naturalHeight;
+  // Scale down if very large (>4000px)
+  const maxDim = 4000;
+  if (w > maxDim || h > maxDim) {
+    const scale = maxDim / Math.max(w, h);
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
+  }
+  canvas.width = w;
+  canvas.height = h;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  canvas.toBlob(function(blob) {
+    if (job !== compJob) return;
+    if (!blob) { icShow(icT('out')); document.getElementById('controls').style.display = 'none'; return; }
+    icShow('');
+    compressedBlob = blob;
+    const pr = new FileReader();
+    pr.onload = function(e2) { if (job === compJob) document.getElementById('compPreview').src = e2.target.result; };
+    pr.readAsDataURL(blob);
+    document.getElementById('compSize').textContent = formatSize(blob.size);
+    const saved = originalFile.size - blob.size;
+    const pct = ((saved / originalFile.size) * 100).toFixed(0);
+    document.getElementById('savings').textContent = (saved > 0 ? '−' : '+') + formatSize(Math.abs(saved)) + ' (' + Math.abs(pct) + '%)';
+    document.getElementById('savings').style.color = saved > 0 ? '#ca8a04' : '#dc2626';
+    const lang = (document.documentElement.lang!=='en'?document.documentElement.lang:null)||localStorage.getItem('lang')||document.documentElement.lang||'en';
+    const tObj = (typeof T !== 'undefined' && T[lang]) ? T[lang] : T.en;
+    document.getElementById('compLabel').textContent = (tObj.ic_comp_img || 'Compressed') + ' — ' + (tObj.ic_quality_short || 'Quality') + ' ' + quality + '%';
+    // Show hint for images where compression is minimal
+    const hint = document.getElementById('smallImgHint');
+    if (hint) hint.style.display = (originalFile.size < 50000 || Math.abs(pct) < 5) ? 'block' : 'none';
+  }, 'image/jpeg', quality / 100);
 }
 
 function onQualityChange(val) {
@@ -361,6 +396,7 @@ function fallbackSave(blob, name) {
   a.href = URL.createObjectURL(blob);
   a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
 }
 
 function downloadCompressed() {
@@ -376,7 +412,7 @@ dz.addEventListener('drop', function(e) {
   e.preventDefault();
   dz.classList.remove('drag-over');
   const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
+  if (file) {
     const dt = new DataTransfer();
     dt.items.add(file);
     const inp = document.getElementById('imgInput');

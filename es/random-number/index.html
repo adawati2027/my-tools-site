@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
@@ -37,9 +37,7 @@
 <meta name="twitter:title" content="Random Number Generator — Draws, Games & Decisions | Adawati">
 <meta name="twitter:description" content="Generate random numbers in any range. Perfect for lotteries, games, and random decisions. Free, instant.">
 <meta name="twitter:image" content="https://adawati.space/og/random-number.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Generador aleatorio","item":"https://adawati.space/es/random-number/"}]},{"@type":"WebApplication","name":"Generador de números aleatorios gratis","url":"https://adawati.space/es/random-number/","description":"Genera números aleatorios en cualquier rango. Números de lotería, dados o selecciones. Gratis, instantáneo.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué rango de números admite?","acceptedAnswer":{"@type":"Answer","text":"Admite cualquier rango de números enteros. El mínimo debe ser menor que el máximo. Se pueden generar hasta 20 números por clic."}}]}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Generador aleatorio","item":"https://adawati.space/es/random-number/"}]},{"@type":"WebApplication","name":"Generador de números aleatorios gratis","url":"https://adawati.space/es/random-number/","description":"Genera números aleatorios en cualquier rango. Números de lotería, dados o selecciones. Gratis, instantáneo.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué rango de números admite?","acceptedAnswer":{"@type":"Answer","text":"Admite cualquier rango de números enteros. El mínimo debe ser menor que el máximo. Se pueden generar hasta 20 números por clic."}}]}]}</script>
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -52,9 +50,9 @@
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/random-number/">🇸🇦 العربية</a><a data-lang="en" href="/random-number.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/random-number/">🇫🇷 Français</a><a data-lang="es" href="/es/random-number/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/random-number/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/random-number/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -122,13 +120,13 @@
   <div class="card" style="margin-top:16px;">
     <div class="card-title" style="font-size:15px;">🎮 Más juegos</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <a href="car-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Carrera de coches</a>
-      <a href="jump-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Juego de saltos</a>
-      <a href="memory-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Juego de memoria</a>
-      <a href="number-guess.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎯 Adivina el número</a>
-      <a href="quick-math.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Cálculo rápido</a>
-      <a href="reaction-test.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Prueba de reacción</a>
-      <a href="stopwatch.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⏱️ Cronómetro</a>
+      <a href="es/car-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Carrera de coches</a>
+      <a href="es/jump-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Juego de saltos</a>
+      <a href="es/memory-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Juego de memoria</a>
+      <a href="es/number-guess/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎯 Adivina el número</a>
+      <a href="es/quick-math/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Cálculo rápido</a>
+      <a href="es/reaction-test/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Prueba de reacción</a>
+      <a href="es/stopwatch/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⏱️ Cronómetro</a>
     </div>
   </div>
 </div></main>

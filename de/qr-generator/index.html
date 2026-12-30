@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="de" dir="ltr">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
@@ -37,9 +37,7 @@
 <meta name="twitter:title" content="Free QR Code Generator — Link, Text or WiFi | Adawati">
 <meta name="twitter:description" content="Create a QR code for any URL or text in seconds. Downloadable PNG. Free, no signup, no ads.">
 <meta name="twitter:image" content="https://adawati.space/og/qr-generator.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"QR-Code-Generator","item":"https://adawati.space/de/qr-generator/"}]},{"@type":"WebApplication","name":"QR-Code-Generator — QR-Codes sofort erstellen","url":"https://adawati.space/de/qr-generator/","description":"QR-Codes für URLs, Text oder Kontakte sofort erstellen. Als PNG oder SVG herunterladen. Kostenlos, kein Wasserzeichen.","inLanguage":["ar","en","fr","es","de","ru"],"applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR code for any URL or text","PNG download","Supports Arabic and Unicode text","Multiple fallback QR APIs","No signup required"]},{"@type":"HowTo","name":"How to Create a QR Code","description":"ولّد رمز QR في ثانية","step":[{"@type":"HowToStep","position":1,"name":"أدخل الرابط أو النص","text":"اكتب أو الصق الرابط أو النص المراد تحويله لرمز QR في المربع المخصص."},{"@type":"HowToStep","position":2,"name":"Free QR Code Generator","text":"يتولّد الرمز تلقائياً فور الكتابة أو يمكن النقر على زر «توليد الرمز»."},{"@type":"HowToStep","position":3,"name":"حمّل الصورة","text":"انقر «تنزيل الصورة» لحفظ الرمز PNG على جهازك."}]}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"QR-Code-Generator","item":"https://adawati.space/de/qr-generator/"}]},{"@type":"WebApplication","name":"QR-Code-Generator — QR-Codes sofort erstellen","url":"https://adawati.space/de/qr-generator/","description":"QR-Codes für URLs, Text oder Kontakte sofort erstellen. Als PNG oder SVG herunterladen. Kostenlos, kein Wasserzeichen.","inLanguage":["ar","en","fr","es","de","ru"],"applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR code for any URL or text","PNG download","Supports Arabic and Unicode text","Multiple fallback QR APIs","No signup required"]},{"@type":"HowTo","name":"How to Create a QR Code","description":"ولّد رمز QR في ثانية","step":[{"@type":"HowToStep","position":1,"name":"أدخل الرابط أو النص","text":"اكتب أو الصق الرابط أو النص المراد تحويله لرمز QR في المربع المخصص."},{"@type":"HowToStep","position":2,"name":"Free QR Code Generator","text":"يتولّد الرمز تلقائياً فور الكتابة أو يمكن النقر على زر «توليد الرمز»."},{"@type":"HowToStep","position":3,"name":"حمّل الصورة","text":"انقر «تنزيل الصورة» لحفظ الرمز PNG على جهازك."}]}]}</script>
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -52,9 +50,9 @@
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/qr-generator/">🇸🇦 العربية</a><a data-lang="en" href="/qr-generator.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/qr-generator/">🇫🇷 Français</a><a data-lang="es" href="/es/qr-generator/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/qr-generator/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/qr-generator/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -144,9 +142,9 @@
   <div style="margin-top:16px;text-align:center;">
     <strong>Verwandte Tools:</strong>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-      <a href="word-counter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔤 Wortzähler</a>
-      <a href="image-compressor.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🖼️ Bildkomprimierer</a>
-      <a href="file-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 Dateikonverter</a>
+      <a href="de/word-counter/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔤 Wortzähler</a>
+      <a href="de/image-compressor/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🖼️ Bildkomprimierer</a>
+      <a href="de/file-converter/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 Dateikonverter</a>
     </div>
   </div>
 
@@ -163,6 +161,7 @@
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Größe des QR-Codes und Scan-Abstand</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">Für den Druck sollte ein QR-Code mindestens 2 cm × 2 cm groß sein. Der Scan-Abstand beträgt etwa das Zehnfache der Codegröße – ein 3-cm-Code lässt sich aus 30 cm scannen. Kürzere URLs ergeben einfachere Codes, die schneller und zuverlässiger gescannt werden.</p>
   </div>
+<!--hr--><p style="margin:16px 0 0;font-size:14px;color:var(--text-muted);line-height:1.9;">🔗 Related tools: <a href="wifi-qr-generator.html" style="color:inherit;font-weight:700;text-decoration:underline;">WiFi QR Code Generator</a></p><!--/hr-->
 </div></main>
 <footer class="footer" style="padding:28px;">
   <div style="max-width:1160px;margin:0 auto;">

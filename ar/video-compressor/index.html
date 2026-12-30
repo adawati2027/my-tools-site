@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
@@ -73,9 +73,9 @@ video { width:100%; border-radius:8px; background:#000; max-height:360px; }
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/video-compressor/">🇸🇦 العربية</a><a data-lang="en" href="/video-compressor.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/video-compressor/">🇫🇷 Français</a><a data-lang="es" href="/es/video-compressor/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/video-compressor/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/video-compressor/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -137,6 +137,8 @@ video { width:100%; border-radius:8px; background:#000; max-height:360px; }
 
       <button class="btn btn-primary" id="startBtn" style="margin-top:16px;width:100%;" data-i18n="vc_start_btn">▶️ ابدأ الضغط</button>
 
+      <div id="vcErr" role="alert" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7;"></div>
+
       <div id="progressWrap" style="display:none;margin-top:12px;">
         <div style="font-size:13px;color:var(--text-muted);" id="progressText">Processing… 0:00 / 0:00</div>
         <div class="vc-progress-wrap"><div class="vc-progress-bar" id="progressBar"></div></div>
@@ -183,9 +185,9 @@ video { width:100%; border-radius:8px; background:#000; max-height:360px; }
   <div style="margin-top:16px;text-align:center;">
     <strong>Related Tools:</strong>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-      <a href="image-compressor.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🖼️ Image Compressor</a>
-      <a href="file-converter.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 File Converter</a>
-      <a href="qr-generator.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📱 QR Generator</a>
+      <a href="ar/image-compressor/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🖼️ Image Compressor</a>
+      <a href="ar/file-converter/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📄 File Converter</a>
+      <a href="ar/qr-generator/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">📱 QR Generator</a>
     </div>
   </div>
 
@@ -209,6 +211,22 @@ video { width:100%; border-radius:8px; background:#000; max-height:360px; }
 </footer>
 
 <script>
+const VC_MSG = {
+  ar: { unsupported: 'تعذّر قراءة هذا الفيديو في متصفحك. جرّب ملف MP4 أو WebM، أو افتحه من متصفح آخر.', fail: 'تعذّر إكمال الضغط. أعد المحاولة بعرض أصغر أو بملف آخر.', proc: 'جاري المعالجة…', big: 'الملف كبير، وقد يستغرق الضغط وقتاً طويلاً ويستهلك ذاكرة الجهاز. أبقِ هذه الصفحة مفتوحة وأمامك على الشاشة.', dur: 'مدة المعالجة قريبة من مدة الفيديو (نحو {t}). أبقِ هذه الصفحة مفتوحة ولا تنتقل إلى تطبيق آخر.', hidden: 'توقفت المعالجة لأنك غادرت الصفحة، وستكمل عند عودتك.', nomr: 'متصفحك لا يدعم ضغط الفيديو. جرّب Chrome أو Safari حديثاً.' },
+  en: { unsupported: 'This video cannot be read by your browser. Try an MP4 or WebM file, or open the page in another browser.', fail: 'Compression could not finish. Try a smaller width or another file.', proc: 'Processing…', big: 'This is a large file. Compression may take a long time and use a lot of memory. Keep this page open and in front.', dur: 'Processing takes about as long as the video (about {t}). Keep this page open and do not switch apps.', hidden: 'Processing paused because you left the page. It will resume when you come back.', nomr: 'Your browser does not support video compression. Try a recent Chrome or Safari.' },
+  fr: { unsupported: 'Votre navigateur ne peut pas lire cette vidéo. Essayez un fichier MP4 ou WebM, ou un autre navigateur.', fail: 'La compression a échoué. Essayez une largeur plus petite ou un autre fichier.', proc: 'Traitement…', big: 'Fichier volumineux : la compression peut être longue et utiliser beaucoup de mémoire. Gardez cette page ouverte au premier plan.', dur: 'Le traitement dure à peu près autant que la vidéo (environ {t}). Gardez cette page ouverte.', hidden: 'Traitement en pause car vous avez quitté la page. Il reprendra à votre retour.', nomr: 'Votre navigateur ne prend pas en charge la compression vidéo. Essayez un Chrome ou Safari récent.' },
+  es: { unsupported: 'Tu navegador no puede leer este video. Prueba con un archivo MP4 o WebM, o con otro navegador.', fail: 'No se pudo completar la compresión. Prueba un ancho menor u otro archivo.', proc: 'Procesando…', big: 'Archivo grande: la compresión puede tardar y usar mucha memoria. Mantén esta página abierta y en primer plano.', dur: 'El proceso dura casi lo mismo que el video (unos {t}). Mantén esta página abierta.', hidden: 'Procesamiento en pausa porque saliste de la página. Continuará al volver.', nomr: 'Tu navegador no admite la compresión de video. Prueba un Chrome o Safari reciente.' },
+  de: { unsupported: 'Ihr Browser kann dieses Video nicht lesen. Versuchen Sie MP4 oder WebM oder einen anderen Browser.', fail: 'Die Komprimierung konnte nicht abgeschlossen werden. Versuchen Sie eine kleinere Breite oder eine andere Datei.', proc: 'Verarbeitung…', big: 'Große Datei: Die Komprimierung kann lange dauern und viel Speicher belegen. Lassen Sie diese Seite geöffnet und im Vordergrund.', dur: 'Die Verarbeitung dauert etwa so lange wie das Video (ca. {t}). Lassen Sie diese Seite geöffnet.', hidden: 'Verarbeitung pausiert, weil Sie die Seite verlassen haben. Sie wird bei Rückkehr fortgesetzt.', nomr: 'Ihr Browser unterstützt keine Videokomprimierung. Versuchen Sie ein aktuelles Chrome oder Safari.' },
+  ru: { unsupported: 'Браузер не может прочитать это видео. Попробуйте файл MP4 или WebM либо другой браузер.', fail: 'Не удалось завершить сжатие. Попробуйте меньшую ширину или другой файл.', proc: 'Обработка…', big: 'Большой файл: сжатие может занять много времени и памяти. Держите эту страницу открытой на переднем плане.', dur: 'Обработка длится примерно столько же, сколько видео (около {t}). Держите страницу открытой.', hidden: 'Обработка приостановлена, так как вы покинули страницу. Она продолжится при возвращении.', nomr: 'Ваш браузер не поддерживает сжатие видео. Попробуйте свежий Chrome или Safari.' }
+};
+function vcT(k) { const l = (document.documentElement.lang || 'en').slice(0, 2); return (VC_MSG[l] || VC_MSG.en)[k]; }
+function vcShow(text, kind) {
+  const e = document.getElementById('vcErr');
+  if (!text) { e.style.display = 'none'; e.textContent = ''; return; }
+  e.textContent = text; e.style.display = 'block';
+  e.style.background = kind === 'warn' ? '#fefce8' : '#fef2f2'; e.style.color = kind === 'warn' ? '#854d0e' : '#b91c1c';
+}
+let srcUrl = null, outUrl = null, wakeLock = null, vcRunning = false;
 let originalFile = null;
 let outputBlob = null;
 let outputMime = 'video/webm';
@@ -228,13 +246,23 @@ function loadVideo(input) {
   const file = input.files[0];
   if (!file) return;
   originalFile = file;
+  vcShow('');
+  if (file.size > 500 * 1024 * 1024) vcShow(vcT('big'), 'warn');
   document.getElementById('origSize').textContent = formatSize(file.size);
   document.getElementById('compSize').textContent = '—';
   document.getElementById('savings').textContent = '—';
   document.getElementById('resultWrap').style.display = 'none';
   document.getElementById('progressWrap').style.display = 'none';
   const video = document.getElementById('srcVideo');
-  video.src = URL.createObjectURL(file);
+  if (srcUrl) URL.revokeObjectURL(srcUrl);
+  if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+  srcUrl = URL.createObjectURL(file);
+  video.onerror = function () { if (!vcRunning) vcShow(vcT('unsupported')); };
+  video.onloadedmetadata = function () {
+    const box = document.getElementById('vcErr');
+    if (video.duration && isFinite(video.duration) && !box.textContent) vcShow(vcT('dur').replace('{t}', formatTime(video.duration)), 'warn');
+  };
+  video.src = srcUrl;
   document.getElementById('controls').style.display = 'block';
 }
 
@@ -255,6 +283,10 @@ function pickMime() {
 function startCompression() {
   const video = document.getElementById('srcVideo');
   const startBtn = document.getElementById('startBtn');
+  if (video.error || !video.videoWidth) { vcShow(vcT('unsupported')); return; }
+  if (!window.MediaRecorder) { vcShow(vcT('nomr')); return; }
+  vcShow('');
+  vcRunning = true;
   startBtn.disabled = true;
   document.getElementById('progressWrap').style.display = 'block';
   document.getElementById('resultWrap').style.display = 'none';
@@ -290,14 +322,38 @@ function startCompression() {
       ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: bitrate })
       : new MediaRecorder(combined, { videoBitsPerSecond: bitrate });
   } catch (e) {
-    alert('MediaRecorder is not supported on this browser: ' + e.message);
+    vcRunning = false; vcShow(vcT('nomr'));
     startBtn.disabled = false;
+    document.getElementById('progressWrap').style.display = 'none';
     return;
   }
 
   const chunks = [];
   recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+  let rafId;
+  function finish() {
+    vcRunning = false;
+    document.removeEventListener('visibilitychange', onVis);
+    if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+  }
+  function fail() {
+    finish();
+    cancelAnimationFrame(rafId);
+    recorder.onstop = null;
+    try { if (recorder.state !== 'inactive') recorder.stop(); } catch (e) {}
+    try { video.pause(); } catch (e) {}
+    document.getElementById('progressWrap').style.display = 'none';
+    startBtn.disabled = false;
+    vcShow(vcT('fail'));
+  }
+  function onVis() {
+    if (document.hidden) { video.pause(); vcShow(vcT('hidden'), 'warn'); }
+    else { vcShow(''); video.play().catch(fail); }
+  }
+  recorder.onerror = fail;
   recorder.onstop = function () {
+    finish();
+    if (!chunks.length) { fail(); return; }
     outputBlob = new Blob(chunks, { type: outputMime });
     document.getElementById('compSize').textContent = formatSize(outputBlob.size);
     const saved = originalFile.size - outputBlob.size;
@@ -305,20 +361,21 @@ function startCompression() {
     document.getElementById('savings').textContent = (saved > 0 ? '−' : '+') + formatSize(Math.abs(saved)) + ' (' + Math.abs(pct) + '%)';
     document.getElementById('savings').style.color = saved > 0 ? '#ca8a04' : '#dc2626';
     const outVideo = document.getElementById('outVideo');
-    outVideo.src = URL.createObjectURL(outputBlob);
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(outputBlob);
+    outVideo.src = outUrl;
     document.getElementById('resultWrap').style.display = 'block';
     document.getElementById('progressWrap').style.display = 'none';
     startBtn.disabled = false;
   };
 
-  let rafId;
   function draw() {
     if (video.paused || video.ended) return;
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     const dur = video.duration || 1;
     const pct = Math.min(100, (video.currentTime / dur) * 100);
     document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressText').textContent = 'Processing… ' + formatTime(video.currentTime) + ' / ' + formatTime(dur);
+    document.getElementById('progressText').textContent = vcT('proc') + ' ' + formatTime(video.currentTime) + ' / ' + formatTime(dur);
     rafId = requestAnimationFrame(draw);
   }
 
@@ -331,7 +388,11 @@ function startCompression() {
   recorder.start(250);
   video.currentTime = 0;
   video.muted = true;
-  video.play();
+  document.addEventListener('visibilitychange', onVis);
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }).catch(function () {}); } catch (e) {}
+  video.onerror = fail;
+  const pp = video.play();
+  if (pp && pp.catch) pp.catch(fail);
 }
 
 function saveBlobOrShare(blob, name, type) {

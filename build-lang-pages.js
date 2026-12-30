@@ -105,7 +105,8 @@ TOOLS.forEach(tool => {
   const enDesc  = (source.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
 
   // ── 1. Update root HTML: replace old hreflang with full 7-lang block ──
-  const rootHtml = source.replace(HREFLANG_RE, block + '\n');
+  const rootHtml = source.replace(HREFLANG_RE, block + '\n').replace(/<a data-lang="(ar|en|fr|es|de|ru)"( href="[^"]*")?>/g,
+    (_, l) => `<a data-lang="${l}" href="${l === 'en' ? '/' + tool + '.html' : '/' + l + '/' + tool + '/'}">`);
   if (rootHtml !== source) {
     fs.writeFileSync(srcPath, rootHtml, 'utf8');
     rootsUpdated++;
@@ -212,6 +213,7 @@ TOOLS.forEach(tool => {
 
     html = localizeJsonLd(html, code, tool, rootHtml);
 
+    html = html.replace(/href="([a-z0-9-]+)\.html"/g,(all, t) => TOOLS.includes(t) ? 'href="' + code + '/' + t + '/"' : all);
     if (code === 'ar') html = html.replace(/href="(kids-first-words|kids-colors-shapes).html"/g, 'href="ar/$1/"');
 
     // Write to /lang/tool/index.html

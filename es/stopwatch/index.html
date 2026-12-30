@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
@@ -37,9 +37,7 @@
 <meta name="twitter:title" content="Stopwatch & Countdown Timer — Free Online | Adawati">
 <meta name="twitter:description" content="Professional stopwatch with lap recording and countdown timer. For workouts, study sessions and work. Free.">
 <meta name="twitter:image" content="https://adawati.space/og/stopwatch.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Cronómetro y temporizador","item":"https://adawati.space/es/stopwatch/"}]},{"@type":"WebApplication","name":"Cronómetro y temporizador en línea gratis","url":"https://adawati.space/es/stopwatch/","description":"Cronómetro y temporizador en línea gratis. Inicia, detén y registra vueltas. Funciona en tu navegador.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adawati","item":"https://adawati.space/"},{"@type":"ListItem","position":2,"name":"Cronómetro y temporizador","item":"https://adawati.space/es/stopwatch/"}]},{"@type":"WebApplication","name":"Cronómetro y temporizador en línea gratis","url":"https://adawati.space/es/stopwatch/","description":"Cronómetro y temporizador en línea gratis. Inicia, detén y registra vueltas. Funciona en tu navegador.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es preciso el cronómetro?","acceptedAnswer":{"@type":"Answer","text":"Yes — the stopwatch uses Date.now() with updates every 10 milliseconds, providing centisecond accuracy suitable for everyday and sports use."}},{"@type":"Question","name":"¿Puedo registrar tiempos por vuelta?","acceptedAnswer":{"@type":"Answer","text":"Sí: en modo cronómetro, pulsa «Vuelta» mientras corre para registrar el tiempo de la vuelta actual mientras el reloj principal sigue. Puedes registrar varias vueltas seguidas."}},{"@type":"Question","name":"¿Cómo funciona el temporizador de cuenta atrás?","acceptedAnswer":{"@type":"Answer","text":"Ajusta los minutos y segundos y pulsa «Iniciar». El temporizador cuenta hacia atrás hasta cero y emite un sonido de aviso al terminar."}},{"@type":"Question","name":"¿Funciona sin conexión?","acceptedAnswer":{"@type":"Answer","text":"Sí: el cronómetro y el temporizador funcionan por completo en el navegador y no necesitan conexión a Internet."}},{"@type":"Question","name":"¿Funciona el cronómetro en segundo plano?","acceptedAnswer":{"@type":"Answer","text":"El temporizador sigue funcionando mientras la pestaña del navegador esté abierta. La limitación que aplica el navegador a las pestañas en segundo plano puede causar pequeños retrasos en temporizadores largos."}},{"@type":"Question","name":"Is a lap time the lap itself or the total time?","acceptedAnswer":{"@type":"Answer","text":"It is the total elapsed time at the moment you press Lap. Subtract the previous lap from the current one to get the split for that lap. For example, 01:05.40 minus 00:32.10 is a 33.30 second lap."}},{"@type":"Question","name":"Will the countdown stay exact if I switch to another tab?","acceptedAnswer":{"@type":"Answer","text":"Keep the tab visible for exact timing. The countdown reduces by one for each one-second tick, and browsers may slow timers in background tabs, so it can run behind. The stopwatch compares against the clock, so its reading is correct again when you return, though the display may update less often while hidden."}},{"@type":"Question","name":"Why did I not hear the alarm when the timer finished?","acceptedAnswer":{"@type":"Answer","text":"The timer plays a short beep through your browser, so a muted tab, a silent phone or low volume will hide it. The green Time's up message still appears on screen when the countdown reaches zero."}}]}]}</script>
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -52,9 +50,9 @@
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/stopwatch/">🇸🇦 العربية</a><a data-lang="en" href="/stopwatch.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/stopwatch/">🇫🇷 Français</a><a data-lang="es" href="/es/stopwatch/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/stopwatch/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/stopwatch/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -122,6 +120,18 @@
       <summary style="font-weight:700;cursor:pointer;font-size:14px;">¿Funciona el cronómetro en segundo plano?</summary>
       <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">El temporizador sigue funcionando mientras la pestaña del navegador esté abierta. La limitación que aplica el navegador a las pestañas en segundo plano puede causar pequeños retrasos en temporizadores largos.</p>
     </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Is a lap time the lap itself or the total time?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">It is the total elapsed time at the moment you press Lap. Subtract the previous lap from the current one to get the split for that lap. For example, 01:05.40 minus 00:32.10 is a 33.30 second lap.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Will the countdown stay exact if I switch to another tab?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">Keep the tab visible for exact timing. The countdown reduces by one for each one-second tick, and browsers may slow timers in background tabs, so it can run behind. The stopwatch compares against the clock, so its reading is correct again when you return, though the display may update less often while hidden.</p>
+    </details>
+    <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:12px;">
+      <summary style="font-weight:700;cursor:pointer;font-size:14px;">Why did I not hear the alarm when the timer finished?</summary>
+      <p style="margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;">The timer plays a short beep through your browser, so a muted tab, a silent phone or low volume will hide it. The green Time's up message still appears on screen when the countdown reaches zero.</p>
+    </details>
   </div>
 
   <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
@@ -132,16 +142,29 @@
     <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Usar tiempos por vuelta en entrenamiento por intervalos</h3>
     <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:0;">El botón de vuelta registra tiempos parciales sin detener el reloj principal. Úsalo para controlar cada vuelta mientras vigilas el tiempo total: ideal para series de carrera, largos de natación o cualquier entrenamiento de esfuerzos repetidos.</p>
   </div>
+  <div class="card" style="margin-top:16px;" lang="en" dir="ltr">
+    <h2 style="font-size:17px;font-weight:700;margin-bottom:10px;">Getting Accurate Timings from the Stopwatch and Timer</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">The stopwatch stores the moment you press Start and recomputes the elapsed time from the clock every 10 milliseconds, showing minutes, seconds and hundredths (mm:ss.cc). Pausing keeps the elapsed time, and Start resumes from it. The countdown timer takes minutes (0-99) and seconds (0-59), counts down once per second, shows a Time's up message at zero and plays a short beep.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Reading lap times</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:12px;">Each lap row shows the total time on the clock when you pressed Lap, not the length of that lap. To get a split, subtract the previous row. Example: laps at 00:32.10, 01:05.40 and 01:39.00 are splits of 32.10, 33.30 and 33.60 seconds, so the third lap was the slowest.</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Good uses</h3>
+    <ul style="font-size:14px;color:var(--text-muted);line-height:2;padding-inline-start:18px;margin-bottom:0;">
+      <li><strong>Study and exams:</strong> time each practice question and compare your pace.</li>
+      <li><strong>Presentations:</strong> set a countdown to your slot and glance at it while rehearsing.</li>
+      <li><strong>Cooking:</strong> start a timer per step instead of watching the clock.</li>
+      <li><strong>Workouts:</strong> use laps for repeated efforts, or restart the timer for each work or rest interval.</li>
+    </ul>
+  </div>
   <div class="card" style="margin-top:16px;">
     <div class="card-title" style="font-size:15px;">🎮 Más juegos</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <a href="car-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Carrera de coches</a>
-      <a href="jump-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Juego de saltos</a>
-      <a href="memory-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Juego de memoria</a>
-      <a href="number-guess.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎯 Adivina el número</a>
-      <a href="quick-math.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Cálculo rápido</a>
-      <a href="random-number.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎲 Número aleatorio</a>
-      <a href="reaction-test.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Prueba de reacción</a>
+      <a href="es/car-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Carrera de coches</a>
+      <a href="es/jump-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Juego de saltos</a>
+      <a href="es/memory-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Juego de memoria</a>
+      <a href="es/number-guess/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎯 Adivina el número</a>
+      <a href="es/quick-math/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Cálculo rápido</a>
+      <a href="es/random-number/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎲 Número aleatorio</a>
+      <a href="es/reaction-test/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Prueba de reacción</a>
     </div>
   </div>
 </div></main>

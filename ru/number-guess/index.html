@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="ru" dir="ltr">
 <head>
-<meta charset="UTF-8"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
-<base href="https://adawati.space/">
+<meta charset="UTF-8">
+<base href="https://adawati.space/"><script>(function(){try{var d=document.documentElement,s=localStorage,l=s.getItem("lang");if(s.getItem("dark")==="1")d.classList.add("dark");if(/^(ar|fr|es|de|ru|en)$/.test(l)&&l!==(d.lang||"en").slice(0,2)&&!/^[/](ar|fr|es|de|ru)[/]/.test(location.pathname)){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}}catch(e){}})()</script><style>html.i18n-wait body{visibility:hidden}</style>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF"></script>
@@ -34,7 +34,7 @@
 <link rel="alternate" hreflang="ru" href="https://adawati.space/ru/number-guess/">
 <link rel="alternate" hreflang="x-default" href="https://adawati.space/number-guess.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://adawati.space/number-guess.html#app","name":"Бесплатная игра угадай число — Угадайте скрытое число","url":"https://adawati.space/ru/number-guess/","description":"Угадайте скрытое число с подсказками. Несколько уровней. Игра для всех возрастов. Бесплатно.","applicationCategory":"GameApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как играть в «Угадай число»?","acceptedAnswer":{"@type":"Answer","text":"Игра загадывает секретное число из диапазона. Вы вводите вариант, а игра подсказывает, больше или меньше секретное число. Угадывайте, пока не найдёте его за наименьшее число попыток. На сложных уровнях диапазон шире."}},{"@type":"Question","name":"Какие уровни сложности есть в игре «Угадай число»?","acceptedAnswer":{"@type":"Answer","text":"Есть 6 уровней: Лёгкий (1–10), Средний (1–50), Сложный (1–100), Эксперт (1–500), Мастер (1–1000) и Легендарный (1–5000). Каждый уровень требует более продуманной стратегии, чтобы сузить поиск."}}]}]}</script>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 /* ── Level bar ── */
 .level-steps{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
@@ -119,9 +119,9 @@
     <div class="lang-switcher">
       <button class="lang-btn" id="langToggleBtn">🌐 <span id="currentLang">EN</span> ▾</button>
       <div class="lang-menu" id="langMenu">
-        <a data-lang="ar">🇸🇦 العربية</a><a data-lang="en">🇬🇧 English</a>
-        <a data-lang="fr">🇫🇷 Français</a><a data-lang="es">🇪🇸 Español</a>
-        <a data-lang="de">🇩🇪 Deutsch</a><a data-lang="ru">🇷🇺 Русский</a>
+        <a data-lang="ar" href="/ar/number-guess/">🇸🇦 العربية</a><a data-lang="en" href="/number-guess.html">🇬🇧 English</a>
+        <a data-lang="fr" href="/fr/number-guess/">🇫🇷 Français</a><a data-lang="es" href="/es/number-guess/">🇪🇸 Español</a>
+        <a data-lang="de" href="/de/number-guess/">🇩🇪 Deutsch</a><a data-lang="ru" href="/ru/number-guess/">🇷🇺 Русский</a>
       </div>
     </div>
   </div>
@@ -246,13 +246,13 @@
   <div class="card" style="margin-top:16px;">
     <div class="card-title" style="font-size:15px;">🎮 Другие игры</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <a href="car-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Гонки</a>
-      <a href="jump-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Игра-прыгалка</a>
-      <a href="memory-game.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Игра на память</a>
-      <a href="quick-math.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Быстрый счёт</a>
-      <a href="random-number.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎲 Случайное число</a>
-      <a href="reaction-test.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Тест реакции</a>
-      <a href="stopwatch.html" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⏱️ Секундомер</a>
+      <a href="ru/car-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🚗 Гонки</a>
+      <a href="ru/jump-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🦸 Игра-прыгалка</a>
+      <a href="ru/memory-game/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🧠 Игра на память</a>
+      <a href="ru/quick-math/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🔢 Быстрый счёт</a>
+      <a href="ru/random-number/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🎲 Случайное число</a>
+      <a href="ru/reaction-test/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⚡ Тест реакции</a>
+      <a href="ru/stopwatch/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">⏱️ Секундомер</a>
     </div>
   </div>
   <div class="card" style="margin-top:16px;">
