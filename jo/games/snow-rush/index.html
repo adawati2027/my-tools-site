@@ -329,6 +329,14 @@ html.sr-ltr .sr-up small{font-size:11px;}
 .sr-morebody>.sr-shieldrow,.sr-morebody>.sr-msn,.sr-morebody>.sr-pass{margin-top:6px;}
 .sr-morebody>.sr-btn{flex:0 0 auto;}
 .sr-btn{min-height:44px}.sr-shieldrow .sr-btn,.sr-up .sr-btn,.sr-nmf .sr-btn{min-height:44px}
+
+#srPassX{text-align:right;margin:4px 0 8px}
+.pk-h{font-weight:900;font-size:14px;margin:8px 0 5px;color:#ffe9a6}
+.pk-row{display:flex;flex-wrap:wrap;gap:6px}
+.pk-b{font:800 13px/1.2 inherit;font-family:inherit;color:#fff;background:rgba(10,24,70,.5);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 11px;cursor:pointer}
+.pk-b.on{background:linear-gradient(#ffd24a,#ffa21a);color:#3a2300;border-color:#fff}
+.pk-b.lock{opacity:.6;cursor:default}
+.pk-n{font-size:12.5px;font-weight:700;opacity:.9;margin:2px 0 6px}
 </style>
 </head>
 <body class="sr-full">
@@ -415,6 +423,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
     <div class="sr-ov" id="srPassOv"><div class="sr-panel">
       <h2>🛂 جواز السفر</h2>
       <div class="sr-hint" id="srPassSum"></div>
+      <div id="srPassX"></div>
       <ul id="srPassList"></ul>
       <button class="sr-btn ghost" id="srPassClose" type="button">رجوع</button>
     </div></div>
@@ -488,28 +497,26 @@ html.sr-ltr .sr-up small{font-size:11px;}
 <!--/seo-about-->
 </div></main>
 
-<footer class="footer" style="padding:28px;">
-  <div style="max-width:1160px;margin:0 auto;">
-    <div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a><a href="jo/">أدوات الأردن</a></div>
-    <div class="footer-copy-simple">© 2026 أدواتي</div>
-  </div>
-</footer>
+    <h2 class="card-title" style="font-size:17px;">✨ لعبة فرز الكرات: أرقام المستويات وقواعد الخسارة</h2>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:8px;">فرز الكرات لعبة ألغاز تناسب الاستراحات القصيرة. تنظر إلى ألوان البلاطات ثم تقرر أي أنبوب تفتح أولاً. تعمل في المتصفح بدون تحميل، ويُحفظ مستواك على جهازك.</p>
+    <h3 style="font-size:15px;margin-top:14px;">🛠️ خطوات سريعة</h3>
+    <ol style="font-size:14px;color:var(--text-muted);line-height:1.9;padding-right:18px;">
+      <li>انظر إلى ألوان البلاطات الأمامية في الأسفل قبل أن تلمس أي أنبوب.</li>
+      <li>افتح الأنبوب الذي تطابق كتله تلك الألوان، ودع الكرات تنزل نحو الحزام.</li>
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://adawati.space/jo/"},{"@type":"ListItem","position":2,"name":"الألعاب","item":"https://adawati.space/jo/games/"},{"@type":"ListItem","position":3,"name":"لعبة انزلاق الثلج","item":"https://adawati.space/jo/games/snow-rush/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُحفظ نتيجتي وعملاتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تُحفظ أفضل نتيجة وعملاتك ومشترياتك على جهازك."}}]},{"@type":"VideoGame","name":"لعبة انزلاق الثلج","inLanguage":"ar","genre":"Endless runner","url":"https://adawati.space/jo/games/snow-rush/","isAccessibleForFree":true,"gamePlatform":"Web browser"}]}
-</script>
-<script src="jo/games/snow-rush/sr-i18n.js?v=8"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://adawati.space/jo/"},{"@type":"ListItem","position":2,"name":"الألعاب","item":"https://adawati.space/jo/games/"},{"@type":"ListItem","position":3,"name":"لعبة انزلاق الثلج","item":"https://adawati.space/jo/games/snow-rush/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل لعبة انزلاق الثلج مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مجانية بالكامل وتعمل في المتصفح بدون تحميل."}},{"@type":"Question","name":"هل تُحفظ نتيجتي وعملاتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تُحفظ أفضل نتيجة وعملاتك ومشترياتك على جهازك."}},{"@type":"Question","name":"هل تعمل اللعبة على الجوال؟","acceptedAnswer":{"@type":"Answer","text":"نعم، صُمّمت للجوال أولاً بالسحب واللمس، وتعمل أيضاً بلوحة المفاتيح على الحاسوب."}}]},{"@type":"VideoGame","name":"لعبة انزلاق الثلج","inLanguage":"ar","genre":"Endless runner","url":"https://adawati.space/jo/games/snow-rush/","isAccessibleForFree":true,"gamePlatform":"Web browser"}]}</script>
+<script src="jo/games/snow-rush/sr-i18n.js?v=7"></script>
 <script src="jo/games/snow-rush/sr-audio.js?v=6"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=9"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=10"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=50"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=51"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>

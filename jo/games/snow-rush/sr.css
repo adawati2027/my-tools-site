@@ -269,3 +269,11 @@ html.sr-ltr .sr-up small{font-size:11px;}
 .sr-morebody>.sr-shieldrow,.sr-morebody>.sr-msn,.sr-morebody>.sr-pass{margin-top:6px;}
 .sr-morebody>.sr-btn{flex:0 0 auto;}
 .sr-btn{min-height:44px}.sr-shieldrow .sr-btn,.sr-up .sr-btn,.sr-nmf .sr-btn{min-height:44px}
+
+#srPassX{text-align:right;margin:4px 0 8px}
+.pk-h{font-weight:900;font-size:14px;margin:8px 0 5px;color:#ffe9a6}
+.pk-row{display:flex;flex-wrap:wrap;gap:6px}
+.pk-b{font:800 13px/1.2 inherit;font-family:inherit;color:#fff;background:rgba(10,24,70,.5);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 11px;cursor:pointer}
+.pk-b.on{background:linear-gradient(#ffd24a,#ffa21a);color:#3a2300;border-color:#fff}
+.pk-b.lock{opacity:.6;cursor:default}
+.pk-n{font-size:12.5px;font-weight:700;opacity:.9;margin:2px 0 6px}

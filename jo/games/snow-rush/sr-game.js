@@ -555,7 +555,8 @@ function crash() {
   if (raceSeed && SR.race) SR.race.finish(score);
 }
 function gameOver() {
-  state = 'over'; var nb = score > save.best; if (nb) save.best = score;
+  state = 'over'; var pb = save.best, nb = score > save.best; if (nb) save.best = score;
+  if (!raceSeed) perkToast(pb, save.best);
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
   var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1]; }
   if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
@@ -1048,9 +1049,40 @@ function setUI(name) {
 }
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
-function openPass() {
-  if (!CD) return; AU.ui();
-  var have = [], miss = [], i, c, n = CD.list.length;
+var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 50000], ['gold', 'الغروب الذهبي', 75000]];
+function picksLeft() { return (save.best >= 50000 ? 3 : 0) + (save.best >= 75000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
+function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
+function applyMap() { if (A.setMap) A.setMap(curMap()); }
+function perkToast(pb, nbst) {
+  var t = pb < 50000 && nbst >= 50000 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 75000 && nbst >= 75000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
+  if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
+}
+function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
+function perksHtml() {
+  var cur = curMap(), h = '<div class="pk-h">🗺️ الخريطة</div><div class="pk-row">', i, m, left = picksLeft(), seen = {}, miss = {}, c, cc, k;
+  for (i = 0; i < PMAPS.length; i++) { m = PMAPS[i]; h += save.best >= m[2] ? '<button type="button" class="pk-b' + (cur === m[0] ? ' on' : '') + '" data-map="' + m[0] + '">' + m[1] + '</button>' : '<span class="pk-b lock">🔒 ' + m[1] + ' · ' + fmt(m[2]) + '</span>'; }
+  h += '</div><div class="pk-h">🎁 اختيار دول لإكمال الجواز</div>';
+  for (i = 0; i < CD.list.length; i++) { c = CD.list[i]; if (!save.cities[c.cc + ':' + c.k]) miss[c.cc] = (miss[c.cc] || 0) + 1; }
+  if (left > 0) {
+    h += '<div class="pk-n">متبقّي لك ' + left + ' اختيار — اضغط على دولة لتختم كل مدنها</div><div class="pk-row">';
+    for (cc in miss) h += '<button type="button" class="pk-b" data-cc="' + cc + '">' + flag(cc) + ' ' + regionName(cc) + ' (' + miss[cc] + ')</button>';
+    if (!Object.keys(miss).length) h += '<span class="pk-n">جوازك مكتمل 🎉</span>';
+    h += '</div>';
+  } else h += '<div class="pk-n">عند ' + fmt(50000) + ' نقطة: 3 دول · عند ' + fmt(75000) + ': 5 دول</div>';
+  return h;
+}
+function perkClick(e) {
+  var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+  var mp = b.getAttribute('data-map'), cc = b.getAttribute('data-cc'), i, c, n = 0;
+  if (mp) { sv('sr_map', mp); applyMap(); AU.ui(); openPass(true); return; }
+  if (cc && picksLeft() > 0) {
+    for (i = 0; i < CD.list.length; i++) { c = CD.list[i]; if (c.cc === cc && !save.cities[c.cc + ':' + c.k]) { save.cities[c.cc + ':' + c.k] = 1; n++; } }
+    if (!n) return; sv('sr_picks', (+ld('sr_picks', 0) || 0) + 1); persist(); AU.gift(); updatePass(); openPass(true); toast('🛂 ختمتَ ' + n + ' مدن من ' + regionName(cc));
+  }
+}
+function openPass(quiet) {
+  if (!CD) return; if (quiet !== true) AU.ui();
+  var have = [], miss = [], i, c, n = CD.list.length; $('srPassX').innerHTML = perksHtml();
   for (i = 0; i < n; i++) { c = CD.list[i]; (save.cities[c.cc + ':' + c.k] ? have : miss).push(c); }
   $('srPassSum').textContent = 'زرتَ ' + have.length + ' من ' + n + ' مدينة · المتبقي ' + miss.length;
   function row(c, ok) { return '<li class="' + (ok ? 'yes' : 'no') + '"><span>' + flag(c.cc) + '</span><span>' + c.ar + '</span><span class="st">' + (ok ? 'ختم ✓' : 'لم تُزَر') + '</span></li>'; }
@@ -1460,7 +1492,7 @@ var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
 bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
-bind('srGiftBtn', openDaily); bind('srPass', openPass); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srShieldUsd', openShields); bind('srShieldsClose', closeShields); bind('srShPack0', function () { buyShieldPack(0); }); bind('srShPack1', function () { buyShieldPack(1); }); bind('srShPack2', function () { buyShieldPack(2); }); bind('srShKeyT', function () { var k = $('srShKey'); k.hidden = !k.hidden; }); bind('srShRedeem', redeemShields); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
+bind('srGiftBtn', openDaily); bind('srPass', openPass); $('srPassX').addEventListener('click', perkClick); applyMap(); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srShieldUsd', openShields); bind('srShieldsClose', closeShields); bind('srShPack0', function () { buyShieldPack(0); }); bind('srShPack1', function () { buyShieldPack(1); }); bind('srShPack2', function () { buyShieldPack(2); }); bind('srShKeyT', function () { var k = $('srShKey'); k.hidden = !k.hidden; }); bind('srShRedeem', redeemShields); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
 bind('srHome', function () { AU.ui(); AU.stopMusic(); toMenu(); AU.startMusic(); }); bind('srHome2', function () { AU.ui(); toMenu(); }); bind('srShare', shareScore);

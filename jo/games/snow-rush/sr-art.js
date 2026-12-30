@@ -12,7 +12,21 @@ var RAW = [
   { skyT: '#3b2a78', skyB: '#ff9566', mF: '#9a78b8', mN: '#7a5c9e', gA: '#ffe9e2', gB: '#f4d3dc', rA: '#fff3ee', rB: '#f6dbe0', bank: '#c48ab0', fog: '#ffb48f', tint: '#ffc9b0', sun: '#ffd27a', cap: '#ffe6ee', sunA: 1, starA: 0.15, sunY: 0.07, cloud: 0.55 },
   { skyT: '#050a22', skyB: '#1d2d6b', mF: '#33458a', mN: '#26356f', gA: '#b9ccf2', gB: '#a6bce8', rA: '#d3e2ff', rB: '#bdd0f7', bank: '#4c68b0', fog: '#1d2d6b', tint: '#8196d8', sun: '#e8efff', cap: '#c9d8ff', sunA: 0.0, starA: 1, sunY: 0.2, cloud: 0.15 }
 ];
-var PARSED = RAW.map(function (r) { var o = {}; KEYS.forEach(function (k) { o[k] = hex(r[k]); }); o.sunA = r.sunA; o.starA = r.starA; o.sunY = r.sunY; o.cloud = r.cloud; return o; });
+var MAPS = {
+  aurora: [
+    { skyT: '#1d4e89', skyB: '#9fe6d8', mF: '#7fb8c8', mN: '#5f9fb5', gA: '#eefcf8', gB: '#d7f3ec', rA: '#ffffff', rB: '#e3faf4', bank: '#7cc2b8', fog: '#b5eee2', tint: '#e6fff8', sun: '#e8ffd0', cap: '#ffffff', sunA: 1, starA: 0.1, sunY: 0.26, cloud: 0.6 },
+    { skyT: '#1b1f5e', skyB: '#58d6a6', mF: '#5a7fb8', mN: '#456aa0', gA: '#e3f8ff', gB: '#c8ecf5', rA: '#effcff', rB: '#d4f2f6', bank: '#4aa7a0', fog: '#6fe0b8', tint: '#b8ffe0', sun: '#c8ffb0', cap: '#e0fff4', sunA: 1, starA: 0.4, sunY: 0.08, cloud: 0.4 },
+    { skyT: '#020a1c', skyB: '#0e5a55', mF: '#1f5f78', mN: '#174a62', gA: '#b4e8e0', gB: '#9fdcd6', rA: '#cff7f0', rB: '#b6ece6', bank: '#238a82', fog: '#0e5a55', tint: '#74e8c8', sun: '#d8fff0', cap: '#bff5ea', sunA: 0, starA: 1, sunY: 0.2, cloud: 0.1 }
+  ],
+  gold: [
+    { skyT: '#f08a2c', skyB: '#ffe3a0', mF: '#d9a27a', mN: '#c0865f', gA: '#fff6e6', gB: '#f9e6c8', rA: '#fffaf0', rB: '#fbebd0', bank: '#e0a070', fog: '#ffd9a0', tint: '#ffe9c4', sun: '#fff0b0', cap: '#fffaf0', sunA: 1, starA: 0, sunY: 0.2, cloud: 0.6 },
+    { skyT: '#5a1f5e', skyB: '#ff7a3c', mF: '#a8587a', mN: '#8a4668', gA: '#ffe8d8', gB: '#f8cdb8', rA: '#fff1e4', rB: '#f8d6c0', bank: '#c8607a', fog: '#ff8f50', tint: '#ffb890', sun: '#ffc860', cap: '#ffe0d0', sunA: 1, starA: 0.2, sunY: 0.06, cloud: 0.5 },
+    { skyT: '#1a0a2e', skyB: '#7a2a52', mF: '#5a3070', mN: '#462660', gA: '#d8c0e8', gB: '#c8a8dc', rA: '#ead8f6', rB: '#d6bce8', bank: '#7a3a8a', fog: '#7a2a52', tint: '#c898e0', sun: '#ffd8f0', cap: '#e0c8f2', sunA: 0, starA: 1, sunY: 0.2, cloud: 0.15 }
+  ]
+};
+function parseRaw(raw) { return raw.map(function (r) { var o = {}; KEYS.forEach(function (k) { o[k] = hex(r[k]); }); o.sunA = r.sunA; o.starA = r.starA; o.sunY = r.sunY; o.cloud = r.cloud; return o; }); }
+var PARSED = parseRaw(RAW);
+function setMap(id) { PARSED = parseRaw(MAPS[id] || RAW); }
 var T = { names: ['day', 'dusk', 'night'] };
 function theme(phase) {
   var n = PARSED.length, p = ((phase % n) + n) % n, i = Math.floor(p), fr = p - i, s = ss((fr - 0.62) / 0.38);
@@ -591,6 +605,6 @@ function bubble(c, x, y, k, a, t) {
   c.strokeStyle = 'rgba(255,255,255,' + (0.7 * a) + ')'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.arc(x, cy, rx * 0.78, PI * 1.15, PI * 1.4); c.stroke();
 }
 
-SR.art = { theme: theme, T: T, SLEDS: SLEDS, HATS: HATS, PENS: PENS, OUTS: OUTS, TRAILS: TRAILS, cub: cub, aura: aura, ORB: ORB, drawSky: drawSky, drawMountains: drawMountains, drawGround: drawGround, drawPine: drawPine, drawRock: drawRock, drawIce: drawIce,
+SR.art = { theme: theme, setMap: setMap, T: T, SLEDS: SLEDS, HATS: HATS, PENS: PENS, OUTS: OUTS, TRAILS: TRAILS, cub: cub, aura: aura, ORB: ORB, drawSky: drawSky, drawMountains: drawMountains, drawGround: drawGround, drawPine: drawPine, drawRock: drawRock, drawIce: drawIce,
   drawBarrier: drawBarrier, drawRamp: drawRamp, drawBeast: drawBeast, drawCoin: drawCoin, drawOrb: drawOrb, drawIcon: drawIcon, hero: hero, bubble: bubble, drawHalo: drawHalo, ell: ell, rr: rr, poly: poly };
 })(window.SR = window.SR || {});
