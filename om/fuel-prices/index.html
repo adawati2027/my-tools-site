@@ -61,8 +61,9 @@
 
   <div class="card">
     <div class="card-icon" style="background:#fff7ed;">⛽</div>
-    <h1 class="card-title" id="pageTitle">...</h1>
-    <div class="card-subtitle" id="pageSubtitle">...</div>
+    <h1 class="card-title" id="pageTitle">أسعار المحروقات في عمان 🇴🇲</h1>
+    <div class="card-subtitle" id="pageSubtitle">نوفمبر 2026 — أسعار رسمية منظّمة</div>
+    <p id="staticIntro" style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:12px;">تعرض هذه الصفحة أسعار البنزين والديزل في سلطنة عُمان بعملة البلد (الريال العُماني) لكل لتر، وتتيح لك حساب تكلفة أي رحلة بالسيارة. أسعار الوقود في عُمان منظّمة وتُراجَع شهرياً عبر لجنة حكومية، لذلك قد يتغيّر السعر من شهر إلى آخر. لحساب تكلفة رحلتك أدخل المسافة بالكيلومتر واستهلاك سيارتك بلتر لكل 100 كم، ثم اختر نوع الوقود ليظهر لك التقدير وعدد اللترات المطلوبة. الأرقام تقديرية ولا تشمل تغيّر الاستهلاك بحسب السرعة والطريق وحمولة السيارة، وللسعر المعتمد راجع الجهة الرسمية أو المحطة مباشرة.</p>
     <div class="divider"></div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">
@@ -73,12 +74,12 @@
   </div>
 
   <div class="card" style="margin-top:16px;">
-    <div class="card-title" style="font-size:15px;" id="calcTitle">...</div>
+    <div class="card-title" style="font-size:15px;" id="calcTitle">🧮 حاسبة تكلفة الوقود لرحلتك</div>
     <div class="row" style="margin-top:10px;">
-      <div><label id="distanceLbl">...</label><input type="number" inputmode="decimal" id="distance" placeholder="0" min="0" step="any"></div>
-      <div><label id="consumptionLbl">...</label><input type="number" inputmode="decimal" id="consumption" placeholder="0" min="0" step="any"></div>
+      <div><label id="distanceLbl">المسافة (كم)</label><input type="number" inputmode="decimal" id="distance" placeholder="0" min="0" step="any"></div>
+      <div><label id="consumptionLbl">استهلاك السيارة (لتر/100كم)</label><input type="number" inputmode="decimal" id="consumption" placeholder="0" min="0" step="any"></div>
     </div>
-    <label id="fuelTypeLbl">...</label>
+    <label id="fuelTypeLbl">نوع الوقود</label>
     <select id="fuelType" style="width:100%;padding:10px;font-size:15px;border:1px solid var(--border);border-radius:8px;">
       <option value="0.229" data-key="opt_m91">بنزين M91</option>
       <option value="0.239" data-key="opt_m95">بنزين M95</option>
@@ -93,16 +94,16 @@
   </div>
 
   <div class="card" style="margin-top:16px;">
-    <div class="card-title" style="font-size:15px;" id="infoTitle">...</div>
+    <div class="card-title" style="font-size:15px;" id="infoTitle">📌 معلومات مهمة</div>
     <div style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:8px;">
-      <p id="sourceNote">...</p>
-      <p style="margin-top:8px;"><strong id="sourceLbl">...</strong> <a href="https://www.globalpetrolprices.com/Oman/gasoline_prices/" target="_blank" rel="noopener" style="color:var(--primary);">GlobalPetrolPrices.com</a> · <a href="https://www.gdnonline.com/Details/345150" target="_blank" rel="noopener" style="color:var(--primary);">Oman Observer / gdnonline.com</a></p>
-      <p style="margin-top:8px;font-size:12px;" id="lastUpdateLbl">...</p>
+      <p id="sourceNote">أسعار ثابتة منذ أبريل 2026 بحسب آخر المصادر المتاحة، ولم نجد إعلاناً رسمياً بتغييرها في نوفمبر (نظام مراجعة شهري تديره لجنة حكومية بوزارة الطاقة والمعادن)</p>
+      <p style="margin-top:8px;"><strong id="sourceLbl">المصادر:</strong> <a href="https://www.globalpetrolprices.com/Oman/gasoline_prices/" target="_blank" rel="noopener" style="color:var(--primary);">GlobalPetrolPrices.com</a> · <a href="https://www.gdnonline.com/Details/345150" target="_blank" rel="noopener" style="color:var(--primary);">Oman Observer / gdnonline.com</a></p>
+      <p style="margin-top:8px;font-size:12px;" id="lastUpdateLbl">آخر تحديث: نوفمبر 2026</p>
     </div>
   </div>
 
   <div style="margin-top:16px;text-align:center;">
-    <strong id="otherToolsLbl">...</strong>
+    <strong id="otherToolsLbl">أدوات عمان الأخرى:</strong>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
       <a href="om/weather/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🌤️ الطقس</a>
       <a href="om/prayer-times/" style="font-size:13px;padding:8px 14px;background:var(--surface-2);color:var(--text);text-decoration:none;border-radius:8px;">🕌 مواقيت الصلاة</a>
