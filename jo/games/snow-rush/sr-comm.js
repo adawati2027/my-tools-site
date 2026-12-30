@@ -121,6 +121,25 @@ function render() {
   if (live && ls('sr_comm_open') !== c.c) { ls('sr_comm_open', c.c); el.open = true; }
 }
 
+function overBtn() {
+  var ov = $('srOver'); if (!ov || !ov.classList.contains('on')) return;
+  var b = $('srIgBtn'), sy = SR.sync, uid = sy && sy.uid ? sy.uid() : '';
+  var done = !!(uid && (ls('sr_igclaim_' + uid) || (sy.igGot && sy.igGot())));
+  if (done) { if (b) b.hidden = true; return; }
+  if (!b) {
+    var ref = $('srInvBtn2'); if (!ref || !ref.parentNode) return;
+    b = document.createElement('button'); b.id = 'srIgBtn'; b.type = 'button'; b.className = 'sr-btn ghost sm'; b.style.marginBottom = '8px';
+    ref.parentNode.insertBefore(b, ref);
+    b.addEventListener('click', function () {
+      var t = +ls('sr_ig_t') || 0;
+      if (!t) { ls('sr_ig_t', Date.now()); ga('sr_comm_follow', { campaign: S.cfg ? S.cfg.c : '', from: 'over' }); window.open(IG, '_blank'); setTimeout(overBtn, 600); return; }
+      claim(); setTimeout(overBtn, 1500);
+    });
+  }
+  b.hidden = false;
+  b.textContent = (+ls('sr_ig_t') ? '✅ تابعت؟ استلم ١٠٬٠٠٠ عملة' : '📸 تابعنا على إنستغرام واربح ١٠٬٠٠٠ عملة') + (S.cfg && !S.cfg.off ? ' · ' + S.cfg.f + '/' + S.cfg.g : '');
+}
+if ($('srOver') && window.MutationObserver) new MutationObserver(overBtn).observe($('srOver'), { attributes: true, attributeFilter: ['class'] });
 ['srRace', 'srInv'].forEach(function (id) {
   var n = $(id);
   if (n && window.MutationObserver) new MutationObserver(syncLobby).observe(n, { attributes: true, attributeFilter: ['class'] });
