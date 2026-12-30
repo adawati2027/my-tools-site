@@ -557,12 +557,14 @@ function crash() {
 function gameOver() {
   state = 'over'; var nb = score > save.best; if (nb) save.best = score;
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
+  var hiB = !raceSeed && score >= 45000 ? Math.min(5000, 1500 + 500 * Math.floor((score - 45000) / 10000)) : 0; run.coins += hiB;
   save.coins += run.coins; var msR = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) msR += MS[msN++][1]; if (msR) { save.ms = msN; save.coins += msR; } persist();
   if (SR.sync) { SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields }); if (msR) SR.sync.milestone(msN, msR); }
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
   if (SR.board) SR.board.onOver(nb, score);
