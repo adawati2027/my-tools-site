@@ -1064,7 +1064,7 @@ function perksHtml() {
   h += '</div><div class="pk-h">🎁 اختيار دول لإكمال الجواز</div>';
   for (i = 0; i < CD.list.length; i++) { c = CD.list[i]; if (!save.cities[c.cc + ':' + c.k]) miss[c.cc] = (miss[c.cc] || 0) + 1; }
   if (left > 0) {
-    h += '<div class="pk-n">متبقّي لك ' + left + ' اختيار — اضغط على دولة لتختم كل مدنها</div><div class="pk-row">';
+    h += '<div class="pk-n">متبقّي لك ' + left + ' اختيار — اضغط على دولة لتختم كل مدنها</div><div class="pk-row cc">';
     for (cc in miss) h += '<button type="button" class="pk-b" data-cc="' + cc + '">' + flag(cc) + ' ' + regionName(cc) + ' (' + miss[cc] + ')</button>';
     if (!Object.keys(miss).length) h += '<span class="pk-n">جوازك مكتمل 🎉</span>';
     h += '</div>';
