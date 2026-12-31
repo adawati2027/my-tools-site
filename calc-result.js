@@ -9,10 +9,10 @@ var MAP={
 '/ar/percentage-calculator/':['res1','res2','res3']
 };
 var ids=MAP[P];if(!ids||!window.MutationObserver)return;
-var fired=false;
+var fired=false,touched=false;['input','change','click','keydown','touchstart'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true,once:true})});
 function shown(e){return !e.hidden&&getComputedStyle(e).display!=='none'}
 function fire(){
-if(fired)return;fired=true;
+if(fired||!touched)return;fired=true;
 try{if(window.gtag)window.gtag('event','calc_result',{page_path:location.pathname,transport_type:'beacon'})}catch(x){}
 }
 function start(){
