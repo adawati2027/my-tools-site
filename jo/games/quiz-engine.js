@@ -1677,7 +1677,7 @@ function initSoloMode() {
 let soloStartPending = false;
 const AUTO_OPEN_QUIZZES = ['science-quiz', 'english-quiz', 'animals-quiz', 'culture-quiz', 'arabic-proverbs-quiz'];
 function pinQuestionFromUrl() {
-  const m = /[?&]q=(d+)/.exec(location.search); if (!m) return;
+  const m = /[?&]q=([0-9]+)/.exec(location.search); if (!m) return;
   const src = QUESTIONS[parseInt(m[1], 10) - 1]; if (!src) return;
   const order = shuffle(src.opts.map(function(_, i) { return i; }));
   const item = { q: src.q, opts: order.map(function(i) { return src.opts[i]; }), correct: order.indexOf(src.correct) };
