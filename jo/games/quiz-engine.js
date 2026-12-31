@@ -1520,6 +1520,7 @@ function loadQuestion() {
 function selectAnswer(i, btn) {
   if (answered) return;
   answered = true;
+  if (soloStartPending) { soloStartPending = false; if (typeof gtag === 'function') gtag('event', 'quiz_solo_start', { game_id: QUIZ_CONFIG.gameId, auto_open: 1 }); }
   clearQuestionTimer();
   const q = activeQuestions[currentQ];
   const allButtons = document.querySelectorAll('#optionsArea button');
@@ -1663,7 +1664,7 @@ function initSoloMode() {
   btn.id = 'soloStartBtn';
   btn.textContent = st('btn');
   btn.style.cssText = 'width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:800;cursor:pointer;';
-  btn.onclick = startSolo;
+  btn.onclick = function() { startSolo(); };
   box.appendChild(btn);
   area.parentNode.insertBefore(box, area);
   const sep = document.createElement('div');
@@ -1673,16 +1674,31 @@ function initSoloMode() {
   area.parentNode.insertBefore(sep, area);
 }
 
-function startSolo() {
+let soloStartPending = false;
+const AUTO_OPEN_QUIZZES = ['science-quiz', 'english-quiz', 'animals-quiz', 'culture-quiz', 'arabic-proverbs-quiz'];
+function pinQuestionFromUrl() {
+  const m = /[?&]q=(d+)/.exec(location.search); if (!m) return;
+  const src = QUESTIONS[parseInt(m[1], 10) - 1]; if (!src) return;
+  const order = shuffle(src.opts.map(function(_, i) { return i; }));
+  const item = { q: src.q, opts: order.map(function(i) { return src.opts[i]; }), correct: order.indexOf(src.correct) };
+  if (src.img) item.img = src.img;
+  activeQuestions = [item].concat(activeQuestions.filter(function(a) { return a.q !== src.q; })).slice(0, activeQuestions.length);
+}
+
+function startSolo(auto) {
   soloMode = true; challengeMode = false; challengeId = null;
   pickQuestions();
+  if (auto === true) pinQuestionFromUrl();
   ['soloBox', 'soloSep', 'challengeStartArea', 'resultArea'].forEach(function(id) {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
   currentQ = 0; score = 0; quizStartTime = Date.now();
   document.getElementById('quizArea').style.display = 'block';
   loadQuestion();
-  if (typeof gtag === 'function') gtag('event', 'quiz_solo_start', { game_id: QUIZ_CONFIG.gameId });
+  if (auto === true) {
+    soloStartPending = true;
+    if (typeof gtag === 'function') gtag('event', 'quiz_q1_view', { game_id: QUIZ_CONFIG.gameId, transport_type: 'beacon' });
+  } else if (typeof gtag === 'function') gtag('event', 'quiz_solo_start', { game_id: QUIZ_CONFIG.gameId });
 }
 
 function showSoloExtras() {
@@ -1767,6 +1783,7 @@ if (urlChallengeId) {
   initCategorySelector();
   initDifficultySelector();
   initSoloMode();
+  if (AUTO_OPEN_QUIZZES.indexOf(QUIZ_CONFIG.gameId) !== -1 && document.getElementById('soloBox')) startSolo(true);
   renderChallengeHistory();
   startChallengeHistorySync();
 }
