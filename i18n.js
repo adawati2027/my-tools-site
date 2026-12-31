@@ -259,6 +259,9 @@ window.__ui = function(k, n) {
   } catch (e) {}
 })();
 
+// TEMP update marker (mirroring freeze test)
+(function(){try{if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return;var go=function(){var d=document.createElement('div');d.textContent='✅ تحديث 2';d.style.cssText='position:fixed;top:60px;left:8px;z-index:2147483647;background:#16a34a;color:#fff;font:700 14px sans-serif;padding:6px 12px;border-radius:20px;pointer-events:none';document.body.appendChild(d)};if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catch(e){}})();
+
 // Native app ads go through AdMob instead (see block above for why). Uses
 // Google's UMP flow (requestConsentInfo -> showConsentForm if required) so
 // EU/UK users get the same consent gate as the web version, handled by
