@@ -274,7 +274,8 @@ body.tv .gm-act,body.tv #qBack,body.tv #qPause,body.tv #qRev,body.tv #qShow,body
   </section>
   <div class="tv-pop" id="tvPop" hidden><div class="tv-card" role="dialog" aria-label="العرض على التلفزيون">
     <h3>📺 العرض على التلفزيون</h3>
-    <p>افتحوا متصفح التلفزيون واكتبوا:</p>
+    <button type="button" id="tvCast" hidden>📡 إرسال إلى التلفزيون (Chromecast)</button>
+    <p id="tvAlt">أو من متصفح التلفزيون اكتبوا:</p>
     <div class="tv-url">adawati.space/tv</div>
     <p>ثم أدخلوا الرمز:</p>
     <div class="tv-code" id="tvCode">-----</div>
@@ -881,6 +882,8 @@ function tvStart(){
   var c=lsGet('tc_tv_room');if(!(typeof c==='string'&&c.length===5))c='';
   if(!c){var a=new Uint8Array(5),AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';c='';(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<5;i++)c+=AL[a[i]%AL.length]}
   $('tvCode').textContent=c;
+  var cb=$('tvCast');cb.hidden=!window.PresentationRequest;
+  cb.onclick=function(){try{new PresentationRequest([location.origin+'/jo/games/who-is-smarter/?tv='+c]).start().then(function(){msg.textContent='تم الإرسال. اللعب من هذا الجوال.'}).catch(function(e){if(e&&e.name!=='NotAllowedError')msg.textContent='لم يُعثر على تلفزيون يدعم Chromecast على نفس الشبكة.'})}catch(e){msg.textContent='جهازكم لا يدعم الإرسال.'}};
   tvDb().then(function(db){
     var ref=db.collection('rooms').doc(c);
     return ref.get().then(function(d){
