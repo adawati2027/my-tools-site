@@ -240,6 +240,17 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 .tc-how p{font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:8px}
 @media (max-width:380px){.q-text{font-size:20px}.q-opts{grid-template-columns:minmax(0,1fr)}.pl{font-size:17px}.tc-hero h1{font-size:26px}}
 @media (max-width:420px){.gm-top b{display:none}.gm-top{justify-content:center}.gm-turn{flex:1 1 100%;justify-content:center}.gm-act{width:100%;justify-content:space-between}}
+.tv-pop{position:fixed;inset:0;z-index:10300;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.tv-pop[hidden]{display:none}
+.tv-card{background:#fff;color:#0f172a;border-radius:20px;padding:22px 20px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.tv-card h3{margin:0;font-size:20px}.tv-card p{margin:0;font-size:15px;line-height:1.7}
+.tv-code{font-size:44px;font-weight:900;letter-spacing:8px;direction:ltr;background:#eef2ff;border-radius:14px;padding:10px 0;color:#1d4ed8}
+.tv-url{font-weight:900;direction:ltr;font-size:18px;color:#1d4ed8}
+.tv-card button{min-height:48px;border:none;border-radius:100px;background:#1d4ed8;color:#fff;font:800 16px inherit;font-family:inherit;cursor:pointer}
+#tvWait{text-align:center;padding:40px 16px}#tvWait input{font:900 34px inherit;font-family:inherit;letter-spacing:8px;text-align:center;direction:ltr;width:260px;max-width:90%;padding:10px;border:2px solid #2563eb;border-radius:14px;text-transform:uppercase}
+#tvWait button{display:block;margin:16px auto 0;min-height:56px;padding:0 36px;border:none;border-radius:100px;background:#1d4ed8;color:#fff;font:900 20px inherit;font-family:inherit;cursor:pointer}
+body.tv *{pointer-events:none!important;cursor:none}body.tv #tvWait *{pointer-events:auto!important;cursor:auto}
+body.tv .gm-act,body.tv #qBack,body.tv #qPause,body.tv #qRev,body.tv #qShow,body.tv .q-secret button,body.tv #sEnd button,body.tv #tcCta,body.tv .page-header,body.tv .js-mute{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -254,6 +265,22 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
 
 <main><div class="tool-page tc">
   <div class="page-header"><a href="jo/games/" data-i18n="back">← الألعاب</a></div>
+
+  <section id="tvWait" hidden>
+    <h1>مين الأذكى؟</h1>
+    <p id="tvWaitP">اكتبوا الرمز الظاهر على الجوال</p>
+    <input id="tvIn" type="text" maxlength="5" autocomplete="off" aria-label="رمز التلفزيون">
+    <button type="button" id="tvGo">اتصال</button>
+  </section>
+  <div class="tv-pop" id="tvPop" hidden><div class="tv-card" role="dialog" aria-label="العرض على التلفزيون">
+    <h3>📺 العرض على التلفزيون</h3>
+    <p>افتحوا متصفح التلفزيون واكتبوا:</p>
+    <div class="tv-url">adawati.space/tv</div>
+    <p>ثم أدخلوا الرمز:</p>
+    <div class="tv-code" id="tvCode">-----</div>
+    <p id="tvMsg">اللعب كله من هذا الجوال، والتلفزيون للعرض فقط.</p>
+    <button type="button" id="tvClose">تم</button>
+  </div></div>
 
   <section id="sSetup">
     <div class="tc-hero">
@@ -303,7 +330,7 @@ html[dir=rtl] .q-pts{border-radius:0 14px 0 14px}
       <div class="gm-top">
         <b>مين الأذكى؟</b>
         <span class="gm-turn" id="tcTurn"></span>
-        <span class="gm-act"><button type="button" class="mb js-mute" aria-label="الصوت">🔊</button><button type="button" class="t" id="tcFinish">إنهاء اللعبة</button><button type="button" class="t" id="tcExit">خروج</button></span>
+        <span class="gm-act"><button type="button" class="mb js-mute" aria-label="الصوت">🔊</button><button type="button" class="t" id="tcTv">📺 تلفزيون</button><button type="button" class="t" id="tcFinish">إنهاء اللعبة</button><button type="button" class="t" id="tcExit">خروج</button></span>
       </div>
       <div class="gm-board" id="tcBoard"></div>
       <div class="gm-bar" id="tcBar"></div>
@@ -401,7 +428,7 @@ var DEF_CATS=['general-quiz','charades','logo-quiz','world-flags','jordan-quiz',
 var VALS=[200,400,600],KEY='tc_state_v4',PREF='tc_pref_v3';
 var $=function(id){return document.getElementById(id)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+function ga(n,p){try{if(!TV&&window.gtag)gtag('event',n,p||{})}catch(e){}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -419,6 +446,8 @@ pref.cats=(pref.cats||DEF_CATS).filter(function(s){return CATS.some(function(c){
 if(!pref.cats.length)pref.cats=DEF_CATS.slice();
 pref.life=pref.life||[0,1,2,3].map(function(){return ['two','call','swap']});
 var G=null,cur=null;
+var TV=/[?&]tv=/.test(location.search);
+if(TV)pref.mute=true;
 
 /* ---------- sound ---------- */
 var AC=null;
@@ -445,7 +474,7 @@ $('qPause').innerHTML=svg('ui_pause');
 $('qCallI').innerHTML=svg('lf_call');
 
 /* ---------- setup ---------- */
-function show(id){document.body.classList.toggle('tc-wide',id==='sBoard');['sSetup','sBoard','sEnd'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0);var m=document.querySelector('main');if(m)m.scrollTop=0}
+function show(id){document.body.classList.toggle('tc-wide',id==='sBoard');['sSetup','sBoard','sEnd','tvWait'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0);var m=document.querySelector('main');if(m)m.scrollTop=0}
 function renderNames(){
   var box=$('tcNames');box.textContent='';
   for(var i=0;i<pref.n;i++){
@@ -735,7 +764,7 @@ function finish(){
   });
   var native=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();
   $('tcCta').hidden=!!native;
-  show('sEnd');ga('team_finish',{teams:G.teams.length,top:top,tie:winners.length>1});document.dispatchEvent(new CustomEvent('adw:engaged',{detail:'team_finish'}));
+  show('sEnd');ga('team_finish',{teams:G.teams.length,top:top,tie:winners.length>1});if(!TV)document.dispatchEvent(new CustomEvent('adw:engaged',{detail:'team_finish'}));
   SFX.win();confetti();
   G.result={title:title,top:top};
 }
@@ -812,6 +841,97 @@ function confetti(){
     ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
     if(Date.now()-t1<4500)fxRaf=requestAnimationFrame(f);else stopFx();
   })();
+}
+
+/* ---------- TV second screen (phone controls, TV displays) ---------- */
+var FBC={apiKey:'AIzaSyAO8ZKfiaKlqTIw8xUfEp5xHFy0ilBztKQ',authDomain:'adawati-challenges.firebaseapp.com',projectId:'adawati-challenges',appId:'1:360902823980:web:bd85f87de77dcfc315c189'},FBU='https://www.gstatic.com/firebasejs/10.13.2/',tvdb=null;
+function ldS(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function tvDb(){
+  if(tvdb)return Promise.resolve(tvdb);
+  return Promise.resolve(typeof firebase==='undefined'?ldS(FBU+'firebase-app-compat.js'):0)
+    .then(function(){return typeof firebase.firestore==='function'?0:ldS(FBU+'firebase-firestore-compat.js')})
+    .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);tvdb=firebase.firestore();return tvdb});
+}
+var tvRef=null,tvT=0,tvLast='';
+function tvSnap(){
+  var v=!$('sEnd').hidden?'end':!$('tcQ').hidden?'q':!$('sBoard').hidden?'board':'setup';
+  if(!G||v==='setup')return{v:'setup'};
+  var o={v:v,G:{turn:G.turn,left:G.left,teams:G.teams.map(function(t){return{n:t.n,s:t.s,L:t.L}}),cats:G.cats.map(function(c){return{s:c.s,t:c.t.map(function(x){return x?x.r:-2})}})}};
+  if(v==='q'&&cur){
+    var q=cur.q,ch=q.w!=null;
+    o.ci=cur.ci;o.ti=cur.ti;o.pv=cur.v;o.fl=cur.fl;o.rv=revealed?1:0;o.run=run?1:0;
+    o.ms=acc+(run?Date.now()-t0:0);o.ce=callEnd>Date.now()?callEnd-Date.now():0;
+    o.q=ch?{w:1}:{q:q.q,o:q.o,i:q.i};
+    if(revealed){o.aw=ch?q.w:q.o[q.c];if(!ch)o.c=q.c}
+  }
+  return o;
+}
+function pubTV(){
+  if(!tvRef)return;
+  clearTimeout(tvT);
+  tvT=setTimeout(function(){
+    var s=JSON.stringify(tvSnap());
+    if(s.length>3900)return;
+    var key=s.replace(/"ms":\d+,?/,'');if(key===tvLast)return;tvLast=key;
+    tvRef.update({state:s,status:'playing',updatedAt:Date.now()}).catch(function(){tvLast=''});
+  },150);
+}
+function tvStart(){
+  var msg=$('tvMsg');$('tvPop').hidden=false;
+  var c=lsGet('tc_tv_room');if(!(typeof c==='string'&&c.length===5))c='';
+  if(!c){var a=new Uint8Array(5),AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';c='';(window.crypto||window.msCrypto).getRandomValues(a);for(var i=0;i<5;i++)c+=AL[a[i]%AL.length]}
+  $('tvCode').textContent=c;
+  tvDb().then(function(db){
+    var ref=db.collection('rooms').doc(c);
+    return ref.get().then(function(d){
+      if(d.exists)return ref;
+      return ref.set({game:'xo',hostId:'tvmirror',hostName:'tv',status:'lobby',state:'{}',createdAt:Date.now(),updatedAt:Date.now()}).then(function(){return ref});
+    });
+  }).then(function(ref){tvRef=ref;lsSet('tc_tv_room',c);tvLast='';pubTV();ga('tv_start');$('tcTv').textContent='📺 متصل'})
+  .catch(function(){msg.textContent='تعذّر الاتصال. تحقّقوا من الإنترنت وحاولوا مرة ثانية.'});
+}
+function tvListen(code){
+  $('tvWaitP').textContent='جارٍ الاتصال…';
+  tvDb().then(function(db){
+    db.collection('rooms').doc(code).onSnapshot(function(d){
+      if(!d.exists){$('tvWaitP').textContent='الرمز غير صحيح. اكتبوه كما يظهر على الجوال.';show('tvWait');return}
+      var s=null;try{s=JSON.parse(d.data().state)}catch(e){}
+      tvApply(s);
+    },function(){$('tvWaitP').textContent='تعذّر الاتصال. أعيدوا المحاولة.';show('tvWait')});
+  }).catch(function(){$('tvWaitP').textContent='تعذّر الاتصال. أعيدوا المحاولة.';show('tvWait')});
+}
+var tvEnded=false;
+function tvApply(s){
+  if(!s||!s.v||s.v==='setup'||!s.G){closeQ();stopFx();tvEnded=false;$('tvIn').hidden=true;$('tvGo').hidden=true;$('tvWaitP').textContent='متصل ✅ بانتظار بدء اللعبة على الجوال';show('tvWait');return}
+  G={teams:s.G.teams,turn:s.G.turn,left:s.G.left,fl:{},cats:s.G.cats.map(function(c){return{s:c.s,t:c.t.map(function(r){return r===-2?null:{r:r}})}})};
+  if(s.v==='end'){closeQ();if(!tvEnded){tvEnded=true;finish()}return}
+  if(tvEnded){tvEnded=false;stopFx()}
+  renderBoard();show('sBoard');
+  if(s.v==='board'){closeQ();return}
+  var ch=!!s.q.w,qq=ch?{w:s.aw||''}:s.q;if(!ch&&s.c!=null)qq.c=s.c;
+  cur={ci:s.ci,ti:s.ti,v:s.pv,tier:s.ti>>1,q:qq,fl:s.fl||{},ready:true,key:s.ci+'-'+s.ti};
+  revealed=!!s.rv;run=!!s.run;acc=s.ms||0;t0=Date.now();callEnd=s.ce?Date.now()+s.ce:0;
+  $('tcQ').hidden=false;document.body.style.overflow='hidden';
+  renderQ();
+  if(revealed){
+    var a=$('qAns');a.textContent=(ch?'الكلمة: ':'الإجابة: ')+s.aw;a.hidden=false;
+    [].forEach.call($('qOpts').children,function(d,k){if(k===s.c)d.classList.add('ok')});
+  }
+  clearInterval(tm);tm=setInterval(tick,250);tick();
+}
+if(TV){
+  document.body.classList.add('tv');
+  var zz=innerWidth>=1500?1.3:innerWidth>=1100?1.15:1;if(zz>1)document.documentElement.style.zoom=zz;
+  var tvc='';try{tvc=(new URLSearchParams(location.search).get('tv')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}catch(e){}
+  var go=function(){var c=$('tvIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4)return;$('tvIn').hidden=true;$('tvGo').hidden=true;tvListen(c)};
+  $('tvGo').onclick=go;$('tvIn').onkeydown=function(e){if(e.key==='Enter')go()};
+  show('tvWait');
+  if(tvc.length>=4){$('tvIn').value=tvc;go()}
+}else{
+  $('tcTv').onclick=tvStart;$('tvClose').onclick=function(){$('tvPop').hidden=true};
+  var tvOb=new MutationObserver(pubTV);
+  ['sBoard','sEnd','tcQ','qAns','qRev','qWho','qRules'].forEach(function(id){tvOb.observe($(id),{attributes:true,attributeFilter:['hidden']})});
+  ['tcBar','qSide','qPause','tcBoard'].forEach(function(id){tvOb.observe($(id),{childList:true})});
 }
 
 /* ---------- resume + init ---------- */
