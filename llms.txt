@@ -1,6 +1,6 @@
 # أدواتي — Adawati Tools
 
-> Free Arabic-first online tools for Oman and the Arab world. 29 tools covering finance, health, files, images, and games. Available in 6 languages (Arabic, English, French, Spanish, German, Russian). No login required, fully client-side, privacy-first.
+> Free Arabic-first online tools for Oman and the Arab world. hundreds of calculators, converters, quizzes and games covering finance, health, files, images, study and games. Available in 6 languages (Arabic, English, French, Spanish, German, Russian). No login required, fully client-side, privacy-first.
 
 ## Finance & Salary Tools (Oman)
 - [End of Service Calculator](https://adawati.space/end-of-service.html): Oman end-of-service gratuity calculator per Article 61 of the updated Labour Law. Covers Omani nationals (SPF) and expats. Compares old vs new system.
@@ -43,6 +43,27 @@
 - [Car Game](https://adawati.space/car-game.html): Browser-based car dodging game.
 - [Jump Game](https://adawati.space/jump-game.html): Side-scrolling jump game.
 - [Kids Learn](https://adawati.space/kids-learn.html): Educational tool for children — letters, numbers, colors.
+
+## Jordan (Arabic, simple Modern Standard Arabic)
+Jordan hub: https://adawati.space/jo/ — calculators, student tools and quizzes for Jordan. Calculators are estimates; each page links the official source.
+- [University GPA](https://adawati.space/jo/calculators/university-gpa/): Jordanian university GPA calculator.
+- [Tawjihi average](https://adawati.space/jo/calculators/tawjihi-average/): Tawjihi (general secondary) average calculator; [target planner](https://adawati.space/jo/calculators/tawjihi-target/).
+- [Net salary](https://adawati.space/jo/calculators/net-salary/): Gross-to-net salary with social security and income tax.
+- [Social security](https://adawati.space/jo/calculators/social-security/) and [pension](https://adawati.space/jo/calculators/social-security-pension/): Estimates for Jordan Social Security.
+- [Income tax](https://adawati.space/jo/calculators/income-tax/): Jordan income tax estimate.
+- [Zakat](https://adawati.space/jo/calculators/zakat/), [car cost](https://adawati.space/jo/calculators/car-cost/), [rent vs buy](https://adawati.space/jo/calculators/rent-vs-buy/), [wedding cost](https://adawati.space/jo/calculators/wedding-cost/).
+- [Hourly wage](https://adawati.space/jo/tools/hourly-wage/), [days to payday](https://adawati.space/jo/tools/days-to-payday/), [cash vs installment](https://adawati.space/jo/tools/cash-vs-installment/), [job offer compare](https://adawati.space/jo/tools/job-offer-compare/).
+- [Students hub](https://adawati.space/jo/students/): bachelor and masters guides, what can I study, credit-hours planner, absence calculator, scholarships.
+- [Quizzes and games](https://adawati.space/jo/games/): 20+ Arabic quizzes (general, Jordan, science, geography, proverbs, Islamic history), Wordle, Snow Rush, Water Sort.
+
+## Keyboard layout fixer
+- [Keyboard layout fixer (Arabic/English)](https://adawati.space/ar/keyboard-layout-fixer/): Converts text typed with the wrong keyboard layout (for example hgsghl ugd;l becomes السلام عليكم) in both directions, plus translation. Runs in the browser; nothing is sent to a server. How the key table works: https://dev.to/adawati_43/why-hgsghl-ugdl-is-arabic-the-keyboard-as-a-lookup-table-18an
+
+## Apps
+- Android: Google Play, package space.adawati.app; iOS: App Store id6824287485. Free.
+
+## Languages
+Arabic, English, French, Spanish, German, Russian variants live under /ar/, /fr/, /es/, /de/, /ru/.
 
 ## About
 - [About Adawati](https://adawati.space/about.html): About this free Arabic tool collection.
