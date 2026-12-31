@@ -242,6 +242,7 @@ function showOverlay(kind){
   if (kind === 'win'){
     try { localStorage.setItem('adawati_marble_level', String(level + 1)); } catch (e) {}
     if (window.gtag) gtag('event', 'marble_level_win', { level: level });
+    try { var wn = (+sessionStorage.getItem('adw_marble_wins') || 0) + 1; sessionStorage.setItem('adw_marble_wins', String(wn)); if (wn === 3) document.dispatchEvent(new CustomEvent('adw:engaged', { detail: 'marble_win3' })); } catch (e) {}
     if (window.MarbleBoard) window.MarbleBoard.onWin();
   }
 }
