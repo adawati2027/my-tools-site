@@ -269,6 +269,7 @@ window.__ui = function(k, n) {
     var AdMob = window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
     if (!AdMob) return;
     var isIOS = window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios';
+    if (isIOS) return; // iOS AirPlay-mirroring freeze test: no native ad banner on iOS
     var BANNER_ID = isIOS ? 'ca-app-pub-3337905412116301/7979469818' : 'ca-app-pub-3337905412116301/5684478962';
 
     var attStep = (isIOS && AdMob.requestTrackingAuthorization) ? new Promise(function(res) { setTimeout(function() { AdMob.requestTrackingAuthorization().then(res, res); }, 1500); }) : Promise.resolve();
