@@ -16,6 +16,7 @@ if(fired||!touched)return;fired=true;
 try{if(window.gtag)window.gtag('event','calc_result',{page_path:location.pathname,transport_type:'beacon'})}catch(x){}
 }
 function start(){
+["input","change"].forEach(function(t){document.addEventListener(t,function(){setTimeout(function(){if(ids.some(function(id){var e=document.getElementById(id);return e&&shown(e)}))fire()},700)},true)});
 ids.forEach(function(id){
 var e=document.getElementById(id);if(!e)return;
 var was=shown(e);
