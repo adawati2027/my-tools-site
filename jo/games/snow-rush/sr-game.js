@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var NEWB = false, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -348,7 +348,7 @@ function spawnChunk() {
     var ln = ['*..', '.*.', '..*'][(grnd() * 3) | 0];
     rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX)) * (1 - 0.08 * save.upg.p);
   } else {
-    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88, rush = genMode === 'full' && wf >= 0.9;
+    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88 || NEWB && runT < 16, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
       var tp = TPL[i]; if (tp[0] > d + 0.001 || i === lastTpl || (tp[3] && tier < tp[3]) || (tp[4] && ST < tp[4])) continue;
       if ((genMode === 'coins' || calm || ev.quiet) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
@@ -542,6 +542,8 @@ function beginRun() {
   else if (CD) cityBanner(cityIdx);
   discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
+  NEWB = !raceSeed && save.best < 1500;
+  if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
 }
 function crash() {
   snapClear();

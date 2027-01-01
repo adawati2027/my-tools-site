@@ -68,10 +68,59 @@ function send(text, ctype, item) {
   if (navigator.share) { navigator.share({ text: text }).then(function () { done('web_share'); }, function () {}); return; }
   done('copy'); copy(text, X('copied', 'تم النسخ ✓ الصقه عند صديقك'));
 }
+var CARD = {
+  ar: { t: 'انزلاق الثلج', p: 'نقطة', c: 'هل تستطيع تجاوزي؟', w: 'تجاوزتُ {w}!', g: 'العب مجاناً', s: 'متوفرة على Google Play و App Store' },
+  en: { t: 'Snow Rush', p: 'points', c: 'Can you beat me?', w: 'I beat {w}!', g: 'Play free', s: 'Available on Google Play and the App Store' },
+  fr: { t: 'Snow Rush', p: 'points', c: 'Pouvez-vous me battre ?', w: 'J’ai battu {w} !', g: 'Jouez gratuitement', s: 'Sur Google Play et l’App Store' },
+  es: { t: 'Snow Rush', p: 'puntos', c: '¿Puedes superarme?', w: '¡He superado a {w}!', g: 'Juega gratis', s: 'En Google Play y App Store' },
+  de: { t: 'Snow Rush', p: 'Punkte', c: 'Kannst du mich schlagen?', w: 'Ich habe {w} geschlagen!', g: 'Kostenlos spielen', s: 'Bei Google Play und im App Store' },
+  ru: { t: 'Snow Rush', p: 'очков', c: 'Сможешь побить?', w: 'Я обошёл {w}!', g: 'Играй бесплатно', s: 'В Google Play и App Store' }
+};
+function cardBlob(score, beaten, cb) {
+  try {
+    var K = CARD[LG] || CARD.en, W = 1080, H = 1350, c = document.createElement('canvas'), x;
+    c.width = W; c.height = H; x = c.getContext('2d');
+    var FONT = 'Tahoma, "Noto Sans Arabic", Arial, sans-serif';
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#173a86'); g.addColorStop(0.5, '#4aa3ff'); g.addColorStop(1, '#e4f3ff');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.moveTo(0, 900); x.lineTo(240, 650); x.lineTo(450, 850); x.lineTo(700, 590); x.lineTo(1080, 920); x.lineTo(1080, H); x.lineTo(0, H); x.closePath(); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(0, 1010); x.quadraticCurveTo(540, 880, 1080, 1060); x.lineTo(1080, H); x.lineTo(0, H); x.closePath(); x.fill();
+    x.fillStyle = '#d04a3a'; x.beginPath(); x.ellipse(540, 1030, 190, 30, -0.06, 0, 6.3); x.fill();
+    x.fillStyle = '#1c2750'; x.beginPath(); x.ellipse(540, 900, 105, 135, -0.06, 0, 6.3); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(545, 925, 68, 98, -0.06, 0, 6.3); x.fill();
+    x.fillStyle = '#ff9a1c'; x.beginPath(); x.moveTo(520, 838); x.lineTo(575, 838); x.lineTo(548, 872); x.closePath(); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(512, 815, 17, 0, 6.3); x.arc(578, 815, 17, 0, 6.3); x.fill();
+    x.fillStyle = '#111'; x.beginPath(); x.arc(515, 817, 8, 0, 6.3); x.arc(575, 817, 8, 0, 6.3); x.fill();
+    x.direction = LG === 'ar' ? 'rtl' : 'ltr'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#fff'; x.shadowColor = 'rgba(8,24,70,.45)'; x.shadowBlur = 14; x.shadowOffsetY = 4;
+    x.font = '800 92px ' + FONT; x.fillText(K.t, W / 2, 170);
+    x.font = '800 230px ' + FONT; x.fillText(fmt(score), W / 2, 460);
+    x.font = '700 64px ' + FONT; x.fillText(K.p, W / 2, 545);
+    x.font = '700 58px ' + FONT; x.fillStyle = '#ffe27a';
+    x.fillText(beaten ? K.w.split('{w}').join(beaten) : K.c, W / 2, 650);
+    x.shadowColor = 'transparent';
+    x.fillStyle = '#143070'; x.font = '800 54px ' + FONT;
+    var bw = 760, bh = 104, bx = (W - bw) / 2, by = 1130;
+    x.beginPath(); if (x.roundRect) x.roundRect(bx, by, bw, bh, 52); else x.rect(bx, by, bw, bh); x.fill();
+    x.fillStyle = '#fff'; x.fillText(K.g + ' · adawati.space', W / 2, by + 70);
+    x.fillStyle = '#143070'; x.font = '600 36px ' + FONT; x.fillText(K.s, W / 2, 1290);
+    if (c.toBlob) c.toBlob(function (b) { cb(b); }, 'image/png'); else cb(null);
+  } catch (e) { cb(null); }
+}
 function share(score, beaten) {
   score = score | 0;
   if (score < MIN_SHARE) { toast(X('short', 'العب جولة أطول ثم شاركها 🐧')); return; }
-  send(scoreText(score, beaten), beaten ? 'sr_beat_win' : 'sr_score', score);
+  var text = scoreText(score, beaten), ctype = beaten ? 'sr_beat_win' : 'sr_score', C = window.Capacitor;
+  var native = !!(C && C.isNativePlatform && C.isNativePlatform());
+  if (native || !(window.File && navigator.canShare && navigator.share)) { send(text, ctype, score); return; }
+  cardBlob(score, beaten, function (blob) {
+    if (!blob) { send(text, ctype, score); return; }
+    try {
+      var f = new File([blob], 'snow-rush-' + score + '.png', { type: 'image/png' });
+      if (!navigator.canShare({ files: [f] })) { send(text, ctype, score); return; }
+      navigator.share({ files: [f], text: text }).then(function () { ga('share', { method: 'web_share_image', content_type: ctype, item_id: String(score) }); }, function (e) { if (!e || e.name !== 'AbortError') send(text, ctype, score); });
+    } catch (e) { send(text, ctype, score); }
+  });
 }
 
 /* landing banner: wraps on narrow phones, never blocks touches */
@@ -137,5 +186,5 @@ if (target >= MIN_SHARE) {
   bindShare();
 } else target = 0;
 
-SR.beat = { share: share, send: send, onOver: onOver, link: link };
+SR.beat = { card: cardBlob, share: share, send: send, onOver: onOver, link: link };
 })(window.SR = window.SR || {});
