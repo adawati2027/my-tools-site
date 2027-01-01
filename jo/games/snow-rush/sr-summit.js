@@ -41,7 +41,7 @@ function endRun(s, best) {
 }
 function html(best) {
   var D = load(), open = idx(best), s = '<div class="pk-h">🏔️ بعثة القمة · ' + D.d.filter(Boolean).length + '/' + ST.length + '</div>', i, j;
-  if (!open) return s + '<div class="pk-n">تُفتح عند ' + ST[0].at.toLocaleString('en-US') + ' نقطة — مهام صعبة تزداد صعوبة في كل مرحلة. تُحتسب فقط على خريطة «قمة الجبل».</div>';
+  if (!open) return s + '<div class="pk-n">تُفتح عند ' + ST[0].at.toLocaleString('en-US') + ' نقطة — مهام صعبة تزداد صعوبة في كل مرحلة. ابدأها من زر «بعثة القمة» في القائمة الرئيسية.</div>';
   for (i = 0; i < ST.length; i++) {
     if (i >= open) { s += '<div class="pk-n">🔒 المرحلة ' + (i + 1) + ' · عند ' + ST[i].at.toLocaleString('en-US') + ' نقطة · جائزة ' + ST[i].r.toLocaleString('en-US') + '</div>'; continue; }
     s += '<div class="pk-n"><b>المرحلة ' + (i + 1) + (D.d[i] ? ' ✓' : ' · جائزة ' + ST[i].r.toLocaleString('en-US') + ' عملة') + '</b></div>';
@@ -52,5 +52,15 @@ function html(best) {
   }
   return s;
 }
-SR.summit = { endRun: endRun, html: html, idx: idx, stages: ST };
+var SH = { score: 'نقاط', near: 'نجاة', coins: 'عملات', combo: 'سلسلة' };
+function cur(best) { var D = load(), o = idx(best), i; for (i = 0; i < o; i++) if (!D.d[i]) return i; return -1; }
+function live(best, s) {
+  var c = cur(best); if (c < 0) return ''; var D = load(), out = [], j;
+  for (j = 0; j < ST[c].m.length; j++) {
+    var mm = ST[c].m[j], v = Math.max(D.p[c][j], s ? (val(mm[0], s) || 0) : 0);
+    out.push(v >= mm[1] ? '<span class="ok">✓ ' + SH[mm[0]] + '</span>' : '<span>' + SH[mm[0]] + ' ' + (mm[0] === 'score' ? Math.round(v / 1000) + 'k/' + Math.round(mm[1] / 1000) + 'k' : v + '/' + mm[1]) + '</span>');
+  }
+  return '<span>🏔️ ' + (c + 1) + '</span>' + out.join('');
+}
+SR.summit = { cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST };
 })(window.SR = window.SR || {});

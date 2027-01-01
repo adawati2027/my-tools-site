@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var SUM = false, runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var SUM = false, SUMREQ = false, SL = 0, runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -136,7 +136,7 @@ function addThing(type, x, z, y) {
 function addScen(type, x, z, k) { for (var i = 0; i < NSC; i++) if (!sc[i].on) { var e = sc[i]; e.on = true; e.t = type; e.x = x; e.z = z; e.a = rnd() * 6; e.k = k || 0; e.c = cityIdx; e.w = 0; e.sh = 0; return e; } return null; }
 var CD = SR.cityData, TW = SR.glm && SR.glm.town, cityStart = 0, cityIdx = 0, lmCd = 200, lmI = 0, lmSide = 1, signSide = 1, bannerEl = null, bannerT = 0;
 if (CD) { var cdv = CD.devIdx(); cityStart = cdv >= 0 ? cdv : CD.startIdx(); cityIdx = cityStart; }
-function cityGeo() { return !!(GLON && CD && TW && TW.style && TW.landmark); }
+function cityGeo() { return !!(!SUM && GLON && CD && TW && TW.style && TW.landmark); }
 function cityAt(t) { return (cityStart + Math.floor(t / CD.SEC)) % CD.list.length; }
 function blocked(side, z, half) {
   for (var i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && (e.t === 13 || e.t === 14) && (e.x < 0 ? -1 : 1) === side && Math.abs(e.z - z) < e.w + half) return true; }
@@ -181,7 +181,7 @@ function discover(ci) {
   save.coins += r; persist(); setTimeout(function () { if (state === 'run') { AU.gift(); toast(msg); } }, 900);
 }
 function cityTick(ds) {
-  if (!CD) return;
+  if (!CD || SUM) return;
   if (state === 'run') {
     var ci = cityAt(runT);
     if (ci !== cityIdx) { cityIdx = ci; discover(ci); if (cityGeo()) spawnSign(ci, ZFAR + 4, false); else cityBanner(ci); }
@@ -263,7 +263,7 @@ var HARD = 'TIYW';
 function tierStart(n) { return 110 * n + 12 * n * n; }
 function tierOf(t) { var n = 0; while (n < TIERMAX && t >= tierStart(n + 1)) n++; return n; }
 function stg(s) { return s < 20000 ? 0 : s < 30000 ? (s - 20000) / 10000 : s < 40000 ? 1 + (s - 30000) / 10000 : s < 60000 ? 2 : s < 90000 ? 2 + (s - 60000) / 30000 : 3; }
-function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX) + 2.4 * ST; }
+function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX) + 2.4 * ST + (SUM ? 0.8 * SL : 0); }
 function D() { return Math.min(1, Math.max(trav / 4000, runT / 200)); }
 var ev = { k: '', t: 0, quiet: false, sp: 0, n: 0, last: -1, avCd: null, blCd: null, dnCd: null, ann: 0, bliz: 0, blizEl: null, herd: 0, dn: 0 };
 function evReset() { ev.k = ''; ev.t = 0; ev.quiet = false; ev.sp = 0; ev.n = 0; ev.last = -1; ev.avCd = ev.blCd = ev.dnCd = null; ev.ann = 0; ev.bliz = 0; ev.dn = 0; ST = 0; if (ev.blizEl) ev.blizEl.style.opacity = 0; }
@@ -321,7 +321,7 @@ function evTick(dt, ds) {
   }
   if (ev.blizEl) ev.blizEl.style.opacity = (ev.bliz * (RM ? 0.45 : 0.8)).toFixed(3);
 }
-function gapSec() { return Math.max(0.58, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX) - 0.04 * ST - (SUM && SR.summit ? 0.02 * SR.summit.idx(save.best) : 0)); }
+function gapSec() { return Math.max(0.58, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX) - 0.04 * ST - (SUM ? 0.03 + 0.025 * SL : 0)); }
 function rowGap() { return gapSec() * Math.max(17, speed); }
 var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
 function pickKind() {
@@ -384,7 +384,7 @@ var SEGKEYS = Object.keys(SEGDEF);
 function segAt(z, pad) { for (var i = 0; i < segs.length; i++) if (z >= segs[i].a - pad && z <= segs[i].b + pad) return segs[i]; return null; }
 function zoneAtZ(z) { for (var i = 0; i < segs.length; i++) if (z >= segs[i].a && z <= segs[i].b) return segs[i].g; return 0; }
 function newSeg(force, aAt) {
-  var tot = 0, i, k, pick = force, vw = cityGeo() ? 16 : SEGDEF.village.w;
+  var tot = 0, i, k, pick = force, vw = SUM ? 0 : cityGeo() ? 16 : SEGDEF.village.w;
   for (i = 0; i < SEGKEYS.length; i++) if (SEGKEYS[i] !== lastSeg) tot += SEGKEYS[i] === 'village' ? vw : SEGDEF[SEGKEYS[i]].w;
   var r = rnd() * tot;
   if (!pick) for (i = 0; i < SEGKEYS.length; i++) { k = SEGKEYS[i]; if (k === lastSeg) continue; r -= k === 'village' ? vw : SEGDEF[k].w; if (r <= 0) { pick = k; break; } }
@@ -393,7 +393,7 @@ function newSeg(force, aAt) {
   for (i = 0; i < NSC; i++) { var e = sc[i]; if (e.on && e.t < 5 && e.z > a - 24) e.on = false; }
   segs.push({ kind: pick, g: d.g, a: a, b: a + d.L, L: d.L, n: 0, i: 0 });
   if (!(cg && pick === 'village')) addScen(8, (rnd() < 0.5 ? -1 : 1) * (RW + 0.55), a - 12, pick === 'village' ? 1 : 0);
-  segCd = cg ? d.L + 15 + rnd() * 50 : d.L + 130 + rnd() * 120;
+  segCd = SUM ? d.L + 20 + rnd() * 40 : cg ? d.L + 15 + rnd() * 50 : d.L + 130 + rnd() * 120;
 }
 function emitRow(sg) {
   var c = CD.list[cityIdx], si, s, z, st, hw, fd, half, x, e, v;
@@ -524,12 +524,13 @@ function appNudge() {
 }
 function toMenu() {
   if (glRetry) { try { var rk = +sessionStorage.getItem('sr_glr') || 0; if (Date.now() - rk > 120000) { sessionStorage.setItem('sr_glr', String(Date.now())); location.reload(); return; } } catch (e) {} }
-  raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; evReset(); runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
+  SUMREQ = false; SUM = false; SL = 0; applyMap(); raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); cub.on = false; evReset(); runT = 0; tier = 0; state = 'menu'; paused = false; resetWorld(); resetPlayer(); seedScenery(); trav = 0; phase = 0; speed = 9; front = 30; genMode = 'coins'; boostAmt = 0; kick = 0; shake = 0; flash = 0; timeScale = 1; tsHold = 0; cam.curve = 0; curveT = 0;
   setUI('menu'); AU.setIntensity(0); updateMenuStats(); setTimeout(autoDaily, 650);
   if (ranOnce) { ranOnce = false; appNudge(); }
 }
 function startRun() { raceSeed = 0; grnd = rnd; if (SR.race) SR.race.left(); beginRun(); }
-function freshRun() { snapBank(); startRun(); }
+function freshRun() { snapBank(); SUMREQ = false; startRun(); }
+function summitRun() { snapBank(); SUMREQ = true; startRun(); }
 function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd(raceSeed); beginRun(); }
 function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
@@ -537,12 +538,13 @@ function beginRun() {
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 150; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   boost.btn = raceSeed ? 0 : BOOST_BTN; boost.on = false; boost.t = 0; boost.mul = 1; run.sd = 0; boostUI();
   run.coins = 0; run.pw = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
+  SUM = !raceSeed && SUMREQ && !!SR.summit && save.best >= 30000; SL = SUM ? SR.summit.idx(save.best) : 0; applyMap(); if (SUM) segCd = 30;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
   if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
-  else if (CD) cityBanner(cityIdx);
-  discover(cityIdx);
+  else if (CD && !SUM) cityBanner(cityIdx);
+  if (!SUM) discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
-  runN++; deathCause = ''; SUM = !raceSeed && curMap() === 'summit'; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
+  runN++; deathCause = ''; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
   NEWB = !raceSeed && save.best < 1500; tOff = NEWB ? 60 - time : 0; phase = time + tOff; bestPop = false; runBest = save.best;
   if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
 }
@@ -571,7 +573,7 @@ function gameOver() {
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best); nextGoal();
-  if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (SR.msn) SR.msn.render(); var osm = $('srOvSm'); if (osm) osm.innerHTML = SUM && SR.summit ? SR.summit.live(save.best) : ''; if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   if (sm && (sm.lines.length || sm.reward)) setTimeout(function () { AU.gift(); toast(sm.reward ? '🏔️ أنهيتَ مرحلة ' + sm.done.join('، ') + ' من القمة! +' + sm.reward.toLocaleString('en-US') + ' عملة' : '🏔️ مهمة قمة: ' + sm.lines[0]); }, 2600);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
@@ -589,7 +591,7 @@ function pause(on) {
 }
 var SNAP_KEY = 'sr_snap', SNAP_TTL = 7 * 864e5;
 function snapSave() {
-  if (state !== 'run' || raceSeed || trav < 60) return;
+  if (state !== 'run' || raceSeed || SUM || trav < 60) return;
   try { localStorage.setItem(SNAP_KEY, JSON.stringify({ t: Date.now(), trav: Math.round(trav), runT: Math.round(runT * 10) / 10, bonus: Math.round(run.bonus), coins: run.coins, near: run.near, combo: run.bestCombo, speed: Math.round(speed * 10) / 10, score: score })); } catch (e) {}
 }
 function snapClear() { try { localStorage.removeItem(SNAP_KEY); } catch (e) {} }
@@ -602,7 +604,7 @@ function snapBank() {
   if (s.score > save.best) save.best = s.score; persist();
 }
 function resumeSnap() {
-  var s = snapGet(); if (!s) return; snapClear(); startRun();
+  var s = snapGet(); if (!s) return; snapClear(); SUMREQ = false; startRun();
   trav = s.trav; run.sd = s.trav; boost.btn = 0; boost.on = false; boost.mul = 1; boostUI(); runT = s.runT; tier = tierOf(runT); run.bonus = s.bonus; run.coins = s.coins; run.near = s.near || 0; run.bestCombo = s.combo || 0; run.dist = trav; speed = s.speed || speed; introT = 2; score = s.score || 0;
   if (CD) { cityIdx = cityAt(runT); if (cityGeo()) spawnSign(cityIdx, 24, true); else cityBanner(cityIdx); }
   hud.dirty = true; pause(true); toast('أكمل رحلتك من ' + fmt(trav) + ' م');
@@ -786,7 +788,7 @@ function update(rdt) {
     introT += dt; runT += dt; if (((runT * 0.25) | 0) !== (((runT - dt) * 0.25) | 0)) snapSave(); var nt = tierOf(runT); if (nt !== tier) { tier = nt; }
     save.cubT += dt; if (!cub.on && save.cubT >= CUB_EVERY) startCub();
     boostStep(dt);
-    ST = stg(score); evTick(dt, speed * dt);
+    ST = stg(score + (SUM ? 12000 + 6000 * SL : 0)); evTick(dt, speed * dt);
     var target = speedBase(trav) * Math.max(P.rocket > 0 ? 1.5 : 1, boost.mul) * Math.min(1, 0.4 + introT * 0.45);
     speed += (target - speed) * Math.min(1, dt * (P.rocket > 0 ? 2 : 3));
     var ds = speed * dt; trav += ds; run.sd += ds / boost.mul; if (SR.fx) SR.fx.trailPush(trav, P.x, P.grounded); run.dist = trav; score = Math.floor(run.sd + run.bonus + run.coins * 10); if (!bestPop && !raceSeed && runBest >= 300 && score > runBest) { bestPop = true; popup('رقم قياسي جديد!', cam.W / 2, cam.H * 0.32, '#ffe27a', 34); AU.gift && AU.gift(); }
@@ -1030,10 +1032,11 @@ function render() {
 
 /* ---------- HUD & UI ---------- */
 var hud = { dirty: true, coinBump: 0, lastScore: -1, lastCoins: -1, lastCombo: -1, lastPw: '' };
-var elScore = $('srScore'), elCoin = $('srCoinN'), elCombo = $('srCombo'), elPw = $('srPw'), elCoinBox = $('srCoinBox');
+var elSm = $('srSmHud'), elScore = $('srScore'), elCoin = $('srCoinN'), elCombo = $('srCombo'), elPw = $('srPw'), elCoinBox = $('srCoinBox');
 function hudUpdate(dt) {
   if (state !== 'run') return;
   if (score !== hud.lastScore) { hud.lastScore = score; elScore.textContent = fmt(score); }
+  if (elSm) { var sh = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: run.coins, combo: run.bestCombo }) : ''; if (sh !== hud.lastSm) { hud.lastSm = sh; elSm.innerHTML = sh; elSm.classList.toggle('on', !!sh); } }
   var cc = save.coins + run.coins; if (cc !== hud.lastCoins) { hud.lastCoins = cc; elCoin.textContent = fmt(run.coins); }
   if (hud.coinBump > 0) { hud.coinBump = Math.max(0, hud.coinBump - dt * 6); elCoinBox.style.transform = 'scale(' + (1 + hud.coinBump * 0.18) + ')'; }
   var cm = P.combo >= 2 ? mult() * 1000 + P.combo : 0; if (cm !== hud.lastCombo) { hud.lastCombo = cm; elCombo.textContent = P.combo >= 2 ? 'كومبو ×' + P.combo : ''; elCombo.classList.toggle('on', P.combo >= 2); }
@@ -1052,23 +1055,23 @@ function setUI(name) {
   if (name !== 'shop') uiEls.shop.classList.remove('on'); else uiEls.shop.classList.add('on');
   hudEl.classList.toggle('on', name === 'run' || name === 'pause');
   stage.setAttribute('data-ui', name);
-  if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
+  if (name === 'run') { hud.lastScore = hud.lastCoins = hud.lastCombo = -1; hud.lastSm = '#'; hud.lastPw = '#'; elScore.textContent = '0'; elCoin.textContent = '0'; elCombo.textContent = ''; elCombo.classList.remove('on'); elPw.innerHTML = ''; }
 }
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
-var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 6500], ['gold', 'الغروب الذهبي', 16000], ['summit', 'قمة الجبل', 30000]];
+var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 6500], ['gold', 'الغروب الذهبي', 16000], ['summit', 'قمة الجبل', 30000, 1]];
 function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9 || save.best < bst * 0.3; if (!e.hidden) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
 function picksLeft() { return (save.best >= 6500 ? 3 : 0) + (save.best >= 16000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
-function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
-function applyMap() { if (A.setMap) A.setMap(curMap()); }
+function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && !PMAPS[i][3] && save.best >= PMAPS[i][2]) return m; return 'def'; }
+function applyMap() { if (A.setMap) A.setMap(SUM ? 'summit' : curMap()); }
 function perkToast(pb, nbst) {
-  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : pb < 30000 && nbst >= 30000 ? '🏔️ خريطة «قمة الجبل» + مهام القمة الصعبة' : pb < 40000 && nbst >= 40000 ? '🏔️ المرحلة 2 من بعثة القمة' : pb < 50000 && nbst >= 50000 ? '🏔️ المرحلة 3 من بعثة القمة' : pb < 60000 && nbst >= 60000 ? '🏔️ المرحلة الأخيرة من بعثة القمة' : '';
+  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : pb < 30000 && nbst >= 30000 ? '🏔️ فُتحت «بعثة القمة»: عالم جبلي صعب بلا مدن — من القائمة الرئيسية' : pb < 40000 && nbst >= 40000 ? '🏔️ المرحلة 2 من بعثة القمة' : pb < 50000 && nbst >= 50000 ? '🏔️ المرحلة 3 من بعثة القمة' : pb < 60000 && nbst >= 60000 ? '🏔️ المرحلة الأخيرة من بعثة القمة' : '';
   if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
 }
 function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
 function perksHtml() {
   var cur = curMap(), h = '<div class="pk-h">🗺️ الخريطة</div><div class="pk-row">', i, m, left = picksLeft(), seen = {}, miss = {}, c, cc, k;
-  for (i = 0; i < PMAPS.length; i++) { m = PMAPS[i]; h += save.best >= m[2] ? '<button type="button" class="pk-b' + (cur === m[0] ? ' on' : '') + '" data-map="' + m[0] + '">' + m[1] + '</button>' : '<span class="pk-b lock">🔒 ' + m[1] + ' · ' + fmt(m[2]) + '</span>'; }
+  for (i = 0; i < PMAPS.length; i++) { m = PMAPS[i]; if (m[3]) continue; h += save.best >= m[2] ? '<button type="button" class="pk-b' + (cur === m[0] ? ' on' : '') + '" data-map="' + m[0] + '">' + m[1] + '</button>' : '<span class="pk-b lock">🔒 ' + m[1] + ' · ' + fmt(m[2]) + '</span>'; }
   h += '</div><div class="pk-h">🎁 اختيار دول لإكمال الجواز</div>';
   for (i = 0; i < CD.list.length; i++) { c = CD.list[i]; if (!save.cities[c.cc + ':' + c.k]) miss[c.cc] = (miss[c.cc] || 0) + 1; }
   if (left > 0) {
@@ -1101,7 +1104,8 @@ function openPass(quiet) {
   $('srPassList').innerHTML = h; $('srPassOv').classList.add('on');
 }
 function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
-function updateMenuStats() { updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
+function updateSummitBtn() { var b = $('srSummit'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (!b.hidden) { var n = SR.summit.idx(save.best), c = SR.summit.cur(save.best); b.textContent = '🏔️ بعثة القمة · ' + ['', 'صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][n] + (c < 0 ? ' · مكتملة ✓' : ' · مرحلة ' + (c + 1)); } }
+function updateMenuStats() { updateSummitBtn(); updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
 function shN() { return save.shields + save.xs; }
 function updateShieldRow() {
@@ -1502,7 +1506,7 @@ function toggleMute() { AU.setMute(!AU.isMuted()); syncMute(); }
 var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
-bind('srPlay', freshRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
+bind('srPlay', freshRun); bind('srSummit', summitRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
 bind('srGiftBtn', openDaily); bind('srPass', openPass); $('srPassX').addEventListener('click', perkClick); applyMap(); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srShieldUsd', openShields); bind('srShieldsClose', closeShields); bind('srShPack0', function () { buyShieldPack(0); }); bind('srShPack1', function () { buyShieldPack(1); }); bind('srShPack2', function () { buyShieldPack(2); }); bind('srShKeyT', function () { var k = $('srShKey'); k.hidden = !k.hidden; }); bind('srShRedeem', redeemShields); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();
