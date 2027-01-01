@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>mirror page</title>
+<style>body{margin:0;background:#0f172a;color:#fff;font:20px system-ui,sans-serif;padding:24px}</style>
+</head>
+<body>
+<p id="s">loading...</p>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),p=q.get('p')||'/',m=(q.get('m')||'').split(',');
+function has(k){return m.indexOf(k)>-1}
+fetch(p+(p.indexOf('?')>-1?'&':'?')+'x='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
+ if(has('noscript'))h=h.replace(/<script\b[\s\S]*?<\/script>/gi,'');
+ if(has('noext'))h=h.replace(/<script\b[^>]*\bsrc=[^>]*>\s*<\/script>/gi,'');
+ if(has('noinline'))h=h.replace(/<script\b(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi,'');
+ if(has('nocss'))h=h.replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi,'').replace(/<style\b[\s\S]*?<\/style>/gi,'');
+ if(has('noimg'))h=h.replace(/<img\b[^>]*>/gi,'').replace(/<svg\b[\s\S]*?<\/svg>/gi,'');
+ if(has('noviewport'))h=h.replace(/<meta name="viewport"[^>]*>/i,'');
+ if(has('nopreload'))h=h.replace(/<link\b[^>]*rel=["'](preload|manifest|alternate|icon|apple-touch-icon)["'][^>]*>/gi,'');
+ if(has('noanim'))h=h.replace('</head>','<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>');
+ if(has('nofx'))h=h.replace('</head>','<style>*,*::before,*::after{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;will-change:auto!important}</style></head>');
+ if(has('nofont'))h=h.replace(/@font-face\s*\{[^}]*\}/gi,'');
+ if(has('short')){var i=h.indexOf('<body');var j=h.indexOf('<footer');if(i>-1&&j>i)h=h.slice(0,i)+'<body>'+h.slice(j)}
+ var ov='<div id="adw_ov" style="position:fixed;top:0;left:0;z-index:2147483647;background:#22c55e;color:#000;font:800 44px system-ui;padding:6px 18px;direction:ltr"><span id="adw_n">0</span><div id="adw_b" style="height:14px;width:40px;background:#000;margin-top:4px"></div></div>'+
+  '<script>var adwn=0;setInterval(function(){adwn++;document.getElementById("adw_n").textContent=adwn;document.getElementById("adw_b").style.width=(40+(adwn%9)*20)+"px"},500)<\/script>';
+ if(h.indexOf('</body>')>-1)h=h.replace('</body>',ov+'</body>');else h+=ov;
+ document.open();document.write(h);document.close();
+}).catch(function(e){document.getElementById('s').textContent='FAIL '+e});
+})();
+</script>
+</body>
+</html>
