@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var NEWB = false, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -542,7 +542,7 @@ function beginRun() {
   else if (CD) cityBanner(cityIdx);
   discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
-  NEWB = !raceSeed && save.best < 1500;
+  NEWB = !raceSeed && save.best < 1500; bestPop = false; runBest = save.best;
   if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
 }
 function crash() {
@@ -784,7 +784,7 @@ function update(rdt) {
     ST = stg(score); evTick(dt, speed * dt);
     var target = speedBase(trav) * Math.max(P.rocket > 0 ? 1.5 : 1, boost.mul) * Math.min(1, 0.4 + introT * 0.45);
     speed += (target - speed) * Math.min(1, dt * (P.rocket > 0 ? 2 : 3));
-    var ds = speed * dt; trav += ds; run.sd += ds / boost.mul; if (SR.fx) SR.fx.trailPush(trav, P.x, P.grounded); run.dist = trav; score = Math.floor(run.sd + run.bonus + run.coins * 10);
+    var ds = speed * dt; trav += ds; run.sd += ds / boost.mul; if (SR.fx) SR.fx.trailPush(trav, P.x, P.grounded); run.dist = trav; score = Math.floor(run.sd + run.bonus + run.coins * 10); if (!bestPop && !raceSeed && runBest >= 300 && score > runBest) { bestPop = true; popup('رقم قياسي جديد!', cam.W / 2, cam.H * 0.32, '#ffe27a', 34); AU.gift && AU.gift(); }
     run.bonus += ds * (mult() - 1) * 0.0; run.dist = trav;
     front -= ds; while (front < ZFAR + 6) spawnChunk();
     updatePlayer(dt); updateThings(dt, ds); if (state !== 'run') return; updateScene(dt, ds); updateCub(dt); emitCosmetics(dt);
