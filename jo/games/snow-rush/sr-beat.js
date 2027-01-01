@@ -1,8 +1,6 @@
 (function (SR) {
 'use strict';
 var BASE = 'https://adawati.space/jo/games/snow-rush/';
-var PLAY = 'https://play.google.com/store/apps/details?id=space.adawati.app&referrer=' + encodeURIComponent('utm_source=share&utm_medium=beat&utm_campaign=snowrush');
-var IOS = 'https://apps.apple.com/app/id6824287485';
 var NL = String.fromCharCode(10);
 var MIN_SHARE = 100, MAX_SCORE = 500000;
 
@@ -54,7 +52,7 @@ function scoreText(score, beaten) {
   var head = beaten
     ? X('win', '🏆 تجاوزتُ {w} في لعبة «انزلاق الثلج» بـ {s} نقطة! هل تستطيع تجاوزي؟', { w: beaten, s: fmt(score) })
     : (LG === 'ar' ? T('🐧 في لعبة «انزلاق الثلج» وصلت إلى ') + fmt(score) + T(' نقطة! هل تستطيع تجاوزي؟') : X('score', '', { s: fmt(score) }));
-  return head + NL + link(score) + NL + NL + X('app', '📱 حمّل تطبيق Adawati مجاناً:') + NL + '🤖 ' + PLAY + NL + '🍎 ' + IOS;
+  return head + NL + link(score);
 }
 
 function copy(t, ok) {
@@ -102,8 +100,8 @@ function cardBlob(score, beaten, cb) {
     x.fillStyle = '#143070'; x.font = '800 54px ' + FONT;
     var bw = 760, bh = 104, bx = (W - bw) / 2, by = 1130;
     x.beginPath(); if (x.roundRect) x.roundRect(bx, by, bw, bh, 52); else x.rect(bx, by, bw, bh); x.fill();
-    x.fillStyle = '#fff'; x.fillText(K.g + ' · adawati.space', W / 2, by + 70, 800);
-    x.fillStyle = '#143070'; x.font = '600 36px ' + FONT; x.fillText(K.s, W / 2, 1290, 980);
+    x.fillStyle = '#fff'; x.fillText(K.g, W / 2, by + 70, 800);
+    x.fillStyle = '#143070'; x.direction = 'ltr'; x.font = '700 40px ' + FONT; x.fillText('adawati.space/jo/games/snow-rush', W / 2, 1290, 980);
     if (c.toBlob) c.toBlob(function (b) { cb(b); }, 'image/png'); else cb(null);
   } catch (e) { cb(null); }
 }
@@ -157,7 +155,7 @@ function verdict(score) {
   var box = $('srBeatV'), t = $('srBeatT'), s = $('srBeatS'), b = $('srBeatShare'), a = $('srAppT');
   var win = score > target, tie = score === target, sv = { s: fmt(score), t: fmt(target) };
   var title = win ? X('chipWin', '🏆 تجاوزتَ {w}!', { w: from || FR(1) }) : tie ? X('tie', '🤝 تعادلتَ مع {w}!', { w: from || FR(2) }) : X('lose', '🎯 باقي {n} نقطة لتتجاوز {w}', { n: fmt(target - score), w: from || FR(1) });
-  var sub = win ? X('subWin', 'نتيجتك {s} مقابل {t} — تحدَّه الآن!', sv) : X('subLose', 'نتيجتك {s} مقابل {t} — جولة أخرى تكفي!', sv);
+  var near = score >= target * 0.85, sub = win ? X('subWin', 'نتيجتك {s} مقابل {t} — تحدَّه الآن!', sv) : near ? X('subLose', 'نتيجتك {s} مقابل {t} — جولة أخرى تكفي!', sv) : LG === 'ar' ? T('نتيجتك ') + sv.s + T(' مقابل ') + sv.t + T(' — كل جولة تقرّبك') : sv.s + ' / ' + sv.t;
   if (!box || !t || !s) { toast(title); return; }
   t.textContent = title; s.textContent = sub; box.hidden = false;
   if (b) b.hidden = !win;
@@ -181,7 +179,7 @@ function bindShare() {
 if (target >= MIN_SHARE) {
   ga('sr_beat_landing', { target: target, named: from ? 1 : 0, inv: /[?&]inv=/.test(location.search) ? 1 : 0 });
   var who0 = from || cap(FR(0));
-  setTimeout(function () { banner(X('banner', '🎯 {w} وصل إلى {s} نقطة في انزلاق الثلج — هل تستطيع تجاوزه؟', { w: who0, s: fmt(target) }), 6000); }, /[?&]inv=/.test(location.search) ? 5200 : 1800);
+  setTimeout(function () { banner(X('banner', '🎯 {w} وصل إلى {s} نقطة في انزلاق الثلج — هل تستطيع تجاوزه؟', { w: who0, s: fmt(target) }), 14000); }, /[?&]inv=/.test(location.search) ? 5200 : 1800);
   setInterval(tickChip, 350);
   bindShare();
 } else target = 0;

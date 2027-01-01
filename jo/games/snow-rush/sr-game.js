@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -348,7 +348,7 @@ function spawnChunk() {
     var ln = ['*..', '.*.', '..*'][(grnd() * 3) | 0];
     rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX)) * (1 - 0.08 * save.upg.p);
   } else {
-    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88 || NEWB && runT < 10, rush = genMode === 'full' && wf >= 0.9;
+    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88 || NEWB && runT < 4, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
       var tp = TPL[i]; if (tp[0] > d + 0.001 || i === lastTpl || (tp[3] && tier < tp[3]) || (tp[4] && ST < tp[4])) continue;
       if ((genMode === 'coins' || calm || ev.quiet) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
@@ -542,7 +542,8 @@ function beginRun() {
   else if (CD) cityBanner(cityIdx);
   discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
-  NEWB = !raceSeed && save.best < 1500; bestPop = false; runBest = save.best;
+  runN++; deathCause = ''; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
+  NEWB = !raceSeed && save.best < 1500; tOff = NEWB ? 60 - time : 0; phase = time + tOff; bestPop = false; runBest = save.best;
   if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
 }
 function crash() {
@@ -558,6 +559,7 @@ function crash() {
 }
 function gameOver() {
   state = 'over'; var pb = save.best, nb = score > save.best; if (nb) save.best = score;
+  ga('sr_run_end', { run_n: runN, mode: raceSeed ? 'race' : 'solo', score: score, dist: Math.round(run.dist), dur: Math.round(runT), tier: tier, cause: deathCause || 'unknown', near: run.near, rec: nb ? 1 : 0 });
   if (!raceSeed) perkToast(pb, save.best);
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
   var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1] + SR.MSX(hi); }
@@ -644,7 +646,7 @@ function hitThing(e, kind) {
     return;
   }
   if (P.shield) { P.shield = false; P.invuln = 1.1 + 0.4 * save.upg.s; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
-  crash();
+  deathCause = e && TYN[e.t] || 'other'; crash();
 }
 function smash(e, soft) {
   e.hit = true; e.on = false; if (!soft) { AU.smash(); buzz(18); run.bonus += 20; if (!RM) shake = Math.max(shake, SK(3)); }
@@ -751,7 +753,7 @@ function updateScene(dt, ds) {
   spawnScenery(ds);
   curveTimer -= dt; if (curveTimer <= 0) { curveTimer = 3.5 + rnd() * 4.5; var amp = 0.3 + 0.9 * Math.min(1, trav / 900); curveT = rnd() < 0.3 ? 0 : (rnd() * 2 - 1) * amp; }
   cam.curve += (curveT - cam.curve) * Math.min(1, dt * 0.7); cam.scroll += cam.curve * dt * 180 + 4 * dt;
-  phase = time;
+  phase = time + tOff;
 }
 function updateCam(dt) {
   cam.camX += (P.x * 0.55 - cam.camX) * Math.min(1, dt * 6);
@@ -1051,13 +1053,13 @@ function setUI(name) {
 }
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
-var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 10000], ['gold', 'الغروب الذهبي', 25000]];
-function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9; if (bst !== 1e9) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
-function picksLeft() { return (save.best >= 10000 ? 3 : 0) + (save.best >= 25000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
+var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 6500], ['gold', 'الغروب الذهبي', 16000]];
+function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9 || save.best < bst * 0.3; if (!e.hidden) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
+function picksLeft() { return (save.best >= 6500 ? 3 : 0) + (save.best >= 16000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
 function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
 function applyMap() { if (A.setMap) A.setMap(curMap()); }
 function perkToast(pb, nbst) {
-  var t = pb < 10000 && nbst >= 10000 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 25000 && nbst >= 25000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
+  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
   if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
 }
 function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
@@ -1071,7 +1073,7 @@ function perksHtml() {
     for (cc in miss) h += '<button type="button" class="pk-b" data-cc="' + cc + '">' + flag(cc) + ' ' + regionName(cc) + ' (' + miss[cc] + ')</button>';
     if (!Object.keys(miss).length) h += '<span class="pk-n">جوازك مكتمل 🎉</span>';
     h += '</div>';
-  } else h += '<div class="pk-n">عند ' + fmt(10000) + ' نقطة: 3 دول · عند ' + fmt(25000) + ': 5 دول</div>';
+  } else h += '<div class="pk-n">عند ' + fmt(6500) + ' نقطة: 3 دول · عند ' + fmt(16000) + ': 5 دول</div>';
   return h;
 }
 function perkClick(e) {
@@ -1258,7 +1260,7 @@ function claimClick() {
   AU.gift(); renderDaily(true); updateMenuStats();
   if (!RM) { var pn = $('srDaily').firstChild; for (var n = 0; n < 24; n++) { var c = document.createElement('i'); c.className = 'sr-bc sr-cd'; var a = rnd() * TAU, v = 90 + rnd() * 150; c.style.setProperty('--dx', Math.cos(a) * v + 'px'); c.style.setProperty('--dy', (Math.sin(a) * v - 40) + 'px'); c.style.animationDelay = (rnd() * 0.15) + 's'; pn.appendChild(c); setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(c), 1500); } }
 }
-function autoDaily() { if (dailyAuto || state !== 'menu' || curUI !== 'menu' || $('srBoard').classList.contains('on') || $('srRace').classList.contains('on')) return; var i = dailyInfo(); if (i.claimed) return; dailyAuto = true; openDaily(); }
+function autoDaily() { if (dailyAuto || save.best < 1 || state !== 'menu' || curUI !== 'menu' || $('srBoard').classList.contains('on') || $('srRace').classList.contains('on')) return; var i = dailyInfo(); if (i.claimed) return; dailyAuto = true; openDaily(); }
 var toastT = 0;
 function toast(msg) { var t = $('srToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, Math.max(1800, msg.length * 55)); }
 
