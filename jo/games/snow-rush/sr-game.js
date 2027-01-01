@@ -1147,8 +1147,8 @@ function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
 function updateSummitBtn() {
   var b = $('srSummit'), pk = $('srSumPick'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (pk) pk.hidden = b.hidden; if (b.hidden) return;
   var o = SR.summit.idx(save.best), c = SR.summit.pick(save.best), D = SR.summit.done(), h = '', i;
-  b.textContent = '🏔️ ' + SR.summit.names[c] + ' · ' + ['صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][c] + (D[c] ? ' · إعادة ✓' : ' · مرحلة ' + (c + 1));
-  if (pk) { for (i = 0; i < 4; i++) h += '<button type="button" class="' + (i === c ? 'on ' : '') + (D[i] ? 'dn' : '') + '" data-st="' + i + '"' + (i >= o ? ' disabled' : '') + '>' + (i >= o ? '🔒' : i + 1) + (D[i] ? '✓' : '') + '</button>'; pk.innerHTML = h; }
+  b.innerHTML = '🏔️ ' + SR.summit.names[c] + ' · ' + ['صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][c] + (D[c] ? ' · إعادة ✓' : ' · مرحلة ' + (c + 1)) + '<small>' + (D[c] ? 'جائزتك أخذتها ✓' : 'الجائزة 🪙 ' + fmt(SR.summit.stages[c].r)) + '</small>';
+  if (pk) { for (i = 0; i < 4; i++) h += '<button type="button" class="' + (i === c ? 'on ' : '') + (D[i] ? 'dn' : '') + '" data-st="' + i + '"' + (i >= o ? ' disabled' : '') + '>' + (i >= o ? '🔒' : i + 1) + (D[i] ? '✓' : '') + '<small>🪙 ' + (SR.summit.stages[i].r / 1000) + 'k</small></button>'; pk.innerHTML = h; }
 }
 function updateMenuStats() { updateSummitBtn(); updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
