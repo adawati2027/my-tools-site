@@ -5,7 +5,7 @@ var ST = [
   { at: 30000, r: 50000, m: [['score', 25000], ['coins', 400]] },
   { at: 40000, r: 100000, m: [['score', 28000], ['coins', 500], ['combo', 16]] },
   { at: 50000, r: 150000, m: [['score', 35000], ['coins', 700], ['combo', 24]] },
-  { at: 60000, r: 250000, m: [['score', 72000], ['coins', 1000], ['combo', 34]] }
+  { at: 60000, r: 250000, m: [['score', 50000], ['coins', 1000], ['combo', 34]] }
 ];
 var TXT = {
   score: function (n) { return 'سجّل ' + n.toLocaleString('en-US') + ' نقطة في رحلة واحدة'; },

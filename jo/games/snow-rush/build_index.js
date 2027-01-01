@@ -4,7 +4,8 @@ const head = src.slice(0, 16).join('\n').replace(',2500)', ',800)').replace('htm
 const glFiles = (fs.readFileSync('sr-gl-load.js', 'utf8').match(/'[\w-]+\.js\?v=\d+'/g) || []).map(x => x.slice(1, -1));
 const preload = glFiles.map(f => '<link rel="preload" as="script" href="jo/games/snow-rush/' + f + '">').join('\n') + '\n';
 const nav = src.slice(71, 78).join('\n');
-const foot = src.slice(132, 138).join('\n');
+const fStart = src.findIndex(l => l.startsWith('</div></main>')), fEnd = src.findIndex((l, i) => i > fStart && l.startsWith('</footer>'));
+const foot = src.slice(fStart + 1, fEnd + 1).join('\n');
 const css = fs.readFileSync('sr.css', 'utf8');
 const body = fs.readFileSync('sr-body.html', 'utf8');
 const ld = {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://adawati.space/jo/"},{"@type":"ListItem","position":2,"name":"الألعاب","item":"https://adawati.space/jo/games/"},{"@type":"ListItem","position":3,"name":"لعبة انزلاق الثلج","item":"https://adawati.space/jo/games/snow-rush/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل لعبة انزلاق الثلج مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مجانية بالكامل وتعمل في المتصفح بدون تحميل."}},{"@type":"Question","name":"هل تُحفظ نتيجتي وعملاتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تُحفظ أفضل نتيجة وعملاتك ومشترياتك على جهازك."}},{"@type":"Question","name":"هل تعمل اللعبة على الجوال؟","acceptedAnswer":{"@type":"Answer","text":"نعم، صُمّمت للجوال أولاً بالسحب واللمس، وتعمل أيضاً بلوحة المفاتيح على الحاسوب."}}]},{"@type":"VideoGame","name":"لعبة انزلاق الثلج","inLanguage":"ar","genre":"Endless runner","url":"https://adawati.space/jo/games/snow-rush/","isAccessibleForFree":true,"gamePlatform":"Web browser"}]};
@@ -30,22 +31,23 @@ ${og}${preload}<link rel="stylesheet" href="../../../style.css?v=6">
 <body class="sr-full">`;
 const scripts = `
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="jo/games/snow-rush/sr-i18n.js?v=7"></script>
+<script src="jo/games/snow-rush/sr-i18n.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-audio.js?v=6"></script>
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=12"></script>
+<script src="jo/games/snow-rush/sr-trad.js?v=5"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=14"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=13"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=27"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=31"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
+<script src="jo/games/snow-rush/sr-summit.js?v=10"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=60"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=70"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-beat.js?v=4"></script>
+<script src="jo/games/snow-rush/sr-beat.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-daily.js?v=1"></script>
 <script src="jo/games/snow-rush/sr-menu.js?v=1"></script>
 <script src="i18n-lang-ar.js?v=4" defer></script>
