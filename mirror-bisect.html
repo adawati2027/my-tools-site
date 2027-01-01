@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>mirror bisect</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#fff;text-align:center;padding:24px}
+#n{font-size:96px;font-weight:800;margin:20px 0}
+#bar{height:24px;width:20%;background:#22c55e;margin:0 auto;border-radius:12px}
+p{font-size:18px;opacity:.85}
+#st{font-size:16px;direction:ltr;opacity:.9}
+</style>
+</head>
+<body>
+<h1 id="h">الوضع: <span id="mode"></span></h1>
+<div id="n">0</div>
+<div id="bar"></div>
+<p>إذا وقف العدّاد على التلفزيون = هذا العنصر هو السبب</p>
+<p id="st"></p>
+<script>
+var m=(new URLSearchParams(location.search).get('m')||'base').split(',');
+var st=document.getElementById('st'),log=[];
+document.getElementById('mode').textContent=m.join('+');
+function has(k){return m.indexOf(k)>-1||m.indexOf('all')>-1}
+function ok(k){log.push(k+' ok');st.textContent=log.join(' | ')}
+function css(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=function(){ok(h)};document.head.appendChild(l)}
+function js(s,a){var e=document.createElement('script');e.src=s;if(a)e.async=true;e.onload=function(){ok(s.split('?')[0].split('/').pop())};e.onerror=function(){log.push('FAIL '+s);st.textContent=log.join(' | ')};document.head.appendChild(e)}
+if(has('css'))css('/style.css?v=7');
+if(has('font')){var f=document.createElement('style');f.textContent="@font-face{font-family:'CairoT';src:url('/fonts/cairo-arabic.woff2') format('woff2');font-weight:300 900}body{font-family:'CairoT',system-ui,sans-serif}";document.head.appendChild(f);ok('font')}
+if(has('gtag')){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};js('https://www.googletagmanager.com/gtag/js?id=G-97DQT5FHPF',1);gtag('js',new Date());gtag('config','G-97DQT5FHPF')}
+if(has('ads'))js('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3337905412116301',1);
+if(has('i18n'))js('/i18n.js?v=82',1);
+if(has('nudge'))js('/app-nudge.js?v=2',1);
+if(has('sw')&&'serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(function(){ok('sw')})}
+var n=0,b=document.getElementById('bar');
+setInterval(function(){n++;document.getElementById('n').textContent=n;b.style.width=(20+(n%9)*9)+'%'},500);
+</script>
+</body>
+</html>
