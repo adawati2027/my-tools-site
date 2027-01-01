@@ -22,6 +22,11 @@ var MAPS = {
     { skyT: '#f08a2c', skyB: '#ffe3a0', mF: '#d9a27a', mN: '#c0865f', gA: '#fff6e6', gB: '#f9e6c8', rA: '#fffaf0', rB: '#fbebd0', bank: '#e0a070', fog: '#ffd9a0', tint: '#ffe9c4', sun: '#fff0b0', cap: '#fffaf0', sunA: 1, starA: 0, sunY: 0.2, cloud: 0.6 },
     { skyT: '#5a1f5e', skyB: '#ff7a3c', mF: '#a8587a', mN: '#8a4668', gA: '#ffe8d8', gB: '#f8cdb8', rA: '#fff1e4', rB: '#f8d6c0', bank: '#c8607a', fog: '#ff8f50', tint: '#ffb890', sun: '#ffc860', cap: '#ffe0d0', sunA: 1, starA: 0.2, sunY: 0.06, cloud: 0.5 },
     { skyT: '#1a0a2e', skyB: '#7a2a52', mF: '#5a3070', mN: '#462660', gA: '#d8c0e8', gB: '#c8a8dc', rA: '#ead8f6', rB: '#d6bce8', bank: '#7a3a8a', fog: '#7a2a52', tint: '#c898e0', sun: '#ffd8f0', cap: '#e0c8f2', sunA: 0, starA: 1, sunY: 0.2, cloud: 0.15 }
+  ],
+  summit: [
+    { skyT: '#24408f', skyB: '#b8d4ff', mF: '#8fa4d8', mN: '#7288c4', gA: '#f2f5ff', gB: '#dfe6fb', rA: '#ffffff', rB: '#e8eeff', bank: '#8a9fd6', fog: '#c6d8ff', tint: '#eef2ff', sun: '#f4f0ff', cap: '#ffffff', sunA: 1, starA: 0.1, sunY: 0.28, cloud: 0.7 },
+    { skyT: '#1a1650', skyB: '#8a7fe0', mF: '#6a6cb8', mN: '#54569e', gA: '#ecebff', gB: '#d6d4f6', rA: '#f5f3ff', rB: '#dedcf8', bank: '#6e68b8', fog: '#8f86e4', tint: '#d8d2ff', sun: '#ffe2f2', cap: '#ece8ff', sunA: 1, starA: 0.4, sunY: 0.08, cloud: 0.45 },
+    { skyT: '#03061a', skyB: '#16245e', mF: '#27387e', mN: '#1d2c68', gA: '#aebbe8', gB: '#9aa9dc', rA: '#c8d4f8', rB: '#b2c0ee', bank: '#34479a', fog: '#16245e', tint: '#7c8ee0', sun: '#dfe6ff', cap: '#bccaff', sunA: 0, starA: 1, sunY: 0.2, cloud: 0.12 }
   ]
 };
 function parseRaw(raw) { return raw.map(function (r) { var o = {}; KEYS.forEach(function (k) { o[k] = hex(r[k]); }); o.sunA = r.sunA; o.starA = r.starA; o.sunY = r.sunY; o.cloud = r.cloud; return o; }); }

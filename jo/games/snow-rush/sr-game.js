@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var SUM = false, runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -321,7 +321,7 @@ function evTick(dt, ds) {
   }
   if (ev.blizEl) ev.blizEl.style.opacity = (ev.bliz * (RM ? 0.45 : 0.8)).toFixed(3);
 }
-function gapSec() { return Math.max(0.58, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX) - 0.04 * ST); }
+function gapSec() { return Math.max(0.58, 1.45 - 0.5 * D() - 0.015 * Math.min(tier, TIERMAX) - 0.04 * ST - (SUM && SR.summit ? 0.02 * SR.summit.idx(save.best) : 0)); }
 function rowGap() { return gapSec() * Math.max(17, speed); }
 var KINDS = ['shield', 'magnet', 'dbl', 'rocket'];
 function pickKind() {
@@ -542,7 +542,7 @@ function beginRun() {
   else if (CD) cityBanner(cityIdx);
   discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
-  runN++; deathCause = ''; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
+  runN++; deathCause = ''; SUM = !raceSeed && curMap() === 'summit'; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
   NEWB = !raceSeed && save.best < 1500; tOff = NEWB ? 60 - time : 0; phase = time + tOff; bestPop = false; runBest = save.best;
   if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
 }
@@ -562,6 +562,8 @@ function gameOver() {
   ga('sr_run_end', { run_n: runN, mode: raceSeed ? 'race' : 'solo', score: score, dist: Math.round(run.dist), dur: Math.round(runT), tier: tier, cause: deathCause || 'unknown', near: run.near, rec: nb ? 1 : 0 });
   if (!raceSeed) perkToast(pb, save.best);
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
+  var sm = SUM && !raceSeed && SR.summit ? SR.summit.endRun({ coins: run.coins, near: run.near, combo: run.bestCombo, score: score }, save.best) : null;
+  if (sm && sm.reward) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(sm.reward); else run.coins += sm.reward; }
   var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1] + SR.MSX(hi); }
   if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
   save.coins += run.coins; var msR = 0, msX = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) { msX += SR.MSX(msN); msR += MS[msN++][1]; } if (msR) { save.ms = msN; save.coins += msR; if (msX && !(SR.sync && SR.sync.signedIn())) save.coins += msX; } persist();
@@ -570,6 +572,7 @@ function gameOver() {
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best); nextGoal();
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (sm && (sm.lines.length || sm.reward)) setTimeout(function () { AU.gift(); toast(sm.reward ? '🏔️ أنهيتَ مرحلة ' + sm.done.join('، ') + ' من القمة! +' + sm.reward.toLocaleString('en-US') + ' عملة' : '🏔️ مهمة قمة: ' + sm.lines[0]); }, 2600);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
@@ -1053,13 +1056,13 @@ function setUI(name) {
 }
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
-var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 6500], ['gold', 'الغروب الذهبي', 16000]];
+var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 6500], ['gold', 'الغروب الذهبي', 16000], ['summit', 'قمة الجبل', 30000]];
 function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9 || save.best < bst * 0.3; if (!e.hidden) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
 function picksLeft() { return (save.best >= 6500 ? 3 : 0) + (save.best >= 16000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
 function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
 function applyMap() { if (A.setMap) A.setMap(curMap()); }
 function perkToast(pb, nbst) {
-  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
+  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : pb < 30000 && nbst >= 30000 ? '🏔️ خريطة «قمة الجبل» + مهام القمة الصعبة' : pb < 40000 && nbst >= 40000 ? '🏔️ المرحلة 2 من بعثة القمة' : pb < 50000 && nbst >= 50000 ? '🏔️ المرحلة 3 من بعثة القمة' : pb < 60000 && nbst >= 60000 ? '🏔️ المرحلة الأخيرة من بعثة القمة' : '';
   if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
 }
 function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
@@ -1074,6 +1077,7 @@ function perksHtml() {
     if (!Object.keys(miss).length) h += '<span class="pk-n">جوازك مكتمل 🎉</span>';
     h += '</div>';
   } else h += '<div class="pk-n">عند ' + fmt(6500) + ' نقطة: 3 دول · عند ' + fmt(16000) + ': 5 دول</div>';
+  if (SR.summit) h += SR.summit.html(save.best);
   return h;
 }
 function perkClick(e) {
