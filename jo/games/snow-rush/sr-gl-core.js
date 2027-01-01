@@ -221,7 +221,7 @@ G.render = function (S) {
   scene.fog.density = (0.0112 + 0.006 * tun + 0.002 * night) * (G.fogK == null ? 1 : G.fogK); renderer.setClearColor(fogC, 1);
   /* lights */
   var tk = 1 - 0.74 * tun;
-  var ey = clamp(0.36 + T.sunY * 0.9, 0.34, 0.6); sunDir.set(T.sunX == null ? -0.62 : (T.sunX - 0.5) * 2.3, ey, -0.22).normalize();
+  var ey = clamp(0.36 + T.sunY * 0.9, 0.34, 0.6); sunDir.set(T.sunX == null ? -0.62 : (T.sunX - 0.5) * 2.3, ey, -0.22).normalize(); G.sunDX = sunDir.x;
   var cx = Math.round(cam.camX * 2) / 2;
   sun.target.position.set(cx, 0, -13); sun.position.set(cx + sunDir.x * 70, sunDir.y * 70, -13 + sunDir.z * 70); sun.target.updateMatrixWorld();
   G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); c1.lerp(tmpC.setRGB(1, 1, 1), 0.35); c1.multiply(tmpC.setRGB(1, 0.96 - 0.05 * night, 0.88 - 0.06 * night)); sun.color.copy(c1); sun.intensity = mix(2.3, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);

@@ -38,7 +38,7 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-art.js?v=12"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
 <script src="jo/games/snow-rush/sr-sync.js?v=13"></script>
-<script src="jo/games/snow-rush/sr-gl-load.js?v=26"></script>
+<script src="jo/games/snow-rush/sr-gl-load.js?v=27"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-game.js?v=56"></script>

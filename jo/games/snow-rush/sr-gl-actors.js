@@ -78,7 +78,7 @@ function frameHero(S, g, dt) {
   if (cfg.sled.fx === 'rainbow') { hsl.setHSL((t * 0.2) % 1, 0.9, 0.62); par.sled.material.color.copy(hsl).multiplyScalar(1.4); }
   /* blob shadow */
   if (!H.blob) H.blob = makeBlob(); var sk = clamp(1 - Math.max(0, wy) * 0.16, 0.35, 1);
-  H.blob.visible = !blink && st !== 'over'; H.blob.position.set(wx + 0.1, 0.025, -ZP); H.blob.scale.set(1.5 * sk * HS, 1, 1.9 * sk * HS); H.blob.material.opacity = 0.55 * sk;
+  H.blob.visible = !blink && st !== 'over'; H.blob.position.set(wx + 0.1 - (G.sunDX || -0.5) * 0.55, 0.025, -ZP + 0.12); H.blob.scale.set(1.5 * sk * HS, 1, 1.9 * sk * HS); H.blob.material.opacity = 0.55 * sk;
   /* aura glow */
   var gc = H.glowC, ga = (gc.length ? 0.22 + 0.06 * Math.sin(t * 5) : 0) + 0.0;
   if (gc.length && !blink) for (i = 0; i < gc.length; i++) G.glow(wx, wy + 0.6 * HS, -ZP + 0.3, 3.2 * HS, gc[i][0], gc[i][1], gc[i][2], ga * (g.q >= 1 ? 1 : 0.6));
