@@ -563,8 +563,9 @@ function gameOver() {
   state = 'over'; var pb = save.best, nb = score > save.best; if (nb) save.best = score;
   ga('sr_run_end', { run_n: runN, mode: raceSeed ? 'race' : 'solo', score: score, dist: Math.round(run.dist), dur: Math.round(runT), tier: tier, cause: deathCause || 'unknown', near: run.near, rec: nb ? 1 : 0 });
   if (!raceSeed) perkToast(pb, save.best);
+  var rc0 = run.coins;
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
-  var sm = SUM && !raceSeed && SR.summit ? SR.summit.endRun({ coins: run.coins, near: run.near, combo: run.bestCombo, score: score }, save.best) : null;
+  var sm = SUM && !raceSeed && SR.summit ? SR.summit.endRun({ coins: rc0, near: run.near, combo: run.bestCombo, score: score }, save.best) : null;
   if (sm && sm.reward) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(sm.reward); else run.coins += sm.reward; }
   var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1] + SR.MSX(hi); }
   if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
@@ -573,8 +574,8 @@ function gameOver() {
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best); nextGoal();
-  if (SR.msn) SR.msn.render(); var osm = $('srOvSm'); if (osm) osm.innerHTML = SUM && SR.summit ? SR.summit.live(save.best) : ''; if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
-  if (sm && (sm.lines.length || sm.reward)) setTimeout(function () { AU.gift(); toast(sm.reward ? '🏔️ أنهيتَ مرحلة ' + sm.done.join('، ') + ' من القمة! +' + sm.reward.toLocaleString('en-US') + ' عملة' : '🏔️ مهمة قمة: ' + sm.lines[0]); }, 2600);
+  if (SR.msn) SR.msn.render(); var osm = $('srOvSm'); if (osm) osm.innerHTML = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: rc0, combo: run.bestCombo }) : ''; if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (sm && (sm.fail || sm.reward)) setTimeout(function () { AU.gift(); toast(sm.reward ? '🏔️ أنهيتَ مرحلة ' + sm.done.join('، ') + ' من القمة! +' + sm.reward.toLocaleString('en-US') + ' عملة' : '🏔️ لم تكتمل مهام المرحلة ' + sm.fail + ' — تبدأ من الصفر'); }, 2600);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
