@@ -272,13 +272,14 @@ function startEv(k) {
   ev.k = k; ev.t = 0; ev.n = 0; ev.sp = 0;
   if (k === 'av') { ev.t = -2.2; ev.quiet = true; AU.rumble(); evMsg('⚠ انهيار ثلجي! ⚠', '#ffd23f', 34); if (!RM) shake = Math.max(shake, SK(5)); }
   else if (k === 'bl') { AU.wind(); evMsg('❄ عاصفة ثلجية!', '#bfe4ff', 32); }
-  else { ev.quiet = true; ev.herd = score >= 90000 ? 2 : 1; AU.roar(); evMsg('🦖 ديناصور! 🦖', '#7dff8a', 36); if (!RM) shake = Math.max(shake, SK(7)); flash = Math.max(flash, 0.2); }
+  else { ev.quiet = true; ev.herd = score >= 90000 || (SUM && SL >= 4) ? 2 : 1; AU.roar(); evMsg('🦖 ديناصور! 🦖', '#7dff8a', 36); if (!RM) shake = Math.max(shake, SK(7)); flash = Math.max(flash, 0.2); }
 }
 function endEv() {
   var k = ev.k; ev.k = ''; ev.quiet = false;
-  if (k === 'av') { ev.avCd = 2400 + rnd() * 1200; run.bonus += 150; hud.dirty = true; evMsg('نجوت من الانهيار! +150', '#7fffa8', 26); AU.cheer(); }
-  else if (k === 'bl') ev.blCd = 3000 + rnd() * 1400;
-  else { ev.dnCd = 2000 + rnd() * 1400; }
+  var cm = SUM ? 1 - 0.14 * SL : 1;
+  if (k === 'av') { ev.avCd = (2400 + rnd() * 1200) * cm; run.bonus += 150; hud.dirty = true; evMsg('نجوت من الانهيار! +150', '#7fffa8', 26); AU.cheer(); }
+  else if (k === 'bl') ev.blCd = (3000 + rnd() * 1400) * cm;
+  else { ev.dnCd = (2000 + rnd() * 1400) * cm; }
 }
 function spawnVolley() {
   var lanes = [-1, 0, 1], a = rnd() < 0.62 ? P.lane : lanes[(rnd() * 3) | 0];
@@ -288,6 +289,7 @@ function spawnVolley() {
 }
 function evTick(dt, ds) {
   var A2 = ST >= 2, B2 = ST >= 2.5, C2 = ST >= 3;
+  if (SUM) { A2 = true; B2 = SL >= 2; C2 = SL >= 3; }
   if (A2 && ev.avCd === null) ev.avCd = 350; if (B2 && ev.blCd === null) ev.blCd = 1800; if (C2 && ev.dnCd === null) ev.dnCd = 500;
   var msgs = [[20000, '⚡ تسارعت الوتيرة!'], [30000, '🔥 صعوبة أعلى!'], [40000, '❄ مفاجآت جديدة!'], [70000, '🦖 عصر الديناصورات!']];
   if (ev.ann < msgs.length && score >= msgs[ev.ann][0]) { evMsg(msgs[ev.ann][1], '#fff', 34); AU.tier(); ev.ann++; }
@@ -313,6 +315,7 @@ function evTick(dt, ds) {
     }
   }
   var tg = ev.k === 'bl' ? (ev.t < 1.5 ? ev.t / 1.5 : ev.t > 9.5 ? Math.max(0, (11 - ev.t) / 1.5) : 1) : 0;
+  if (SUM && SL === 2) tg = Math.max(tg, 0.32);
   ev.bliz += (tg - ev.bliz) * Math.min(1, dt * 3);
   if (ev.bliz > 0.01 && !ev.blizEl) {
     var st = $('srToast').parentNode, el = document.createElement('div'); el.setAttribute('aria-hidden', 'true');
@@ -544,6 +547,7 @@ function beginRun() {
   else if (CD && !SUM) cityBanner(cityIdx);
   if (!SUM) discover(cityIdx);
   setUI('run'); AU.setIntensity(0.4); hud.dirty = true; var h = heroPos(); popup('انطلق!', cam.W / 2, cam.H * 0.4, '#fff', 40);
+  if (SUM && SR.summit) setTimeout(function () { if (SUM && state === 'run') evMsg('🏔️ ' + SR.summit.names[SL - 1], '#e4dcff', 30); }, 900);
   runN++; deathCause = ''; ga('sr_run_start', { run_n: runN, mode: raceSeed ? 'race' : 'solo', new_p: save.best < 1500 ? 1 : 0 });
   NEWB = !raceSeed && save.best < 1500; tOff = NEWB ? 60 - time : 0; phase = time + tOff; bestPop = false; runBest = save.best;
   if (NEWB) setTimeout(function () { if (state === 'run' && runT < 9) popup(COARSE ? 'اسحب يميناً أو يساراً' : 'استخدم الأسهم ← →', cam.W / 2, cam.H * 0.32, '#ffe27a', 30); }, 1100);
@@ -1064,9 +1068,9 @@ var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القط
 function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9 || save.best < bst * 0.3; if (!e.hidden) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
 function picksLeft() { return (save.best >= 6500 ? 3 : 0) + (save.best >= 16000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
 function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && !PMAPS[i][3] && save.best >= PMAPS[i][2]) return m; return 'def'; }
-function applyMap() { if (A.setMap) A.setMap(SUM ? 'summit' : curMap()); }
+function applyMap() { if (A.setMap) A.setMap(SUM ? 'summit' + (SL || 1) : curMap()); }
 function perkToast(pb, nbst) {
-  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : pb < 30000 && nbst >= 30000 ? '🏔️ فُتحت «بعثة القمة»: عالم جبلي صعب بلا مدن — من القائمة الرئيسية' : pb < 40000 && nbst >= 40000 ? '🏔️ المرحلة 2 من بعثة القمة' : pb < 50000 && nbst >= 50000 ? '🏔️ المرحلة 3 من بعثة القمة' : pb < 60000 && nbst >= 60000 ? '🏔️ المرحلة الأخيرة من بعثة القمة' : '';
+  var t = pb < 6500 && nbst >= 6500 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 16000 && nbst >= 16000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : pb < 30000 && nbst >= 30000 ? '🏔️ فُتحت «بعثة القمة»: عالم جبلي صعب بلا مدن — من القائمة الرئيسية' : pb < 40000 && nbst >= 40000 ? '🏔️ فُتحت خريطة «ممر العاصفة»' : pb < 50000 && nbst >= 50000 ? '🏔️ فُتحت خريطة «فوهة الجمر»' : pb < 60000 && nbst >= 60000 ? '🏔️ فُتحت خريطة «القمة السوداء»' : '';
   if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
 }
 function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
@@ -1105,7 +1109,7 @@ function openPass(quiet) {
   $('srPassList').innerHTML = h; $('srPassOv').classList.add('on');
 }
 function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
-function updateSummitBtn() { var b = $('srSummit'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (!b.hidden) { var n = SR.summit.idx(save.best), c = SR.summit.cur(save.best); b.textContent = '🏔️ بعثة القمة · ' + ['', 'صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][n] + (c < 0 ? ' · مكتملة ✓' : ' · مرحلة ' + (c + 1)); } }
+function updateSummitBtn() { var b = $('srSummit'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (!b.hidden) { var n = SR.summit.idx(save.best), c = SR.summit.cur(save.best); b.textContent = '🏔️ ' + SR.summit.names[n - 1] + ' · ' + ['', 'صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][n] + (c < 0 ? ' · مكتملة ✓' : ' · مرحلة ' + (c + 1)); } }
 function updateMenuStats() { updateSummitBtn(); updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
 function shN() { return save.shields + save.xs; }

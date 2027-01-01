@@ -2,10 +2,10 @@
 'use strict';
 var KEY = 'sr_sm';
 var ST = [
-  { at: 30000, r: 5000, m: [['score', 34000], ['near', 35], ['coins', 250]] },
-  { at: 40000, r: 10000, m: [['score', 46000], ['combo', 16], ['near', 60]] },
-  { at: 50000, r: 15000, m: [['score', 58000], ['coins', 450], ['combo', 24]] },
-  { at: 60000, r: 25000, m: [['score', 72000], ['near', 120], ['combo', 34]] }
+  { at: 30000, r: 50000, m: [['score', 34000], ['near', 35], ['coins', 250]] },
+  { at: 40000, r: 100000, m: [['score', 46000], ['combo', 16], ['near', 60]] },
+  { at: 50000, r: 150000, m: [['score', 58000], ['coins', 450], ['combo', 24]] },
+  { at: 60000, r: 250000, m: [['score', 72000], ['near', 120], ['combo', 34]] }
 ];
 var TXT = {
   score: function (n) { return 'سجّل ' + n.toLocaleString('en-US') + ' نقطة في رحلة واحدة'; },
@@ -13,6 +13,7 @@ var TXT = {
   coins: function (n) { return 'اجمع ' + n + ' عملة في رحلة واحدة'; },
   combo: function (n) { return 'حقّق سلسلة نجاة بالقوة ×' + n + ' دون انقطاع'; }
 };
+var NM = ['الوادي الجليدي', 'ممر العاصفة', 'فوهة الجمر', 'القمة السوداء'];
 var data = null;
 function load() {
   if (data) return data;
@@ -35,11 +36,11 @@ function endRun(s, best) {
 }
 function html(best) {
   var D = load(), open = idx(best), s = '<div class="pk-h">🏔️ بعثة القمة · ' + D.d.filter(Boolean).length + '/' + ST.length + '</div>', i, j;
-  if (!open) return s + '<div class="pk-n">تُفتح عند ' + ST[0].at.toLocaleString('en-US') + ' نقطة — ابدأها من زر «بعثة القمة» في القائمة الرئيسية.</div>';
+  if (!open) return '';
   s += '<div class="pk-n">مهام كل مرحلة تُنجَز <b>كلها معاً في رحلة واحدة</b>، ومن لم يُكملها يبدأ من الصفر في الرحلة التالية.</div>';
   for (i = 0; i < ST.length; i++) {
     if (i >= open) { s += '<div class="pk-n">🔒 المرحلة ' + (i + 1) + ' · عند ' + ST[i].at.toLocaleString('en-US') + ' نقطة · جائزة ' + ST[i].r.toLocaleString('en-US') + '</div>'; continue; }
-    s += '<div class="pk-n"><b>المرحلة ' + (i + 1) + (D.d[i] ? ' ✓ تمّت' : ' · جائزة ' + ST[i].r.toLocaleString('en-US') + ' عملة') + '</b></div>';
+    s += '<div class="pk-n"><b>المرحلة ' + (i + 1) + ' · ' + NM[i] + (D.d[i] ? ' ✓ تمّت' : ' · جائزة ' + ST[i].r.toLocaleString('en-US') + ' عملة') + '</b></div>';
     if (D.d[i]) continue;
     for (j = 0; j < ST[i].m.length; j++) s += '<div class="sr-mr"><div class="sr-mt"><span>' + TXT[ST[i].m[j][0]](ST[i].m[j][1]) + '</span></div></div>';
   }
@@ -53,7 +54,7 @@ function live(best, s) {
     var mm = ST[c].m[j], v = s ? (val(mm[0], s) || 0) : 0;
     out.push(v >= mm[1] ? '<span class="ok">✓ ' + SH[mm[0]] + '</span>' : '<span>' + SH[mm[0]] + ' ' + (mm[0] === 'score' ? Math.round(v / 1000) + 'k/' + Math.round(mm[1] / 1000) + 'k' : v + '/' + mm[1]) + '</span>');
   }
-  return '<span>🏔️ ' + (c + 1) + '</span>' + out.join('');
+  return '<span>🏔️ ' + NM[c] + '</span>' + out.join('');
 }
-SR.summit = { cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST };
+SR.summit = { cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST, names: NM };
 })(window.SR = window.SR || {});
