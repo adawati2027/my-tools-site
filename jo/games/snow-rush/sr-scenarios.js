@@ -22,12 +22,20 @@ module.exports = async function (sc, h) {
     await ev("window.__ui=[];var _c=document.getElementById('srShop');new MutationObserver(function(){window.__ui.push(_c.className+'@'+Math.round(performance.now()))}).observe(_c,{attributes:true});document.getElementById('srShopBtn').click()"); await sleep(1200); console.log('mut', await ev('JSON.stringify(window.__ui)'), await ev('document.getElementById("srShop").className'));
     await ev("document.querySelectorAll('.sr-tab')[3].click()"); await sleep(600); await ev('document.getElementById("srShopGrid").parentElement.scrollTop=0'); await shot('tr_shop'); await ev('(function(){var h=document.querySelector(".sr-sec");if(h)h.scrollIntoView()})()'); await sleep(400); await shot('tr_royal');
     await ev("document.querySelector('#srShopList, .sr-grid, #srItems')&&0");
-    await ev("(function(){var l=SR.trad.list;var i=l.findIndex(x=>x.id==='" + ids[0] + "');localStorage.setItem('sr_trad',i);})()");
+    await ev("(function(){var l=SR.trad.list;var i=l.findIndex(x=>x.id==='" + ids[0] + "');localStorage.setItem('sr_trad',i);localStorage.setItem('sr_tradid','" + ids[0] + "');})()");
     await ev('location.reload()'); await sleep(2500);
     console.log('trad', await ev("localStorage.getItem('sr_trad')"));
     await shot('tr_menu');
     await ev("document.getElementById('srPlay').click()"); await sleep(2500); await shot('tr_run');
     console.log('err', await ev('window.__errs||null'), 'state', await ev('__sr.state'));
+  }
+  if (sc === 'tradz') {
+    await open(390, 844, true);
+    const ids = (process.argv[3] || 'sa').split(','); const fsx = require('fs');
+    for (const id of ids) {
+      await ev("localStorage.setItem('sr_tradown',JSON.stringify({'" + id + "':1}));localStorage.setItem('sr_tradid','" + id + "');localStorage.setItem('sr_trad','1');location.reload()"); await sleep(4500);
+      const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 130, y: 470, width: 130, height: 150, scale: 5 } }); fsx.writeFileSync(require('path').join(process.env.SR_OUT || require('os').tmpdir(), 'z_' + id.replace('+', 'R') + '.png'), Buffer.from(r.data, 'base64'));
+    }
   }
   if (sc === 'lives') {
     await open(390, 844, true);

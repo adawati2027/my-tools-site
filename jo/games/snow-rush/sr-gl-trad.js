@@ -21,14 +21,26 @@ function bodyOf(T) {
   if (x.poncho) { var pg = new T3.CylinderGeometry(RT + 0.01, 0.5, 0.46, 28, 1); b.add(pg, { c: x.poncho[0], p: [0, 0.5, CZ], s: [1, 1, 0.95] }); pg.dispose(); cyl(b, T.trim, [0, 0.285, CZ], [0.495, 0.02, 0.47]); }
   if (x.stripes) for (var y = 0.16; y < 0.62; y += 0.12) seg(b, y, y + 0.045, x.stripes[0], { off: 0.016 });
   if (x.vest) { seg(b, 0.28, YT - 0.02, x.vest[0], { off: 0.02, th0: 0.45, thL: PI - 0.5 }); seg(b, 0.28, YT - 0.02, x.vest[0], { off: 0.02, th0: PI + 0.05, thL: PI - 0.5 }); }
-  if (x.cloak) { seg(b, 0.14, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 0.5 + 0.25, thL: 0.62, zs: 0.98 }); seg(b, 0.14, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 1.5 - 0.87, thL: 0.62, zs: 0.98 }); seg(b, 0.55, YT - 0.03, x.cloak[0], { off: 0.03, th0: PI * 0.5 + 0.25, thL: PI - 0.5, zs: 0.98 }); seg(b, 0.14, 0.2, x.trim, { off: 0.034, th0: PI * 0.5 + 0.25, thL: PI - 0.5, zs: 0.98 }); b.add(PRIM.box, { c: T.trim, p: [0, 0.69, -0.26], s: [0.38, 0.03, 0.04] }); }
+  if (x.cloak) {
+    var CG = x.cloak[1] || '#f2c94c', c0 = PI * 0.5 - 0.72, cL = PI + 1.44;
+    seg(b, 0.13, YT - 0.03, x.cloak[0], { off: 0.032, th0: c0, thL: cL, zs: 0.98 });
+    seg(b, 0.13, 0.19, CG, { off: 0.036, th0: c0, thL: cL, zs: 0.98, e: 0.3 });
+    seg(b, 0.13, YT - 0.03, CG, { off: 0.036, th0: c0, thL: 0.05, zs: 0.98, e: 0.3 }); seg(b, 0.13, YT - 0.03, CG, { off: 0.036, th0: c0 + cL - 0.05, thL: 0.05, zs: 0.98, e: 0.3 });
+    seg(b, YT - 0.09, YT - 0.03, CG, { off: 0.036, th0: c0, thL: cL, zs: 0.98, e: 0.3 });
+    b.add(PRIM.box, { c: CG, p: [0, 0.4, -0.368], s: [0.012, 0.5, 0.02], e: 0.3 });
+  }
   if (x.tatreez) { b.add(PRIM.box, { c: x.tatreez[0], p: [0, 0.5, CZ + rAt(0.5) * ZS + 0.01], s: [0.14, 0.3, 0.02] }); b.add(PRIM.box, { c: x.tatreez[1] || x.tatreez[0], p: [0, 0.5, CZ + rAt(0.5) * ZS + 0.02], s: [0.07, 0.2, 0.02] }); }
+  if (x.tatreez) { b.add(PRIM.box, { c: x.tatreez[0], p: [0, 0.5, CZ - rAt(0.5) * ZS - 0.01], s: [0.2, 0.3, 0.02] }); b.add(PRIM.box, { c: '#fff3e2', p: [0, 0.5, CZ - rAt(0.5) * ZS - 0.02], s: [0.15, 0.24, 0.02] }); b.add(PRIM.box, { c: x.tatreez[1] || x.tatreez[0], p: [0, 0.5, CZ - rAt(0.5) * ZS - 0.03], s: [0.07, 0.15, 0.02] }); }
   if (x.diag) b.add(PRIM.box, { c: x.diag[0], p: [0, 0.45, CZ + rAt(0.45) * ZS - 0.01], s: [0.62, 0.075, 0.05], r: [0, 0, 0.85] });
   if (x.sash) seg(b, 0.28, 0.35, x.sash[0], { off: 0.02 });
   if (x.obi) { seg(b, 0.27, 0.42, x.obi[0], { off: 0.022 }); b.add(PRIM.box, { c: x.obi[0], p: [-0.1, 0.35, -0.38], s: [0.16, 0.2, 0.05], r: [0, 0, 0.4] }); b.add(PRIM.box, { c: x.obi[0], p: [0.1, 0.35, -0.38], s: [0.16, 0.2, 0.05], r: [0, 0, -0.4] }); }
   if (x.dagger) { seg(b, 0.28, 0.34, x.dagger[0], { off: 0.02 }); b.add(PRIM.cone4, { c: '#e0e0e0', p: [0.05, 0.28, CZ + rAt(0.3) * ZS + 0.04], s: [0.045, 0.2, 0.025], r: [PI, 0, 0.35] }); b.add(PRIM.sphL, { c: x.dagger[0], p: [0.0, 0.38, CZ + rAt(0.34) * ZS + 0.05], s: [0.03, 0.03, 0.03], e: 0.5 }); }
   if (x.neck) { b.add(PRIM.cone4, { c: x.neck[0], p: [0, 0.6, CZ + rAt(0.66) * ZS + 0.02], s: [0.1, 0.17, 0.03], r: [PI, 0.78, 0] }); }
   if (x.bow) { b.add(PRIM.cone4, { c: x.bow[0], p: [-0.07, 0.67, 0.2], s: [0.05, 0.08, 0.03], r: [0, 0, PI / 2] }); b.add(PRIM.cone4, { c: x.bow[0], p: [0.07, 0.67, 0.2], s: [0.05, 0.08, 0.03], r: [0, 0, -PI / 2] }); }
+  if (x.tassel) { b.add(PRIM.cyl8, { c: x.tassel[0], p: [0, 0.6, CZ + rAt(0.6) * ZS + 0.02], s: [0.008, 0.16, 0.008] }); b.add(PRIM.sphL, { c: x.tassel[0], p: [0, 0.5, CZ + rAt(0.5) * ZS + 0.025], s: [0.03, 0.04, 0.03] }); }
+  if (x.embroid) { seg(b, YT - 0.14, YT - 0.03, x.embroid[0], { off: 0.03, e: 0.3 }); b.add(PRIM.box, { c: x.embroid[0], p: [0, 0.6, -0.27], s: [0.14, 0.14, 0.012], e: 0.3 }); }
+  if (x.hood) { b.add(PRIM.sph, { c: x.hood[0], p: [0, 0.6, -0.21], s: [0.27, 0.11, 0.1] }); b.add(PRIM.cone4, { c: x.hood[0], p: [0, 0.5, -0.27], s: [0.16, 0.22, 0.05], r: [PI, 0.78, 0] }); seg(b, YT - 0.1, YT - 0.02, x.hood[1] || T.trim, { off: 0.04, th0: PI * 0.5, thL: PI }); }
+  if (x.plaid) { var pn2, pr; for (pr = 0; pr < 2; pr++) for (pn2 = 0; pn2 < 14; pn2++) seg(b, 0.1 + pr * 0.13, 0.23 + pr * 0.13, (pn2 + pr) % 2 ? x.plaid[1] : x.plaid[0], { off: 0.016, th0: pn2 * PI * 2 / 14, thL: PI * 2 / 14 }); }
   if (x.bead) ring(b, x.bead, 0.7, RT + 0.03, (RT + 0.03) * ZS, 18, 0.03, 0, PI * 2, CZ);
   if (T.royal) {
     var GD = '#f2c94c', cp = { off: 0.05, th0: PI * 0.5 + 0.3, thL: PI - 0.6, zs: 1.0 };
@@ -52,7 +64,7 @@ function headOf(T) {
   var b = new B(), k = T.hk, a = T.h1, c2 = T.h2, i;
   if (k === 'no' && !T.royal) return null;
   if (k === 'gh') {
-    if (/^(jo|ps|iq)+?$/.test(T.id)) {
+    if (c2) {
       var pc = c2, AG = '#151515', cx, cz, ci, cj, cy;
       b.add(PRIM.sph, { c: a, p: [0, 0.2, -0.05], s: [0.232, 0.14, 0.215] });
       for (ci = -3; ci <= 3; ci++) for (cj = -3; cj <= 3; cj++) { if ((ci + cj) & 1) continue; cx = ci * 0.062; cz = -0.05 + cj * 0.058; cy = 1 - (cx / 0.232) * (cx / 0.232) - ((cz + 0.05) / 0.215) * ((cz + 0.05) / 0.215); if (cy < 0.12) continue; b.add(PRIM.box, { c: pc, p: [cx, 0.2 + 0.14 * Math.sqrt(cy) + 0.004, cz], s: [0.052, 0.012, 0.05], r: [-(cz + 0.05) * 0.9, 0, cx * 0.9] }); }
@@ -65,16 +77,21 @@ function headOf(T) {
       for (cj = 0; cj < 6; cj++) for (ci = -3; ci <= 3; ci++) if ((ci + cj) & 1) b.add(PRIM.box, { c: pc, p: [ci * 0.045, 0.14 - cj * 0.047, -0.229], s: [0.043, 0.045, 0.012] });
       for (ci = -3; ci <= 3; ci++) b.add(PRIM.cyl8, { c: pc, p: [ci * 0.047, -0.15, -0.225], s: [0.012, 0.04, 0.012] });
       b.add(PRIM.box, { c: AG, p: [0, 0.12, -0.002], s: [0.34, 0.02, 0.02] });
-      return b.build();
-    }
+      if (T.hv === 'tail') b.add(PRIM.box, { c: a, p: [0.17, -0.12, -0.17], s: [0.1, 0.3, 0.05], r: [0.12, 0, -0.18] });
+    } else {
+    var AG2 = '#151515';
     b.add(PRIM.sph, { c: a, p: [0, 0.2, -0.05], s: [0.232, 0.14, 0.215] });
-    b.add(PRIM.cyl16, { c: c2 === '#c8102e' ? '#1a1a1a' : c2, p: [0, 0.2, -0.03], s: [0.238, 0.028, 0.222] });
-    if (c2 === '#c8102e') { b.add(PRIM.cyl16, { c: c2, p: [0, 0.255, -0.05], s: [0.2, 0.02, 0.185] }); b.add(PRIM.cyl16, { c: c2, p: [0, 0.31, -0.05], s: [0.1, 0.02, 0.09] }); }
+    b.add(PRIM.cyl16, { c: AG2, p: [0, 0.205, -0.035], s: [0.243, 0.03, 0.228] }); b.add(PRIM.cyl16, { c: AG2, p: [0, 0.255, -0.035], s: [0.228, 0.026, 0.213] });
     b.add(PRIM.box, { c: a, p: [-0.21, 0.02, -0.05], s: [0.05, 0.28, 0.18], r: [0, 0, 0.1] }); b.add(PRIM.box, { c: a, p: [0.21, 0.02, -0.05], s: [0.05, 0.28, 0.18], r: [0, 0, -0.1] });
-    b.add(PRIM.box, { c: a, p: [0, 0.02, -0.2], s: [0.34, 0.3, 0.05] }); if (c2 === '#c8102e') { b.add(PRIM.box, { c: c2, p: [-0.09, 0.02, -0.226], s: [0.03, 0.3, 0.012] }); b.add(PRIM.box, { c: c2, p: [0.09, 0.02, -0.226], s: [0.03, 0.3, 0.012] }); b.add(PRIM.box, { c: c2, p: [0, 0.1, -0.226], s: [0.34, 0.03, 0.012] }); }
+    b.add(PRIM.box, { c: a, p: [0, 0.02, -0.2], s: [0.34, 0.3, 0.05] });
+    if (T.hv === 'tail') b.add(PRIM.box, { c: a, p: [0.17, -0.12, -0.17], s: [0.1, 0.3, 0.05], r: [0.12, 0, -0.18] });
+    }
   } else if (k === 'tb') {
-    b.add(PRIM.sph, { c: a, p: [0, 0.235, -0.03], s: [0.235, 0.075, 0.22] }); b.add(PRIM.sph, { c: c2, p: [0, 0.285, -0.03], s: [0.2, 0.07, 0.19] }); b.add(PRIM.sph, { c: a, p: [0, 0.335, -0.03], s: [0.15, 0.075, 0.14] });
-    b.add(PRIM.sphL, { c: '#ffd23f', p: [0, 0.28, 0.17], s: [0.032, 0.032, 0.032], e: 0.8 });
+    var imT = T.hv === 'imma', muT = T.hv === 'mussar';
+    b.add(PRIM.sph, { c: a, p: [0, 0.235, -0.03], s: [0.235, 0.075, 0.22] }); b.add(PRIM.sph, { c: imT || muT ? a : c2, p: [0, 0.285, -0.03], s: [0.2, 0.07, 0.19] }); b.add(PRIM.sph, { c: a, p: [0, 0.335, -0.03], s: [0.15, 0.075, 0.14] });
+    if (muT) { var mc3 = ['#e8c15a', '#2a8a8a', '#ffffff', '#c8102e']; for (i = 0; i < 4; i++) b.add(PRIM.cyl16, { c: mc3[i], p: [0, 0.225 + i * 0.03, -0.03], s: [0.236 - i * 0.012, 0.009, 0.221 - i * 0.012] }); }
+    if (imT || muT) { b.add(PRIM.box, { c: muT ? '#e8c15a' : a, p: [0.15, 0.08, -0.2], s: [0.09, 0.4, 0.035], r: [0.08, 0, -0.1] }); b.add(PRIM.box, { c: imT ? c2 : a, p: [0.0, 0.2, -0.22], s: [0.3, 0.03, 0.03] }); }
+    else b.add(PRIM.sphL, { c: '#ffd23f', p: [0, 0.28, 0.17], s: [0.032, 0.032, 0.032], e: 0.8 });
   } else if (k === 'fz') {
     var g = new T3.CylinderGeometry(0.125, 0.165, 0.2, 18); b.add(g, { c: a, p: [0, 0.34, -0.035] }); g.dispose();
     b.add(PRIM.cyl16, { c: '#000000', p: [0, 0.44, -0.035], s: [0.125, 0.004, 0.125], e: 0 });
