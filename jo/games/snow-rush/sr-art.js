@@ -28,7 +28,7 @@ function parseRaw(raw) { return raw.map(function (r) { var o = {}; KEYS.forEach(
 var PARSED = parseRaw(RAW);
 function setMap(id) { PARSED = parseRaw(MAPS[id] || RAW); }
 var T = { names: ['day', 'dusk', 'night'] };
-var CYC = 300, U0 = 0.1, SUNRISE = 0.08, DAYSPAN = 0.72;
+var CYC = 480, U0 = 0.1, SUNRISE = 0.08, DAYSPAN = 0.72;
 var KF = [[0, 2], [SUNRISE, 1], [0.24, 0], [0.56, 0], [SUNRISE + DAYSPAN, 1], [0.9, 2], [1, 2]];
 function theme(sec) {
   var u = (((U0 + sec / CYC) % 1) + 1) % 1, k = 0;
@@ -37,7 +37,7 @@ function theme(sec) {
   KEYS.forEach(function (q) { T[q] = rgb(mix(a[q], b[q], s)); T[q + '_v'] = mix(a[q], b[q], s); });
   T.starA = a.starA + (b.starA - a.starA) * s; T.cloud = a.cloud + (b.cloud - a.cloud) * s;
   var f = (u - SUNRISE) / DAYSPAN, e = Math.max(-0.2, Math.sin(PI * f)), fc = f < 0 ? 0 : f > 1 ? 1 : f;
-  T.sunY = -0.09 + 0.35 * e; T.sunA = ss((e + 0.06) / 0.08); T.sunX = 0.1 + 0.8 * fc;
+  T.sunY = -0.09 + 0.35 * e; T.sunFy = 0.95 - 2.0 * (T.sunY + 0.09); T.sunA = ss((e + 0.06) / 0.08); T.sunX = 0.1 + 0.8 * fc;
   var i = KF[k][1], j = KF[k + 1][1];
   T.night = i === 2 && j === 2 ? 1 : i === 2 ? 1 - s : j === 2 ? s : 0;
   return T;
@@ -97,7 +97,7 @@ function drawSky(c, cam, t, time) {
     }
     c.globalAlpha = 1;
   }
-  var sx = W * (t.sunX == null ? 0.35 : t.sunX), sy = hor - hor * (0.15 + t.sunY * 1.6), sr = Math.min(W, H * 0.7) * 0.085; t.sx = sx; t.sy = sy;
+  var sx = W * (t.sunX == null ? 0.35 : t.sunX), sy = hor * (t.sunFy == null ? 0.85 - t.sunY * 1.6 : t.sunFy), sr = Math.min(W, H * 0.7) * 0.085; t.sx = sx; t.sy = sy;
   if (t.sunA > 0.02) {
     c.globalAlpha = t.sunA; drawHalo(c, t.sunY < 0.12 ? 'orange' : 'yellow', sx, sy, sr * 4.2, 0.9);
     ell(c, sx, sy, sr, sr, t.sun); c.globalAlpha = 1;

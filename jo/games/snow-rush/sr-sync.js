@@ -5,6 +5,10 @@ var COL = 'snowrush_users';
 var CHEAP = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','h0','h1','h2','h3','h4','h5','h6','o0','o1','o2','o3','p0','p1','p2','p3','t0','t1','t2','t3'];
 var MS = [[3000,50],[5000,100],[10000,200],[15000,250],[20000,500],[25000,750],[30000,10000],[35000,11000],[40000,12000],[45000,13000],[50000,14000],[55000,15000],[60000,16500],[65000,18000],[70000,19500],[75000,21000],[80000,22000],[85000,23000],[90000,24000],[95000,24500],[100000,25000],[150000,35000],[200000,50000]];
 SR.MS = MS;
+SR.MSX = function (i) { return MS[i] && MS[i][0] >= 30000 ? MS[i][1] : 0; };
+function msxSum(a, b) { var t = 0; for (var i = a; i < b; i++) t += SR.MSX(i); return t; }
+function flagGet(k) { try { return localStorage.getItem(k); } catch (e) { return '1'; } }
+function flagSet(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
 var CAP = { coins: 30000, best: 30000, shields: 5, upg: 3 };
 var H = null, uid = '', ref = null, srv = null, runAtL = 0, blocked = false, inited = false, dirty = false, runAtS = 0, owedT = 0, lastErr = '';
 var q = Promise.resolve(), pending = 0, subs = [], opTag = '?';
@@ -24,7 +28,7 @@ function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
 function norm(d) {
   var u = d.upg || {}, o = {}; for (var k in (d.owned || {})) o[k] = 1;
   return { coins: int(d.coins, 0, 1e12), best: int(d.best, 0, 500000), shields: int(d.shields, 0, 5), sled: int(d.sled, 0, 99), hat: int(d.hat, 0, 99), out: int(d.out, 0, 99), pen: int(d.pen, 0, 99), trl: int(d.trl, 0, 99),
-    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5) }, dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length), refN: int(d.refN, 0, 10), refGot: !!d.refGot, igGot: !!d.igGot };
+    owned: o, upg: { m: int(u.m, 0, 5), d: int(u.d, 0, 5), r: int(u.r, 0, 5), p: int(u.p, 0, 5), b: int(u.b, 0, 5), s: int(u.s, 0, 5) }, rulesV: int(d.rulesV, 0, 9), dailyDay: int(d.dailyDay, 0, 1e7), dailyStreak: int(d.dailyStreak, 0, 7), ms: int(d.msIdx, 0, MS.length), refN: int(d.refN, 0, 10), refGot: !!d.refGot, igGot: !!d.igGot };
 }
 function buildCreate(l) {
   var owned = { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 }, capped = false;
@@ -72,11 +76,11 @@ function refOp(f, fn) {
 }
 
 function onUser(u) {
-  if (!u) { uid = ''; ref = null; srv = null; blocked = false; emit(); return; }
+  if (!u) { uid = ''; ref = null; srv = null; blocked = false; if (H && H.local && H.bonus && !flagGet('sr_msx_guest')) { flagSet('sr_msx_guest'); var gx = msxSum(0, int(H.local().ms, 0, MS.length)); if (gx > 0) { H.bonus(gx); H.toast('🏆 جوائز الإنجازات فوق ٣٠٬٠٠٠ صارت مضاعفة: +' + gx + ' عملة بأثر رجعي'); } } emit(); return; }
   if (u.uid === uid && srv) return;
   uid = u.uid; srv = null; blocked = false; ref = window.__srDb.collection(COL).doc(uid);
   timeout(ref.get(), 15000).then(function (s) {
-    if (s.exists) { var sd = s.data(); srv = norm(sd); runAtL = now(); runAtS = sd.runAt && sd.runAt.toMillis ? sd.runAt.toMillis() : 0; apply(); SR.sync.milestone(); SR.sync.payOwed(); return; }
+    if (s.exists) { var sd = s.data(); srv = norm(sd); runAtL = now(); runAtS = sd.runAt && sd.runAt.toMillis ? sd.runAt.toMillis() : 0; apply(); var rk = 'sr_msx_' + uid; if (!flagGet(rk)) { flagSet(rk); var rx = msxSum(0, srv.ms); if (rx > 0) { owedSet(owedGet() + rx); if (H) H.toast('🏆 جوائز الإنجازات فوق ٣٠٬٠٠٠ صارت مضاعفة: +' + rx + ' عملة بأثر رجعي، تصلك تباعًا'); } } SR.sync.milestone(); SR.sync.payOwed(); probeRules(); return; }
     var c = buildCreate(H.local()), d = c.doc;
     var full = {}; for (var k in d) full[k] = d[k]; full.runAt = ts(); full.updatedAt = ts();
     return timeout(ref.set(full), 12000).then(function () {
@@ -86,6 +90,10 @@ function onUser(u) {
   }).catch(function () { srv = null; blocked = true; }).then(emit);
 }
 
+function probeRules() {
+  if (!srv || srv.rulesV >= 2 || !ref) return;
+  ref.update({ rulesV: 2, updatedAt: ts() }).then(function () { if (srv) srv.rulesV = 2; emit(); }, function () {});
+}
 function init(hooks) {
   H = hooks; if (inited) return; inited = true;
   var loader = DEV && window.__srLoadFb ? window.__srLoadFb() : (typeof loadFirebaseAuth === 'function' ? loadFirebaseAuth() : Promise.reject(new Error('no auth')));
@@ -107,6 +115,7 @@ SR.sync = {
   },
   active: function () { return !!(uid && srv && ref); },
   signedIn: function () { return !!uid; },
+  rules2: function () { return !uid || !!(srv && srv.rulesV >= 2); },
   blocked: function () { return blocked; },
   uid: function () { return uid; },
   best: function () { return srv ? srv.best : 0; },
@@ -179,7 +188,7 @@ SR.sync = {
       var idx = 0, from = srv.ms, r = 0, i; while (idx < MS.length && MS[idx][0] <= srv.best) idx++;
       if (idx <= from) return null;
       for (i = from; i < idx; i++) r += MS[i][1];
-      return commit({ coins: srv.coins + r, msIdx: idx }).then(function () { paid = r; dirty = true; });
+      return commit({ coins: srv.coins + r, msIdx: idx }).then(function () { paid = r; dirty = true; var x = msxSum(from, idx); if (x > 0) { owedSet(owedGet() + x); paid += x; } });
     }).then(function () { if (paid && H) H.toast('🏆 تمّ صرف مكافآت إنجازاتك: +' + paid + ' عملة'); });
   },
   claim: function (day, streak, reward, shield) { return enqueue(function () { var f = { coins: srv.coins + reward, dailyDay: day, dailyStreak: streak }; if (shield) f.shields = srv.shields + 1; return commit(f); }); }

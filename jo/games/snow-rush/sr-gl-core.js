@@ -232,7 +232,7 @@ G.render = function (S) {
   /* sky */
   var sU = skyU; sU.uHor.value = horG; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
-  var shx = dx, shy = dy; sU.uSunP.value.set(W * (T.sunX == null ? 0.35 : T.sunX) + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
+  var shx = dx, shy = dy; sU.uSunP.value.set(W * (T.sunX == null ? 0.35 : T.sunX) + shx, horG * (T.sunFy == null ? 0.85 - T.sunY * 1.6 : T.sunFy) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
   sU.uRes.value.set(W, H);
   /* mountains */
   for (var i = 0; i < mtn.length; i++) {

@@ -35,13 +35,13 @@ const scripts = `
 <script src="jo/games/snow-rush/sr-real.js?v=2"></script>
 <script src="jo/games/snow-rush/sr-fx.js?v=4"></script>
 <script src="jo/games/snow-rush/sr-trad.js?v=4"></script>
-<script src="jo/games/snow-rush/sr-art.js?v=11"></script>
+<script src="jo/games/snow-rush/sr-art.js?v=12"></script>
 <script src="jo/games/snow-rush/sr-scene.js?v=3"></script>
-<script src="jo/games/snow-rush/sr-sync.js?v=12"></script>
+<script src="jo/games/snow-rush/sr-sync.js?v=13"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=25"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=55"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=56"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>

@@ -24,9 +24,9 @@ function sv(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
 function ga(n, p) { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} }
 var MS = SR.MS || [], MSN = MS.length;
 var save = { best: +ld('sr_best', 0) || 0, coins: +ld('sr_coins', 0) || 0, sled: +ld('sr_sled', 0) || 0, hat: +ld('sr_hat', 0) || 0, out: +ld('sr_out', 0) || 0, pen: +ld('sr_pen', 0) || 0, trl: +ld('sr_trl', 0) || 0, ms: Math.max(0, Math.min(MSN, +ld('sr_ms', 0) || 0)),
-  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), xs: Math.max(0, Math.min(99, +ld('sr_xs', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
+  shields: Math.max(0, Math.min(5, +ld('sr_shields', 0) || 0)), lives: Math.max(0, Math.min(99, +ld('sr_lives', 0) || 0)), xs: Math.max(0, Math.min(99, +ld('sr_xs', 0) || 0)), cubT: Math.max(0, +ld('sr_cubT', 0) || 0), upg: { m: 0, d: 0, r: 0, p: 0, b: 0, s: 0 }, owned: { s0: 1, h0: 1, o0: 1, p0: 1, t0: 1 } };
 try { var o = JSON.parse(ld('sr_owned', '{}')); if (o && typeof o === 'object') for (var ok in o) save.owned[ok] = 1; } catch (e) {}
-try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
+try { var uj = JSON.parse(ld('sr_upg', '{}')); if (uj && typeof uj === 'object') ['m', 'd', 'r', 'p', 'b', 's'].forEach(function (k) { save.upg[k] = Math.max(0, Math.min(5, uj[k] | 0)); }); } catch (e) {}
 save.trad = 0; save.tradOwn = {};
 try { var tj = JSON.parse(ld('sr_tradown', '{}')); if (tj && typeof tj === 'object' && SR.trad) SR.trad.list.forEach(function (it, i) { if (i > 0 && tj[it.id]) save.tradOwn[it.id] = 1; }); var te = +ld('sr_trad', 0) || 0; if (SR.trad && SR.trad.list[te] && te > 0 && (save.tradOwn[SR.trad.list[te].id] || (SR.comm && SR.comm.has(SR.trad.list[te].id)))) save.trad = te; } catch (e) {}
 save.usdOwn = {}; save.usdEq = {};
@@ -262,7 +262,7 @@ function tw(tp, rush) {
 var HARD = 'TIYW';
 function tierStart(n) { return 110 * n + 12 * n * n; }
 function tierOf(t) { var n = 0; while (n < TIERMAX && t >= tierStart(n + 1)) n++; return n; }
-function stg(s) { return s < 20000 ? 0 : s < 30000 ? (s - 20000) / 10000 : s < 40000 ? 1 + (s - 30000) / 10000 : s < 70000 ? 2 + (s - 40000) / 30000 : 3; }
+function stg(s) { return s < 20000 ? 0 : s < 30000 ? (s - 20000) / 10000 : s < 40000 ? 1 + (s - 30000) / 10000 : s < 60000 ? 2 : s < 90000 ? 2 + (s - 60000) / 30000 : 3; }
 function speedBase(d) { return 13 + 17 * (1 - Math.exp(-d / 2600)) + 0.5 * Math.min(tier, TIERMAX) + 2.4 * ST; }
 function D() { return Math.min(1, Math.max(trav / 4000, runT / 200)); }
 var ev = { k: '', t: 0, quiet: false, sp: 0, n: 0, last: -1, avCd: null, blCd: null, dnCd: null, ann: 0, bliz: 0, blizEl: null, herd: 0, dn: 0 };
@@ -346,7 +346,7 @@ function spawnChunk() {
   var rows, d = D(), pw = trav >= nextPower && genMode === 'full';
   if (pw) {
     var ln = ['*..', '.*.', '..*'][(grnd() * 3) | 0];
-    rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX));
+    rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX)) * (1 - 0.08 * save.upg.p);
   } else {
     var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
@@ -533,7 +533,7 @@ function freshRun() { snapBank(); startRun(); }
 function startRace(seed) { raceSeed = seed | 0 || 1; raceChunk = 0; grnd = mkRnd(raceSeed); beginRun(); }
 function beginRun() {
   AU.ensure(); AU.startMusic(); AU.ui();
-  resetWorld(); resetPlayer(); seedScenery();
+  resetWorld(); resetPlayer(); if (save.upg.b) P.magnet = 2.5 * save.upg.b; seedScenery();
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 150; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   boost.btn = raceSeed ? 0 : BOOST_BTN; boost.on = false; boost.t = 0; boost.mul = 1; run.sd = 0; boostUI();
   run.coins = 0; run.pw = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
@@ -558,16 +558,16 @@ function gameOver() {
   state = 'over'; var pb = save.best, nb = score > save.best; if (nb) save.best = score;
   if (!raceSeed) perkToast(pb, save.best);
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
-  var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1]; }
+  var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1] + SR.MSX(hi); }
   if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
-  save.coins += run.coins; var msR = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) msR += MS[msN++][1]; if (msR) { save.ms = msN; save.coins += msR; } persist();
+  save.coins += run.coins; var msR = 0, msX = 0, msN = save.ms; while (msN < MSN && save.best >= MS[msN][0]) { msX += SR.MSX(msN); msR += MS[msN++][1]; } if (msR) { save.ms = msN; save.coins += msR; if (msX && !(SR.sync && SR.sync.signedIn())) save.coins += msX; } persist();
   if (SR.sync) { SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields }); if (msR) SR.sync.milestone(msN, msR); }
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
-  if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
+  if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
   setUI('over'); countUp($('srOvScore'), score, 900); if (nb) { AU.record(); confettiBurst(); }
   if (SR.board) SR.board.onOver(nb, score);
   lastShare = score;
@@ -641,7 +641,7 @@ function hitThing(e, kind) {
     if (P.rocket > 0) { smash(e); }
     return;
   }
-  if (P.shield) { P.shield = false; P.invuln = 1.1; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
+  if (P.shield) { P.shield = false; P.invuln = 1.1 + 0.4 * save.upg.s; AU.shieldBreak(); buzz(60); smash(e, true); kick = 0.5; if (!RM) shake = Math.max(shake, SK(5)); flash = 0.5; var h = heroPos(); popup('تحطّم الدرع!', h.x, h.y - 120, '#7fd6ff', 24); hud.dirty = true; return; }
   crash();
 }
 function smash(e, soft) {
@@ -1159,7 +1159,7 @@ function iapLoad() {
 }
 function iapBuy(pid, granted) {
   var P = iapP(); if (!P) { toast('الشراء غير متاح الآن'); AU.tick(false); return; }
-  if (iapBusy) { toast('جارٍ فتح نافذة الشراء…'); return; } iapBusy = true; toast('جارٍ فتح نافذة الشراء…');
+  if (iapBusy) { toast('جارٍ فتح نافذة الشراء…'); return; } iapBusy = true; toast('جارٍ الاتصال بالمتجر، قد يستغرق بضع ثوانٍ…');
   var bt = setTimeout(function () { iapBusy = false; }, 45000);
   P.purchaseProduct({ productIdentifier: pid, productType: 'inapp', quantity: 1, isConsumable: true })
     .then(function () { clearTimeout(bt); iapBusy = false; granted(); })
@@ -1262,7 +1262,7 @@ function toast(msg) { var t = $('srToast'); t.textContent = msg; t.classList.add
 /* ---------- shop ---------- */
 var shopTab = 'sled', shopFrom = 'menu', shopAnim = [], shopTimer = 0;
 var SHOP = { sled: { list: A.SLEDS, p: 's' }, hat: { list: A.HATS, p: 'h' }, out: { list: A.OUTS, p: 'o' }, pen: { list: A.PENS, p: 'p' }, trl: { list: A.TRAILS, p: 't' } };
-var UPG = [{ id: 'm', ic: '🧲', nm: 'مغناطيس أقوى', unit: 'ث' }, { id: 'd', ic: '×2', nm: 'عملات مضاعفة أطول', unit: 'ث' }, { id: 'r', ic: '🚀', nm: 'صاروخ أطول', unit: 'ث' }];
+var UPG = [{ id: 'm', ic: '🧲', nm: 'مغناطيس أقوى', unit: 'ث', v: function (l) { return 9 + 2 * l; } }, { id: 'd', ic: '×2', nm: 'عملات مضاعفة أطول', unit: 'ث', v: function (l) { return 12 + 3 * l; } }, { id: 'r', ic: '🚀', nm: 'صاروخ أطول', unit: 'ث', v: function (l) { return 5.5 + 0.7 * l; } }, { id: 'p', ic: '✨', nm: 'طاقات أكثر', pre: 'تظهر أسرع بنسبة', unit: '٪', v: function (l) { return 8 * l; }, nw: 1 }, { id: 'b', ic: '🏁', nm: 'انطلاقة بمغناطيس', pre: 'مغناطيس أول الجولة', unit: 'ث', v: function (l) { return 2.5 * l; }, nw: 1 }, { id: 's', ic: '🛡️', nm: 'درع صامد', pre: 'حماية بعد كسر الدرع', unit: 'ث', v: function (l) { return 1.1 + 0.4 * l; }, nw: 1 }];
 var UCOST = [500, 2000, 10000, 50000, 150000], LUX = 10000;
 var TIERC = ['150,175,230', '150,200,255', '110,230,170', '190,130,255', '255,205,80'], ZOOM = { hat: [1.7, -90], out: [1.35, -62], sled: [1.15, -58], pen: [1.0, -62], trad: [1.2, -66] };
 function shopTier(kind, idx) {
@@ -1422,16 +1422,17 @@ function renderTrad(host) {
   if (shopAnim.length && !RM) shopTimer = setInterval(shopTick, 55);
 }
 function renderUpg(host) {
+  var r2 = !SR.sync || SR.sync.rules2();
   UPG.forEach(function (u) {
-    var lv = save.upg[u.id], full = lv >= 5, cost = UCOST[Math.min(lv, 4)], poor = save.coins < cost;
+    var lv = save.upg[u.id], full = lv >= 5, cost = UCOST[Math.min(lv, 4)], poor = save.coins < cost, hold = u.nw && !r2;
     var d = document.createElement('div'); d.className = 'sr-item sr-up' + (full ? ' eq' : '');
-    var cur = u.id === 'm' ? 9 + 2 * lv : u.id === 'd' ? 12 + 3 * lv : 5.5 + 0.7 * lv, nxt = u.id === 'm' ? cur + 2 : u.id === 'd' ? cur + 3 : cur + 0.7;
+    var cur = u.v(lv), nxt = u.v(Math.min(5, lv + 1)), rd = function (x) { return Math.round(x * 10) / 10; };
     var pips = ''; for (var i = 0; i < 5; i++) pips += '<i' + (i < lv ? ' class="on"' : '') + '></i>';
-    d.innerHTML = '<div class="ic">' + u.ic + '</div><div class="tx"><div class="nm">' + u.nm + '</div><div class="sr-pips">' + pips + '</div><small>المدة الآن ' + (Math.round(cur * 10) / 10) + ' ث' + (full ? ' · أقصى مستوى' : ' ← ' + (Math.round(nxt * 10) / 10) + ' ث') + '</small></div>';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm ' + (full ? 'ghost' : poor ? 'dis' : 'gold');
-    if (full) b.textContent = '✓'; else b.innerHTML = (poor ? '🔒 ' : '') + '<i class="sr-cd"></i>' + fmt(cost);
+    d.innerHTML = '<div class="ic">' + u.ic + '</div><div class="tx"><div class="nm">' + u.nm + '</div><div class="sr-pips">' + pips + '</div><small>' + (u.pre || 'المدة الآن') + ' ' + rd(cur) + ' ' + u.unit + (full ? ' · أقصى مستوى' : ' ← ' + rd(nxt) + ' ' + u.unit) + '</small></div>';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sr-btn sm ' + (full ? 'ghost' : hold || poor ? 'dis' : 'gold');
+    if (full) b.textContent = '✓'; else if (hold) b.textContent = 'قريبًا'; else b.innerHTML = (poor ? '🔒 ' : '') + '<i class="sr-cd"></i>' + fmt(cost);
     b.addEventListener('click', function () {
-      if (full) return; if (save.coins < cost) { toast('تحتاج إلى ' + fmt(cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; }
+      if (full || hold) return; if (save.coins < cost) { toast('تحتاج إلى ' + fmt(cost - save.coins) + ' عملة أخرى'); AU.tick(false); return; }
       save.coins -= cost; save.upg[u.id]++; persist(); AU.buy(); if (SR.sync) SR.sync.upgrade(u.id, cost); updateMenuStats(); renderShop();
     });
     d.appendChild(b); host.appendChild(d);
@@ -1567,15 +1568,16 @@ function frame(now) {
 if (SR.real) SR.real.start(); if (SR.fx) { var qm = /[?&]q=([012])/.exec(location.search); SR.fx.init(); if (qm) { SR.fx.q = SR.fx.max = +qm[1]; } if (GLQ) SR.fx.tick = function () {}; SR.fx.onChange = function () { resize(); }; }
 function applyServer(s) {
   var d = s.dailyDay ? new Date(s.dailyDay * 864e5).toISOString().slice(0, 10) : '', ok = Object.keys(s.owned), same = save.coins === s.coins && save.ms === s.ms && save.best === s.best && save.shields === s.shields && daily.last === d && daily.streak === s.dailyStreak && Object.keys(save.owned).length === ok.length && ok.every(function (k) { return save.owned[k]; });
-  ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { if (save[k] !== s[k]) same = false; }); ['m', 'd', 'r'].forEach(function (k) { if (save.upg[k] !== s.upg[k]) same = false; });
+  ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { if (save[k] !== s[k]) same = false; }); ['m', 'd', 'r', 'p', 'b', 's'].forEach(function (k) { if (save.upg[k] !== s.upg[k]) same = false; });
   if (same) return;
   save.coins = s.coins; save.ms = s.ms; save.best = s.best; save.shields = s.shields; ['sled', 'hat', 'out', 'pen', 'trl'].forEach(function (k) { save[k] = s[k]; });
-  save.owned = {}; ok.forEach(function (k) { save.owned[k] = 1; }); save.upg = { m: s.upg.m, d: s.upg.d, r: s.upg.r };
+  save.owned = {}; ok.forEach(function (k) { save.owned[k] = 1; }); save.upg = { m: s.upg.m, d: s.upg.d, r: s.upg.r, p: s.upg.p, b: s.upg.b, s: s.upg.s };
   for (var ek in save.usdEq) save[ek] = save.usdEq[ek];
   daily.last = d; daily.max = d; daily.streak = s.dailyStreak; saveDaily(); persist(); updateMenuStats();
   if (curUI === 'shop') renderShop(); if ($('srDaily').classList.contains('on')) renderDaily(false);
 }
-if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return { coins: save.coins, ms: save.ms, best: save.best, shields: save.shields, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trl: save.trl, owned: save.owned, upg: save.upg }; }, apply: applyServer, canApply: function () { return state !== 'run' && state !== 'dying'; }, toast: toast }); }, DEV ? 300 : 2500);
+setTimeout(iapLoad, 1200);
+if (SR.sync) setTimeout(function () { SR.sync.init({ local: function () { return { coins: save.coins, ms: save.ms, best: save.best, shields: save.shields, sled: save.sled, hat: save.hat, out: save.out, pen: save.pen, trl: save.trl, owned: save.owned, upg: save.upg }; }, apply: applyServer, canApply: function () { return state !== 'run' && state !== 'dying'; }, toast: toast, bonus: function (n) { save.coins += n; persist(); updateMenuStats(); } }); }, DEV ? 300 : 2500);
 syncMute(); resize(); toMenu(); updateMenuStats();
 $('srMenuHint').textContent = COARSE ? 'اسحب يميناً ويساراً لتغيير المسار · اسحب للأعلى أو اضغط للقفز · اسحب للأسفل للانزلاق' : 'الأسهم أو A / D لتغيير المسار · ↑ أو المسافة للقفز · ↓ للانزلاق · P للإيقاف';
 requestAnimationFrame(frame);

@@ -227,7 +227,7 @@ service cloud.firestore {
 
     match /snowrush_users/{uid} {
       function sKeys() {
-        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt','msIdx','refN','refGot','refLast','igGot'];
+        return ['coins','best','shields','sled','hat','out','pen','trl','owned','upg','dailyDay','dailyStreak','lastBuy','runAt','updatedAt','msIdx','refN','refGot','refLast','igGot','rulesV'];
       }
       function msThr() {
         return [3000,5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000,65000,70000,75000,80000,85000,90000,95000,100000,150000,200000];
@@ -257,7 +257,10 @@ service cloud.firestore {
           && ('t' + string(d.trl)) in d.owned;
       }
       function upgOk(d, lo, hi) {
-        return d.upg.keys().hasOnly(['m','d','r']) && d.upg.keys().hasAll(['m','d','r'])
+        return d.upg.keys().hasOnly(['m','d','r','p','b','s']) && d.upg.keys().hasAll(['m','d','r'])
+          && d.upg.get('p', 0) is int && d.upg.get('p', 0) >= lo && d.upg.get('p', 0) <= hi
+          && d.upg.get('b', 0) is int && d.upg.get('b', 0) >= lo && d.upg.get('b', 0) <= hi
+          && d.upg.get('s', 0) is int && d.upg.get('s', 0) >= lo && d.upg.get('s', 0) <= hi
           && d.upg['m'] is int && d.upg['m'] >= lo && d.upg['m'] <= hi
           && d.upg['d'] is int && d.upg['d'] >= lo && d.upg['d'] <= hi
           && d.upg['r'] is int && d.upg['r'] >= lo && d.upg['r'] <= hi;
@@ -313,8 +316,11 @@ service cloud.firestore {
       function upgradeOne(o, d, k) {
         return d.diff(o).affectedKeys().hasOnly(['coins','upg','updatedAt'])
           && d.upg.diff(o.upg).affectedKeys().hasOnly([k])
-          && d.upg[k] is int && d.upg[k] == o.upg[k] + 1 && d.upg[k] <= 5
-          && d.coins is int && d.coins == o.coins - [500,2000,10000,50000,150000][o.upg[k]];
+          && d.upg[k] is int && d.upg[k] == o.upg.get(k, 0) + 1 && d.upg[k] <= 5
+          && d.coins is int && d.coins == o.coins - [500,2000,10000,50000,150000][o.upg.get(k, 0)];
+      }
+      function probe(o, d) {
+        return d.diff(o).affectedKeys().hasOnly(['rulesV','updatedAt']) && d.rulesV == 2;
       }
       function claimGift(o, d) {
         return d.diff(o).affectedKeys().hasOnly(['coins','shields','dailyDay','dailyStreak','updatedAt'])
@@ -374,6 +380,10 @@ service cloud.firestore {
           || upgradeOne(resource.data, request.resource.data, 'm')
           || upgradeOne(resource.data, request.resource.data, 'd')
           || upgradeOne(resource.data, request.resource.data, 'r')
+          || upgradeOne(resource.data, request.resource.data, 'p')
+          || upgradeOne(resource.data, request.resource.data, 'b')
+          || upgradeOne(resource.data, request.resource.data, 's')
+          || probe(resource.data, request.resource.data)
           || claimGift(resource.data, request.resource.data)
           || msClaim(resource.data, request.resource.data)
           || refClaim(resource.data, request.resource.data)
