@@ -84,7 +84,7 @@ function resize() {
 
 /* ---------- game state ---------- */
 var state = 'menu', paused = false, time = 0, trav = 0, speed = 8, score = 0, front = 0, nextPower = 220, boostAmt = 0, kick = 0, shake = 0, flash = 0, timeScale = 1, tsHold = 0;
-var SUM = false, SUMREQ = false, SL = 0, runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
+var SUM = false, SUMREQ = false, SL = 0, SUMST = -1, runN = 0, deathCause = '', TYN = ['', 'tree', 'rock', 'ice', 'bar', 'ramp', 'yeti', 'bear', 'coin', 'orb', 'ball', 'dino'], tOff = 0, NEWB = false, bestPop = false, runBest = 0, phase = 0, curveT = 0, curveTimer = 3, introT = 0, dieT = 0, genMode = 'coins', lastTpl = -1, lastScore = 0;
 var run = { coins: 0, near: 0, bestCombo: 0, dist: 0, bonus: 0, pw: 0, sd: 0 };
 var BOOST_BTN = 7, BOOST_DUR = 120, BOOST_EASE = 14, BOOST_MUL = 2, boost = { btn: 0, on: false, t: 0, mul: 1, top: 2 };
 function boostUI() {
@@ -562,7 +562,7 @@ function beginRun() {
   $('srDaily').classList.remove('on'); runT = 0; tier = 0; cub.on = false; simHits = 0; state = 'run'; reviveOffer = false; paused = false; trav = 0; phase = 0; speed = 6; score = 0; front = 44; nextPower = 150; lastTpl = -1; genMode = 'full'; introT = 0; boostAmt = 0; kick = 0.6; shake = 0; flash = 0; timeScale = 1; tsHold = 0;
   boost.btn = raceSeed ? 0 : BOOST_BTN; boost.on = false; boost.t = 0; boost.mul = 1; run.sd = 0; boostUI();
   run.coins = 0; run.pw = 0; run.near = 0; run.bestCombo = 0; run.dist = 0; run.bonus = 0; cam.curve = 0; curveT = 0; curveTimer = 6;
-  SUM = !raceSeed && SUMREQ && !!SR.summit && save.best >= 30000; SL = SUM ? SR.summit.idx(save.best) : 0; applyMap(); if (SUM) segCd = 30;
+  SUM = !raceSeed && SUMREQ && !!SR.summit && save.best >= 30000; SUMST = SUM ? SR.summit.pick(save.best) : -1; SL = SUM ? SUMST + 1 : 0; applyMap(); if (SUM) segCd = 30;
   for (var i = 0; i < 6; i++) addThing(TY.COIN, 0, 14 + i * 3.2, 0.35);
   if (cityGeo()) { newSeg('village', 8); var sg0 = segs[0], gq = 0; while (sg0.n < 1e8 && sg0.a + sg0.n <= ZFAR + 3 && gq++ < 80) emitSeg(sg0); spawnSign(cityIdx, 24, true); spawnLandmark(38); lmCd = 150 + rnd() * 60; }
   else if (CD && !SUM) cityBanner(cityIdx);
@@ -590,7 +590,7 @@ function gameOver() {
   if (!raceSeed) perkToast(pb, save.best);
   var rc0 = run.coins;
   var mr = !raceSeed && SR.msn ? SR.msn.endRun({ coins: run.coins, dist: run.dist, near: run.near, combo: run.bestCombo, score: score, pw: run.pw }) : null; if (mr && mr.total) run.coins += mr.total;
-  var sm = SUM && !raceSeed && SR.summit ? SR.summit.endRun({ coins: rc0, near: run.near, combo: run.bestCombo, score: score }, save.best) : null;
+  var sm = SUM && !raceSeed && SR.summit ? SR.summit.endRun({ coins: rc0, near: run.near, combo: run.bestCombo, score: score }, save.best, SUMST) : null;
   if (sm && sm.reward) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(sm.reward); else run.coins += sm.reward; }
   var hiB = 0; if (!raceSeed) { var hi = -1; for (var hq = 0; hq < MSN; hq++) if (score >= MS[hq][0]) hi = hq; if (hi >= 0 && hi < save.ms) hiB = MS[hi][1] + SR.MSX(hi); }
   if (hiB) { if (SR.sync && SR.sync.signedIn()) SR.sync.owe(hiB); else run.coins += hiB; }
@@ -599,7 +599,7 @@ function gameOver() {
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
   $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best); nextGoal();
-  if (SR.msn) SR.msn.render(); var osm = $('srOvSm'); if (osm) osm.innerHTML = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: rc0, combo: run.bestCombo }) : ''; if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
+  if (SR.msn) SR.msn.render(); var osm = $('srOvSm'); if (osm) osm.innerHTML = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: rc0, combo: run.bestCombo }, SUMST) : ''; if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   if (!SUM && sm && (sm.fail || sm.reward)) setTimeout(function () { AU.gift(); toast(sm.reward ? '🏔️ أنهيتَ مرحلة ' + sm.done.join('، ') + ' من القمة! +' + sm.reward.toLocaleString('en-US') + ' عملة' : '🏔️ لم تكتمل مهام المرحلة ' + sm.fail + ' — تبدأ من الصفر'); }, 2600);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
@@ -1076,7 +1076,7 @@ var elSm = $('srSmHud'), elScore = $('srScore'), elCoin = $('srCoinN'), elCombo 
 function hudUpdate(dt) {
   if (state !== 'run') return;
   if (score !== hud.lastScore) { hud.lastScore = score; elScore.textContent = fmt(score); }
-  if (elSm) { var sh = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: run.coins, combo: run.bestCombo }) : ''; if (sh !== hud.lastSm) { hud.lastSm = sh; elSm.innerHTML = sh; elSm.classList.toggle('on', !!sh); } }
+  if (elSm) { var sh = SUM && SR.summit ? SR.summit.live(save.best, { score: score, near: run.near, coins: run.coins, combo: run.bestCombo }, SUMST) : ''; if (sh !== hud.lastSm) { hud.lastSm = sh; elSm.innerHTML = sh; elSm.classList.toggle('on', !!sh); } }
   var cc = save.coins + run.coins; if (cc !== hud.lastCoins) { hud.lastCoins = cc; elCoin.textContent = fmt(run.coins); }
   if (hud.coinBump > 0) { hud.coinBump = Math.max(0, hud.coinBump - dt * 6); elCoinBox.style.transform = 'scale(' + (1 + hud.coinBump * 0.18) + ')'; }
   var cm = P.combo >= 2 ? mult() * 1000 + P.combo : 0; if (cm !== hud.lastCombo) { hud.lastCombo = cm; elCombo.textContent = P.combo >= 2 ? 'كومبو ×' + P.combo : ''; elCombo.classList.toggle('on', P.combo >= 2); }
@@ -1144,7 +1144,12 @@ function openPass(quiet) {
   $('srPassList').innerHTML = h; $('srPassOv').classList.add('on');
 }
 function closePass() { AU.ui(); $('srPassOv').classList.remove('on'); }
-function updateSummitBtn() { var b = $('srSummit'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (!b.hidden) { var n = SR.summit.idx(save.best), c = SR.summit.cur(save.best); b.textContent = '🏔️ ' + SR.summit.names[n - 1] + ' · ' + ['', 'صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][n] + (c < 0 ? ' · مكتملة ✓' : ' · مرحلة ' + (c + 1)); } }
+function updateSummitBtn() {
+  var b = $('srSummit'), pk = $('srSumPick'); if (!b) return; b.hidden = !(SR.summit && save.best >= 30000); if (pk) pk.hidden = b.hidden; if (b.hidden) return;
+  var o = SR.summit.idx(save.best), c = SR.summit.pick(save.best), D = SR.summit.done(), h = '', i;
+  b.textContent = '🏔️ ' + SR.summit.names[c] + ' · ' + ['صعبة', 'أصعب', 'صعبة جداً', 'الأقسى'][c] + (D[c] ? ' · إعادة ✓' : ' · مرحلة ' + (c + 1));
+  if (pk) { for (i = 0; i < 4; i++) h += '<button type="button" class="' + (i === c ? 'on ' : '') + (D[i] ? 'dn' : '') + '" data-st="' + i + '"' + (i >= o ? ' disabled' : '') + '>' + (i >= o ? '🔒' : i + 1) + (D[i] ? '✓' : '') + '</button>'; pk.innerHTML = h; }
+}
 function updateMenuStats() { updateSummitBtn(); updatePass(); if (SR.msn) SR.msn.render(); updateContinue(); $('srBest').textContent = fmt(save.best); $('srTotal').textContent = fmt(save.coins); updateShieldRow(); updateLivesRow(); updateGift(); }
 var SHIELD_COST = 5000, SHIELD_MAX = 5, XS_MAX = 99;
 function shN() { return save.shields + save.xs; }
@@ -1546,7 +1551,7 @@ function toggleMute() { AU.setMute(!AU.isMuted()); syncMute(); }
 var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>', ICON_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 function syncMute() { var m = AU.isMuted(); document.querySelectorAll('.sr-mute').forEach(function (b) { b.innerHTML = m ? ICON_OFF : ICON_ON; b.setAttribute('aria-label', m ? 'تشغيل الصوت' : 'كتم الصوت'); }); }
 function bind(id, fn) { var el = $(id); if (el) el.addEventListener('click', function (e) { e.stopPropagation(); AU.ensure(); fn(e); }); }
-bind('srPlay', freshRun); bind('srSummit', summitRun); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
+bind('srPlay', freshRun); bind('srSummit', summitRun); var spk = $('srSumPick'); if (spk) spk.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('button[data-st]'); if (!t || t.disabled) return; SR.summit.setSel(+t.getAttribute('data-st'), save.best); updateSummitBtn(); }); bind('srContinue', resumeSnap); bind('srAgain', startRun); bind('srShopBtn', function () { openShop('menu'); }); bind('srShopBtn2', function () { openShop('over'); }); bind('srShopClose', closeShop); bind('srShopBack', closeShop);
 bind('srGiftBtn', openDaily); bind('srPass', openPass); $('srPassX').addEventListener('click', perkClick); applyMap(); bind('srPassClose', closePass); bind('srClaim', claimClick); bind('srDailyClose', closeDaily); bind('srShieldBuy', buyShield); bind('srShieldUsd', openShields); bind('srShieldsClose', closeShields); bind('srShPack0', function () { buyShieldPack(0); }); bind('srShPack1', function () { buyShieldPack(1); }); bind('srShPack2', function () { buyShieldPack(2); }); bind('srShKeyT', function () { var k = $('srShKey'); k.hidden = !k.hidden; }); bind('srShRedeem', redeemShields); bind('srLivesOpen', openLives); bind('srLivesOpen2', openLives); bind('srLivesClose', closeLives); bind('srLivesBuy', buyLives); bind('srLivesKeyT', function () { var k = $('srLivesKey'); k.hidden = !k.hidden; }); bind('srLivesRedeem', redeemLives); bind('srReviveGo', function () { doRevive(false); }); bind('srReviveShield', function () { doRevive(true); }); bind('srReviveNo', declineRevive);
 bind('srPauseBtn', function () { pause(true); }); bind('srBoostBtn', function () { boostGo(2); }); bind('srBoostBtn15', function () { boostGo(1.5); }); bind('srResume', function () { pause(false); }); bind('srRestart', freshRun); bind('srCalm', function () { CALM = !CALM; try { localStorage.setItem('sr_calm', CALM ? '1' : '0'); } catch (e) {} syncCalm(); });
 function syncCalm() { var b = $('srCalm'); if (b) { b.textContent = CALM ? 'تقليل الاهتزاز: مفعّل' : 'تقليل الاهتزاز: متوقف'; b.setAttribute('aria-pressed', CALM ? 'true' : 'false'); } } syncCalm();

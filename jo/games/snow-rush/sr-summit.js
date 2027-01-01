@@ -2,10 +2,10 @@
 'use strict';
 var KEY = 'sr_sm';
 var ST = [
-  { at: 30000, r: 50000, m: [['score', 34000], ['near', 35], ['coins', 250]] },
-  { at: 40000, r: 100000, m: [['score', 46000], ['combo', 16], ['near', 60]] },
-  { at: 50000, r: 150000, m: [['score', 58000], ['coins', 450], ['combo', 24]] },
-  { at: 60000, r: 250000, m: [['score', 72000], ['near', 120], ['combo', 34]] }
+  { at: 30000, r: 50000, m: [['score', 34000], ['coins', 400]] },
+  { at: 40000, r: 100000, m: [['score', 46000], ['coins', 500], ['combo', 16]] },
+  { at: 50000, r: 150000, m: [['score', 58000], ['coins', 700], ['combo', 24]] },
+  { at: 60000, r: 250000, m: [['score', 72000], ['coins', 1000], ['combo', 34]] }
 ];
 var TXT = {
   score: function (n) { return 'سجّل ' + n.toLocaleString('en-US') + ' نقطة في رحلة واحدة'; },
@@ -25,12 +25,18 @@ function persist() { try { localStorage.setItem(KEY, JSON.stringify(data)); } ca
 function idx(best) { var n = 0; while (n < ST.length && best >= ST[n].at) n++; return n; }
 function val(k, s) { return k === 'score' ? s.score : k === 'near' ? s.near : k === 'coins' ? s.coins : s.combo; }
 function met(i, s) { for (var j = 0; j < ST[i].m.length; j++) if ((val(ST[i].m[j][0], s) || 0) < ST[i].m[j][1]) return false; return true; }
-function endRun(s, best) {
-  var D = load(), open = idx(best), reward = 0, done = [], fail = 0, i;
-  for (i = 0; i < open; i++) {
-    if (D.d[i]) continue;
-    if (met(i, s)) { D.d[i] = 1; reward += ST[i].r; done.push(i + 1); } else { fail = i + 1; break; }
-  }
+var sel = -1;
+function pick(best) {
+  var o = idx(best), c = cur(best); if (!o) return -1;
+  if (sel >= 0 && sel < o) return sel;
+  return c >= 0 ? c : o - 1;
+}
+function setSel(i, best) { if (i >= 0 && i < idx(best)) sel = i; }
+function endRun(s, best, st) {
+  var D = load(), reward = 0, done = [], fail = 0;
+  if (st == null || st < 0 || st >= idx(best)) return { reward: 0, done: done, fail: 0 };
+  if (D.d[st]) return { reward: 0, done: done, fail: 0, again: st + 1 };
+  if (met(st, s)) { D.d[st] = 1; reward = ST[st].r; done.push(st + 1); sel = -1; } else fail = st + 1;
   persist();
   return { reward: reward, done: done, fail: fail };
 }
@@ -47,9 +53,10 @@ function html(best) {
   return s;
 }
 var SH = { score: 'نقاط', near: 'نجاة', coins: 'عملات', combo: 'سلسلة' };
+function done() { return load().d.slice(); }
 function cur(best) { var D = load(), o = idx(best), i; for (i = 0; i < o; i++) if (!D.d[i]) return i; return -1; }
-function live(best, s) {
-  var c = cur(best); if (c < 0) return ''; var out = [], j;
+function live(best, s, st) {
+  var c = st != null ? st : pick(best); if (c < 0) return ''; var out = [], j;
   for (j = 0; j < ST[c].m.length; j++) {
     var mm = ST[c].m[j], v = s ? (val(mm[0], s) || 0) : 0;
     out.push(v >= mm[1] ? '<span class="ok">✓ ' + SH[mm[0]] + '</span>' : '<span>' + SH[mm[0]] + ' ' + (mm[0] === 'score' ? Math.round(v / 1000) + 'k/' + Math.round(mm[1] / 1000) + 'k' : v + '/' + mm[1]) + '</span>');
@@ -101,5 +108,5 @@ function draw2d(ctx, e, x, y, s) {
   }
   if (e.kind === 'vent' && a > 0) { var fh = (a === 2 ? 2.0 : 0.5) * s; ctx.fillStyle = a === 2 ? '#ff6a1f' : 'rgba(255,170,60,.7)'; ctx.beginPath(); ctx.moveTo(x - 0.34 * s, y - 0.2 * s); ctx.lineTo(x + 0.34 * s, y - 0.2 * s); ctx.lineTo(x, y - 0.2 * s - fh); ctx.fill(); }
 }
-SR.summit = { obs: OB, ventPh: ventPh, draw2d: draw2d, cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST, names: NM };
+SR.summit = { obs: OB, ventPh: ventPh, draw2d: draw2d, cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST, names: NM, pick: pick, done: done, setSel: setSel };
 })(window.SR = window.SR || {});

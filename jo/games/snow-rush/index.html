@@ -342,6 +342,12 @@ html.sr-ltr .sr-up small{font-size:11px;}
 .sr-btn.sum{width:100%;max-width:300px;font-size:19px;background:linear-gradient(#8f7dff,#4a3fd6);box-shadow:0 5px 0 #2c23a0,0 9px 14px rgba(40,30,120,.4);}
 .sr-btn.sum:active{box-shadow:0 1px 0 #2c23a0,0 3px 8px rgba(40,30,120,.4);}
 .sr-btn.sum[hidden]{display:none;}
+.sr-sumpick{display:flex;gap:8px;justify-content:center;width:100%;max-width:300px;margin-top:-2px;}
+.sr-sumpick[hidden]{display:none;}
+.sr-sumpick button{flex:1;min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(60,45,160,.5);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+.sr-sumpick button.on{background:#fff;color:#3a2fc0;}
+.sr-sumpick button.dn:not(.on){border-color:#7dffa8;}
+.sr-sumpick button:disabled{opacity:.45;cursor:default;}
 #srSmHud{position:absolute;left:8px;right:8px;bottom:118px;text-align:center;font-weight:800;font-size:12.5px;color:#fff;opacity:0;pointer-events:none;}
 #srSmHud.on{opacity:1;}
 #srSmHud>span{display:inline-block;background:rgba(30,20,100,.55);border-radius:10px;padding:2px 7px;margin:2px 2px 0;}
@@ -382,6 +388,7 @@ html.sr-ltr .sr-up small{font-size:11px;}
         <button class="sr-btn gold" id="srContinue" type="button" hidden></button>
         <button class="sr-btn go" id="srPlay" type="button">العب الآن</button>
         <button class="sr-btn sum" id="srSummit" type="button" hidden></button>
+        <div class="sr-sumpick" id="srSumPick" hidden></div>
         <div class="sr-row"><button class="sr-btn ghost" id="srShopBtn" type="button">🛍️ المتجر</button><button class="sr-btn ghost" id="srBoardBtn" type="button">🏆 لوحة الشرف</button></div>
         <details class="sr-more" id="srMore"><summary id="srMoreS"><span id="srMoreT">المزيد: مهمات · سباق · دعوة · دروع</span><i class="sr-mdot" id="srMoreDot" hidden></i></summary><div class="sr-morebody">
           <div class="sr-shieldrow" id="srShieldRow"><div class="sr-shl"><span class="ic">🛡️</span><div><b>درع احتياطي</b><small id="srShieldN"></small></div></div><span class="sr-btns"><button class="sr-btn gold" id="srShieldBuy" type="button"><i class="sr-cd"></i><span id="srShieldPrice"></span></button><button class="sr-btn usd" id="srShieldUsd" type="button" aria-label="شراء دروع بالدولار" hidden>$</button></span></div>
@@ -533,9 +540,9 @@ html.sr-ltr .sr-up small{font-size:11px;}
 <script src="jo/games/snow-rush/sr-sync.js?v=13"></script>
 <script src="jo/games/snow-rush/sr-gl-load.js?v=30"></script>
 <script src="jo/games/snow-rush/sr-missions.js?v=1"></script>
-<script src="jo/games/snow-rush/sr-summit.js?v=7"></script>
+<script src="jo/games/snow-rush/sr-summit.js?v=8"></script>
 <script src="jo/games/snow-rush/sr-comm.js?v=5"></script>
-<script src="jo/games/snow-rush/sr-game.js?v=67"></script>
+<script src="jo/games/snow-rush/sr-game.js?v=68"></script>
 <script src="jo/games/snow-rush/sr-board.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-race.js?v=5"></script>
 <script src="jo/games/snow-rush/sr-ref.js?v=3"></script>
