@@ -221,14 +221,14 @@ G.render = function (S) {
   scene.fog.density = (0.0112 + 0.006 * tun + 0.002 * night) * (G.fogK == null ? 1 : G.fogK); renderer.setClearColor(fogC, 1);
   /* lights */
   var tk = 1 - 0.74 * tun;
-  var ey = clamp(0.5 + T.sunY * 1.2, 0.4, 0.86); sunDir.set(T.sunX == null ? -0.62 : (T.sunX - 0.5) * 1.9, ey, -0.18).normalize();
+  var ey = clamp(0.36 + T.sunY * 0.9, 0.34, 0.6); sunDir.set(T.sunX == null ? -0.62 : (T.sunX - 0.5) * 2.3, ey, -0.22).normalize();
   var cx = Math.round(cam.camX * 2) / 2;
   sun.target.position.set(cx, 0, -13); sun.position.set(cx + sunDir.x * 70, sunDir.y * 70, -13 + sunDir.z * 70); sun.target.updateMatrixWorld();
-  G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); c1.multiply(tmpC.setRGB(1, 0.93 - 0.05 * night, 0.8 - 0.06 * night)); sun.color.copy(c1); sun.intensity = mix(2.3, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);
+  G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); c1.lerp(tmpC.setRGB(1, 1, 1), 0.35); c1.multiply(tmpC.setRGB(1, 0.96 - 0.05 * night, 0.88 - 0.06 * night)); sun.color.copy(c1); sun.intensity = mix(2.3, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);
   fill.position.set(cx + 5, 7, 15); fill.target.position.set(cx, 0, -10); fill.target.updateMatrixWorld();
-  c1.lerp(tmpC.setRGB(1, 1, 1), 0.45); fill.color.copy(c1); fill.intensity = mix(0.8, 0.42, night) * tk;
+  c1.lerp(tmpC.setRGB(1, 1, 1), 0.45); fill.color.copy(c1); fill.intensity = mix(0.55, 0.36, night) * tk;
   G.col(T.skyB_v, hemi.color); hemi.color.lerp(tmpC.setRGB(1, 1, 1), 0.42); G.col(T.gA_v, hemi.groundColor); hemi.groundColor.multiplyScalar(0.8); G.col(T.tint_v, c2); hemi.color.multiply(tmpC.copy(c2).lerp(tmpC.setRGB(1, 1, 1), 0.6));
-  hemi.color.multiply(tmpC.setRGB(0.8, 0.92, 1.12)); hemi.groundColor.multiply(tmpC.setRGB(0.86, 0.94, 1.1)); hemi.intensity = mix(1.1, 0.9, night) * tk; G.rimC.value.copy(hemi.color).multiplyScalar(0.55 * tk);
+  hemi.color.multiply(tmpC.setRGB(0.84, 0.86, 1.12)); hemi.groundColor.multiply(tmpC.setRGB(0.86, 0.9, 1.1)); hemi.intensity = mix(0.9, 0.85, night) * tk; G.rimC.value.copy(hemi.color).multiplyScalar(0.55 * tk);
   /* sky */
   var sU = skyU; sU.uHor.value = horG; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
