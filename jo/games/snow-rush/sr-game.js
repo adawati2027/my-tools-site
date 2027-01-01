@@ -749,7 +749,7 @@ function updateScene(dt, ds) {
   spawnScenery(ds);
   curveTimer -= dt; if (curveTimer <= 0) { curveTimer = 3.5 + rnd() * 4.5; var amp = 0.3 + 0.9 * Math.min(1, trav / 900); curveT = rnd() < 0.3 ? 0 : (rnd() * 2 - 1) * amp; }
   cam.curve += (curveT - cam.curve) * Math.min(1, dt * 0.7); cam.scroll += cam.curve * dt * 180 + 4 * dt;
-  phase = trav / 560;
+  phase = time;
 }
 function updateCam(dt) {
   cam.camX += (P.x * 0.55 - cam.camX) * Math.min(1, dt * 6);

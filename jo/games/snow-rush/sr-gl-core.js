@@ -221,7 +221,7 @@ G.render = function (S) {
   scene.fog.density = (0.0112 + 0.006 * tun + 0.002 * night) * (G.fogK == null ? 1 : G.fogK); renderer.setClearColor(fogC, 1);
   /* lights */
   var tk = 1 - 0.74 * tun;
-  var ey = clamp(0.5 + T.sunY * 1.2, 0.5, 0.86); sunDir.set(-0.62, ey, -0.18).normalize();
+  var ey = clamp(0.5 + T.sunY * 1.2, 0.4, 0.86); sunDir.set(T.sunX == null ? -0.62 : (T.sunX - 0.5) * 1.9, ey, -0.18).normalize();
   var cx = Math.round(cam.camX * 2) / 2;
   sun.target.position.set(cx, 0, -13); sun.position.set(cx + sunDir.x * 70, sunDir.y * 70, -13 + sunDir.z * 70); sun.target.updateMatrixWorld();
   G.col(T.sun_v, c1); G.col(T.tint_v, c2); c1.lerp(c2, 0.4); c1.multiply(tmpC.setRGB(1, 0.93 - 0.05 * night, 0.8 - 0.06 * night)); sun.color.copy(c1); sun.intensity = mix(2.3, 0.95, night) * tk * (0.7 + 0.3 * T.sunA + 0.3 * (1 - T.sunA) * night);
@@ -232,7 +232,7 @@ G.render = function (S) {
   /* sky */
   var sU = skyU; sU.uHor.value = horG; sU.uTime.value = nowT; sU.uNight.value = night; sU.uStarA.value = T.starA; sU.uSunA.value = T.sunA; sU.uCloud.value = T.cloud; sU.uScroll.value = cam.scroll; sU.uUnit.value = cam.unit;
   G.v3(T.skyT_v, sU.uSkyT.value); G.v3(T.skyB_v, sU.uSkyB.value); G.v3(T.fog_v, sU.uFog.value); G.v3(T.sun_v, sU.uSun.value); G.v3(T.tint_v, sU.uTint.value);
-  var shx = dx, shy = dy; sU.uSunP.value.set(W * 0.35 + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
+  var shx = dx, shy = dy; sU.uSunP.value.set(W * (T.sunX == null ? 0.35 : T.sunX) + shx, horG - horG * (0.15 + T.sunY * 1.6) + shy); sU.uMoonP.value.set(W * 0.74 + shx, horG * 0.3 + shy);
   sU.uRes.value.set(W, H);
   /* mountains */
   for (var i = 0; i < mtn.length; i++) {
