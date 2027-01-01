@@ -1049,12 +1049,12 @@ function setUI(name) {
 }
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
-var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 50000], ['gold', 'الغروب الذهبي', 75000]];
-function picksLeft() { return (save.best >= 50000 ? 3 : 0) + (save.best >= 75000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
+var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 10000], ['gold', 'الغروب الذهبي', 25000]];
+function picksLeft() { return (save.best >= 10000 ? 3 : 0) + (save.best >= 25000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
 function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
 function applyMap() { if (A.setMap) A.setMap(curMap()); }
 function perkToast(pb, nbst) {
-  var t = pb < 50000 && nbst >= 50000 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 75000 && nbst >= 75000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
+  var t = pb < 10000 && nbst >= 10000 ? '🗺️ خريطة «الشفق القطبي» + اختيار 3 دول لجواز السفر' : pb < 25000 && nbst >= 25000 ? '🗺️ خريطة «الغروب الذهبي» + اختيار 5 دول إضافية لجواز السفر' : '';
   if (t) setTimeout(function () { AU.gift(); toast(t + ' — من 🛂 جواز السفر'); }, 4200);
 }
 function regionName(cc) { try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; } }
@@ -1068,7 +1068,7 @@ function perksHtml() {
     for (cc in miss) h += '<button type="button" class="pk-b" data-cc="' + cc + '">' + flag(cc) + ' ' + regionName(cc) + ' (' + miss[cc] + ')</button>';
     if (!Object.keys(miss).length) h += '<span class="pk-n">جوازك مكتمل 🎉</span>';
     h += '</div>';
-  } else h += '<div class="pk-n">عند ' + fmt(50000) + ' نقطة: 3 دول · عند ' + fmt(75000) + ': 5 دول</div>';
+  } else h += '<div class="pk-n">عند ' + fmt(10000) + ' نقطة: 3 دول · عند ' + fmt(25000) + ': 5 دول</div>';
   return h;
 }
 function perkClick(e) {
