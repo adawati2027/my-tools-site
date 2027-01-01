@@ -348,7 +348,7 @@ function spawnChunk() {
     var ln = ['*..', '.*.', '..*'][(grnd() * 3) | 0];
     rows = [ln + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', ln.replace('*', 'c') + ':s', '...']; nextPower = trav + (400 + grnd() * 260) * (1 + 0.06 * Math.min(tier, TIERMAX)) * (1 - 0.08 * save.upg.p);
   } else {
-    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88 || NEWB && runT < 16, rush = genMode === 'full' && wf >= 0.9;
+    var cand = [], tot = 0, wf = (trav % 520) / 520, calm = genMode === 'full' && trav > 200 && tier < 5 && wf > 0.78 && wf < 0.88 || NEWB && runT < 10, rush = genMode === 'full' && wf >= 0.9;
     for (var i = 0; i < TPL.length; i++) {
       var tp = TPL[i]; if (tp[0] > d + 0.001 || i === lastTpl || (tp[3] && tier < tp[3]) || (tp[4] && ST < tp[4])) continue;
       if ((genMode === 'coins' || calm || ev.quiet) && tp[2].join('').replace(/[c.:s]/g, '').length > 0) continue;
@@ -566,7 +566,7 @@ function gameOver() {
   if (SR.sync) { SR.sync.runEnd({ coins: run.coins, score: score, shields: save.shields }); if (msR) SR.sync.milestone(msN, msR); }
   if (raceSeed && SR.race) { setUI('race'); SR.race.over(score); return; }
   $('srOvScore').textContent = '0'; $('srOvBest').hidden = !nb; $('srOvDist').textContent = fmt(run.dist) + ' م'; $('srOvCoins').textContent = fmt(run.coins);
-  $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best);
+  $('srOvNear').textContent = fmt(run.near); $('srOvCombo').textContent = '×' + fmt(run.bestCombo); $('srOvRecord').textContent = fmt(save.best); nextGoal();
   if (SR.msn) SR.msn.render(); if (mr && mr.total) setTimeout(function () { AU.gift(); toast('🎯 مهمة مكتملة! +' + mr.total + ' عملة'); }, 1100);
   if (hiB) setTimeout(function () { AU.gift(); toast('🔥 مكافأة نتيجة عالية! +' + fmt(hiB) + ' عملة'); }, 2200);
   if (msR) setTimeout(function () { AU.gift(); confettiBurst(); toast('🏆 إنجاز ' + fmt(MS[msN - 1][0]) + ' نقطة! +' + fmt(msR + msX) + ' عملة'); }, mr && mr.total ? 3100 : 1300);
@@ -1052,6 +1052,7 @@ function setUI(name) {
 function updatePass() { var el = $('srPass'); if (el && CD) { var n = passCount(); el.innerHTML = '<b>🛂 جواز السفر</b><span>' + n + '/' + CD.list.length + '</span><div class="sr-mb"><i style="width:' + Math.round(n / CD.list.length * 100) + '%"></i></div>'; } }
 function flag(cc) { try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); } catch (e) { return ''; } }
 var PMAPS = [['def', 'الافتراضية', 0], ['aurora', 'الشفق القطبي', 10000], ['gold', 'الغروب الذهبي', 25000]];
+function nextGoal() { var e = $('srOvNext'); if (!e) return; var bst = 1e9, nm = '', i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][2] > save.best && PMAPS[i][2] < bst) { bst = PMAPS[i][2]; nm = 'خريطة ' + PMAPS[i][1]; } for (i = 0; i < MSN; i++) if (MS[i][0] > save.best && MS[i][0] < bst) { bst = MS[i][0]; nm = 'مكافأة ' + fmt(MS[i][1]) + ' عملة'; break; } e.hidden = bst === 1e9; if (bst !== 1e9) e.textContent = 'باقي ' + fmt(bst - save.best) + ' نقطة على ' + nm; }
 function picksLeft() { return (save.best >= 10000 ? 3 : 0) + (save.best >= 25000 ? 5 : 0) - (+ld('sr_picks', 0) || 0); }
 function curMap() { var m = ld('sr_map', 'def'), i; for (i = 0; i < PMAPS.length; i++) if (PMAPS[i][0] === m && save.best >= PMAPS[i][2]) return m; return 'def'; }
 function applyMap() { if (A.setMap) A.setMap(curMap()); }
