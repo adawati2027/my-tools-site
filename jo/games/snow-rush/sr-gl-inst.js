@@ -2,7 +2,7 @@
 (function (SR) {
 'use strict';
 var G = SR.gl; if (!G) return; var T3 = G.T3, M = SR.glm, clamp = G.clamp, C = G.C, ZP = C.ZP, ZFAR = C.ZFAR, RW = C.RW;
-var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10 };
+var TY = { TREE: 1, ROCK: 2, ICE: 3, BAR: 4, RAMP: 5, YETI: 6, BEAR: 7, COIN: 8, ORB: 9, BALL: 10, SX: 12 };
 var ORBC = { magnet: [255, 90, 90], rocket: [255, 154, 46], dbl: [255, 210, 63], shield: [77, 184, 255] };
 var WHITE = new T3.Color(1, 1, 1), mat, matGlass, pools = {}, orbCol = {}, tc = new T3.Color();
 var CD = SR.cityData, TW = M && M.town, XM = null, CP = {}, SGN = null, warmQ = [], PI = Math.PI;
@@ -59,6 +59,12 @@ function build() {
   P('shell0', M.tunnelShell(false), 36, 0, matDS); P('shell1', M.tunnelShell(true), 36, 0, matDS);
   for (k = 0; k < 3; k++) { P('portal' + k, M.portal(k), 6, 1, matDS); P('cliff' + k, M.cliff(3 + k), 70, 1); }
   P('tTree', M.tree('sp1'), 40, 1, folM); P('tRock', M.rock(5), 40, 1); P('tIce', M.ice(), 24, 1); P('tBar', M.barrier(), 24, 1); P('tRamp', M.ramp(), 8, 1); P('tBall', M.snowball(), 8, 1);
+  var OBS = SR.summit && SR.summit.obs;
+  if (OBS) for (var kn in OBS.k) {
+    var kb = OBS.k[kn].bx, mb = new M.B(), qi, qq;
+    for (qi = 0; qi < kb.length; qi++) { qq = kb[qi]; mb.add(M.PRIM[qq[0] === 'b' ? 'box' : qq[0] === 'y' ? 'cyl8' : qq[0] === 's' ? 'sphL' : 'cone6'], { c: qq[1], p: [qq[2], qq[3], qq[4]], s: [qq[5], qq[6], qq[7]], r: qq[0] === 'v' ? [PI, 0, 0] : [0, 0, 0], e: qq[8] || 0 }); }
+    P('sx_' + kn, mb.build(), OBS.k[kn].role === 'deco' ? 8 : 14, OBS.k[kn].role === 'deco' ? 0 : 1);
+  }
   P('coin', M.coin(), 128, 0); P('orb', M.orb(), 8, 0, matGlass).useColor(); P('orbCore', M.orbCore(), 8, 0).useColor();
   for (var n in ORBC) orbCol[n] = G.col(ORBC[n], new T3.Color());
 }
@@ -206,6 +212,15 @@ function buildTowers() {
   TWR = new Pool('twr', ng, G.lambert({ map: t }), 120, 0).useColor();
   TCOL = ['#ffffff', '#f2e3d0', '#dfe6f2', '#e8d8d4', '#d6dce6', '#f0eadc', '#cfd8d0', '#ebe0e8'].map(function (c) { return new T3.Color(c); });
 }
+var SXG = { wisp: [0.75, 1.8, 0.4, 0.95, 1], laser: [1.1, 2.4, 1, 0.25, 0.85], pend: [0.85, 1.7, 1, 0.25, 0.85], lava: [0.3, 1.7, 1, 0.4, 0.1], pillar: [1.3, 1.8, 1, 0.4, 0.15], crystal: [1.0, 1.8, 0.5, 0.35, 1], pipe: [0.7, 1.6, 1, 0.5, 0.1] };
+function sxDraw(e, x, z, a, time, q) {
+  var OB = SR.summit.obs, k = OB.k[e.kind], pk = pools['sx_' + e.kind], ph, g; if (!pk) return;
+  pk.push(x, 0, -z, 1, a, 1, k.m === 'c' && e.mx < 0 ? PI : 0);
+  if (e.kind === 'vent') {
+    ph = SR.summit.ventPh(e);
+    if (ph) { pools.sx_fire.push(x, 0, -z, 1, (ph === 2 ? 1 : 0.22) * a, 1, time * 3); if (q >= 1) G.glow(x, 0.9, -z, ph === 2 ? 3.2 : 1.6, 1, 0.45, 0.1, (ph === 2 ? 0.5 : 0.25) * a); }
+  } else if (q >= 1 && z < 36 && (g = SXG[e.kind])) G.glow(x, g[0], -z, g[1], g[2], g[3], g[4], 0.3 * a);
+}
 function things(S, cam, trav, time) {
   var th = S.th, i, e, z, a, x, y, cw, q = G.q;
   for (i = 0; i < th.length; i++) {
@@ -218,6 +233,7 @@ function things(S, cam, trav, time) {
       case TY.ICE: pools.tIce.push(x, 0, -z, 1.05, 1.05 * a, 1.05, e.a); break;
       case TY.BAR: pools.tBar.push(x, 0, -z, 1, a, 1, 0); break;
       case TY.RAMP: pools.tRamp.push(x, 0, -z, 1, 1, 1, 0); break;
+      case TY.SX: sxDraw(e, x, z, a, time, q); break;
       case TY.BALL: pools.tBall.pushR(x, 0.64 * a, -z, a, -e.age * 7); if (q >= 1 && z < 30) G.glow(x, 0.4, -z, 1.6, 0.85, 0.92, 1, 0.12 * a); break;
       case TY.COIN:
         y = e.y; pools.coin.push(x, y, -z, 1, 1, 1, time * 6 + e.a);
