@@ -1159,10 +1159,11 @@ function iapLoad() {
 }
 function iapBuy(pid, granted) {
   var P = iapP(); if (!P) { toast('الشراء غير متاح الآن'); AU.tick(false); return; }
-  if (iapBusy) return; iapBusy = true;
+  if (iapBusy) { toast('جارٍ فتح نافذة الشراء…'); return; } iapBusy = true; toast('جارٍ فتح نافذة الشراء…');
+  var bt = setTimeout(function () { iapBusy = false; }, 45000);
   P.purchaseProduct({ productIdentifier: pid, productType: 'inapp', quantity: 1, isConsumable: true })
-    .then(function () { iapBusy = false; granted(); })
-    .catch(function (e) { iapBusy = false; var m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast('تعذّر إتمام الشراء، حاول لاحقًا'); AU.tick(false); });
+    .then(function () { clearTimeout(bt); iapBusy = false; granted(); })
+    .catch(function (e) { clearTimeout(bt); iapBusy = false; var m = String(e && (e.message || e.code) || ''); if (!/cancel/i.test(m)) toast('تعذّر إتمام الشراء، حاول لاحقًا'); AU.tick(false); });
 }
 var COIN_PRICE = { std: 20000, royal: 60000 }, spendBusy = false;
 function spendCoins(key, cost, done) {
