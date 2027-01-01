@@ -93,17 +93,17 @@ function cardBlob(score, beaten, cb) {
     x.fillStyle = '#111'; x.beginPath(); x.arc(515, 817, 8, 0, 6.3); x.arc(575, 817, 8, 0, 6.3); x.fill();
     x.direction = LG === 'ar' ? 'rtl' : 'ltr'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     x.fillStyle = '#fff'; x.shadowColor = 'rgba(8,24,70,.45)'; x.shadowBlur = 14; x.shadowOffsetY = 4;
-    x.font = '800 92px ' + FONT; x.fillText(K.t, W / 2, 170);
+    x.font = '800 92px ' + FONT; x.fillText(K.t, W / 2, 170, 980);
     x.font = '800 230px ' + FONT; x.fillText(fmt(score), W / 2, 460);
-    x.font = '700 64px ' + FONT; x.fillText(K.p, W / 2, 545);
+    x.font = '700 64px ' + FONT; x.fillText(K.p, W / 2, 545, 980);
     x.font = '700 58px ' + FONT; x.fillStyle = '#ffe27a';
-    x.fillText(beaten ? K.w.split('{w}').join(beaten) : K.c, W / 2, 650);
+    x.fillText(beaten ? K.w.split('{w}').join(beaten) : K.c, W / 2, 650, 980);
     x.shadowColor = 'transparent';
     x.fillStyle = '#143070'; x.font = '800 54px ' + FONT;
     var bw = 760, bh = 104, bx = (W - bw) / 2, by = 1130;
     x.beginPath(); if (x.roundRect) x.roundRect(bx, by, bw, bh, 52); else x.rect(bx, by, bw, bh); x.fill();
-    x.fillStyle = '#fff'; x.fillText(K.g + ' · adawati.space', W / 2, by + 70);
-    x.fillStyle = '#143070'; x.font = '600 36px ' + FONT; x.fillText(K.s, W / 2, 1290);
+    x.fillStyle = '#fff'; x.fillText(K.g + ' · adawati.space', W / 2, by + 70, 800);
+    x.fillStyle = '#143070'; x.font = '600 36px ' + FONT; x.fillText(K.s, W / 2, 1290, 980);
     if (c.toBlob) c.toBlob(function (b) { cb(b); }, 'image/png'); else cb(null);
   } catch (e) { cb(null); }
 }
