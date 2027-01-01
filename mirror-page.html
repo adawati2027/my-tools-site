@@ -13,7 +13,9 @@
 (function(){
 var q=new URLSearchParams(location.search),p=q.get('p')||'/',m=(q.get('m')||'').split(',');
 function has(k){return m.indexOf(k)>-1}
-fetch(p+(p.indexOf('?')>-1?'&':'?')+'x='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
+var pr=p==='none'?Promise.resolve('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="background:#0f172a;color:#fff"><h1>control</h1></body></html>'):fetch(p+(p.indexOf('?')>-1?'&':'?')+'x='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()});
+pr.then(function(h){
+ if(has('big')){var t='';for(var k=0;k<400;k++)t+='<p>هذا نص عربي طويل للاختبار رقم '+k+' لمعرفة هل كثرة النص تسبب تعليق الشاشة على التلفزيون عند المشاركة</p>';h=h.replace('</body>',t+'</body>')}
  if(has('noscript'))h=h.replace(/<script\b[\s\S]*?<\/script>/gi,'');
  if(has('noext'))h=h.replace(/<script\b[^>]*\bsrc=[^>]*>\s*<\/script>/gi,'');
  if(has('noinline'))h=h.replace(/<script\b(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi,'');
