@@ -54,7 +54,7 @@ function live(best, s) {
     var mm = ST[c].m[j], v = s ? (val(mm[0], s) || 0) : 0;
     out.push(v >= mm[1] ? '<span class="ok">✓ ' + SH[mm[0]] + '</span>' : '<span>' + SH[mm[0]] + ' ' + (mm[0] === 'score' ? Math.round(v / 1000) + 'k/' + Math.round(mm[1] / 1000) + 'k' : v + '/' + mm[1]) + '</span>');
   }
-  return '<span>🏔️ ' + NM[c] + '</span>' + out.join('');
+  return '<span>🏔️ مرحلة ' + (c + 1) + '</span>' + out.join('');
 }
 SR.summit = { cur: cur, live: live, endRun: endRun, html: html, idx: idx, stages: ST, names: NM };
 })(window.SR = window.SR || {});
