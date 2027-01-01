@@ -37,7 +37,7 @@ function buildHero(save) {
   var cfg = { sled: A.SLEDS[save.sled] || A.SLEDS[0], pen: A.PENS[save.pen || 0] || A.PENS[0], hat: A.HATS[save.hat || 0] || A.HATS[0], out: A.OUTS[save.out || 0] || A.OUTS[0] };
   var td = save.trad && SR.trad ? SR.trad.list[save.trad] : null; if (td && td.hk) { cfg.trad = td; cfg.hat = A.HATS[0]; cfg.out = A.OUTS[0]; }
   var root = M.penguin(cfg), par = root.userData; G.patchRim(par.matP, 0.5); G.patchRim(par.matV, 0.22);
-  if (cfg.sled.fx === 'rainbow') { par.sled.material = par.matV.clone(); G.patchRim(par.sled.material, 0.22); }
+  par.sled.material = par.matV.clone(); G.patchCoat(par.sled.material, 1);
   H.cfg = cfg; H.par = par; H.inner = root; H.key = [save.sled, save.hat, save.out, save.pen, save.trad].join();
   if (!H.outer) H.outer = new T3.Group(); if (H.outer.parent !== G.scene) G.scene.add(H.outer);
   H.outer.clear(); H.outer.add(root); H.root = H.outer;

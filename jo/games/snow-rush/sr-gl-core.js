@@ -48,6 +48,17 @@ G.patchRim = function (m, k) {
   m.customProgramCacheKey = function () { return 'emrim' + k; };
   return m;
 };
+G.coatU = { value: 1.6 };
+G.patchCoat = function (m, k) {
+  G.patchRim(m, 0.22);
+  var ob = m.onBeforeCompile;
+  m.onBeforeCompile = function (sh) {
+    ob(sh); sh.uniforms.uSkyR = G.rimC; sh.uniforms.uCoat = G.coatU;
+    sh.fragmentShader = 'uniform vec3 uSkyR;uniform float uCoat;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{vec3 Vn=normalize(vViewPosition);float fr=pow(1.-clamp(dot(normal,Vn),0.,1.),3.);vec3 Rf=reflect(-Vn,normal);vec3 Lw=normalize(directionalLights[0].direction);float sp=pow(max(dot(Rf,Lw),0.),64.);float sk=smoothstep(-.3,.7,Rf.y);vec3 env=mix(uSkyR*.5,uSkyR*1.5+vec3(.05,.07,.1),sk);totalEmissiveRadiance+=uCoat*(env*(.1+.75*fr)+directionalLights[0].color*sp*.9);}');
+  };
+  m.customProgramCacheKey = function () { return 'coat'; };
+  return m;
+};
 G.lambert = function (o) {
   var m = G.patchRise(G.patchEm(new T3.MeshLambertMaterial(Object.assign({ vertexColors: true }, o || {})))), ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh) {
@@ -207,7 +218,7 @@ G.render = function (S) {
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   U.uTime.value = nowT; U.uTrav.value = S.trav; U.uCurve.value = cam.curve; U.uTun.value = tun; U.uNight.value = night; U.uEmK.value = 0.85 + night * 0.9;
   var fogC = scene.fog.color; G.col(T.fog_v, fogC); fogC.multiplyScalar(1 - 0.82 * tun);
-  scene.fog.density = 0.0112 + 0.006 * tun + 0.002 * night; renderer.setClearColor(fogC, 1);
+  scene.fog.density = (0.0112 + 0.006 * tun + 0.002 * night) * (G.fogK == null ? 1 : G.fogK); renderer.setClearColor(fogC, 1);
   /* lights */
   var tk = 1 - 0.74 * tun;
   var ey = clamp(0.5 + T.sunY * 1.2, 0.5, 0.86); sunDir.set(-0.62, ey, -0.18).normalize();
